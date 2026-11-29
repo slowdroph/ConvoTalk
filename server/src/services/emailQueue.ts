@@ -12,11 +12,13 @@ export type EmailJob =
           to: string;
           name: string;
           token: string;
+          language?: string;
           attempts: number;
       }
     | {
           kind: "alreadyRegistered";
           to: string;
+          language?: string;
           attempts: number;
       }
     | {
@@ -24,6 +26,7 @@ export type EmailJob =
           to: string;
           name: string;
           token: string;
+          language?: string;
           attempts: number;
       }
     | {
@@ -31,14 +34,33 @@ export type EmailJob =
           to: string;
           name: string;
           token: string;
+          language?: string;
           attempts: number;
       };
 
 export type NewEmailJob =
-    | { kind: "verification"; to: string; name: string; token: string }
-    | { kind: "alreadyRegistered"; to: string }
-    | { kind: "passwordReset"; to: string; name: string; token: string }
-    | { kind: "emailChange"; to: string; name: string; token: string };
+    | {
+          kind: "verification";
+          to: string;
+          name: string;
+          token: string;
+          language?: string;
+      }
+    | { kind: "alreadyRegistered"; to: string; language?: string }
+    | {
+          kind: "passwordReset";
+          to: string;
+          name: string;
+          token: string;
+          language?: string;
+      }
+    | {
+          kind: "emailChange";
+          to: string;
+          name: string;
+          token: string;
+          language?: string;
+      };
 
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAYS_MS = [5_000, 30_000, 300_000];
@@ -49,16 +71,31 @@ let processing = false;
 async function dispatch(job: EmailJob): Promise<void> {
     switch (job.kind) {
         case "verification":
-            await sendVerificationEmail(job.to, job.name, job.token);
+            await sendVerificationEmail(
+                job.to,
+                job.name,
+                job.token,
+                job.language,
+            );
             return;
         case "alreadyRegistered":
-            await sendAlreadyRegisteredEmail(job.to);
+            await sendAlreadyRegisteredEmail(job.to, job.language);
             return;
         case "passwordReset":
-            await sendPasswordResetEmail(job.to, job.name, job.token);
+            await sendPasswordResetEmail(
+                job.to,
+                job.name,
+                job.token,
+                job.language,
+            );
             return;
         case "emailChange":
-            await sendEmailChangeConfirmation(job.to, job.name, job.token);
+            await sendEmailChangeConfirmation(
+                job.to,
+                job.name,
+                job.token,
+                job.language,
+            );
             return;
     }
 }

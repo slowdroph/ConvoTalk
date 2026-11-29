@@ -184,7 +184,11 @@ export async function registerUser(
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-        enqueueEmail({ kind: "alreadyRegistered", to: email });
+        enqueueEmail({
+            kind: "alreadyRegistered",
+            to: email,
+            language: existingUser.preferences?.language,
+        });
         return { alreadyExists: true as const, emailSendingFailed: false };
     }
 
@@ -240,7 +244,12 @@ export async function registerUser(
 
     let emailSendingFailed = false;
     try {
-        await sendVerificationEmail(email, name, verificationToken);
+        await sendVerificationEmail(
+            email,
+            name,
+            verificationToken,
+            user.preferences?.language,
+        );
     } catch (error) {
         logger.error(
             { error },
@@ -380,6 +389,7 @@ export async function resendVerification(email: string) {
         to: user.email,
         name: user.name,
         token: verificationToken,
+        language: user.preferences?.language,
     });
 }
 
@@ -398,6 +408,7 @@ export async function requestPasswordReset(email: string) {
             to: user.email,
             name: user.name,
             token: resetToken,
+            language: user.preferences?.language,
         });
     }
 }

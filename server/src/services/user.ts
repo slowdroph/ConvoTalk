@@ -216,6 +216,7 @@ export async function updateProfile(
                 to: normalizedEmail,
                 name: user.name,
                 token: verificationToken,
+                language: user.preferences?.language,
             });
 
             return {
@@ -249,6 +250,7 @@ export async function updateProfile(
             to: user.pendingEmail!,
             name: user.name,
             token: confirmationToken,
+            language: user.preferences?.language,
         });
     }
 

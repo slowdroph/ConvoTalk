@@ -1,5 +1,7 @@
 import "dotenv/config";
 import { Resend } from "resend";
+import type { LanguageCode } from "../../../shared/i18n";
+import { getEmailCopy } from "../i18n/email";
 
 let resend: Resend | null = null;
 
@@ -23,9 +25,11 @@ const EMAIL_FROM =
     process.env.EMAIL_FROM || "ConvoTalk <noreply@convotalk.live>";
 
 interface EmailTemplateParams {
+    lang: LanguageCode;
+    footerTagline: string;
     preheader: string;
     heading: string;
-    content: string;
+    paragraphs: string[];
     cta?: {
         url: string;
         label: string;
@@ -52,7 +56,7 @@ function buildEmailHtml(params: EmailTemplateParams): string {
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="btn-table">
           <tr>
             <td class="btn-wrap">
-              <a href="${params.cta.url}" class="btn" style="color: #ffffff; text-decoration: none;">${escapeHtml(params.cta.label)}</a>
+              <a href="${escapeHtml(params.cta.url)}" class="btn" style="color: #ffffff; text-decoration: none;">${escapeHtml(params.cta.label)}</a>
             </td>
           </tr>
         </table>`
@@ -60,10 +64,13 @@ function buildEmailHtml(params: EmailTemplateParams): string {
     const footerNote = params.footerNote
         ? `<p class="footer-note">${escapeHtml(params.footerNote)}</p>`
         : "";
+    const content = params.paragraphs
+        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+        .join("\n          ");
 
     return `
         <!DOCTYPE html>
-        <html lang="pt-BR">
+        <html lang="${params.lang}">
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,8 +216,8 @@ function buildEmailHtml(params: EmailTemplateParams): string {
                     </tr>
                     <tr>
                       <td class="content">
-                        <h1>${params.heading}</h1>
-                        ${params.content}
+                        <h1>${escapeHtml(params.heading)}</h1>
+                        ${content}
                         ${cta}
                         ${footerNote}
                       </td>
@@ -223,7 +230,7 @@ function buildEmailHtml(params: EmailTemplateParams): string {
                           </tr>
                         </table>
                         <p class="footer-text">
-                          ConvoTalk &mdash; Converse em tempo real<br>
+                          ConvoTalk &mdash; ${escapeHtml(params.footerTagline)}<br>
                           &copy; ${year} ConvoTalk
                         </p>
                       </td>
@@ -237,29 +244,124 @@ function buildEmailHtml(params: EmailTemplateParams): string {
       `;
 }
 
+function clientUrl(): string {
+    return process.env.CLIENT_URL || "http://localhost:5173";
+}
+
+function buildCtaUrl(path: string, token: string): string {
+    return `${clientUrl()}${path}?token=${encodeURIComponent(token)}`;
+}
+
+export function buildVerificationEmail(
+    name: string,
+    token: string,
+    language?: string | null,
+): { subject: string; html: string } {
+    const copy = getEmailCopy(language);
+    const template = copy.verification;
+
+    return {
+        subject: template.subject,
+        html: buildEmailHtml({
+            lang: copy.htmlLang,
+            footerTagline: copy.footerTagline,
+            preheader: template.preheader,
+            heading: template.heading(name),
+            paragraphs: template.paragraphs,
+            cta: {
+                url: buildCtaUrl("/verify-email", token),
+                label: template.ctaLabel,
+            },
+            footerNote: template.footerNote,
+        }),
+    };
+}
+
+export function buildEmailChangeEmail(
+    name: string,
+    token: string,
+    language?: string | null,
+): { subject: string; html: string } {
+    const copy = getEmailCopy(language);
+    const template = copy.emailChange;
+
+    return {
+        subject: template.subject,
+        html: buildEmailHtml({
+            lang: copy.htmlLang,
+            footerTagline: copy.footerTagline,
+            preheader: template.preheader,
+            heading: template.heading(name),
+            paragraphs: template.paragraphs,
+            cta: {
+                url: buildCtaUrl("/confirm-email-change", token),
+                label: template.ctaLabel,
+            },
+            footerNote: template.footerNote,
+        }),
+    };
+}
+
+export function buildAlreadyRegisteredEmail(
+    language?: string | null,
+): { subject: string; html: string } {
+    const copy = getEmailCopy(language);
+    const template = copy.alreadyRegistered;
+
+    return {
+        subject: template.subject,
+        html: buildEmailHtml({
+            lang: copy.htmlLang,
+            footerTagline: copy.footerTagline,
+            preheader: template.preheader,
+            heading: template.heading,
+            paragraphs: template.paragraphs,
+            cta: {
+                url: `${clientUrl()}/login`,
+                label: template.ctaLabel,
+            },
+            footerNote: template.footerNote,
+        }),
+    };
+}
+
+export function buildPasswordResetEmail(
+    name: string,
+    token: string,
+    language?: string | null,
+): { subject: string; html: string } {
+    const copy = getEmailCopy(language);
+    const template = copy.passwordReset;
+
+    return {
+        subject: template.subject,
+        html: buildEmailHtml({
+            lang: copy.htmlLang,
+            footerTagline: copy.footerTagline,
+            preheader: template.preheader,
+            heading: template.heading(name),
+            paragraphs: template.paragraphs,
+            cta: {
+                url: buildCtaUrl("/reset-password", token),
+                label: template.ctaLabel,
+            },
+            footerNote: template.footerNote,
+        }),
+    };
+}
+
 export async function sendVerificationEmail(
     email: string,
     name: string,
     token: string,
+    language?: string | null,
 ): Promise<void> {
-    const verifyUrl = `${process.env.CLIENT_URL || "http://localhost:5173"}/verify-email?token=${token}`;
-    const safeName = escapeHtml(name);
-
-    const html = buildEmailHtml({
-        preheader: "Confirme seu email para começar a usar o ConvoTalk",
-        heading: `Olá, ${safeName}!`,
-        content: `
-          <p>Obrigado por criar sua conta no ConvoTalk. Estamos felizes em ter você por aqui.</p>
-          <p>Para começar a usar, confirme seu email clicando no botão abaixo.</p>
-        `,
-        cta: { url: verifyUrl, label: "Confirmar email" },
-        footerNote: "Se você não criou uma conta, ignore este email.",
-    });
+    const { subject, html } = buildVerificationEmail(name, token, language);
 
     await getResend().emails.send({
         from: EMAIL_FROM,
         to: email,
-        subject: "Confirme seu email - ConvoTalk",
+        subject,
         html,
     });
 }
@@ -268,51 +370,28 @@ export async function sendEmailChangeConfirmation(
     email: string,
     name: string,
     token: string,
+    language?: string | null,
 ): Promise<void> {
-    const confirmUrl = `${process.env.CLIENT_URL || "http://localhost:5173"}/confirm-email-change?token=${token}`;
-    const safeName = escapeHtml(name);
-
-    const html = buildEmailHtml({
-        preheader: "Confirme seu novo email no ConvoTalk",
-        heading: `Olá, ${safeName}!`,
-        content: `
-          <p>Recebemos uma solicitação para alterar o email da sua conta no ConvoTalk.</p>
-          <p>Para confirmar o novo email, clique no botão abaixo.</p>
-          <p>Este link é válido por <strong>24 horas</strong>. Se você não solicitou esta alteração, ignore este email.</p>
-        `,
-        cta: { url: confirmUrl, label: "Confirmar novo email" },
-        footerNote: "Se você não solicitou a alteração, ignore este email.",
-    });
+    const { subject, html } = buildEmailChangeEmail(name, token, language);
 
     await getResend().emails.send({
         from: EMAIL_FROM,
         to: email,
-        subject: "Confirme seu novo email - ConvoTalk",
+        subject,
         html,
     });
 }
 
 export async function sendAlreadyRegisteredEmail(
     email: string,
+    language?: string | null,
 ): Promise<void> {
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
-
-    const html = buildEmailHtml({
-        preheader: "Faça login para continuar no ConvoTalk",
-        heading: "Você já tem conta!",
-        content: `
-          <p>Recebemos uma tentativa de cadastro com este email, mas ele já está em uso no ConvoTalk.</p>
-          <p>Você já tem conta. Faça login para continuar.</p>
-        `,
-        cta: { url: `${clientUrl}/login`, label: "Fazer login" },
-        footerNote:
-            "Esqueceu a senha? Redefina em sua tela de login. Se não foi você, ignore este email.",
-    });
+    const { subject, html } = buildAlreadyRegisteredEmail(language);
 
     await getResend().emails.send({
         from: EMAIL_FROM,
         to: email,
-        subject: "Você já tem conta no ConvoTalk",
+        subject,
         html,
     });
 }
@@ -321,27 +400,14 @@ export async function sendPasswordResetEmail(
     email: string,
     name: string,
     token: string,
+    language?: string | null,
 ): Promise<void> {
-    const resetUrl = `${process.env.CLIENT_URL || "http://localhost:5173"}/reset-password?token=${token}`;
-    const safeName = escapeHtml(name);
-
-    const html = buildEmailHtml({
-        preheader: "Redefina sua senha no ConvoTalk",
-        heading: `Olá, ${safeName}!`,
-        content: `
-          <p>Recebemos uma solicitação para redefinir a senha da sua conta no ConvoTalk.</p>
-          <p>Para definir uma nova senha, clique no botão abaixo.</p>
-          <p>Este link é válido por <strong>1 hora</strong>. Se você não solicitou a redefinição, ignore este email e sua senha continuará inalterada.</p>
-        `,
-        cta: { url: resetUrl, label: "Redefinir senha" },
-        footerNote:
-            "Se você não solicitou a redefinição de senha, ignore este email.",
-    });
+    const { subject, html } = buildPasswordResetEmail(name, token, language);
 
     await getResend().emails.send({
         from: EMAIL_FROM,
         to: email,
-        subject: "Redefinição de senha - ConvoTalk",
+        subject,
         html,
     });
 }

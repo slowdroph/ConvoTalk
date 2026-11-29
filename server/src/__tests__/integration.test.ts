@@ -885,6 +885,7 @@ describe("integração: cadastro sem oráculo", () => {
         await flushEmailQueue();
         expect(sendAlreadyRegisteredEmail).toHaveBeenCalledWith(
             "ana@test.com",
+            "en",
         );
         expect(await User.countDocuments({ email: "ana@test.com" })).toBe(1);
     });

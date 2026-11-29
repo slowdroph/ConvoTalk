@@ -29,6 +29,7 @@ describe("emailQueue", () => {
             to: "ana@test.com",
             name: "Ana",
             token: "tok",
+            language: "es",
         });
 
         await flushEmailQueue();
@@ -37,6 +38,7 @@ describe("emailQueue", () => {
             "ana@test.com",
             "Ana",
             "tok",
+            "es",
         );
         expect(getEmailQueueLength()).toBe(0);
     });
@@ -48,12 +50,17 @@ describe("emailQueue", () => {
         send.mockRejectedValueOnce(new Error("provedor fora"));
         send.mockResolvedValueOnce(undefined);
 
-        enqueueEmail({ kind: "alreadyRegistered", to: "bruno@test.com" });
+        enqueueEmail({
+            kind: "alreadyRegistered",
+            to: "bruno@test.com",
+            language: "fr",
+        });
 
         await vi.advanceTimersByTimeAsync(6_000);
 
         expect(send).toHaveBeenCalledTimes(2);
-        expect(send).toHaveBeenLastCalledWith("bruno@test.com");
+        expect(send).toHaveBeenNthCalledWith(1, "bruno@test.com", "fr");
+        expect(send).toHaveBeenLastCalledWith("bruno@test.com", "fr");
         expect(getEmailQueueLength()).toBe(0);
     });
 });
