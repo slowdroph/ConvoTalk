@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+    MemoryRouter,
+    Route,
+    Routes,
+    useLocation,
+} from "react-router-dom";
 import ChatPage from "../../pages/ChatPage";
 import { RoomsProvider } from "../../providers/RoomsProvider";
 import api from "../../services/api";
@@ -57,14 +62,32 @@ vi.mock("../../components/Chat/ChatWindow", () => ({
 }));
 
 vi.mock("../../components/Sidebar/Sidebar", () => ({
-    default: ({ rooms }: { rooms: Room[] }) => (
-        <p data-testid="sidebar">
-            {rooms.map((room) => room.name).join("|")}
-        </p>
+    default: ({
+        rooms,
+        onDeleteRoom,
+    }: {
+        rooms: Room[];
+        onDeleteRoom: (roomId: string) => void;
+    }) => (
+        <div>
+            <p data-testid="sidebar">
+                {rooms.map((room) => room.name).join("|")}
+            </p>
+            {rooms[0] && (
+                <button
+                    type="button"
+                    data-testid="delete-active-room"
+                    onClick={() => onDeleteRoom(rooms[0]._id)}
+                >
+                    excluir
+                </button>
+            )}
+        </div>
     ),
 }));
 
 const apiGetMock = api.get as unknown as ReturnType<typeof vi.fn>;
+const apiDeleteMock = api.delete as unknown as ReturnType<typeof vi.fn>;
 
 const caiqueRoom = {
     _id: "room-caique",
@@ -82,6 +105,11 @@ const nadsonRoom = {
     participants: [{ _id: "nadson", name: "Nadson Oliveira" }],
 } as unknown as Room;
 
+function LocationProbe() {
+    const location = useLocation();
+    return <p data-testid="location">{location.pathname}</p>;
+}
+
 function renderChat(entry: string) {
     return render(
         <MemoryRouter initialEntries={[entry]}>
@@ -89,6 +117,7 @@ function renderChat(entry: string) {
                 <Routes>
                     <Route path="/chat/:roomId" element={<ChatPage />} />
                 </Routes>
+                <LocationProbe />
             </RoomsProvider>
         </MemoryRouter>,
     );
@@ -97,6 +126,8 @@ function renderChat(entry: string) {
 describe("ChatPage", () => {
     beforeEach(() => {
         apiGetMock.mockReset();
+        apiDeleteMock.mockReset();
+        apiDeleteMock.mockResolvedValue({ data: {} });
     });
 
     it("recarrega as salas e abre a conversa criada fora do cache", async () => {
@@ -127,6 +158,69 @@ describe("ChatPage", () => {
                 "caique",
             ),
         );
+        expect(apiGetMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("redireciona para a conversa mais recente quando a sala da URL não existe", async () => {
+        apiGetMock.mockImplementation(async () => ({
+            data: [caiqueRoom, nadsonRoom],
+        }));
+
+        renderChat("/chat/room-apagada");
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "caique",
+            ),
+        );
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/chat/room-caique",
+            ),
+        );
+    });
+
+    it("mantém a URL quando a recarga das salas falha", async () => {
+        apiGetMock
+            .mockResolvedValueOnce({ data: [caiqueRoom] })
+            .mockRejectedValueOnce(new Error("network"));
+
+        renderChat("/chat/room-desconhecida");
+
+        await waitFor(() =>
+            expect(screen.getByTestId("sidebar")).toHaveTextContent("caique"),
+        );
+        expect(screen.getByTestId("location")).toHaveTextContent(
+            "/chat/room-desconhecida",
+        );
+    });
+
+    it("excluir a conversa ativa abre a próxima sem recarregar as salas", async () => {
+        apiGetMock.mockImplementation(async () => ({
+            data: [caiqueRoom, nadsonRoom],
+        }));
+
+        renderChat("/chat/room-caique");
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "caique",
+            ),
+        );
+
+        fireEvent.click(screen.getByTestId("delete-active-room"));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Nadson Oliveira",
+            ),
+        );
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/chat/room-nadson",
+            ),
+        );
+        expect(apiDeleteMock).toHaveBeenCalledWith("/rooms/room-caique");
         expect(apiGetMock).toHaveBeenCalledTimes(1);
     });
 });

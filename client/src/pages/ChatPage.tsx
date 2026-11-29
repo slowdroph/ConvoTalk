@@ -121,6 +121,13 @@ function ChatPageInner() {
                 void loadRooms();
                 return;
             }
+            if (roomsError) return;
+            const fallbackId = rooms[0]?._id ?? null;
+            setActiveRoom(fallbackId);
+            navigate(fallbackId ? `/chat/${fallbackId}` : "/chat", {
+                replace: true,
+            });
+            return;
         }
         if (!activeRoom && rooms.length > 0) {
             setActiveRoom(rooms[0]._id);
@@ -129,10 +136,12 @@ function ChatPageInner() {
         roomId,
         rooms,
         roomsLoading,
+        roomsError,
         activeRoom,
         setActiveRoom,
         markRoomRead,
         loadRooms,
+        navigate,
     ]);
 
     useEffect(() => {
@@ -165,12 +174,19 @@ function ChatPageInner() {
         updateRoom(room);
     };
 
-    const handleDeleteRoom = async (roomId: string) => {
+    const handleDeleteRoom = async (deletedId: string) => {
         try {
-            await api.delete(`/rooms/${roomId}`);
-            removeRoom(roomId);
+            await api.delete(`/rooms/${deletedId}`);
         } catch (error) {
             console.error("Failed to delete conversation:", error);
+            return;
+        }
+        const wasActive = activeRoom === deletedId || roomId === deletedId;
+        if (wasActive) recoveredRoomRef.current = deletedId;
+        const nextId = rooms.find((room) => room._id !== deletedId)?._id ?? null;
+        removeRoom(deletedId);
+        if (wasActive) {
+            navigate(nextId ? `/chat/${nextId}` : "/chat", { replace: true });
         }
     };
 
