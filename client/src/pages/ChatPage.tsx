@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar/Sidebar";
@@ -13,7 +13,10 @@ import { useToast } from "../contexts/ToastContext";
 import { useRooms } from "../hooks/useRooms";
 import { useNotifications } from "../hooks/useNotifications";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
-import { IncomingCallProvider, useIncomingCall } from "../contexts/IncomingCallContext";
+import {
+    IncomingCallProvider,
+    useIncomingCall,
+} from "../contexts/IncomingCallContext";
 import { WebRTCStateContext } from "../contexts/WebRTCStateContext";
 import type { WebRTCState } from "../contexts/WebRTCStateContext";
 import {
@@ -57,7 +60,8 @@ function ChatPageInner() {
     const { socket, connected } = useSocket();
     const { user } = useAuth();
     const { showToast } = useToast();
-    const { incomingCall, setIncomingCall, setPendingAcceptedCall } = useIncomingCall();
+    const { incomingCall, setIncomingCall, setPendingAcceptedCall } =
+        useIncomingCall();
 
     useNotifications(socket, user, activeRoom);
 
@@ -101,6 +105,8 @@ function ChatPageInner() {
         };
     }, [connected, socket, showToast, t]);
 
+    const recoveredRoomRef = useRef<string | null>(null);
+
     useEffect(() => {
         if (roomsLoading) return;
         if (roomId) {
@@ -110,11 +116,24 @@ function ChatPageInner() {
                 markRoomRead(match._id);
                 return;
             }
+            if (recoveredRoomRef.current !== roomId) {
+                recoveredRoomRef.current = roomId;
+                void loadRooms();
+                return;
+            }
         }
         if (!activeRoom && rooms.length > 0) {
             setActiveRoom(rooms[0]._id);
         }
-    }, [roomId, rooms, roomsLoading, activeRoom, setActiveRoom, markRoomRead]);
+    }, [
+        roomId,
+        rooms,
+        roomsLoading,
+        activeRoom,
+        setActiveRoom,
+        markRoomRead,
+        loadRooms,
+    ]);
 
     useEffect(() => {
         return () => setActiveRoom(null);
@@ -191,7 +210,13 @@ function ChatPageInner() {
         }
 
         setIncomingCall(null);
-    }, [incomingCall, activeRoom, navigate, setIncomingCall, setPendingAcceptedCall]);
+    }, [
+        incomingCall,
+        activeRoom,
+        navigate,
+        setIncomingCall,
+        setPendingAcceptedCall,
+    ]);
 
     const handleRejectGlobal = useCallback(() => {
         if (!incomingCall || !socket) return;
@@ -211,18 +236,20 @@ function ChatPageInner() {
 
     const activeRoomData = rooms.find((r) => r._id === activeRoom);
 
-    const callerParticipant = incomingCall && activeRoomData
-        ? rooms.find((r) => r._id === incomingCall.roomId)?.participants.find(
-              (p) => p._id === incomingCall.callerId,
-          )
-        : null;
+    const callerParticipant =
+        incomingCall && activeRoomData
+            ? rooms
+                  .find((r) => r._id === incomingCall.roomId)
+                  ?.participants.find((p) => p._id === incomingCall.callerId)
+            : null;
 
     const callerName = callerParticipant?.name ?? t("page.userFallback");
     const callerAvatar = callerParticipant?.avatar;
 
-    const otherUser = activeRoomData?.type === "direct"
-        ? activeRoomData.participants.find((p) => p._id !== user?._id)
-        : null;
+    const otherUser =
+        activeRoomData?.type === "direct"
+            ? activeRoomData.participants.find((p) => p._id !== user?._id)
+            : null;
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
