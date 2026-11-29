@@ -15,6 +15,7 @@ import {
 } from "../../../i18n/catalogs";
 import CityCombobox from "../../../components/ui/CityCombobox";
 import Select from "../../../components/ui/Select";
+import CountryFlag from "../../../components/ui/CountryFlag";
 import DiscoverOptionPicker from "./DiscoverOptionPicker";
 import {
     FOCUS_RING,
@@ -129,6 +130,13 @@ export default function DiscoverFilters({
                         ...countryOptions().map((country) => ({
                             value: country.code,
                             label: country.name,
+                            icon: (
+                                <CountryFlag
+                                    country={country.code}
+                                    name={country.name}
+                                    className="h-3 w-4"
+                                />
+                            ),
                         })),
                     ]}
                 />

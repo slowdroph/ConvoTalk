@@ -9,14 +9,18 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { filterOptions } from "../../utils/options";
 
 export interface SelectOption {
     value: string;
     label: string;
     emoji?: string;
+    icon?: ReactNode;
 }
+
+const ICON_BOX_CLASS =
+    "flex h-4 w-5 shrink-0 items-center justify-center";
 
 interface SelectProps {
     value: string;
@@ -308,13 +312,20 @@ export default function Select({
                 } ${sizeClasses[size]} ${toneTriggerClasses[tone]} ${className}`}
             >
                 <span
-                    className={`min-w-0 flex-1 truncate text-left ${
+                    className={`flex min-w-0 flex-1 items-center gap-2 text-left ${
                         selectedOption ? "" : "opacity-60"
                     }`}
                 >
-                    {selectedOption
-                        ? `${selectedOption.emoji ? `${selectedOption.emoji} ` : ""}${selectedOption.label}`
-                        : (placeholder ?? "")}
+                    {selectedOption?.icon ? (
+                        <span aria-hidden="true" className={ICON_BOX_CLASS}>
+                            {selectedOption.icon}
+                        </span>
+                    ) : null}
+                    <span className="min-w-0 truncate">
+                        {selectedOption
+                            ? `${selectedOption.emoji ? `${selectedOption.emoji} ` : ""}${selectedOption.label}`
+                            : (placeholder ?? "")}
+                    </span>
                 </span>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -406,6 +417,14 @@ export default function Select({
                                                 : ""
                                         }`}
                                     >
+                                        {option.icon ? (
+                                            <span
+                                                aria-hidden="true"
+                                                className={ICON_BOX_CLASS}
+                                            >
+                                                {option.icon}
+                                            </span>
+                                        ) : null}
                                         <span className="min-w-0 flex-1 truncate">
                                             {option.emoji ? (
                                                 <span

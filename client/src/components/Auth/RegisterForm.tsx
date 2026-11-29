@@ -27,6 +27,8 @@ import CityCombobox from "../ui/CityCombobox";
 import DateOfBirthInput from "../ui/DateOfBirthInput";
 import OptionSearch from "../ui/OptionSearch";
 import Select from "../ui/Select";
+import CountryFlag from "../ui/CountryFlag";
+import GenderIcon from "../ui/GenderIcon";
 import AuthSubmitButton from "./AuthSubmitButton";
 import RegisterProgress from "./RegisterProgress";
 
@@ -471,6 +473,11 @@ export default function RegisterForm() {
                                             ...GENDER_OPTIONS.map((option) => ({
                                                 value: option.id,
                                                 label: genderLabel(option.id),
+                                                icon: (
+                                                    <GenderIcon
+                                                        id={option.id}
+                                                    />
+                                                ),
                                             })),
                                         ]}
                                     />
@@ -533,6 +540,13 @@ export default function RegisterForm() {
                                             ...countries.map((option) => ({
                                                 value: option.code,
                                                 label: option.name,
+                                                icon: (
+                                                    <CountryFlag
+                                                        country={option.code}
+                                                        name={option.name}
+                                                        className="h-3 w-4"
+                                                    />
+                                                ),
                                             })),
                                         ]}
                                     />

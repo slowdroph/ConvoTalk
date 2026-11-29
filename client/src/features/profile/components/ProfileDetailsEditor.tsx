@@ -8,6 +8,8 @@ import { getLocale } from "../../../i18n/formatters";
 import CityCombobox from "../../../components/ui/CityCombobox";
 import DateOfBirthInput from "../../../components/ui/DateOfBirthInput";
 import Select from "../../../components/ui/Select";
+import CountryFlag from "../../../components/ui/CountryFlag";
+import GenderIcon from "../../../components/ui/GenderIcon";
 import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
 import InlineEditButton from "./inline/InlineEditButton";
 
@@ -96,6 +98,7 @@ function DetailsForm({
                             ...GENDER_OPTIONS.map((option) => ({
                                 value: option.id,
                                 label: genderLabel(option.id),
+                                icon: <GenderIcon id={option.id} />,
                             })),
                         ]}
                     />
@@ -137,6 +140,13 @@ function DetailsForm({
                         ...sortedCountries.map((option) => ({
                             value: option.code,
                             label: option.name,
+                            icon: (
+                                <CountryFlag
+                                    country={option.code}
+                                    name={option.name}
+                                    className="h-3 w-4"
+                                />
+                            ),
                         })),
                     ]}
                 />

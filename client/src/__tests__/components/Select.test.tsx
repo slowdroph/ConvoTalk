@@ -115,6 +115,27 @@ describe("Select", () => {
         ).toHaveAttribute("aria-selected", "true");
     });
 
+    it("renderiza o ícone sem alterar o nome acessível", () => {
+        const options = [
+            { value: "", label: "Todos" },
+            {
+                value: "br",
+                label: "Brasil",
+                icon: <span data-testid="flag-br" />,
+            },
+        ];
+        renderSelect({ options, value: "br" });
+
+        expect(screen.getAllByTestId("flag-br")).toHaveLength(1);
+
+        fireEvent.click(screen.getByLabelText("País"));
+
+        expect(
+            screen.getByRole("option", { name: "Brasil" }),
+        ).toBeInTheDocument();
+        expect(screen.getAllByTestId("flag-br")).toHaveLength(2);
+    });
+
     it("não abre quando desabilitado", () => {
         renderSelect({ disabled: true });
 
