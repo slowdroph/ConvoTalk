@@ -4,6 +4,7 @@ import api from "../../services/api";
 import type { Message } from "../../types";
 import { getErrorMessage } from "../../utils/errors";
 import { formatDate } from "../../i18n/formatters";
+import Dialog from "../ui/Dialog";
 
 interface PinnedMessagesDialogProps {
     isOpen: boolean;
@@ -63,35 +64,13 @@ export default function PinnedMessagesDialog({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-noir-base/75 flex items-center justify-center z-50">
-            <div className="bg-noir-card border border-noir-border rounded-2xl p-6 w-full max-w-md mx-4 max-h-[80vh] flex flex-col shadow-2xl">
-                <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-noir-text-bright">
-                        {t("pinned.title")}
-                    </h3>
-                    <button
-                        onClick={onClose}
-                        className="p-1.5 rounded-lg text-noir-text-muted hover:text-noir-text-bright hover:bg-noir-surface-alt transition-colors"
-                        title={t("pinned.close")}
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
-                    </button>
-                </div>
-
-                <div className="flex-1 overflow-y-auto custom-scrollbar -mx-2 px-2">
+        <Dialog
+            open={isOpen}
+            title={t("pinned.title")}
+            maxWidth="md"
+            onClose={onClose}
+        >
+            <div>
                     {loading ? (
                         <div className="flex items-center justify-center py-8">
                             <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
@@ -162,8 +141,7 @@ export default function PinnedMessagesDialog({
                             ))}
                         </ul>
                     )}
-                </div>
             </div>
-        </div>
+        </Dialog>
     );
 }

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Button from "./Button";
+import Dialog from "./Dialog";
 
 interface ConfirmDialogProps {
     isOpen: boolean;
@@ -16,6 +17,26 @@ interface ConfirmDialogProps {
     onCancel: () => void;
 }
 
+function AlertIcon() {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            aria-hidden="true"
+        >
+            <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"
+            />
+        </svg>
+    );
+}
+
 export default function ConfirmDialog({
     isOpen,
     title,
@@ -28,31 +49,28 @@ export default function ConfirmDialog({
     onCancel,
 }: ConfirmDialogProps) {
     const { t } = useTranslation("common");
-    if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-noir-base/75 flex items-center justify-center z-50 animate-messageEnter">
-            <div className="bg-noir-card border border-noir-border rounded-2xl p-6 w-full max-w-sm mx-4 shadow-2xl animate-popIn">
-                <h3
-                    className={`text-lg font-semibold mb-2 ${
-                        danger ? "text-red-400" : "text-noir-text-bright"
-                    }`}
-                >
-                    {title}
-                </h3>
-                <p className="text-noir-text-muted text-sm mb-4">{message}</p>
-                <div className="flex gap-3">
+        <Dialog
+            open={isOpen}
+            title={title}
+            description={message}
+            tone={danger ? "danger" : "default"}
+            icon={danger ? <AlertIcon /> : undefined}
+            onClose={onCancel}
+            footer={
+                <>
                     <Button
-                        variant="secondary"
-                        className="flex-1"
+                        variant="ghost"
+                        className="whitespace-nowrap"
                         onClick={onCancel}
                     >
                         {cancelLabel ?? t("actions.cancel")}
                     </Button>
                     {extraButton && (
                         <Button
-                            variant="secondary"
-                            className="flex-1 border border-noir-border-light text-noir-text-bright"
+                            variant="outline"
+                            className="whitespace-nowrap"
                             onClick={extraButton.onExtra}
                         >
                             {extraButton.label}
@@ -60,13 +78,13 @@ export default function ConfirmDialog({
                     )}
                     <Button
                         variant={danger ? "danger" : "primary"}
-                        className="flex-1"
+                        className="whitespace-nowrap"
                         onClick={onConfirm}
                     >
                         {confirmLabel ?? t("actions.confirm")}
                     </Button>
-                </div>
-            </div>
-        </div>
+                </>
+            }
+        />
     );
 }

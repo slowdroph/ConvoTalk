@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import Button from "../ui/Button";
+import Dialog from "../ui/Dialog";
 
 interface ExportDialogProps {
     isOpen: boolean;
@@ -27,8 +28,6 @@ export default function ExportDialog({
     const { t } = useTranslation("chat");
     const [exporting, setExporting] = useState(false);
     const [error, setError] = useState<string | null>(null);
-
-    if (!isOpen) return null;
 
     const handleExport = async () => {
         setExporting(true);
@@ -59,19 +58,35 @@ export default function ExportDialog({
     };
 
     return (
-        <div className="fixed inset-0 bg-noir-base/75 flex items-center justify-center z-50">
-            <div className="bg-noir-card border border-noir-border rounded-2xl p-6 w-full max-w-sm mx-4 shadow-2xl">
-                <h3 className="text-lg font-semibold text-noir-text-bright mb-2">
-                    {t("export.title")}
-                </h3>
-                <p className="text-noir-text-muted text-sm mb-4">
-                    {t("export.description")}
-                </p>
-                {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
-                <div className="flex gap-3">
+        <Dialog
+            open={isOpen}
+            title={t("export.title")}
+            description={t("export.description")}
+            onClose={() => {
+                if (!exporting) onClose();
+            }}
+            icon={
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                    />
+                </svg>
+            }
+            footer={
+                <>
                     <Button
-                        variant="secondary"
-                        className="flex-1"
+                        variant="ghost"
+                        className="whitespace-nowrap"
                         onClick={onClose}
                         disabled={exporting}
                     >
@@ -79,19 +94,26 @@ export default function ExportDialog({
                     </Button>
                     <Button
                         variant="primary"
-                        className="flex-1 flex items-center justify-center gap-2"
+                        className="gap-2 whitespace-nowrap"
                         onClick={handleExport}
                         disabled={exporting}
                     >
                         {exporting && (
-                            <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                         )}
-                        {exporting
-                            ? t("export.exporting")
-                            : t("export.export")}
+                        {exporting ? t("export.exporting") : t("export.export")}
                     </Button>
-                </div>
-            </div>
-        </div>
+                </>
+            }
+        >
+            {error && (
+                <p
+                    role="alert"
+                    className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-600 dark:text-red-400"
+                >
+                    {error}
+                </p>
+            )}
+        </Dialog>
     );
 }
