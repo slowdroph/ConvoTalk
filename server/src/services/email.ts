@@ -29,44 +29,62 @@ interface EmailTemplateParams {
     footerTagline: string;
     preheader: string;
     heading: string;
+    subtitle: string;
     paragraphs: string[];
     cta?: {
         url: string;
         label: string;
     };
+    fallbackPrefix: string;
+    securityNote: string;
     footerNote?: string;
 }
 
 const BRAND_STYLES = {
-    bg: "#0c0c0d",
-    container: "#18181b",
-    border: "#27272a",
-    heading: "#fafafa",
-    text: "#a1a1aa",
-    muted: "#52525b",
+    pageBg: "#f4f5f7",
+    container: "#ffffff",
+    border: "#e6e8eb",
+    heading: "#0f172a",
+    text: "#475569",
+    muted: "#64748b",
+    subtle: "#94a3b8",
     accent: "#16a34a",
-    accentDark: "#15803d",
+    accentSoft: "#ecfdf5",
+    panelBg: "#f6f8f7",
     onAccent: "#ffffff",
 };
+
+const FONT_STACK =
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 function buildEmailHtml(params: EmailTemplateParams): string {
     const year = new Date().getFullYear();
     const cta = params.cta
         ? `
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="btn-table">
-          <tr>
-            <td class="btn-wrap">
-              <a href="${escapeHtml(params.cta.url)}" class="btn" style="color: #ffffff; text-decoration: none;">${escapeHtml(params.cta.label)}</a>
-            </td>
-          </tr>
-        </table>`
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="${BRAND_STYLES.accent}" style="border-radius:10px;background-color:${BRAND_STYLES.accent};">
+                <a href="${escapeHtml(params.cta.url)}" style="display:inline-block;padding:14px 36px;font-family:${FONT_STACK};font-size:15px;line-height:20px;font-weight:700;color:${BRAND_STYLES.onAccent};text-decoration:none;border-radius:10px;">${escapeHtml(params.cta.label)}</a>
+              </td>
+            </tr>
+          </table>`
+        : "";
+    const fallback = params.cta
+        ? `
+          <p style="margin:24px 0 8px;font-family:${FONT_STACK};font-size:13px;line-height:1.6;color:${BRAND_STYLES.muted};">${escapeHtml(params.fallbackPrefix)}</p>
+          <p style="margin:0;font-family:${FONT_STACK};font-size:13px;line-height:1.6;word-break:break-all;overflow-wrap:anywhere;">
+            <a href="${escapeHtml(params.cta.url)}" style="color:${BRAND_STYLES.accent};text-decoration:underline;word-break:break-all;overflow-wrap:anywhere;">${escapeHtml(params.cta.url)}</a>
+          </p>`
         : "";
     const footerNote = params.footerNote
-        ? `<p class="footer-note">${escapeHtml(params.footerNote)}</p>`
+        ? `<p style="margin:16px 0 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.6;color:${BRAND_STYLES.subtle};text-align:center;">${escapeHtml(params.footerNote)}</p>`
         : "";
     const content = params.paragraphs
-        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-        .join("\n          ");
+        .map(
+            (paragraph) =>
+                `<p style="margin:0 0 16px;font-family:${FONT_STACK};font-size:15px;line-height:1.6;color:${BRAND_STYLES.text};">${escapeHtml(paragraph)}</p>`,
+        )
+        .join("\n              ");
 
     return `
         <!DOCTYPE html>
@@ -74,162 +92,62 @@ function buildEmailHtml(params: EmailTemplateParams): string {
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <meta name="color-scheme" content="dark dark">
-            <meta name="supported-color-schemes" content="dark">
+            <meta name="x-apple-disable-message-reformatting">
             <title>ConvoTalk</title>
             <style>
-              body {
-                margin: 0;
-                padding: 0;
-                background-color: ${BRAND_STYLES.bg};
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                -webkit-font-smoothing: antialiased;
-              }
-              .preheader {
-                display: none;
-                max-height: 0;
-                overflow: hidden;
-                visibility: hidden;
-                opacity: 0;
-                color: ${BRAND_STYLES.bg};
-                font-size: 1px;
-                line-height: 1px;
-              }
-              .email-body {
-                background-color: ${BRAND_STYLES.bg};
-                padding: 32px 16px;
-              }
-              .email-container {
-                width: 100%;
-                max-width: 480px;
-                background-color: ${BRAND_STYLES.container};
-                border: 1px solid ${BRAND_STYLES.border};
-                border-radius: 20px;
-                overflow: hidden;
-              }
-              .header {
-                padding: 32px 32px 24px;
-              }
-              .brand {
-                margin: 0;
-                color: ${BRAND_STYLES.heading};
-                font-size: 18px;
-                font-weight: 700;
-                text-align: center;
-              }
-              .divider {
-                height: 1px;
-                background-color: ${BRAND_STYLES.border};
-                border: 0;
-              }
-              .divider-accent {
-                height: 3px;
-                background: linear-gradient(90deg, ${BRAND_STYLES.accent} 0%, rgba(22, 163, 74, 0) 100%);
-                border: 0;
-              }
-              .content {
-                padding: 28px 32px 32px;
-              }
-              h1 {
-                margin: 0 0 16px;
-                color: ${BRAND_STYLES.heading};
-                font-size: 22px;
-                line-height: 1.3;
-                font-weight: 700;
-              }
-              p {
-                margin: 0 0 16px;
-                color: ${BRAND_STYLES.text};
-                font-size: 15px;
-                line-height: 1.6;
-              }
-              p:last-child {
-                margin-bottom: 0;
-              }
-              .btn-table {
-                margin: 24px auto 0;
-              }
-              .btn-wrap {
-                border-radius: 12px;
-                overflow: hidden;
-              }
-              .btn {
-                display: block;
-                padding: 14px 36px;
-                background-color: ${BRAND_STYLES.accent};
-                background-image: linear-gradient(180deg, ${BRAND_STYLES.accent} 0%, ${BRAND_STYLES.accentDark} 100%);
-                color: ${BRAND_STYLES.onAccent} !important;
-                font-size: 15px;
-                font-weight: 700;
-                text-decoration: none;
-                text-align: center;
-                border-radius: 12px;
-              }
-              .footer-note {
-                margin-top: 24px;
-                padding-top: 16px;
-                border-top: 1px solid ${BRAND_STYLES.border};
-                color: ${BRAND_STYLES.muted};
-                font-size: 13px;
-                text-align: center;
-              }
-              .footer {
-                padding: 8px 32px 28px;
-              }
-              .footer-text {
-                margin: 0;
-                color: ${BRAND_STYLES.muted};
-                font-size: 12px;
-                line-height: 1.5;
-                text-align: center;
-              }
-              @media (prefers-color-scheme: dark) {
-                body { background-color: ${BRAND_STYLES.bg} !important; }
-                .email-body { background-color: ${BRAND_STYLES.bg} !important; }
-                .email-container { background-color: ${BRAND_STYLES.container} !important; }
-              }
-              @media (prefers-color-scheme: dark) {
-                [data-ogsc] .email-body { background-color: ${BRAND_STYLES.bg} !important; }
-                [data-ogsc] .email-container { background-color: ${BRAND_STYLES.container} !important; }
-              }
+              body { margin: 0; padding: 0; }
+              .preheader { display: none !important; max-height: 0; overflow: hidden; visibility: hidden; opacity: 0; }
               @media only screen and (max-width: 480px) {
-                .email-body { padding: 16px 8px; }
-                .header { padding: 24px 20px 16px; }
-                .content { padding: 24px 20px; }
-                .footer { padding: 8px 20px 20px; }
+                .container { width: 100% !important; }
+                .px { padding-left: 20px !important; padding-right: 20px !important; }
+                .h1 { font-size: 22px !important; }
               }
             </style>
           </head>
-          <body>
+          <body style="margin:0;padding:0;background-color:${BRAND_STYLES.pageBg};">
             <span class="preheader">${escapeHtml(params.preheader)}</span>
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:${BRAND_STYLES.pageBg};">
               <tr>
-                <td align="center" class="email-body">
-                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="email-container">
+                <td align="center" style="padding:32px 12px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="container" style="width:600px;max-width:600px;background-color:${BRAND_STYLES.container};border:1px solid ${BRAND_STYLES.border};border-radius:16px;overflow:hidden;">
                     <tr>
-                      <td class="header">
-                        <p class="brand">ConvoTalk</p>
+                      <td align="center" class="px" style="padding:32px 32px 8px;">
+                        <p style="margin:0;font-family:${FONT_STACK};font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.2px;color:${BRAND_STYLES.heading};">Convo<span style="color:${BRAND_STYLES.accent};">Talk</span></p>
                       </td>
                     </tr>
                     <tr>
-                      <td class="divider-accent"></td>
+                      <td align="center" style="padding:16px 32px 8px;">
+                        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="presentation">
+                          <rect x="8" y="16" width="56" height="40" rx="8" fill="${BRAND_STYLES.accentSoft}" stroke="${BRAND_STYLES.accent}" stroke-width="2"/>
+                          <path d="M10 21L36 38L62 21" stroke="${BRAND_STYLES.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <circle cx="54" cy="52" r="14" fill="${BRAND_STYLES.accent}"/>
+                          <path d="M47.5 52.2L51.8 56.5L60.5 47.5" stroke="${BRAND_STYLES.onAccent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </td>
                     </tr>
                     <tr>
-                      <td class="content">
-                        <h1>${escapeHtml(params.heading)}</h1>
+                      <td class="px" style="padding:8px 32px 32px;">
+                        <h1 class="h1" style="margin:0 0 8px;font-family:${FONT_STACK};font-size:24px;line-height:1.3;font-weight:700;color:${BRAND_STYLES.heading};">${escapeHtml(params.heading)}</h1>
+                        <p style="margin:0 0 24px;font-family:${FONT_STACK};font-size:15px;line-height:1.6;color:${BRAND_STYLES.muted};">${escapeHtml(params.subtitle)}</p>
                         ${content}
                         ${cta}
-                        ${footerNote}
+                        ${fallback}
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:24px 0 0;">
+                          <tr>
+                            <td bgcolor="${BRAND_STYLES.panelBg}" style="background-color:${BRAND_STYLES.panelBg};border:1px solid ${BRAND_STYLES.border};border-radius:10px;padding:12px 16px;font-family:${FONT_STACK};font-size:13px;line-height:1.6;color:${BRAND_STYLES.muted};">${escapeHtml(params.securityNote)}</td>
+                          </tr>
+                        </table>
                       </td>
                     </tr>
                     <tr>
-                      <td class="footer">
+                      <td class="px" style="padding:0 32px 32px;">
                         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                           <tr>
-                            <td class="divider"></td>
+                            <td style="height:1px;background-color:${BRAND_STYLES.border};font-size:0;line-height:0;">&nbsp;</td>
                           </tr>
                         </table>
-                        <p class="footer-text">
+                        ${footerNote}
+                        <p style="margin:16px 0 0;font-family:${FONT_STACK};font-size:12px;line-height:1.6;color:${BRAND_STYLES.subtle};text-align:center;">
                           ConvoTalk &mdash; ${escapeHtml(params.footerTagline)}<br>
                           &copy; ${year} ConvoTalk
                         </p>
@@ -267,7 +185,10 @@ export function buildVerificationEmail(
             footerTagline: copy.footerTagline,
             preheader: template.preheader,
             heading: template.heading(name),
+            subtitle: template.subtitle,
             paragraphs: template.paragraphs,
+            fallbackPrefix: copy.fallbackPrefix,
+            securityNote: template.securityNote,
             cta: {
                 url: buildCtaUrl("/verify-email", token),
                 label: template.ctaLabel,
@@ -292,7 +213,10 @@ export function buildEmailChangeEmail(
             footerTagline: copy.footerTagline,
             preheader: template.preheader,
             heading: template.heading(name),
+            subtitle: template.subtitle,
             paragraphs: template.paragraphs,
+            fallbackPrefix: copy.fallbackPrefix,
+            securityNote: template.securityNote,
             cta: {
                 url: buildCtaUrl("/confirm-email-change", token),
                 label: template.ctaLabel,
@@ -315,7 +239,10 @@ export function buildAlreadyRegisteredEmail(
             footerTagline: copy.footerTagline,
             preheader: template.preheader,
             heading: template.heading,
+            subtitle: template.subtitle,
             paragraphs: template.paragraphs,
+            fallbackPrefix: copy.fallbackPrefix,
+            securityNote: template.securityNote,
             cta: {
                 url: `${clientUrl()}/login`,
                 label: template.ctaLabel,
@@ -340,7 +267,10 @@ export function buildPasswordResetEmail(
             footerTagline: copy.footerTagline,
             preheader: template.preheader,
             heading: template.heading(name),
+            subtitle: template.subtitle,
             paragraphs: template.paragraphs,
+            fallbackPrefix: copy.fallbackPrefix,
+            securityNote: template.securityNote,
             cta: {
                 url: buildCtaUrl("/reset-password", token),
                 label: template.ctaLabel,

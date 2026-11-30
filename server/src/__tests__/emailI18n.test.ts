@@ -45,11 +45,14 @@ describe("getEmailCopy", () => {
             const copy = getEmailCopy(code);
             expect(copy.htmlLang).toBe(code);
             expect(copy.footerTagline.trim()).not.toBe("");
+            expect(copy.fallbackPrefix.trim()).not.toBe("");
 
             for (const key of TEMPLATE_KEYS) {
                 const template = copy[key];
                 expect(template.subject.trim()).not.toBe("");
                 expect(template.preheader.trim()).not.toBe("");
+                expect(template.subtitle.trim()).not.toBe("");
+                expect(template.securityNote.trim()).not.toBe("");
                 expect(template.paragraphs.length).toBeGreaterThan(0);
                 for (const paragraph of template.paragraphs) {
                     expect(paragraph.trim()).not.toBe("");
@@ -76,6 +79,7 @@ describe("templates de email localizados", () => {
         const copy = getEmailCopy(code);
         expect(result.html).toContain(`lang="${code}"`);
         expect(result.html).toContain(escapeHtml(copy.footerTagline));
+        expect(result.html).toContain(escapeHtml(copy.fallbackPrefix));
         expect(result.html).toContain(`${ctaPath}?token=token-de-teste`);
     }
 
@@ -92,6 +96,12 @@ describe("templates de email localizados", () => {
             assertRendered(result, code, "/verify-email");
             expect(result.html).toContain(
                 escapeHtml(copy.verification.heading("Ana")),
+            );
+            expect(result.html).toContain(
+                escapeHtml(copy.verification.subtitle),
+            );
+            expect(result.html).toContain(
+                escapeHtml(copy.verification.securityNote),
             );
             expect(result.html).toContain(
                 escapeHtml(copy.verification.ctaLabel),
@@ -191,13 +201,27 @@ describe("templates de email localizados", () => {
     });
 
     it("codifica o token como parâmetro de URL", () => {
-        const result = buildVerificationEmail(
-            "Ana",
-            "a&b=c d",
-            "en",
-        );
+        const result = buildVerificationEmail("Ana", "a&b=c d", "en");
 
         expect(result.html).toContain("token=a%26b%3Dc%20d");
         expect(result.html).not.toContain("token=a&b=c d");
+    });
+
+    it("inclui CTA, link de fallback clicável e nota de segurança", () => {
+        const copy = getEmailCopy("en");
+        const result = buildVerificationEmail(
+            "Ana",
+            "token-de-teste",
+            "en",
+        );
+
+        expect(result.html).toMatch(
+            /href="[^"]*\/verify-email\?token=token-de-teste"/,
+        );
+        expect(result.html).toContain(escapeHtml(copy.fallbackPrefix));
+        expect(result.html).toContain(
+            escapeHtml(copy.verification.securityNote),
+        );
+        expect(result.html).toContain("word-break:break-all");
     });
 });
