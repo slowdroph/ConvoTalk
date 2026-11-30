@@ -106,26 +106,37 @@ function ChatPageInner() {
     }, [connected, socket, showToast, t]);
 
     const recoveredRoomRef = useRef<string | null>(null);
+    const mountedRef = useRef(true);
+
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
     useEffect(() => {
         if (roomsLoading) return;
         if (roomId) {
             const match = rooms.find((room) => room._id === roomId);
             if (match) {
+                recoveredRoomRef.current = null;
                 setActiveRoom(match._id);
                 markRoomRead(match._id);
                 return;
             }
-            if (recoveredRoomRef.current !== roomId) {
-                recoveredRoomRef.current = roomId;
-                void loadRooms();
-                return;
-            }
             if (roomsError) return;
-            const fallbackId = rooms[0]?._id ?? null;
-            setActiveRoom(fallbackId);
-            navigate(fallbackId ? `/chat/${fallbackId}` : "/chat", {
-                replace: true,
+            if (recoveredRoomRef.current === roomId) return;
+            recoveredRoomRef.current = roomId;
+            void loadRooms().then((data) => {
+                if (!mountedRef.current || !data) return;
+                if (recoveredRoomRef.current !== roomId) return;
+                if (data.some((room) => room._id === roomId)) return;
+                const fallbackId = data[0]?._id ?? null;
+                setActiveRoom(fallbackId);
+                navigate(fallbackId ? `/chat/${fallbackId}` : "/chat", {
+                    replace: true,
+                });
             });
             return;
         }

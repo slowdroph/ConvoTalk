@@ -9,7 +9,7 @@ export interface RoomsContextType {
     unreadCounts: Record<string, number>;
     mentionUnreadCounts: Record<string, number>;
     totalUnread: number;
-    loadRooms: () => Promise<Room[]>;
+    loadRooms: () => Promise<Room[] | null>;
     setActiveRoom: (roomId: string | null) => void;
     markRoomRead: (roomId: string) => void;
     removeRoom: (roomId: string) => void;

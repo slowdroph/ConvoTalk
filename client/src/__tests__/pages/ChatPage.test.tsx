@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import {
@@ -5,9 +6,11 @@ import {
     Route,
     Routes,
     useLocation,
+    useNavigate,
 } from "react-router-dom";
 import ChatPage from "../../pages/ChatPage";
 import { RoomsProvider } from "../../providers/RoomsProvider";
+import { useRooms } from "../../hooks/useRooms";
 import api from "../../services/api";
 import type { Room } from "../../types";
 
@@ -123,6 +126,29 @@ function renderChat(entry: string) {
     );
 }
 
+function ChatNavigationHarness() {
+    const { rooms, roomsLoading } = useRooms();
+    const navigate = useNavigate();
+
+    return (
+        <div>
+            <span data-testid="rooms-ready">
+                {roomsLoading ? "loading" : rooms.length}
+            </span>
+            <button
+                type="button"
+                data-testid="open-new-room"
+                onClick={() => navigate("/chat/room-nadson")}
+            >
+                abrir
+            </button>
+            <Routes>
+                <Route path="/chat/:roomId" element={<ChatPage />} />
+            </Routes>
+        </div>
+    );
+}
+
 describe("ChatPage", () => {
     beforeEach(() => {
         apiGetMock.mockReset();
@@ -146,6 +172,40 @@ describe("ChatPage", () => {
             "caique|Nadson Oliveira",
         );
         expect(apiGetMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("abre a conversa criada fora do cache mesmo com efeitos duplicados", async () => {
+        let roomCreated = false;
+        apiGetMock.mockImplementation(async () => ({
+            data: roomCreated ? [caiqueRoom, nadsonRoom] : [caiqueRoom],
+        }));
+
+        render(
+            <StrictMode>
+                <MemoryRouter initialEntries={["/"]}>
+                    <RoomsProvider>
+                        <ChatNavigationHarness />
+                        <LocationProbe />
+                    </RoomsProvider>
+                </MemoryRouter>
+            </StrictMode>,
+        );
+
+        await waitFor(() =>
+            expect(screen.getByTestId("rooms-ready")).toHaveTextContent("1"),
+        );
+
+        roomCreated = true;
+        fireEvent.click(screen.getByTestId("open-new-room"));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Nadson Oliveira",
+            ),
+        );
+        expect(screen.getByTestId("location")).toHaveTextContent(
+            "/chat/room-nadson",
+        );
     });
 
     it("não recarrega as salas quando a conversa já está no cache", async () => {

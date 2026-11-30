@@ -62,7 +62,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
         activeRoomRef.current = activeRoom;
     }, [activeRoom]);
 
-    const loadRooms = useCallback(async () => {
+    const loadRooms = useCallback(async (): Promise<Room[] | null> => {
         setRoomsError(null);
         setRoomsLoading(true);
         try {
@@ -76,7 +76,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
             return data;
         } catch {
             setRoomsError(t("sidebar.roomsLoadError"));
-            return [];
+            return null;
         } finally {
             setRoomsLoading(false);
         }
