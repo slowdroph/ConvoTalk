@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import { DEFAULT_LANGUAGE } from "@shared/i18n";
 import { Helmet } from "react-helmet-async";
 import PreviewChat from "../components/Home/PreviewChat";
-import Navbar from "../components/Home/Navbar";
+import SiteNavbar from "../components/Marketing/SiteNavbar";
 import BackToTop from "../components/Home/BackToTop";
 import Reveal from "../components/ui/Reveal";
 import Icon from "../components/ui/Icon";
@@ -19,12 +19,13 @@ import {
     localeSegment,
 } from "../i18n/routing";
 import FeatureCard from "../components/Home/FeatureCard";
+import SiteFooter from "../components/Marketing/SiteFooter";
 
 const FAQ_ITEMS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 export default function HomePage() {
     const { t } = useTranslation("home");
-    const { activeSection, scrolled, showBackToTop } = useScrollSpy();
+    const { showBackToTop } = useScrollSpy();
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
     const { pathname } = useLocation();
@@ -105,7 +106,7 @@ export default function HomePage() {
             </Helmet>
 
             {/* 1. NAVBAR */}
-            <Navbar activeSection={activeSection} scrolled={scrolled} />
+            <SiteNavbar />
 
             {/* 2. HERO */}
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-dots">
@@ -217,6 +218,13 @@ export default function HomePage() {
                             title={t("features.title")}
                             subtitle={t("features.subtitle")}
                         />
+                        <LocalizedLink
+                            to="/features"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                        >
+                            <span>{t("nav.learnMore")}</span>
+                            <Icon name="arrow_forward" className="text-base" />
+                        </LocalizedLink>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1127,6 +1135,13 @@ export default function HomePage() {
                                 title={t("security.title")}
                                 subtitle={t("security.subtitle")}
                             />
+                            <LocalizedLink
+                                to="/security"
+                                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                            >
+                                <span>{t("nav.learnMore")}</span>
+                                <Icon name="arrow_forward" className="text-base" />
+                            </LocalizedLink>
                         </Reveal>
                     </div>
 
@@ -1225,6 +1240,13 @@ export default function HomePage() {
                             title={t("architecture.title")}
                             subtitle={t("architecture.subtitle")}
                         />
+                        <LocalizedLink
+                            to="/architecture"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                        >
+                            <span>{t("nav.learnMore")}</span>
+                            <Icon name="arrow_forward" className="text-base" />
+                        </LocalizedLink>
                     </Reveal>
 
                     {/* Architecture Diagram Flow */}
@@ -1342,6 +1364,13 @@ export default function HomePage() {
                             title={t("howItWorks.title")}
                             subtitle={t("howItWorks.subtitle")}
                         />
+                        <LocalizedLink
+                            to="/how-it-works"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                        >
+                            <span>{t("nav.learnMore")}</span>
+                            <Icon name="arrow_forward" className="text-base" />
+                        </LocalizedLink>
                     </Reveal>
 
                     {/* Timeline with connecting glowing line */}
@@ -1494,135 +1523,7 @@ export default function HomePage() {
             </section>
 
             {/* 15. FOOTER */}
-            <footer className="w-full bg-surface-container-low border-t border-outline-variant/60 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-7xl mx-auto">
-                    {/* Top Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-outline-variant/40">
-                        {/* Brand column */}
-                        <div className="lg:col-span-2 space-y-4">
-                            <div className="flex items-center gap-2">
-                                <img
-                                    src="/logo-192.webp" width={192} height={163}
-                                    alt="ConvoTalk"
-                                    className="h-7 w-auto object-contain"
-                                />
-                                <span className="text-xl font-bold text-primary tracking-tight font-hanken">
-                                    ConvoTalk
-                                </span>
-                            </div>
-                            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-sm">
-                                {t("footer.tagline")}
-                            </p>
-                            <div className="flex items-center gap-2 text-xs text-primary font-medium">
-                                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                                <span>{t("footer.systems")}</span>
-                            </div>
-                        </div>
-
-                        {/* Nav Column 1: Produto */}
-                        <div className="space-y-3">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                                {t("footer.product")}
-                            </h2>
-                            <ul className="space-y-2 text-xs sm:text-sm text-on-surface-variant">
-                                <li>
-                                    <a
-                                        className="hover:text-primary transition-colors"
-                                        href="#recursos"
-                                    >
-                                        {t("nav.features")}
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        {/* Nav Column 2: Plataforma */}
-                        <div className="space-y-3">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                                {t("footer.platform")}
-                            </h2>
-                            <ul className="space-y-2 text-xs sm:text-sm text-on-surface-variant">
-                                <li>
-                                    <a
-                                        className="hover:text-primary transition-colors"
-                                        href="#como-funciona"
-                                    >
-                                        {t("nav.howItWorks")}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
-                                        className="hover:text-primary transition-colors"
-                                        href="#arquitetura"
-                                    >
-                                        {t("nav.architecture")}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
-                                        className="hover:text-primary transition-colors"
-                                        href="#seguranca"
-                                    >
-                                        {t("nav.security")}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a
-                                        className="hover:text-primary transition-colors"
-                                        href="#perguntas-frequentes"
-                                    >
-                                        {t("footer.faq")}
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        {/* Nav Column 4: Legal */}
-                        <div className="space-y-3">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-on-surface">
-                                {t("footer.legal")}
-                            </h2>
-                            <ul className="space-y-2 text-xs sm:text-sm text-on-surface-variant">
-                                <li>
-                                    <LocalizedLink
-                                        className="hover:text-primary transition-colors"
-                                        to="/privacy"
-                                    >
-                                        {t("footer.privacy")}
-                                    </LocalizedLink>
-                                </li>
-                                <li>
-                                    <LocalizedLink
-                                        className="hover:text-primary transition-colors"
-                                        to="/terms"
-                                    >
-                                        {t("footer.terms")}
-                                    </LocalizedLink>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    {/* Bottom Bar */}
-                    <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
-                        <p>
-                            {t("footer.rights", {
-                                year: new Date().getFullYear(),
-                            })}
-                        </p>
-                        <p className="flex items-center gap-2">
-                            <span>{t("footer.builtWith")}</span>
-                            <span className="text-primary font-semibold">
-                                Socket.IO
-                            </span>
-                            <span>{t("footer.and")}</span>
-                            <span className="text-primary font-semibold">
-                                WebRTC
-                            </span>
-                        </p>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter variant="page" />
 
             <BackToTop visible={showBackToTop} />
         </div>

@@ -1,0 +1,85 @@
+{
+    "seo": {
+        "title": "Recursos do ConvoTalk",
+        "description": "Conheça os recursos do ConvoTalk: mensagens em tempo real, grupos, chamadas de voz e vídeo 1:1, compartilhamento de arquivos, busca, notificações e PWA."
+    },
+    "hero": {
+        "badge": "Recursos da plataforma",
+        "title": "Tudo o que você precisa para",
+        "titleHighlight": "conversar em tempo real.",
+        "subtitle": "Uma plataforma completa de mensagens, grupos, chamadas e arquivos, reunida em um só lugar."
+    },
+    "grid": {
+        "badge": "Recursos principais",
+        "title": "Mais do que mensagens",
+        "subtitle": "Ferramentas de comunicação que funcionam juntas, sem plugins ou software extra.",
+        "realtimeTitle": "Mensagens em tempo real",
+        "realtimeDescription": "Envie e receba mensagens instantaneamente, com indicador de digitação, presença online e confirmação de leitura.",
+        "groupsTitle": "Conversas em grupo",
+        "groupsDescription": "Crie salas de grupo públicas ou privadas, com administradores, moderadores e mensagens fixadas.",
+        "callsTitle": "Chamadas de voz e vídeo 1:1",
+        "callsDescription": "Inicie chamadas ponto a ponto pela conversa usando WebRTC, sempre entre duas pessoas.",
+        "filesTitle": "Compartilhamento de arquivos",
+        "filesDescription": "Envie imagens, PDFs, textos e áudios com pré-visualização, até 10 MB e 5 arquivos por mensagem.",
+        "organizeTitle": "Organização das mensagens",
+        "organizeDescription": "Responda, reaja, fixe, edite e exclua mensagens mantendo as prioridades visíveis para todos.",
+        "searchTitle": "Busca inteligente",
+        "searchDescription": "Encontre mensagens e pessoas por nome ou #identificador público com comandos rápidos.",
+        "friendsTitle": "Amigos e descoberta",
+        "friendsDescription": "Envie solicitações de amizade, descubra pessoas por interesses e idioma e bloqueie contatos indesejados.",
+        "notificationsTitle": "Notificações",
+        "notificationsDescription": "Receba avisos no aplicativo e notificações push opcionais, mesmo com a aba fechada.",
+        "pwaTitle": "PWA instalável",
+        "pwaDescription": "Instale o ConvoTalk como um app. A base do app é mantida em cache e mensagens de texto escritas offline são enviadas ao reconectar.",
+        "aiTitle": "Assistência de IA (opcional)",
+        "aiDescription": "Resumos de sala e sugestões de resposta, quando a IA está habilitada e configurada no servidor."
+    },
+    "showcase": {
+        "messagingBadge": "Comunicação instantânea",
+        "messagingTitle": "Conversas que não param",
+        "messagingSubtitle": "Respostas rápidas com contexto preservado.",
+        "messagingList1": "Indicador de digitação em tempo real",
+        "messagingList2": "Presença online via WebSocket",
+        "messagingList3": "Confirmação de leitura",
+        "messagingList4": "Reações com emojis",
+        "messagingList5": "Respostas em thread e mensagens fixadas",
+        "callsBadge": "WebRTC nativo",
+        "callsTitle": "Quando a mensagem não basta",
+        "callsSubtitle": "Uma chamada de voz ou vídeo 1:1 direto da conversa, sem software externo.",
+        "callsNote": "As chamadas são ponto a ponto, entre duas pessoas.",
+        "filesBadge": "Produtividade e arquivos",
+        "filesTitle": "Compartilhe mais que mensagens",
+        "filesSubtitle": "Documentos, imagens e áudios sem perder qualidade, no fluxo da conversa.",
+        "filesType1": "Imagens em alta definição",
+        "filesType2": "Documentos e PDFs",
+        "filesType3": "Mensagens de áudio",
+        "filesType4": "Arquivos compactados e código",
+        "exportTitle": "Exporte suas conversas:",
+        "exportText": "Gere um PDF formatado com carimbos de data e hora oficiais."
+    },
+    "groups": {
+        "badge": "Espaços colaborativos",
+        "title": "Do um a um às equipes",
+        "subtitle": "Salas de grupo com moderação e controle de privilégios.",
+        "rolesTitle": "Administradores, moderadores e membros",
+        "rolesText": "Controle quem pode enviar mensagens, fixar conteúdo ou moderar a sala.",
+        "pinnedTitle": "Mensagens fixadas",
+        "pinnedText": "Mantenha avisos e links importantes no topo da conversa.",
+        "notifTitle": "Notificações por sala",
+        "notifText": "Silencie conversas secundárias ou receba avisos apenas quando for mencionado."
+    },
+    "notifications": {
+        "badge": "Você por dentro",
+        "title": "Nunca perca uma conversa",
+        "subtitle": "Dois canais de aviso, para o app aberto ou em segundo plano.",
+        "inappTitle": "No aplicativo",
+        "inappText": "Avisos na tela, contador de não lidas e som opcional enquanto você usa o ConvoTalk.",
+        "pushTitle": "Web Push",
+        "pushText": "Notificações nativas com a aba fechada, mediante permissão e assinatura do navegador."
+    },
+    "cta": {
+        "title": "Sua próxima conversa começa aqui.",
+        "subtitle": "Crie sua conta e experimente a comunicação em tempo real.",
+        "start": "Começar agora"
+    }
+}

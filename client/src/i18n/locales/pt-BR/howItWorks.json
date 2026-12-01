@@ -1,0 +1,54 @@
+{
+    "seo": {
+        "title": "Como funciona o ConvoTalk",
+        "description": "Veja como usar o ConvoTalk: crie sua conta, encontre pessoas, inicie conversas, envie arquivos e faça chamadas de voz e vídeo 1:1."
+    },
+    "hero": {
+        "badge": "Simples do início ao fim",
+        "title": "Comece em",
+        "titleHighlight": "segundos.",
+        "subtitle": "Sem instalações complicadas. Do cadastro à primeira conversa em poucos passos."
+    },
+    "steps": {
+        "badge": "Sua jornada",
+        "title": "Do cadastro à conversa",
+        "subtitle": "Cinco passos simples para se conectar.",
+        "s1Title": "Crie sua conta",
+        "s1Text": "Cadastre-se com nome, e-mail e senha e confirme seu e-mail para liberar a conta.",
+        "s2Title": "Monte seu perfil",
+        "s2Text": "Escolha nome de usuário, avatar, bio e interesses para ser encontrado com facilidade.",
+        "s3Title": "Encontre pessoas",
+        "s3Text": "Busque contatos por nome ou #identificador, explore a descoberta ou entre em uma sala pública.",
+        "s4Title": "Comece a conversar",
+        "s4Text": "Abra uma conversa individual ou crie um grupo e envie sua primeira mensagem.",
+        "s5Title": "Vá além do texto",
+        "s5Text": "Compartilhe arquivos, envie áudios ou inicie uma chamada de voz ou vídeo 1:1."
+    },
+    "connect": {
+        "title": "Conecte-se do seu jeito",
+        "subtitle": "Três formas de encontrar e conversar com pessoas.",
+        "friendsTitle": "Amizades",
+        "friendsText": "Envie e receba solicitações de amizade e mantenha seus contatos por perto.",
+        "discoverTitle": "Descoberta",
+        "discoverText": "Filtre pessoas por país, idioma e interesses para encontrar quem combina com você.",
+        "roomsTitle": "Salas públicas",
+        "roomsText": "Entre em salas de grupo abertas e participe de conversas em comunidade."
+    },
+    "account": {
+        "title": "Você no controle",
+        "subtitle": "Gerencie sua conta, sua privacidade e suas sessões.",
+        "sessionsTitle": "Sessões",
+        "sessionsText": "Veja e revogue os dispositivos conectados à sua conta.",
+        "privacyTitle": "Privacidade",
+        "privacyText": "Ajuste preferências e saiba como seus dados são tratados.",
+        "blockTitle": "Bloqueio",
+        "blockText": "Bloqueie contatos indesejados a qualquer momento.",
+        "deleteTitle": "Exclusão de conta",
+        "deleteText": "Exclua sua conta e os dados associados quando quiser."
+    },
+    "cta": {
+        "title": "Pronto para começar?",
+        "subtitle": "Crie sua conta e siga os passos acima.",
+        "start": "Criar conta"
+    }
+}

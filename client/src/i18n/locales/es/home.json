@@ -12,7 +12,8 @@
         "login": "Iniciar sesión",
         "register": "Crear cuenta",
         "openMenu": "Abrir menú",
-        "closeMenu": "Cerrar menú"
+        "closeMenu": "Cerrar menú",
+        "learnMore": "Más información"
     },
     "hero": {
         "badge": "Llamadas WebRTC y PWA activadas",

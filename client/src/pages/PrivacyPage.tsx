@@ -79,10 +79,6 @@ export default function PrivacyPage() {
                 canonical="/privacy"
             />
             <div className="space-y-12">
-                <p className="rounded-lg border border-outline-variant bg-surface-container px-4 py-3 text-sm text-on-surface-variant">
-                    {t("notice")}
-                </p>
-
                 <Section icon="lock" title={t("privacy.s1Title")} highlighted>
                     <p>{t("privacy.s1Text")}</p>
                 </Section>

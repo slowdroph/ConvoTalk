@@ -1,0 +1,46 @@
+{
+    "seo": {
+        "title": "Sécurité de ConvoTalk",
+        "description": "Découvrez comment ConvoTalk protège votre compte et vos conversations : authentification sécurisée, cookies protégés, autorisation par permissions, validation des données et communication sécurisée."
+    },
+    "hero": {
+        "badge": "Fiabilité et confidentialité",
+        "title": "La sécurité à",
+        "titleHighlight": "chaque couche.",
+        "subtitle": "Des mesures de sécurité conçues pour protéger votre compte et vos conversations."
+    },
+    "auth": {
+        "title": "Protection du compte",
+        "text": "L'accès utilise des identifiants de courte durée renouvelés en continu, réduisant l'exposition et gardant votre session sécurisée."
+    },
+    "cookies": {
+        "title": "Cookies protégés",
+        "text": "Votre session est stockée dans des cookies HTTP-only que les scripts du navigateur ne peuvent pas lire, aidant à protéger contre le vol de session."
+    },
+    "password": {
+        "title": "Mots de passe et vérification",
+        "text": "Les mots de passe sont stockés avec un hachage fort (bcrypt) et l'e-mail est vérifié avant l'activation du compte. Tout changement d'identifiants met fin aux anciennes sessions."
+    },
+    "api": {
+        "title": "Autorisation et validation",
+        "text": "Chaque requête est validée et chaque action est vérifiée par permissions : seuls les participants et les rôles autorisés accèdent à chaque salon et ressource."
+    },
+    "privacy": {
+        "title": "Confidentialité et contrôle",
+        "text": "Vous pouvez bloquer des contacts, gérer les appareils connectés et supprimer votre compte et vos données à tout moment."
+    },
+    "comms": {
+        "title": "Communication sécurisée",
+        "text": "Les connexions utilisent HTTPS/WSS, des en-têtes de sécurité (CSP), un CORS restreint et une protection contre les abus automatisés, ainsi qu'un aperçu de liens sûr."
+    },
+    "transparency": {
+        "title": "Transparence",
+        "text": "ConvoTalk ne propose pas de chiffrement de bout en bout pour le moment. Les messages sont protégés en transit et au niveau du compte, comme décrit dans la Politique de Confidentialité."
+    },
+    "cta": {
+        "title": "Votre confidentialité compte.",
+        "subtitle": "Lisez la Politique de Confidentialité et créez votre compte en toute sérénité.",
+        "start": "Créer un compte",
+        "privacy": "Politique de Confidentialité"
+    }
+}

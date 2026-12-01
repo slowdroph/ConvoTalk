@@ -1,0 +1,54 @@
+{
+    "seo": {
+        "title": "Cómo funciona ConvoTalk",
+        "description": "Descubre cómo usar ConvoTalk: crea tu cuenta, encuentra personas, inicia conversaciones, comparte archivos y haz llamadas de voz y vídeo 1:1."
+    },
+    "hero": {
+        "badge": "Simple de principio a fin",
+        "title": "Empieza en",
+        "titleHighlight": "segundos.",
+        "subtitle": "Sin instalaciones complicadas. Del registro a tu primera conversación en pocos pasos."
+    },
+    "steps": {
+        "badge": "Tu recorrido",
+        "title": "Del registro a la conversación",
+        "subtitle": "Cinco pasos simples para conectar.",
+        "s1Title": "Crea tu cuenta",
+        "s1Text": "Regístrate con nombre, correo y contraseña y confirma tu correo para activar la cuenta.",
+        "s2Title": "Configura tu perfil",
+        "s2Text": "Elige usuario, avatar, biografía e intereses para que te encuentren fácilmente.",
+        "s3Title": "Encuentra personas",
+        "s3Text": "Busca por nombre o #identificador, explora el descubrimiento o entra en una sala pública.",
+        "s4Title": "Empieza a conversar",
+        "s4Text": "Abre un chat individual o crea un grupo y envía tu primer mensaje.",
+        "s5Title": "Ve más allá del texto",
+        "s5Text": "Comparte archivos, envía audios o inicia una llamada de voz o vídeo 1:1."
+    },
+    "connect": {
+        "title": "Conecta a tu manera",
+        "subtitle": "Tres formas de encontrar y hablar con personas.",
+        "friendsTitle": "Amistades",
+        "friendsText": "Envía y recibe solicitudes de amistad y mantén cerca tus contactos.",
+        "discoverTitle": "Descubrimiento",
+        "discoverText": "Filtra personas por país, idioma e intereses para encontrar tu match.",
+        "roomsTitle": "Salas públicas",
+        "roomsText": "Entra en salas de grupo abiertas y participa en conversaciones de comunidad."
+    },
+    "account": {
+        "title": "Tú tienes el control",
+        "subtitle": "Gestiona tu cuenta, privacidad y sesiones.",
+        "sessionsTitle": "Sesiones",
+        "sessionsText": "Consulta y revoca los dispositivos conectados a tu cuenta.",
+        "privacyTitle": "Privacidad",
+        "privacyText": "Ajusta preferencias y conoce cómo se tratan tus datos.",
+        "blockTitle": "Bloqueo",
+        "blockText": "Bloquea contactos no deseados en cualquier momento.",
+        "deleteTitle": "Eliminación de cuenta",
+        "deleteText": "Elimina tu cuenta y los datos asociados cuando quieras."
+    },
+    "cta": {
+        "title": "¿Listo para empezar?",
+        "subtitle": "Crea tu cuenta y sigue los pasos anteriores.",
+        "start": "Crear cuenta"
+    }
+}

@@ -20,6 +20,10 @@ import ptBRProfile from "./locales/pt-BR/profile.json";
 import ptBRHome from "./locales/pt-BR/home.json";
 import ptBRLegal from "./locales/pt-BR/legal.json";
 import ptBRErrors from "./locales/pt-BR/errors.json";
+import ptBRFeatures from "./locales/pt-BR/features.json";
+import ptBRHowItWorks from "./locales/pt-BR/howItWorks.json";
+import ptBRArchitecture from "./locales/pt-BR/architecture.json";
+import ptBRSecurity from "./locales/pt-BR/security.json";
 
 import enCommon from "./locales/en/common.json";
 import enAuth from "./locales/en/auth.json";
@@ -32,6 +36,10 @@ import enProfile from "./locales/en/profile.json";
 import enHome from "./locales/en/home.json";
 import enLegal from "./locales/en/legal.json";
 import enErrors from "./locales/en/errors.json";
+import enFeatures from "./locales/en/features.json";
+import enHowItWorks from "./locales/en/howItWorks.json";
+import enArchitecture from "./locales/en/architecture.json";
+import enSecurity from "./locales/en/security.json";
 
 import esCommon from "./locales/es/common.json";
 import esAuth from "./locales/es/auth.json";
@@ -44,6 +52,10 @@ import esProfile from "./locales/es/profile.json";
 import esHome from "./locales/es/home.json";
 import esLegal from "./locales/es/legal.json";
 import esErrors from "./locales/es/errors.json";
+import esFeatures from "./locales/es/features.json";
+import esHowItWorks from "./locales/es/howItWorks.json";
+import esArchitecture from "./locales/es/architecture.json";
+import esSecurity from "./locales/es/security.json";
 
 import frCommon from "./locales/fr/common.json";
 import frAuth from "./locales/fr/auth.json";
@@ -56,6 +68,10 @@ import frProfile from "./locales/fr/profile.json";
 import frHome from "./locales/fr/home.json";
 import frLegal from "./locales/fr/legal.json";
 import frErrors from "./locales/fr/errors.json";
+import frFeatures from "./locales/fr/features.json";
+import frHowItWorks from "./locales/fr/howItWorks.json";
+import frArchitecture from "./locales/fr/architecture.json";
+import frSecurity from "./locales/fr/security.json";
 
 export { LANGUAGE_STORAGE_KEY };
 
@@ -71,6 +87,10 @@ export const NAMESPACES = [
     "legal",
     "errors",
     "friends",
+    "features",
+    "howItWorks",
+    "architecture",
+    "security",
 ] as const;
 
 export const resources = {
@@ -86,6 +106,10 @@ export const resources = {
         home: ptBRHome,
         legal: ptBRLegal,
         errors: ptBRErrors,
+        features: ptBRFeatures,
+        howItWorks: ptBRHowItWorks,
+        architecture: ptBRArchitecture,
+        security: ptBRSecurity,
     },
     en: {
         common: enCommon,
@@ -99,6 +123,10 @@ export const resources = {
         home: enHome,
         legal: enLegal,
         errors: enErrors,
+        features: enFeatures,
+        howItWorks: enHowItWorks,
+        architecture: enArchitecture,
+        security: enSecurity,
     },
     es: {
         common: esCommon,
@@ -112,6 +140,10 @@ export const resources = {
         home: esHome,
         legal: esLegal,
         errors: esErrors,
+        features: esFeatures,
+        howItWorks: esHowItWorks,
+        architecture: esArchitecture,
+        security: esSecurity,
     },
     fr: {
         common: frCommon,
@@ -125,6 +157,10 @@ export const resources = {
         home: frHome,
         legal: frLegal,
         errors: frErrors,
+        features: frFeatures,
+        howItWorks: frHowItWorks,
+        architecture: frArchitecture,
+        security: frSecurity,
     },
 } as const;
 

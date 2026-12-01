@@ -1,0 +1,54 @@
+{
+    "seo": {
+        "title": "Comment fonctionne ConvoTalk",
+        "description": "Découvrez comment utiliser ConvoTalk : créez votre compte, trouvez des personnes, lancez des conversations, partagez des fichiers et passez des appels vocaux et vidéo 1:1."
+    },
+    "hero": {
+        "badge": "Simple du début à la fin",
+        "title": "Commencez en",
+        "titleHighlight": "quelques secondes.",
+        "subtitle": "Pas d'installations compliquées. De l'inscription à votre première conversation en quelques étapes."
+    },
+    "steps": {
+        "badge": "Votre parcours",
+        "title": "De l'inscription à la conversation",
+        "subtitle": "Cinq étapes simples pour vous connecter.",
+        "s1Title": "Créez votre compte",
+        "s1Text": "Inscrivez-vous avec nom, e-mail et mot de passe, puis confirmez votre e-mail pour activer le compte.",
+        "s2Title": "Configurez votre profil",
+        "s2Text": "Choisissez un pseudo, un avatar, une bio et des intérêts pour être trouvé facilement.",
+        "s3Title": "Trouvez des personnes",
+        "s3Text": "Recherchez par nom ou #identifiant, explorez la découverte ou rejoignez un salon public.",
+        "s4Title": "Lancez une conversation",
+        "s4Text": "Ouvrez un chat individuel ou créez un groupe et envoyez votre premier message.",
+        "s5Title": "Allez au-delà du texte",
+        "s5Text": "Partagez des fichiers, envoyez des audios ou lancez un appel vocal ou vidéo 1:1."
+    },
+    "connect": {
+        "title": "Connectez-vous à votre façon",
+        "subtitle": "Trois façons de trouver et de parler aux gens.",
+        "friendsTitle": "Amis",
+        "friendsText": "Envoyez et recevez des demandes d'ami et gardez vos contacts proches.",
+        "discoverTitle": "Découverte",
+        "discoverText": "Filtrez les personnes par pays, langue et intérêts pour trouver votre match.",
+        "roomsTitle": "Salons publics",
+        "roomsText": "Rejoignez des salons de groupe ouverts et participez aux conversations de la communauté."
+    },
+    "account": {
+        "title": "Vous gardez le contrôle",
+        "subtitle": "Gérez votre compte, votre vie privée et vos sessions.",
+        "sessionsTitle": "Sessions",
+        "sessionsText": "Consultez et révoquez les appareils connectés à votre compte.",
+        "privacyTitle": "Confidentialité",
+        "privacyText": "Ajustez vos préférences et découvrez comment vos données sont traitées.",
+        "blockTitle": "Blocage",
+        "blockText": "Bloquez les contacts indésirables à tout moment.",
+        "deleteTitle": "Suppression du compte",
+        "deleteText": "Supprimez votre compte et les données associées quand vous le souhaitez."
+    },
+    "cta": {
+        "title": "Prêt à commencer ?",
+        "subtitle": "Créez votre compte et suivez les étapes ci-dessus.",
+        "start": "Créer un compte"
+    }
+}

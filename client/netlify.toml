@@ -54,6 +54,30 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/features.html"
+  to = "/features"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-it-works.html"
+  to = "/how-it-works"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/architecture.html"
+  to = "/architecture"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/security.html"
+  to = "/security"
+  status = 301
+  force = true
+
 # English is the default locale and is served unprefixed.
 [[redirects]]
   from = "/en"

@@ -1,0 +1,46 @@
+{
+    "seo": {
+        "title": "ConvoTalk Security",
+        "description": "Learn how ConvoTalk protects your account and conversations: secure authentication, protected cookies, permission-based authorization, data validation and secure communication."
+    },
+    "hero": {
+        "badge": "Reliability and privacy",
+        "title": "Security at",
+        "titleHighlight": "every layer.",
+        "subtitle": "Security measures designed to keep your account and conversations protected."
+    },
+    "auth": {
+        "title": "Account protection",
+        "text": "Access uses short-lived credentials that are continuously renewed, reducing exposure and keeping your session secure."
+    },
+    "cookies": {
+        "title": "Protected cookies",
+        "text": "Your session is stored in HTTP-only cookies that browser scripts cannot read, helping protect against session theft."
+    },
+    "password": {
+        "title": "Passwords and verification",
+        "text": "Passwords are stored with strong hashing (bcrypt) and e-mail is verified before the account is activated. Credential changes end old sessions."
+    },
+    "api": {
+        "title": "Authorization and validation",
+        "text": "Every request is validated and every action is permission-checked: only participants and authorized roles access each room and resource."
+    },
+    "privacy": {
+        "title": "Privacy and control",
+        "text": "You can block contacts, manage connected devices and delete your account and data whenever you want."
+    },
+    "comms": {
+        "title": "Secure communication",
+        "text": "Connections use HTTPS/WSS, security headers (CSP), restricted CORS and protection against automated abuse, plus safe link previews."
+    },
+    "transparency": {
+        "title": "Transparency",
+        "text": "ConvoTalk does not currently offer end-to-end encryption. Messages are protected in transit and at the account level, as described in the Privacy Policy."
+    },
+    "cta": {
+        "title": "Your privacy matters.",
+        "subtitle": "Read the Privacy Policy and create your account with peace of mind.",
+        "start": "Create account",
+        "privacy": "Privacy Policy"
+    }
+}

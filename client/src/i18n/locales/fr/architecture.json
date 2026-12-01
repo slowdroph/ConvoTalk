@@ -1,0 +1,67 @@
+{
+    "seo": {
+        "title": "Architecture de ConvoTalk",
+        "description": "Découvrez l'architecture technique de ConvoTalk : frontend React, backend Node.js/Express, MongoDB, communication en temps réel avec Socket.IO et WebRTC."
+    },
+    "hero": {
+        "badge": "Ingénierie robuste",
+        "title": "Conçu pour",
+        "titleHighlight": "le temps réel.",
+        "subtitle": "Une architecture réactive et moderne, conçue pour une faible latence et une communication continue."
+    },
+    "diagram": {
+        "client": "Client",
+        "clientText": "PWA React 19, client WebSocket et moteur média WebRTC.",
+        "edge": "Bord et diffusion",
+        "edgeText": "CDN statique, redirections et pages pré-rendues.",
+        "api": "API et temps réel",
+        "apiText": "Node.js + Express, Socket.IO, authentification JWT et limiteurs de débit.",
+        "data": "Données et stockage",
+        "dataText": "MongoDB indexé et téléversements de médias sur Cloudinary.",
+        "rtc": "Médias",
+        "rtcText": "WebRTC pair à pair avec TURN/STUN."
+    },
+    "frontend": {
+        "title": "Frontend",
+        "text": "React 19 avec TypeScript strict, Vite, Tailwind CSS v4, virtualisation de listes et client socket.io-client, livré en PWA."
+    },
+    "backend": {
+        "title": "Backend",
+        "text": "Une API en couches avec routes, contrôleurs, services, modèles, middlewares et handlers socket, séparant les responsabilités et la logique métier."
+    },
+    "data": {
+        "title": "Données",
+        "text": "Modèles MongoDB avec schémas explicites et index : utilisateurs, salons, messages, amitiés, sessions, journaux de lecture, posts, commentaires et abonnements push."
+    },
+    "realtime": {
+        "title": "Temps réel",
+        "text": "Socket.IO avec authentification par jeton, validation des événements, limites de débit, récupération de connexion et idempotence par identifiant de message."
+    },
+    "auth": {
+        "title": "Authentification",
+        "text": "Des identifiants d'accès de courte durée renouvelés en continu, avec des sessions sécurisées et des cookies protégés."
+    },
+    "webrtc": {
+        "title": "WebRTC",
+        "text": "Signalisation offre/réponse/ICE via Socket.IO, identifiants TURN côté serveur et STUN côté client, pour les appels 1:1."
+    },
+    "deploy": {
+        "title": "Déploiement",
+        "text": "Frontend statique sur Netlify avec pré-rendu et sitemaps, et une API temps réel hébergée séparément, reliée par proxy."
+    },
+    "stack": {
+        "react": "React 19",
+        "typescript": "TypeScript",
+        "node": "Node.js",
+        "express": "Express",
+        "mongodb": "MongoDB",
+        "socketio": "Socket.IO",
+        "webrtc": "WebRTC",
+        "tailwind": "Tailwind CSS"
+    },
+    "cta": {
+        "title": "Vous aimez l'ingénierie ?",
+        "subtitle": "Créez votre compte et voyez le tout en action.",
+        "start": "Commencer"
+    }
+}

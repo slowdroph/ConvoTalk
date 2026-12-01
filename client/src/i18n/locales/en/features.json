@@ -1,0 +1,85 @@
+{
+    "seo": {
+        "title": "ConvoTalk Features",
+        "description": "Explore ConvoTalk features: real-time messaging, groups, 1:1 voice and video calls, file sharing, search, notifications and an installable PWA."
+    },
+    "hero": {
+        "badge": "Platform capabilities",
+        "title": "Everything you need to",
+        "titleHighlight": "chat in real time.",
+        "subtitle": "A complete platform for messaging, groups, calls and files, together in one place."
+    },
+    "grid": {
+        "badge": "Core features",
+        "title": "More than messages",
+        "subtitle": "Communication tools that work together, with no plugins or extra software.",
+        "realtimeTitle": "Real-time messages",
+        "realtimeDescription": "Send and receive messages instantly with typing indicators, online presence and read receipts.",
+        "groupsTitle": "Group conversations",
+        "groupsDescription": "Create public or private group rooms with admins, moderators and pinned messages.",
+        "callsTitle": "1:1 voice and video calls",
+        "callsDescription": "Start a call right from the conversation using peer-to-peer WebRTC, always between two people.",
+        "filesTitle": "File sharing",
+        "filesDescription": "Send images, PDFs, text and audio with previews, up to 10 MB and 5 files per message.",
+        "organizeTitle": "Message organization",
+        "organizeDescription": "Reply, react, pin, edit and delete messages while keeping priorities visible to everyone.",
+        "searchTitle": "Smart search",
+        "searchDescription": "Find messages and people by name or #publicId with quick commands.",
+        "friendsTitle": "Friends and discovery",
+        "friendsDescription": "Send friend requests, discover people by interests and language, and block unwanted contacts.",
+        "notificationsTitle": "Notifications",
+        "notificationsDescription": "Get in-app alerts and optional Web Push notifications, even with the tab closed.",
+        "pwaTitle": "Installable PWA",
+        "pwaDescription": "Install ConvoTalk as an app. The app shell is cached and text messages typed offline are sent when you reconnect.",
+        "aiTitle": "AI assistance (optional)",
+        "aiDescription": "Room summaries and suggested replies, when AI is enabled and configured on the server."
+    },
+    "showcase": {
+        "messagingBadge": "Instant communication",
+        "messagingTitle": "Conversations that never stop",
+        "messagingSubtitle": "Quick replies with context preserved.",
+        "messagingList1": "Real-time typing indicator",
+        "messagingList2": "Online presence over WebSocket",
+        "messagingList3": "Read receipts",
+        "messagingList4": "Emoji reactions",
+        "messagingList5": "Threaded replies and pinned messages",
+        "callsBadge": "Native WebRTC",
+        "callsTitle": "When a message isn't enough",
+        "callsSubtitle": "A 1:1 voice or video call straight from the conversation, with no external software.",
+        "callsNote": "Calls are peer-to-peer, between two people.",
+        "filesBadge": "Productivity and files",
+        "filesTitle": "Share more than messages",
+        "filesSubtitle": "Documents, images and audio without losing quality, in the flow of the conversation.",
+        "filesType1": "High-definition images",
+        "filesType2": "Documents and PDFs",
+        "filesType3": "Audio messages",
+        "filesType4": "Archives and code",
+        "exportTitle": "Export your conversations:",
+        "exportText": "Generate a formatted PDF with official timestamps."
+    },
+    "groups": {
+        "badge": "Collaborative spaces",
+        "title": "From one-on-one to teams",
+        "subtitle": "Group rooms with moderation and privilege control.",
+        "rolesTitle": "Admins, moderators and members",
+        "rolesText": "Control who can send messages, pin content or moderate the room.",
+        "pinnedTitle": "Pinned messages",
+        "pinnedText": "Keep important notices and links at the top of the conversation.",
+        "notifTitle": "Per-room notifications",
+        "notifText": "Mute secondary conversations or get notified only when you're mentioned."
+    },
+    "notifications": {
+        "badge": "Stay in the loop",
+        "title": "Never miss a conversation",
+        "subtitle": "Two alert channels, for the open app or the background.",
+        "inappTitle": "In-app",
+        "inappText": "On-screen alerts, an unread counter and optional sound while you use ConvoTalk.",
+        "pushTitle": "Web Push",
+        "pushText": "Native notifications with the tab closed, subject to permission and browser subscription."
+    },
+    "cta": {
+        "title": "Your next conversation starts here.",
+        "subtitle": "Create your account and experience real-time communication.",
+        "start": "Get started"
+    }
+}

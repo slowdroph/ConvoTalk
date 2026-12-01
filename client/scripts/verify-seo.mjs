@@ -30,6 +30,10 @@ const PAGES = [
     { path: "/login", indexable: true },
     { path: "/terms", indexable: true },
     { path: "/privacy", indexable: true },
+    { path: "/features", indexable: true },
+    { path: "/how-it-works", indexable: true },
+    { path: "/architecture", indexable: true },
+    { path: "/security", indexable: true },
     { path: "/forgot-password", indexable: false },
 ];
 

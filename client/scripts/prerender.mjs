@@ -42,6 +42,10 @@ const PAGES = [
     { path: "/login", source: "src/pages/LoginPage.tsx" },
     { path: "/terms", source: "src/pages/TermsPage.tsx" },
     { path: "/privacy", source: "src/pages/PrivacyPage.tsx" },
+    { path: "/features", source: "src/pages/FeaturesPage.tsx" },
+    { path: "/how-it-works", source: "src/pages/HowItWorksPage.tsx" },
+    { path: "/architecture", source: "src/pages/ArchitecturePage.tsx" },
+    { path: "/security", source: "src/pages/SecurityPage.tsx" },
     {
         path: "/forgot-password",
         source: "src/pages/ForgotPasswordPage.tsx",

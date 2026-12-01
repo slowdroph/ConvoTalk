@@ -1,0 +1,46 @@
+{
+    "seo": {
+        "title": "Seguridad de ConvoTalk",
+        "description": "Descubre cómo ConvoTalk protege tu cuenta y conversaciones: autenticación segura, cookies protegidas, autorización por permisos, validación de datos y comunicación segura."
+    },
+    "hero": {
+        "badge": "Fiabilidad y privacidad",
+        "title": "Seguridad en",
+        "titleHighlight": "cada capa.",
+        "subtitle": "Medidas de seguridad pensadas para mantener tu cuenta y conversaciones protegidas."
+    },
+    "auth": {
+        "title": "Protección de la cuenta",
+        "text": "El acceso usa credenciales de corta duración renovadas continuamente, reduciendo la exposición y manteniendo tu sesión segura."
+    },
+    "cookies": {
+        "title": "Cookies protegidas",
+        "text": "Tu sesión se guarda en cookies HTTP-only que los scripts del navegador no pueden leer, ayudando a proteger contra el robo de sesión."
+    },
+    "password": {
+        "title": "Contraseñas y verificación",
+        "text": "Las contraseñas se almacenan con hash fuerte (bcrypt) y el correo se verifica antes de activar la cuenta. Los cambios de credenciales cierran las sesiones antiguas."
+    },
+    "api": {
+        "title": "Autorización y validación",
+        "text": "Cada solicitud se valida y cada acción se comprueba por permisos: solo participantes y roles autorizados acceden a cada sala y recurso."
+    },
+    "privacy": {
+        "title": "Privacidad y control",
+        "text": "Puedes bloquear contactos, gestionar dispositivos conectados y eliminar tu cuenta y tus datos cuando quieras."
+    },
+    "comms": {
+        "title": "Comunicación segura",
+        "text": "Las conexiones usan HTTPS/WSS, cabeceras de seguridad (CSP), CORS restringido y protección contra abuso automatizado, además de vista previa de enlaces segura."
+    },
+    "transparency": {
+        "title": "Transparencia",
+        "text": "ConvoTalk no ofrece cifrado de extremo a extremo en este momento. Los mensajes están protegidos en tránsito y a nivel de cuenta, según la Política de Privacidad."
+    },
+    "cta": {
+        "title": "Tu privacidad importa.",
+        "subtitle": "Lee la Política de Privacidad y crea tu cuenta con tranquilidad.",
+        "start": "Crear cuenta",
+        "privacy": "Política de Privacidad"
+    }
+}

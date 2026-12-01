@@ -28,6 +28,10 @@ export const PUBLIC_PATHS: readonly string[] = [
     "/terms",
     "/privacy",
     "/forgot-password",
+    "/features",
+    "/how-it-works",
+    "/architecture",
+    "/security",
 ];
 
 export function localeSegment(language: LanguageCode): string {

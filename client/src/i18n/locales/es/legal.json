@@ -2,6 +2,7 @@
     "layout": {
         "features": "Funciones",
         "howItWorks": "Cómo funciona",
+        "architecture": "Arquitectura",
         "security": "Seguridad",
         "login": "Iniciar sesión",
         "register": "Crear cuenta",
@@ -12,7 +13,6 @@
         "privacy": "Privacidad",
         "terms": "Términos"
     },
-    "notice": "Traducción de cortesía. En caso de discrepancia, prevalece la versión en portugués.",
     "terms": {
         "title": "Términos de Uso",
         "seoTitle": "Términos de Uso",

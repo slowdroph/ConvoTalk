@@ -12,7 +12,8 @@
         "login": "Entrar",
         "register": "Criar conta",
         "openMenu": "Abrir menu",
-        "closeMenu": "Fechar menu"
+        "closeMenu": "Fechar menu",
+        "learnMore": "Saiba mais"
     },
     "hero": {
         "badge": "Chamadas WebRTC & PWA Ativados",

@@ -61,10 +61,6 @@ export default function TermsPage() {
                 canonical="/terms"
             />
             <div className="space-y-12">
-                <p className="rounded-lg border border-outline-variant bg-surface-container px-4 py-3 text-sm text-on-surface-variant">
-                    {t("notice")}
-                </p>
-
                 <Section
                     icon="lock"
                     title={t("terms.s1Title")}

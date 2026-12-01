@@ -1,0 +1,54 @@
+{
+    "seo": {
+        "title": "How ConvoTalk Works",
+        "description": "See how to use ConvoTalk: create your account, find people, start conversations, share files and make 1:1 voice and video calls."
+    },
+    "hero": {
+        "badge": "Simple from start to finish",
+        "title": "Get started in",
+        "titleHighlight": "seconds.",
+        "subtitle": "No complicated installs. From sign-up to your first conversation in a few steps."
+    },
+    "steps": {
+        "badge": "Your journey",
+        "title": "From sign-up to conversation",
+        "subtitle": "Five simple steps to connect.",
+        "s1Title": "Create your account",
+        "s1Text": "Sign up with name, e-mail and password, then confirm your e-mail to activate the account.",
+        "s2Title": "Set up your profile",
+        "s2Text": "Pick a username, avatar, bio and interests so people can find you easily.",
+        "s3Title": "Find people",
+        "s3Text": "Search by name or #publicId, explore discovery, or join a public room.",
+        "s4Title": "Start a conversation",
+        "s4Text": "Open a direct chat or create a group and send your first message.",
+        "s5Title": "Go beyond text",
+        "s5Text": "Share files, send audio, or start a 1:1 voice or video call."
+    },
+    "connect": {
+        "title": "Connect your way",
+        "subtitle": "Three ways to find and talk to people.",
+        "friendsTitle": "Friends",
+        "friendsText": "Send and receive friend requests and keep your contacts close.",
+        "discoverTitle": "Discovery",
+        "discoverText": "Filter people by country, language and interests to find your match.",
+        "roomsTitle": "Public rooms",
+        "roomsText": "Join open group rooms and take part in community conversations."
+    },
+    "account": {
+        "title": "You're in control",
+        "subtitle": "Manage your account, privacy and sessions.",
+        "sessionsTitle": "Sessions",
+        "sessionsText": "See and revoke the devices connected to your account.",
+        "privacyTitle": "Privacy",
+        "privacyText": "Adjust preferences and learn how your data is handled.",
+        "blockTitle": "Blocking",
+        "blockText": "Block unwanted contacts at any time.",
+        "deleteTitle": "Account deletion",
+        "deleteText": "Delete your account and associated data whenever you want."
+    },
+    "cta": {
+        "title": "Ready to start?",
+        "subtitle": "Create your account and follow the steps above.",
+        "start": "Create account"
+    }
+}

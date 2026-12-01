@@ -1,0 +1,46 @@
+{
+    "seo": {
+        "title": "Segurança do ConvoTalk",
+        "description": "Saiba como o ConvoTalk protege sua conta e suas conversas: autenticação segura, cookies protegidos, autorização por permissão, validação de dados e comunicação segura."
+    },
+    "hero": {
+        "badge": "Confiabilidade e privacidade",
+        "title": "Segurança em",
+        "titleHighlight": "cada camada.",
+        "subtitle": "Cuidados de segurança pensados para manter sua conta e suas conversas protegidas."
+    },
+    "auth": {
+        "title": "Proteção da conta",
+        "text": "O acesso usa credenciais de curta duração renovadas continuamente, reduzindo a janela de exposição e mantendo sua sessão segura."
+    },
+    "cookies": {
+        "title": "Cookies protegidos",
+        "text": "A sessão é guardada em cookies HTTP-only, que não podem ser lidos por scripts do navegador, ajudando a proteger contra roubo de sessão."
+    },
+    "password": {
+        "title": "Senhas e verificação",
+        "text": "As senhas são armazenadas com hash forte (bcrypt) e o e-mail é verificado antes de liberar a conta. Mudanças de credenciais encerram as sessões antigas."
+    },
+    "api": {
+        "title": "Autorização e validação",
+        "text": "Cada requisição é validada e cada ação é verificada por permissão: apenas participantes e perfis autorizados acessam cada sala e recurso."
+    },
+    "privacy": {
+        "title": "Privacidade e controle",
+        "text": "Você pode bloquear contatos, gerenciar dispositivos conectados e excluir sua conta e seus dados quando quiser."
+    },
+    "comms": {
+        "title": "Comunicação segura",
+        "text": "Conexões usam HTTPS/WSS, cabeçalhos de segurança (CSP), CORS restrito e proteção contra abuso automatizado, além de pré-visualização de links segura."
+    },
+    "transparency": {
+        "title": "Transparência",
+        "text": "O ConvoTalk não oferece criptografia de ponta a ponta no momento. As mensagens são protegidas em trânsito e no acesso à conta, conforme a Política de Privacidade."
+    },
+    "cta": {
+        "title": "Sua privacidade importa.",
+        "subtitle": "Leia a Política de Privacidade e crie sua conta com tranquilidade.",
+        "start": "Criar conta",
+        "privacy": "Política de Privacidade"
+    }
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import LocalizedLink from "./ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 
@@ -33,19 +33,25 @@ export default function LegalLayout({
                     </LocalizedLink>
                     <nav className="hidden md:flex items-center gap-8">
                         <LocalizedLink
-                            to="/#recursos"
+                            to="/features"
                             className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                         >
                             {t("layout.features")}
                         </LocalizedLink>
                         <LocalizedLink
-                            to="/#como-funciona"
+                            to="/how-it-works"
                             className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                         >
                             {t("layout.howItWorks")}
                         </LocalizedLink>
                         <LocalizedLink
-                            to="/#seguranca"
+                            to="/architecture"
+                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                        >
+                            {t("layout.architecture")}
+                        </LocalizedLink>
+                        <LocalizedLink
+                            to="/security"
                             className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                         >
                             {t("layout.security")}
@@ -108,21 +114,28 @@ export default function LegalLayout({
                     <div className="md:hidden border-b border-surface-container-high bg-background">
                         <nav className="px-4 py-4 flex flex-col gap-4">
                             <LocalizedLink
-                                to="/#recursos"
+                                to="/features"
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                             >
                                 {t("layout.features")}
                             </LocalizedLink>
                             <LocalizedLink
-                                to="/#como-funciona"
+                                to="/how-it-works"
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                             >
                                 {t("layout.howItWorks")}
                             </LocalizedLink>
                             <LocalizedLink
-                                to="/#seguranca"
+                                to="/architecture"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                            >
+                                {t("layout.architecture")}
+                            </LocalizedLink>
+                            <LocalizedLink
+                                to="/security"
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
                             >
@@ -200,3 +213,4 @@ export default function LegalLayout({
         </div>
     );
 }
+

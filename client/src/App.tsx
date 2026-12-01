@@ -41,6 +41,10 @@ const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
+const ArchitecturePage = lazy(() => import("./pages/ArchitecturePage"));
+const SecurityPage = lazy(() => import("./pages/SecurityPage"));
 
 function LoadingScreen() {
     const { t } = useTranslation("common");
@@ -132,6 +136,22 @@ export default function App() {
                                 element={page(<PrivacyPage />)}
                             />
                             <Route
+                                path="/features"
+                                element={page(<FeaturesPage />)}
+                            />
+                            <Route
+                                path="/how-it-works"
+                                element={page(<HowItWorksPage />)}
+                            />
+                            <Route
+                                path="/architecture"
+                                element={page(<ArchitecturePage />)}
+                            />
+                            <Route
+                                path="/security"
+                                element={page(<SecurityPage />)}
+                            />
+                            <Route
                                 path="/forgot-password"
                                 element={page(<ForgotPasswordPage />)}
                             />
@@ -155,6 +175,22 @@ export default function App() {
                             <Route
                                 path="privacy"
                                 element={page(<PrivacyPage />)}
+                            />
+                            <Route
+                                path="features"
+                                element={page(<FeaturesPage />)}
+                            />
+                            <Route
+                                path="how-it-works"
+                                element={page(<HowItWorksPage />)}
+                            />
+                            <Route
+                                path="architecture"
+                                element={page(<ArchitecturePage />)}
+                            />
+                            <Route
+                                path="security"
+                                element={page(<SecurityPage />)}
                             />
                             <Route
                                 path="forgot-password"
