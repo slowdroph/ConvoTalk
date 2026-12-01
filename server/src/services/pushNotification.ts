@@ -1,7 +1,17 @@
 import webpush from "web-push";
+import type { Types } from "mongoose";
 import PushSubscription from "../models/PushSubscription";
+import User from "../models/User";
 import { logger } from "../config/logger";
-import type { PushNotificationPayload, PushSubscriptionPayload } from "../../../shared/types";
+import type {
+    PushNotificationPayload,
+    PushSubscriptionPayload,
+} from "../../../shared/types";
+import {
+    DEFAULT_LANGUAGE,
+    normalizeLanguage,
+    type LanguageCode,
+} from "../../../shared/i18n";
 
 let isVapidConfigured = false;
 
@@ -55,6 +65,40 @@ export async function removePushSubscription(
         user: userId,
         endpoint,
     });
+}
+
+export async function sendLocalizedPush(
+    userIds: Array<string | Types.ObjectId>,
+    buildPayload: (language: LanguageCode) => PushNotificationPayload,
+): Promise<void> {
+    if (userIds.length === 0) return;
+
+    const ids = userIds.map((id) => String(id));
+    const users = await User.find(
+        { _id: { $in: ids } },
+        { preferences: 1 },
+    ).lean<Array<{ _id: Types.ObjectId; preferences?: { language?: string } }>>();
+
+    const languages = new Map<string, LanguageCode>(
+        users.map((user) => [
+            String(user._id),
+            normalizeLanguage(user.preferences?.language),
+        ]),
+    );
+
+    const groups = new Map<LanguageCode, string[]>();
+    for (const id of ids) {
+        const language = languages.get(id) ?? DEFAULT_LANGUAGE;
+        const group = groups.get(language) ?? [];
+        group.push(id);
+        groups.set(language, group);
+    }
+
+    await Promise.all(
+        Array.from(groups.entries()).map(([language, groupIds]) =>
+            sendPushToUsers(groupIds, buildPayload(language)),
+        ),
+    );
 }
 
 export async function sendPushToUsers(

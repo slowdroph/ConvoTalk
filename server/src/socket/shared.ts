@@ -2,12 +2,10 @@ import { Server as SocketIOServer, Socket } from "socket.io";
 import type { Types } from "mongoose";
 import User from "../models/User";
 import type { IAttachment } from "../types";
-import type { PushNotificationPayload } from "../../../shared/types";
 import { getRoomInfo } from "./roomCache";
 import { getUserSocketIds } from "./onlineUsers";
-import { sendPushToUsers } from "../services/pushNotification";
+import { sendLocalizedPush } from "../services/pushNotification";
 import { parseMentionTokens, getUniqueMentionUserIds } from "../../../shared/mentions";
-import { DEFAULT_LANGUAGE, normalizeLanguage, type LanguageCode } from "../../../shared/i18n";
 import { getPushCopy } from "../i18n/push";
 import { logger } from "../config/logger";
 
@@ -108,40 +106,6 @@ export async function isRoomBlocked(roomId: string, userId: string): Promise<boo
     const other = room.participants.find((p) => p !== userId);
     if (!other) return false;
     return isBlockedBetween(userId, other);
-}
-
-async function sendLocalizedPush(
-    userIds: Array<string | Types.ObjectId>,
-    buildPayload: (language: LanguageCode) => PushNotificationPayload,
-): Promise<void> {
-    if (userIds.length === 0) return;
-
-    const ids = userIds.map((id) => String(id));
-    const users = await User.find(
-        { _id: { $in: ids } },
-        { preferences: 1 },
-    ).lean<Array<{ _id: Types.ObjectId; preferences?: { language?: string } }>>();
-
-    const languages = new Map<string, LanguageCode>(
-        users.map((user) => [
-            String(user._id),
-            normalizeLanguage(user.preferences?.language),
-        ]),
-    );
-
-    const groups = new Map<LanguageCode, string[]>();
-    for (const id of ids) {
-        const language = languages.get(id) ?? DEFAULT_LANGUAGE;
-        const group = groups.get(language) ?? [];
-        group.push(id);
-        groups.set(language, group);
-    }
-
-    await Promise.all(
-        Array.from(groups.entries()).map(([language, groupIds]) =>
-            sendPushToUsers(groupIds, buildPayload(language)),
-        ),
-    );
 }
 
 export async function triggerPushForRoom(

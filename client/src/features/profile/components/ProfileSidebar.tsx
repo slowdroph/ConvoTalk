@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { Post, PublicProfile } from "../../../types";
+import type { FriendshipState, Post, PublicProfile } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import DropdownMenu from "../../../components/ui/DropdownMenu";
 import ImageLightbox from "../../../components/ui/ImageLightbox";
+import FriendshipAction from "../../friends/components/FriendshipAction";
 import { countryName } from "../../../i18n/catalogs";
 import { formatMemberSince } from "../../../utils/format";
 import { formatLastSeen } from "../../../utils/formatLastSeen";
@@ -20,6 +21,8 @@ interface ProfileSidebarProps {
     profile: PublicProfile;
     online: boolean;
     isSelf: boolean;
+    friendship: FriendshipState;
+    onFriendshipChange: (next: FriendshipState) => void;
     starting: boolean;
     startError: string | null;
     photos: Post[];
@@ -46,6 +49,8 @@ export default function ProfileSidebar({
     profile,
     online,
     isSelf,
+    friendship,
+    onFriendshipChange,
     starting,
     startError,
     photos,
@@ -500,6 +505,16 @@ export default function ProfileSidebar({
                             {t("sidebar.chat")}
                         </button>
                     ))}
+
+                    {!isSelf && !blockedByMe && (
+                        <div className="flex w-full">
+                            <FriendshipAction
+                                state={friendship}
+                                userId={profile._id}
+                                onChange={onFriendshipChange}
+                            />
+                        </div>
+                    )}
 
                     <DropdownMenu
                         align="right"

@@ -4,6 +4,7 @@ import AppBottomNav from "../components/Navigation/AppBottomNav";
 import AppRail from "../components/Navigation/AppRail";
 import VerificationBanner from "../components/Auth/VerificationBanner";
 import { RoomsProvider } from "../providers/RoomsProvider";
+import { FriendsProvider } from "../providers/FriendsProvider";
 import { BottomNavProvider } from "../providers/BottomNavProvider";
 import { useBottomNav } from "../hooks/useBottomNav";
 
@@ -36,9 +37,11 @@ function AppShell() {
 export default function AppLayout() {
     return (
         <RoomsProvider>
-            <BottomNavProvider>
-                <AppShell />
-            </BottomNavProvider>
+            <FriendsProvider>
+                <BottomNavProvider>
+                    <AppShell />
+                </BottomNavProvider>
+            </FriendsProvider>
         </RoomsProvider>
     );
 }

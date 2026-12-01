@@ -31,7 +31,12 @@ export type AuditAction =
     | "room.remove_admin"
     | "message.pin"
     | "message.unpin"
-    | "message.delete";
+    | "message.delete"
+    | "friend.request"
+    | "friend.accept"
+    | "friend.reject"
+    | "friend.cancel"
+    | "friend.remove";
 
 interface AuditContext {
     action: AuditAction;

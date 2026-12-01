@@ -36,6 +36,17 @@ import type {
     DiscoverSort as DiscoverSortShared,
     DiscoverActivityWindow as DiscoverActivityWindowShared,
     DiscoverMode as DiscoverModeShared,
+    FriendshipStatus as FriendshipStatusShared,
+    FriendRemovalReason as FriendRemovalReasonShared,
+    FriendshipState as FriendshipStateShared,
+    FriendPayload as FriendPayloadShared,
+    FriendRequestPayload as FriendRequestPayloadShared,
+    FriendListPayload as FriendListPayloadShared,
+    FriendRequestListPayload as FriendRequestListPayloadShared,
+    FriendshipStateMap as FriendshipStateMapShared,
+    FriendRequestEvent as FriendRequestEventShared,
+    FriendAcceptedEvent as FriendAcceptedEventShared,
+    FriendRemovedEvent as FriendRemovedEventShared,
 } from "@shared/types";
 
 export type User = UserPayload;
@@ -75,6 +86,18 @@ export type DiscoverPage = DiscoverPagePayloadShared;
 export type DiscoverSort = DiscoverSortShared;
 export type DiscoverActivityWindow = DiscoverActivityWindowShared;
 export type DiscoverMode = DiscoverModeShared;
+
+export type FriendshipStatus = FriendshipStatusShared;
+export type FriendRemovalReason = FriendRemovalReasonShared;
+export type FriendshipState = FriendshipStateShared;
+export type FriendPayload = FriendPayloadShared;
+export type FriendRequest = FriendRequestPayloadShared;
+export type FriendList = FriendListPayloadShared;
+export type FriendRequestList = FriendRequestListPayloadShared;
+export type FriendshipStateMap = FriendshipStateMapShared;
+export type FriendRequestEvent = FriendRequestEventShared;
+export type FriendAcceptedEvent = FriendAcceptedEventShared;
+export type FriendRemovedEvent = FriendRemovedEventShared;
 
 export interface PreviewMessage {
     id: string;

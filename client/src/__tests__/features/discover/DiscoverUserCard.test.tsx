@@ -2,7 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import DiscoverUserCard from "../../../features/discover/components/DiscoverUserCard";
-import type { DiscoverUser } from "../../../types";
+import type { DiscoverUser, FriendshipState } from "../../../types";
+
+vi.mock("../../../contexts/ToastContext", () => ({
+    useToast: () => ({ showToast: vi.fn() }),
+}));
 
 const user: DiscoverUser = {
     _id: "u1",
@@ -26,6 +30,8 @@ function renderCard(
         online: boolean;
         busy: boolean;
         starting: boolean;
+        friendship: FriendshipState;
+        onFriendshipChange: (userId: string, next: FriendshipState) => void;
         onStartConversation: (user: DiscoverUser) => void;
     }> = {},
 ) {
@@ -38,6 +44,8 @@ function renderCard(
                 online={props.online ?? false}
                 busy={props.busy ?? false}
                 starting={props.starting ?? false}
+                friendship={props.friendship ?? { status: "none" }}
+                onFriendshipChange={props.onFriendshipChange ?? vi.fn()}
                 onStartConversation={onStartConversation}
             />
         </MemoryRouter>,
@@ -95,11 +103,11 @@ describe("DiscoverUserCard", () => {
         expect(link).toHaveAttribute("href", "/profile/u1");
     });
 
-    it("expõe apenas dois pontos de foco", () => {
+    it("expõe pontos de foco do card e da amizade", () => {
         renderCard();
 
         expect(screen.getAllByRole("link")).toHaveLength(1);
-        expect(screen.getAllByRole("button")).toHaveLength(1);
+        expect(screen.getAllByRole("button")).toHaveLength(2);
     });
 
     it("inicia conversa ao clicar no botão", () => {

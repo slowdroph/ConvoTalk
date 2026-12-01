@@ -84,6 +84,8 @@ function renderSidebar(
         profile,
         online: false,
         isSelf: false,
+        friendship: { status: "none" },
+        onFriendshipChange: vi.fn(),
         starting: false,
         startError: null,
         photos: [],

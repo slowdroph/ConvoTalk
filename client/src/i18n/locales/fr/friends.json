@@ -1,0 +1,58 @@
+{
+    "title": "Amis",
+    "subtitle": "Gérez vos amitiés et vos demandes.",
+    "tabs": {
+        "label": "Sections d'amitié",
+        "friends": "Amis",
+        "incoming": "Reçues",
+        "outgoing": "Envoyées"
+    },
+    "search": {
+        "placeholder": "Rechercher des amis",
+        "label": "Rechercher des amis"
+    },
+    "card": {
+        "openProfile": "Voir le profil de {{name}}",
+        "online": "En ligne",
+        "friend": "Ami",
+        "remove": "Retirer",
+        "message": "Message"
+    },
+    "request": {
+        "incomingLabel": "Vous a envoyé une demande d'ami",
+        "outgoingLabel": "Demande en attente",
+        "accept": "Accepter",
+        "reject": "Refuser",
+        "cancel": "Annuler",
+        "pending": "En attente"
+    },
+    "action": {
+        "add": "Ajouter un ami",
+        "cancel": "Annuler la demande",
+        "accept": "Accepter la demande",
+        "pending": "En attente",
+        "friends": "Amis",
+        "remove": "Retirer l'ami"
+    },
+    "empty": {
+        "friends": "Vous n'avez pas encore d'amis.",
+        "incoming": "Aucune demande reçue.",
+        "outgoing": "Aucune demande envoyée."
+    },
+    "errors": {
+        "load": "Échec du chargement des amis.",
+        "loading": "Chargement...",
+        "action": "Une erreur est survenue. Réessayez.",
+        "startChat": "Échec du démarrage de la conversation."
+    },
+    "actions": {
+        "loadMore": "Charger plus"
+    },
+    "toasts": {
+        "requestSent": "Demande d'ami envoyée.",
+        "accepted": "Demande d'ami acceptée.",
+        "rejected": "Demande d'ami refusée.",
+        "cancelled": "Demande d'ami annulée.",
+        "removed": "Ami retiré."
+    }
+}

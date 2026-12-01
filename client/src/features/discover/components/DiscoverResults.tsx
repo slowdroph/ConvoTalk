@@ -1,6 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import type { DiscoverMode, DiscoverSort, DiscoverUser } from "../../../types";
+import type {
+    DiscoverMode,
+    DiscoverSort,
+    DiscoverUser,
+    FriendshipState,
+} from "../../../types";
 import DiscoverUserCard from "./DiscoverUserCard";
 import Select from "../../../components/ui/Select";
 import { FOCUS_RING } from "../utils";
@@ -16,6 +21,8 @@ interface DiscoverResultsProps {
     sort: DiscoverSort;
     onlineIds: Set<string>;
     busyId: string | null;
+    friendshipOverrides: Record<string, FriendshipState>;
+    onFriendshipChange: (userId: string, next: FriendshipState) => void;
     onSortChange: (sort: DiscoverSort) => void;
     onStartConversation: (user: DiscoverUser) => void;
     onLoadMore: () => void;
@@ -61,6 +68,8 @@ export default function DiscoverResults({
     sort,
     onlineIds,
     busyId,
+    friendshipOverrides,
+    onFriendshipChange,
     onSortChange,
     onStartConversation,
     onLoadMore,
@@ -189,6 +198,11 @@ export default function DiscoverResults({
                             online={onlineIds.has(user._id)}
                             busy={busyId !== null}
                             starting={busyId === user._id}
+                            friendship={
+                                friendshipOverrides[user._id] ??
+                                user.friendship ?? { status: "none" }
+                            }
+                            onFriendshipChange={onFriendshipChange}
                             onStartConversation={onStartConversation}
                         />
                     </li>

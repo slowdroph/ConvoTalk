@@ -4,6 +4,8 @@ import bcrypt from "bcryptjs";
 import User from "../models/User";
 import Room from "../models/Room";
 import Message from "../models/Message";
+import Friendship from "../models/Friendship";
+import { generatePublicId } from "../utils/publicId";
 
 process.env.MONGO_URI = "";
 process.env.JWT_SECRET =
@@ -22,20 +24,38 @@ async function seed(): Promise<void> {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash("senha123", salt);
 
-    const [alice, bob] = await Promise.all([
+    const [alice, bob, carol] = await Promise.all([
         User.create({
             name: "Alice E2E",
             email: "alice@e2e.com",
+            publicId: generatePublicId(),
             password: hashedPassword,
             verified: true,
         }),
         User.create({
             name: "Bob E2E",
             email: "bob@e2e.com",
+            publicId: generatePublicId(),
+            password: hashedPassword,
+            verified: true,
+        }),
+        User.create({
+            name: "Carol E2E",
+            email: "carol@e2e.com",
+            publicId: generatePublicId(),
             password: hashedPassword,
             verified: true,
         }),
     ]);
+
+    const [userLow, userHigh] = [alice._id.toString(), bob._id.toString()].sort();
+    await Friendship.create({
+        userLow,
+        userHigh,
+        requester: alice._id,
+        recipient: bob._id,
+        status: "accepted",
+    });
 
     const room = await Room.create({
         name: "Sala E2E",

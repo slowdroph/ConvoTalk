@@ -35,6 +35,11 @@ import { getSocketIO } from "../config/io";
 import { emitForceLogout } from "../utils/socket";
 import { escapeRegex } from "../utils/regex";
 import { quotaSnapshot } from "./messageQuota";
+import {
+    deleteFriendshipsForUser,
+    getFriendshipState,
+    removeFriendshipForBlock,
+} from "./friendship";
 
 const SENSITIVE_SELECT =
     "-password -verificationToken -verificationTokenExpiry -resetToken -resetTokenExpiry -pendingEmailToken -pendingEmailTokenExpiry";
@@ -142,7 +147,7 @@ export async function getPublicProfile(userId: string, requesterId: string) {
     );
 
     if (!isSelf) {
-        return { ...profile, age, languageLevels, blockedByMe };
+        return { ...profile, age, languageLevels, blockedByMe, friendship: await getFriendshipState(requesterId, userId) };
     }
 
     return {
@@ -150,6 +155,7 @@ export async function getPublicProfile(userId: string, requesterId: string) {
         age,
         languageLevels,
         blockedByMe,
+        friendship: { status: "none" },
         birthdate: birthdate ? birthdate.toISOString() : null,
     };
 }
@@ -497,6 +503,8 @@ export async function deleteAccount(userId: string, password: string) {
         { $pull: { blockedUsers: myId } },
     );
 
+    await deleteFriendshipsForUser(myId);
+
     if (user.avatar) {
         const publicId = cloudinaryPublicIdFromUrl(
             user.avatar,
@@ -596,6 +604,8 @@ export async function blockUserService(myId: string, targetId: string) {
         { _id: myId },
         { $addToSet: { blockedUsers: targetId } },
     );
+
+    await removeFriendshipForBlock(myId, targetId);
 }
 
 export async function unblockUserService(myId: string, targetId: string) {

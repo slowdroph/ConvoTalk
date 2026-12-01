@@ -1,0 +1,58 @@
+{
+    "title": "Friends",
+    "subtitle": "Manage your friendships and requests.",
+    "tabs": {
+        "label": "Friendship sections",
+        "friends": "Friends",
+        "incoming": "Incoming",
+        "outgoing": "Outgoing"
+    },
+    "search": {
+        "placeholder": "Search friends",
+        "label": "Search friends"
+    },
+    "card": {
+        "openProfile": "View {{name}}'s profile",
+        "online": "Online",
+        "friend": "Friend",
+        "remove": "Remove",
+        "message": "Message"
+    },
+    "request": {
+        "incomingLabel": "Sent you a friend request",
+        "outgoingLabel": "Request pending",
+        "accept": "Accept",
+        "reject": "Reject",
+        "cancel": "Cancel",
+        "pending": "Pending"
+    },
+    "action": {
+        "add": "Add friend",
+        "cancel": "Cancel request",
+        "accept": "Accept request",
+        "pending": "Pending",
+        "friends": "Friends",
+        "remove": "Remove friend"
+    },
+    "empty": {
+        "friends": "You have no friends yet.",
+        "incoming": "No incoming requests.",
+        "outgoing": "No outgoing requests."
+    },
+    "errors": {
+        "load": "Failed to load friends.",
+        "loading": "Loading...",
+        "action": "Something went wrong. Please try again.",
+        "startChat": "Failed to start the conversation."
+    },
+    "actions": {
+        "loadMore": "Load more"
+    },
+    "toasts": {
+        "requestSent": "Friend request sent.",
+        "accepted": "Friend request accepted.",
+        "rejected": "Friend request rejected.",
+        "cancelled": "Friend request cancelled.",
+        "removed": "Friend removed."
+    }
+}

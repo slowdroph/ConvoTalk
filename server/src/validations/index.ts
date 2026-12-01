@@ -990,3 +990,83 @@ export const commentParamsSchema = z.object({
     }),
 });
 
+export const friendParamsSchema = z.object({
+    params: z.object({
+        id: objectId,
+    }),
+});
+
+export const friendUserParamsSchema = z.object({
+    params: z.object({
+        userId: objectId,
+    }),
+});
+
+export const friendListQuerySchema = z.object({
+    query: z
+        .object({
+            q: z
+                .string()
+                .trim()
+                .max(50, "Termo de busca deve ter no máximo 50 caracteres.")
+                .optional()
+                .default(""),
+            limit: z.coerce
+                .number()
+                .int()
+                .min(1, "Limite deve ser no mínimo 1.")
+                .max(50, "Limite deve ser no máximo 50.")
+                .default(20),
+            before: z.string().datetime("Data inválida.").optional(),
+            beforeId: objectId.optional(),
+        })
+        .superRefine((data, ctx) => {
+            if (data.before && !data.beforeId) {
+                ctx.addIssue({
+                    code: "custom",
+                    message: "beforeId é obrigatório quando before é informado.",
+                    path: ["beforeId"],
+                });
+            }
+            if (data.beforeId && !data.before) {
+                ctx.addIssue({
+                    code: "custom",
+                    message: "before é obrigatório quando beforeId é informado.",
+                    path: ["before"],
+                });
+            }
+        }),
+});
+
+export const friendRequestsQuerySchema = z.object({
+    query: z.object({
+        direction: z
+            .enum(["incoming", "outgoing"], {
+                message: "Direção inválida.",
+            })
+            .default("incoming"),
+    }),
+});
+
+export const friendStatesQuerySchema = z.object({
+    query: z.object({
+        ids: z.preprocess(
+            (value) => {
+                if (value === undefined || value === null || value === "") {
+                    return [];
+                }
+                const raw = Array.isArray(value) ? value.join(",") : value;
+                if (typeof raw !== "string") return raw;
+                const items = raw
+                    .split(",")
+                    .map((item) => item.trim())
+                    .filter(Boolean);
+                return Array.from(new Set(items));
+            },
+            z
+                .array(objectId)
+                .max(50, "Selecione no máximo 50 usuários."),
+        ),
+    }),
+});
+

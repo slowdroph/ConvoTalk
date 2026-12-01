@@ -15,6 +15,7 @@ import ProfileTabs, {
     type ProfileTab,
 } from "../features/profile/components/ProfileTabs";
 import { useProfile, useProfileGallery } from "../features/profile/hooks/useProfile";
+import type { FriendshipState } from "../types";
 import { useProfileSectionEditor } from "../features/profile/hooks/useProfileSectionEditor";
 import {
     blockUser as blockUserRequest,
@@ -63,6 +64,9 @@ export default function ProfilePage() {
     const [startError, setStartError] = useState<string | null>(null);
     const [blocking, setBlocking] = useState(false);
     const [photoUploading, setPhotoUploading] = useState(false);
+    const [friendshipOverrides, setFriendshipOverrides] = useState<
+        Record<string, FriendshipState>
+    >({});
 
     const editor = useProfileSectionEditor(profile, reload);
 
@@ -247,6 +251,18 @@ export default function ProfilePage() {
                             profile={profile}
                             online={isOnline}
                             isSelf={isSelf}
+                            friendship={
+                                (profileUserId &&
+                                    friendshipOverrides[profileUserId]) ||
+                                profile.friendship || { status: "none" }
+                            }
+                            onFriendshipChange={(next) =>
+                                profileUserId &&
+                                setFriendshipOverrides((prev) => ({
+                                    ...prev,
+                                    [profileUserId]: next,
+                                }))
+                            }
                             starting={starting}
                             startError={startError}
                             photos={images}

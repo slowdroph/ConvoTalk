@@ -13,7 +13,7 @@ import DiscoverSearchBar from "../features/discover/components/DiscoverSearchBar
 import { useDiscover } from "../features/discover/hooks/useDiscover";
 import { useDiscoverParams } from "../features/discover/hooks/useDiscoverParams";
 import { countActiveDiscoverFilters, FOCUS_RING } from "../features/discover/utils";
-import type { DiscoverUser } from "../types";
+import type { DiscoverUser, FriendshipState } from "../types";
 
 export default function DiscoverPage() {
     const { t } = useTranslation("discover");
@@ -36,6 +36,9 @@ export default function DiscoverPage() {
 
     const [busyId, setBusyId] = useState<string | null>(null);
     const [filtersOpen, setFiltersOpen] = useState(false);
+    const [friendshipOverrides, setFriendshipOverrides] = useState<
+        Record<string, FriendshipState>
+    >({});
     const activeFilterCount = countActiveDiscoverFilters(filters);
     const filtersButtonRef = useRef<HTMLButtonElement>(null);
     const closeFilters = useCallback(() => {
@@ -120,6 +123,13 @@ export default function DiscoverPage() {
                                 sort={filters.sort}
                                 onlineIds={onlineIds}
                                 busyId={busyId}
+                                friendshipOverrides={friendshipOverrides}
+                                onFriendshipChange={(userId, next) =>
+                                    setFriendshipOverrides((prev) => ({
+                                        ...prev,
+                                        [userId]: next,
+                                    }))
+                                }
                                 onSortChange={(sort) => updateFilters({ sort })}
                                 onStartConversation={(user) =>
                                     void handleStartConversation(user)

@@ -116,6 +116,16 @@ export interface ISavedPost extends Document {
     updatedAt: Date;
 }
 
+export interface IFriendship extends Document {
+    userLow: IUser["_id"];
+    userHigh: IUser["_id"];
+    requester: IUser["_id"];
+    recipient: IUser["_id"];
+    status: "pending" | "accepted";
+    createdAt: Date;
+    updatedAt: Date;
+}
+
 export interface IAttachment {
     url: string;
     filename: string;

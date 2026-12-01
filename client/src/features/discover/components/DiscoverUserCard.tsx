@@ -11,13 +11,16 @@ import { formatLastSeen } from "../../../utils/formatLastSeen";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import { FOCUS_RING } from "../utils";
-import type { DiscoverUser } from "../../../types";
+import type { DiscoverUser, FriendshipState } from "../../../types";
+import FriendshipAction from "../../friends/components/FriendshipAction";
 
 interface DiscoverUserCardProps {
     user: DiscoverUser;
     online: boolean;
     busy: boolean;
     starting: boolean;
+    friendship: FriendshipState;
+    onFriendshipChange: (userId: string, next: FriendshipState) => void;
     onStartConversation: (user: DiscoverUser) => void;
 }
 
@@ -26,6 +29,8 @@ export default function DiscoverUserCard({
     online,
     busy,
     starting,
+    friendship,
+    onFriendshipChange,
     onStartConversation,
 }: DiscoverUserCardProps) {
     const { t } = useTranslation("discover");
@@ -132,6 +137,14 @@ export default function DiscoverUserCard({
             )}
 
             <div className="mt-auto flex items-center gap-2 pt-1">
+                <FriendshipAction
+                    state={friendship}
+                    userId={user._id}
+                    onChange={(next) => onFriendshipChange(user._id, next)}
+                />
+            </div>
+
+            <div className="flex items-center gap-2">
                 <span
                     aria-hidden="true"
                     className="flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors group-hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:group-hover:bg-noir-surface-alt"

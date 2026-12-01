@@ -24,6 +24,11 @@ export const NAV_ITEMS: NavItem[] = [
         icon: "M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z",
     },
     {
+        to: "/friends",
+        labelKey: "nav.friends",
+        icon: "M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-6.9M15 7a4 4 0 11-8 0 4 4 0 018 0z",
+    },
+    {
         to: "/profile",
         labelKey: "nav.profile",
         icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",

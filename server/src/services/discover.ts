@@ -15,6 +15,7 @@ import User from "../models/User";
 import { getOnlineUserIds } from "../socket/onlineUsers";
 import { getBlockedUserIds } from "../utils/blocked";
 import { escapeRegex } from "../utils/regex";
+import { getFriendshipStates } from "./friendship";
 
 export interface DiscoverQueryInput {
     q?: string;
@@ -205,10 +206,19 @@ export async function discoverUsers(
 
     const hasMore = docs.length > query.limit;
 
+    const users = docs.slice(0, query.limit).map(toPayload);
+    const states = await getFriendshipStates(
+        viewerId,
+        users.map((user) => user._id),
+    );
+    for (const user of users) {
+        user.friendship = states[user._id] ?? { status: "none" };
+    }
+
     return {
         mode,
         page: query.page,
         hasMore,
-        users: docs.slice(0, query.limit).map(toPayload),
+        users,
     };
 }

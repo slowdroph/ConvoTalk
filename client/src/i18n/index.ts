@@ -15,6 +15,7 @@ import ptBRChat from "./locales/pt-BR/chat.json";
 import ptBRSettings from "./locales/pt-BR/settings.json";
 import ptBRFeed from "./locales/pt-BR/feed.json";
 import ptBRDiscover from "./locales/pt-BR/discover.json";
+import ptBRFriends from "./locales/pt-BR/friends.json";
 import ptBRProfile from "./locales/pt-BR/profile.json";
 import ptBRHome from "./locales/pt-BR/home.json";
 import ptBRLegal from "./locales/pt-BR/legal.json";
@@ -26,6 +27,7 @@ import enChat from "./locales/en/chat.json";
 import enSettings from "./locales/en/settings.json";
 import enFeed from "./locales/en/feed.json";
 import enDiscover from "./locales/en/discover.json";
+import enFriends from "./locales/en/friends.json";
 import enProfile from "./locales/en/profile.json";
 import enHome from "./locales/en/home.json";
 import enLegal from "./locales/en/legal.json";
@@ -37,6 +39,7 @@ import esChat from "./locales/es/chat.json";
 import esSettings from "./locales/es/settings.json";
 import esFeed from "./locales/es/feed.json";
 import esDiscover from "./locales/es/discover.json";
+import esFriends from "./locales/es/friends.json";
 import esProfile from "./locales/es/profile.json";
 import esHome from "./locales/es/home.json";
 import esLegal from "./locales/es/legal.json";
@@ -48,6 +51,7 @@ import frChat from "./locales/fr/chat.json";
 import frSettings from "./locales/fr/settings.json";
 import frFeed from "./locales/fr/feed.json";
 import frDiscover from "./locales/fr/discover.json";
+import frFriends from "./locales/fr/friends.json";
 import frProfile from "./locales/fr/profile.json";
 import frHome from "./locales/fr/home.json";
 import frLegal from "./locales/fr/legal.json";
@@ -66,6 +70,7 @@ export const NAMESPACES = [
     "home",
     "legal",
     "errors",
+    "friends",
 ] as const;
 
 export const resources = {
@@ -76,6 +81,7 @@ export const resources = {
         settings: ptBRSettings,
         feed: ptBRFeed,
         discover: ptBRDiscover,
+        friends: ptBRFriends,
         profile: ptBRProfile,
         home: ptBRHome,
         legal: ptBRLegal,
@@ -88,6 +94,7 @@ export const resources = {
         settings: enSettings,
         feed: enFeed,
         discover: enDiscover,
+        friends: enFriends,
         profile: enProfile,
         home: enHome,
         legal: enLegal,
@@ -100,6 +107,7 @@ export const resources = {
         settings: esSettings,
         feed: esFeed,
         discover: esDiscover,
+        friends: esFriends,
         profile: esProfile,
         home: esHome,
         legal: esLegal,
@@ -112,6 +120,7 @@ export const resources = {
         settings: frSettings,
         feed: frFeed,
         discover: frDiscover,
+        friends: frFriends,
         profile: frProfile,
         home: frHome,
         legal: frLegal,

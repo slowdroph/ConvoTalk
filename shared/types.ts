@@ -56,6 +56,7 @@ export interface PublicProfilePayload extends PublicUserPayload {
     birthdate?: string | null;
     lastSeen?: string | null;
     createdAt?: string;
+    friendship?: FriendshipState;
 }
 
 export type DiscoverSort = "active" | "recent" | "name";
@@ -78,6 +79,7 @@ export interface DiscoverUserPayload {
     languageLevels: Record<string, string>;
     lastSeen: string | null;
     createdAt: string;
+    friendship?: FriendshipState;
 }
 
 export interface DiscoverPagePayload {
@@ -85,6 +87,67 @@ export interface DiscoverPagePayload {
     page: number;
     hasMore: boolean;
     users: DiscoverUserPayload[];
+}
+
+export type FriendshipStatus = "pending" | "accepted";
+
+export type FriendRemovalReason =
+    | "rejected"
+    | "cancelled"
+    | "removed"
+    | "blocked";
+
+export type FriendshipState =
+    | { status: "none" }
+    | {
+          status: "pending";
+          direction: "incoming" | "outgoing";
+          requestId: string;
+      }
+    | { status: "accepted"; friendSince: string };
+
+export interface FriendPayload {
+    user: PublicUserPayload;
+    friendship: FriendshipState;
+    online?: boolean;
+}
+
+export interface FriendRequestPayload {
+    requestId: string;
+    user: PublicUserPayload;
+    direction: "incoming" | "outgoing";
+    createdAt: string;
+}
+
+export interface FriendListPayload {
+    friends: FriendPayload[];
+    nextCursor: string | null;
+}
+
+export interface FriendRequestListPayload {
+    requests: FriendRequestPayload[];
+}
+
+export interface FriendshipStateMap {
+    [userId: string]: FriendshipState;
+}
+
+export interface FriendRequestEvent {
+    requestId: string;
+    sender: PublicUserPayload;
+    createdAt: string;
+}
+
+export interface FriendAcceptedEvent {
+    requestId: string;
+    friend: PublicUserPayload;
+    acceptedAt: string;
+}
+
+export interface FriendRemovedEvent {
+    friendshipId: string;
+    userId: string;
+    reason: FriendRemovalReason;
 }
 
 export interface AttachmentPayload {

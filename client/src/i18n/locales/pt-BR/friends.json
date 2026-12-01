@@ -1,0 +1,58 @@
+{
+    "title": "Amigos",
+    "subtitle": "Gerencie suas amizades e solicitações.",
+    "tabs": {
+        "label": "Seções de amizade",
+        "friends": "Amigos",
+        "incoming": "Recebidas",
+        "outgoing": "Enviadas"
+    },
+    "search": {
+        "placeholder": "Buscar amigos",
+        "label": "Buscar amigos"
+    },
+    "card": {
+        "openProfile": "Ver o perfil de {{name}}",
+        "online": "Online",
+        "friend": "Amigo",
+        "remove": "Remover",
+        "message": "Mensagem"
+    },
+    "request": {
+        "incomingLabel": "Enviou um pedido de amizade",
+        "outgoingLabel": "Solicitação pendente",
+        "accept": "Aceitar",
+        "reject": "Rejeitar",
+        "cancel": "Cancelar",
+        "pending": "Pendente"
+    },
+    "action": {
+        "add": "Adicionar amigo",
+        "cancel": "Cancelar solicitação",
+        "accept": "Aceitar solicitação",
+        "pending": "Pendente",
+        "friends": "Amigos",
+        "remove": "Remover amizade"
+    },
+    "empty": {
+        "friends": "Você ainda não tem amigos.",
+        "incoming": "Nenhuma solicitação recebida.",
+        "outgoing": "Nenhuma solicitação enviada."
+    },
+    "errors": {
+        "load": "Falha ao carregar amigos.",
+        "loading": "Carregando...",
+        "action": "Algo deu errado. Tente novamente.",
+        "startChat": "Falha ao iniciar a conversa."
+    },
+    "actions": {
+        "loadMore": "Carregar mais"
+    },
+    "toasts": {
+        "requestSent": "Solicitação de amizade enviada.",
+        "accepted": "Solicitação de amizade aceita.",
+        "rejected": "Solicitação de amizade rejeitada.",
+        "cancelled": "Solicitação de amizade cancelada.",
+        "removed": "Amizade removida."
+    }
+}
