@@ -101,7 +101,7 @@ describe("DiscoverPage", () => {
 
         expect(await screen.findByText("Ana Souza")).toBeInTheDocument();
         expect(screen.getByText("Sugestões para você")).toBeInTheDocument();
-        expect(screen.getByText("#ANA12345")).toBeInTheDocument();
+        expect(screen.queryByText("#ANA12345")).not.toBeInTheDocument();
         expect(getDiscoverUsersMock).toHaveBeenCalledWith(
             expect.objectContaining({ page: 1, sort: "active" }),
             expect.any(AbortSignal),

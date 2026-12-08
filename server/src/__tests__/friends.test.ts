@@ -232,6 +232,11 @@ describe("friendship: listagem e paginaÃ§Ã£o", () => {
         const a = await createUser("Ana", "ana@test.com");
         const b = await createUser("Bruno", "bruno@test.com");
         const c = await createUser("Carla", "carla@test.com");
+        await User.updateOne(
+            { _id: b._id },
+            { city: "São Paulo", lastSeen: new Date("2024-01-01T00:00:00.000Z") },
+        );
+        await User.updateOne({ _id: c._id }, { city: "Lisboa" });
         for (const other of [b, c]) {
             const { friendship: req } = await friendship.sendFriendRequest(
                 id(a),
@@ -252,6 +257,18 @@ describe("friendship: listagem e paginaÃ§Ã£o", () => {
         });
         expect(second.friends).toHaveLength(1);
         expect(second.nextCursor).toBeNull();
+
+        const users = [...first.friends, ...second.friends].map(
+            (entry) => entry.user,
+        );
+        expect(users.find((user) => user.name === "Bruno")).toMatchObject({
+            city: "São Paulo",
+            lastSeen: "2024-01-01T00:00:00.000Z",
+        });
+        expect(users.find((user) => user.name === "Carla")).toMatchObject({
+            city: "Lisboa",
+            lastSeen: null,
+        });
     });
 
     it("retorna estados em lote para o Discover", async () => {

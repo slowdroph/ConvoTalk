@@ -37,14 +37,13 @@ const SORT_OPTIONS: Array<{ value: DiscoverSort; labelKey: string }> = [
     { value: "name", labelKey: "filters.sortName" },
 ];
 
-const GRID_CLASS =
-    "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3";
+const GRID_CLASS = "grid grid-cols-1 gap-4 md:grid-cols-2";
 
 function CardSkeleton() {
     return (
-        <div className="animate-pulse rounded-2xl border border-slate-200 bg-white p-4 dark:border-noir-border dark:bg-noir-surface">
-            <div className="flex items-start gap-3">
-                <div className="h-20 w-20 rounded-full bg-slate-200 dark:bg-noir-surface-alt" />
+        <div className="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-noir-border dark:bg-noir-surface">
+            <div className="flex items-start gap-3.5">
+                <div className="h-12 w-12 rounded-full bg-slate-200 dark:bg-noir-surface-alt" />
                 <div className="flex-1 space-y-2 pt-1">
                     <div className="h-3 w-28 rounded bg-slate-200 dark:bg-noir-surface-alt" />
                     <div className="h-2.5 w-20 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
@@ -52,7 +51,8 @@ function CardSkeleton() {
                 </div>
             </div>
             <div className="mt-4 h-2.5 w-full rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
-            <div className="mt-2 h-8 w-full rounded-xl bg-slate-100 dark:bg-noir-surface-alt/70" />
+            <div className="mt-2 h-2.5 w-3/4 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
+            <div className="mt-4 h-9 w-full rounded-xl bg-slate-100 dark:bg-noir-surface-alt/70" />
         </div>
     );
 }
@@ -158,7 +158,7 @@ export default function DiscoverResults({
     return (
         <section aria-label={t("results.titleResults")} className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <h2 className="text-sm font-bold tracking-wide text-slate-900 dark:text-noir-text-bright">
+                <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
                     {mode === "suggested"
                         ? t("results.titleSuggested")
                         : t("results.titleResults")}

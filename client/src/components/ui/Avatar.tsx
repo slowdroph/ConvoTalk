@@ -2,6 +2,7 @@ const SIZE_CLASSES = {
     xs: "w-5 h-5 text-[10px]",
     sm: "w-8 h-8 text-sm",
     md: "w-10 h-10 text-base",
+    card: "w-12 h-12 text-lg",
     lg: "w-20 h-20 text-2xl",
 } as const;
 
@@ -27,7 +28,7 @@ function getColor(name: string): string {
 interface AvatarProps {
     src?: string;
     name: string;
-    size?: "xs" | "sm" | "md" | "lg";
+    size?: "xs" | "sm" | "md" | "card" | "lg";
     className?: string;
 }
 

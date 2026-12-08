@@ -106,15 +106,20 @@ export type FriendshipState =
       }
     | { status: "accepted"; friendSince: string };
 
+export interface FriendUserPayload extends PublicUserPayload {
+    city?: string;
+    lastSeen?: string | null;
+}
+
 export interface FriendPayload {
-    user: PublicUserPayload;
+    user: FriendUserPayload;
     friendship: FriendshipState;
     online?: boolean;
 }
 
 export interface FriendRequestPayload {
     requestId: string;
-    user: PublicUserPayload;
+    user: FriendUserPayload;
     direction: "incoming" | "outgoing";
     createdAt: string;
 }

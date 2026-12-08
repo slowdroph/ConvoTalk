@@ -1,6 +1,9 @@
 {
     "title": "Amigos",
-    "subtitle": "Gestiona tus amistades y solicitudes.",
+    "subtitle": "Gestiona tus amistades, solicitudes recibidas y chats directos.",
+    "header": {
+        "findPeople": "Encontrar personas"
+    },
     "tabs": {
         "label": "Secciones de amistad",
         "friends": "Amigos",
@@ -8,13 +11,14 @@
         "outgoing": "Enviadas"
     },
     "search": {
-        "placeholder": "Buscar amigos",
+        "placeholder": "Buscar amigos por nombre o #ID",
         "label": "Buscar amigos"
     },
     "card": {
         "openProfile": "Ver el perfil de {{name}}",
         "online": "En línea",
-        "friend": "Amigo",
+        "lastSeenDate": "Visto por última vez el {{date}}",
+        "offline": "Desconectado",
         "remove": "Eliminar",
         "message": "Mensaje"
     },
@@ -47,6 +51,12 @@
     },
     "actions": {
         "loadMore": "Cargar más"
+    },
+    "discover": {
+        "aria": "Amplía tu red",
+        "title": "¿Quieres ampliar tu red?",
+        "description": "Explora personas por intereses, idiomas y ubicación en Descubrir.",
+        "cta": "Explorar Descubrir"
     },
     "toasts": {
         "requestSent": "Solicitud de amistad enviada.",

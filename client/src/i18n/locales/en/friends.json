@@ -1,6 +1,9 @@
 {
     "title": "Friends",
-    "subtitle": "Manage your friendships and requests.",
+    "subtitle": "Manage your friendships, incoming requests, and direct chats.",
+    "header": {
+        "findPeople": "Find people"
+    },
     "tabs": {
         "label": "Friendship sections",
         "friends": "Friends",
@@ -8,13 +11,14 @@
         "outgoing": "Outgoing"
     },
     "search": {
-        "placeholder": "Search friends",
+        "placeholder": "Search friends by name or #ID",
         "label": "Search friends"
     },
     "card": {
         "openProfile": "View {{name}}'s profile",
         "online": "Online",
-        "friend": "Friend",
+        "lastSeenDate": "Last seen on {{date}}",
+        "offline": "Offline",
         "remove": "Remove",
         "message": "Message"
     },
@@ -47,6 +51,12 @@
     },
     "actions": {
         "loadMore": "Load more"
+    },
+    "discover": {
+        "aria": "Grow your network",
+        "title": "Looking to grow your network?",
+        "description": "Browse people by shared interests, languages, and location on Discover.",
+        "cta": "Explore Discover"
     },
     "toasts": {
         "requestSent": "Friend request sent.",

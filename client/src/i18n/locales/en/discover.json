@@ -64,6 +64,7 @@
         "chat": "Chat",
         "starting": "Opening chat...",
         "online": "Online",
+        "speaks": "Speaks:",
         "lastSeenDate": "Last seen on {{date}}"
     },
     "errors": {

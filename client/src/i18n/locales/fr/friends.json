@@ -1,6 +1,9 @@
 {
     "title": "Amis",
-    "subtitle": "Gérez vos amitiés et vos demandes.",
+    "subtitle": "Gérez vos amitiés, demandes reçues et discussions directes.",
+    "header": {
+        "findPeople": "Trouver des personnes"
+    },
     "tabs": {
         "label": "Sections d'amitié",
         "friends": "Amis",
@@ -8,13 +11,14 @@
         "outgoing": "Envoyées"
     },
     "search": {
-        "placeholder": "Rechercher des amis",
+        "placeholder": "Rechercher des amis par nom ou #ID",
         "label": "Rechercher des amis"
     },
     "card": {
         "openProfile": "Voir le profil de {{name}}",
         "online": "En ligne",
-        "friend": "Ami",
+        "lastSeenDate": "Vu pour la dernière fois le {{date}}",
+        "offline": "Hors ligne",
         "remove": "Retirer",
         "message": "Message"
     },
@@ -47,6 +51,12 @@
     },
     "actions": {
         "loadMore": "Charger plus"
+    },
+    "discover": {
+        "aria": "Développez votre réseau",
+        "title": "Envie d'élargir votre réseau ?",
+        "description": "Parcourez des personnes par centres d'intérêt, langues et lieu sur Découvrir.",
+        "cta": "Explorer Découvrir"
     },
     "toasts": {
         "requestSent": "Demande d'ami envoyée.",

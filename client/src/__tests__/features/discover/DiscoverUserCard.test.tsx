@@ -59,7 +59,7 @@ describe("DiscoverUserCard", () => {
         renderCard();
 
         expect(screen.getByText("Ana Souza")).toBeInTheDocument();
-        expect(screen.getByText("#ANA12345")).toBeInTheDocument();
+        expect(screen.queryByText("#ANA12345")).not.toBeInTheDocument();
         expect(screen.getByText("São Paulo, Brasil")).toBeInTheDocument();
         expect(screen.getByText("Frontend e café.")).toBeInTheDocument();
         expect(screen.getByText("Programação & Open Source")).toBeInTheDocument();

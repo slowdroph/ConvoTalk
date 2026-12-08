@@ -71,8 +71,8 @@ export default function DiscoverPage() {
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
             <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
-                <div className="mx-auto w-full max-w-7xl px-4 py-6 pb-8 sm:px-6">
-                    <header className="mb-5">
+                <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
+                    <header className="flex flex-col gap-1">
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
                             {t("title")}
                         </h1>
@@ -81,7 +81,7 @@ export default function DiscoverPage() {
                         </p>
                     </header>
 
-                    <div className="mb-5 flex flex-col gap-3">
+                    <div className="flex flex-col gap-3">
                         <DiscoverSearchBar
                             value={filters.q}
                             onSearch={(q) => updateFilters({ q })}
@@ -102,7 +102,10 @@ export default function DiscoverPage() {
                     </div>
 
                     <div className="grid grid-cols-12 items-start gap-6">
-                        <aside className="custom-scrollbar sticky top-6 hidden max-h-[calc(100vh-3rem)] self-start overflow-y-auto pr-1 lg:col-span-3 lg:block">
+                        <aside
+                            aria-label={t("filters.title")}
+                            className="custom-scrollbar sticky top-6 hidden max-h-[calc(100vh-3rem)] self-start overflow-y-auto pr-1 lg:col-span-4 lg:block xl:col-span-3"
+                        >
                             <DiscoverFilters
                                 value={filters}
                                 hasFilters={hasFilters}
@@ -111,7 +114,7 @@ export default function DiscoverPage() {
                             />
                         </aside>
 
-                        <div className="col-span-12 lg:col-span-9">
+                        <div className="col-span-12 lg:col-span-8 xl:col-span-9">
                             <DiscoverResults
                                 users={users}
                                 mode={mode}

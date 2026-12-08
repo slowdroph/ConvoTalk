@@ -15,22 +15,33 @@ const FOCUS_RING =
 const BASE =
     "relative z-10 inline-flex min-h-10 items-center justify-center rounded-xl border px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 const PRIMARY = `${BASE} border-emerald-700/30 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`;
+const SOLID = `${BASE} border-emerald-600 bg-emerald-600 text-on-accent hover:bg-emerald-700 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 ${FOCUS_RING}`;
 const SECONDARY = `${BASE} border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`;
 
 interface FriendshipActionProps {
     state: FriendshipState;
     userId: string;
     onChange: (next: FriendshipState) => void;
+    fullWidth?: boolean;
+    tone?: "soft" | "solid";
 }
 
 export default function FriendshipAction({
     state,
     userId,
     onChange,
+    fullWidth = false,
+    tone = "soft",
 }: FriendshipActionProps) {
     const { t } = useTranslation("friends");
     const { busyId, run } = useFriendActions();
     const busy = busyId === userId;
+    const primary = tone === "solid" ? SOLID : PRIMARY;
+    const primaryClass = `${primary}${fullWidth ? " w-full" : ""}`;
+    const actionWidth = fullWidth ? " flex-1" : "";
+    const wrapperClass = `relative z-10 flex items-center gap-2${
+        fullWidth ? " w-full" : ""
+    }`;
 
     if (state.status === "none") {
         return (
@@ -47,7 +58,7 @@ export default function FriendshipAction({
                         "toasts.requestSent",
                     )
                 }
-                className={PRIMARY}
+                className={primaryClass}
             >
                 {t("action.add")}
             </button>
@@ -56,10 +67,10 @@ export default function FriendshipAction({
 
     if (state.status === "pending" && state.direction === "outgoing") {
         return (
-            <div className="relative z-10 flex items-center gap-2">
+            <div className={wrapperClass}>
                 <span
                     aria-hidden="true"
-                    className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-500 dark:border-noir-border dark:text-noir-text-muted"
+                    className={`inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-500 dark:border-noir-border dark:text-noir-text-muted${actionWidth}`}
                 >
                     {t("action.pending")}
                 </span>
@@ -76,7 +87,7 @@ export default function FriendshipAction({
                             "toasts.cancelled",
                         )
                     }
-                    className={SECONDARY}
+                    className={`${SECONDARY}${actionWidth}`}
                 >
                     {t("action.cancel")}
                 </button>
@@ -86,7 +97,7 @@ export default function FriendshipAction({
 
     if (state.status === "pending" && state.direction === "incoming") {
         return (
-            <div className="relative z-10 flex items-center gap-2">
+            <div className={wrapperClass}>
                 <button
                     type="button"
                     disabled={busy}
@@ -100,7 +111,7 @@ export default function FriendshipAction({
                             "toasts.rejected",
                         )
                     }
-                    className={SECONDARY}
+                    className={`${SECONDARY}${actionWidth}`}
                 >
                     {t("request.reject")}
                 </button>
@@ -119,7 +130,7 @@ export default function FriendshipAction({
                             "toasts.accepted",
                         )
                     }
-                    className={PRIMARY}
+                    className={`${primary}${actionWidth}`}
                 >
                     {t("action.accept")}
                 </button>
@@ -128,10 +139,10 @@ export default function FriendshipAction({
     }
 
     return (
-        <div className="relative z-10 flex items-center gap-2">
+        <div className={wrapperClass}>
             <span
                 aria-hidden="true"
-                className="inline-flex min-h-10 items-center rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-medium text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400"
+                className={`inline-flex min-h-10 items-center justify-center rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-medium text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400${actionWidth}`}
             >
                 {t("action.friends")}
             </span>
@@ -148,7 +159,7 @@ export default function FriendshipAction({
                         "toasts.removed",
                     )
                 }
-                className={SECONDARY}
+                className={`${SECONDARY}${actionWidth}`}
             >
                 {t("action.remove")}
             </button>

@@ -10,7 +10,7 @@ import type {
     FriendRequestPayload,
     FriendshipState,
     FriendshipStateMap,
-    PublicUserPayload,
+    FriendUserPayload,
 } from "../../../shared/types";
 import { areUsersBlocked, getBlockedUserIds } from "../utils/blocked";
 import {
@@ -20,7 +20,7 @@ import {
     ForbiddenError,
     NotFoundError,
 } from "../utils/errors";
-import { PUBLIC_USER_SELECT } from "../constants";
+import { FRIEND_USER_SELECT } from "../constants";
 import { getSocketIO } from "../config/io";
 import { emitToUser } from "../utils/socket";
 import { escapeRegex } from "../utils/regex";
@@ -77,8 +77,8 @@ function otherId(doc: FriendshipDoc, viewerId: string): string {
         : doc.requester.toString();
 }
 
-async function toPublicUser(userId: string): Promise<PublicUserPayload> {
-    const user = await User.findById(userId).select(PUBLIC_USER_SELECT).lean();
+async function toPublicUser(userId: string): Promise<FriendUserPayload> {
+    const user = await User.findById(userId).select(FRIEND_USER_SELECT).lean();
     if (!user) {
         throw new NotFoundError("Usuário não encontrado.");
     }
@@ -89,6 +89,8 @@ async function toPublicUser(userId: string): Promise<PublicUserPayload> {
         avatar: user.avatar || "",
         status: user.status || "",
         country: user.country || "",
+        city: user.city || "",
+        lastSeen: user.lastSeen ? user.lastSeen.toISOString() : null,
     };
 }
 

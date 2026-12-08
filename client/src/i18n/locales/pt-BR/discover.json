@@ -64,6 +64,7 @@
         "chat": "Conversar",
         "starting": "Abrindo conversa...",
         "online": "Online",
+        "speaks": "Fala:",
         "lastSeenDate": "Visto por último em {{date}}"
     },
     "errors": {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     INTEREST_OPTIONS,
@@ -57,6 +57,7 @@ export default function DiscoverFilters({
     const { t } = useTranslation("discover");
     const countryId = `${idPrefix}-country`;
     const cityId = `${idPrefix}-city`;
+    const activityLabelId = useId();
     const [cityDraft, setCityDraft] = useState(value.city);
 
     useEffect(() => {
@@ -72,7 +73,7 @@ export default function DiscoverFilters({
     }, [cityDraft, value.city, onChange]);
     const containerClass =
         variant === "card"
-            ? "flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            ? "flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-noir-border dark:bg-noir-surface"
             : "flex flex-col gap-5";
 
     const languageOptions = LANGUAGE_OPTIONS.map((language) => ({
@@ -170,27 +171,36 @@ export default function DiscoverFilters({
                 )}
             </div>
 
-            <DiscoverOptionPicker
-                label={t("filters.languages")}
-                options={languageOptions}
-                selected={value.languages}
-                max={MAX_DISCOVER_FILTERS}
-                onChange={(languages) => onChange({ languages })}
-            />
+            <div className="flex flex-col gap-4 border-t border-slate-200 pt-4 dark:border-noir-border">
+                <DiscoverOptionPicker
+                    label={t("filters.languages")}
+                    options={languageOptions}
+                    selected={value.languages}
+                    max={MAX_DISCOVER_FILTERS}
+                    onChange={(languages) => onChange({ languages })}
+                />
 
-            <DiscoverOptionPicker
-                label={t("filters.interests")}
-                options={interestOptions}
-                selected={value.interests}
-                max={MAX_DISCOVER_FILTERS}
-                onChange={(interests) => onChange({ interests })}
-            />
+                <DiscoverOptionPicker
+                    label={t("filters.interests")}
+                    options={interestOptions}
+                    selected={value.interests}
+                    max={MAX_DISCOVER_FILTERS}
+                    onChange={(interests) => onChange({ interests })}
+                />
+            </div>
 
-            <fieldset className="flex flex-col gap-2">
-                <legend className="text-xs font-semibold text-slate-700 dark:text-noir-text-bright">
+            <div className="border-t border-slate-200 pt-4 dark:border-noir-border">
+                <h3
+                    id={activityLabelId}
+                    className="text-xs font-semibold text-slate-700 dark:text-noir-text-bright"
+                >
                     {t("filters.activity")}
-                </legend>
-                <div className="flex flex-wrap gap-1.5">
+                </h3>
+                <div
+                    role="group"
+                    aria-labelledby={activityLabelId}
+                    className="mt-1.5 flex flex-wrap gap-1.5"
+                >
                     {ACTIVITY_OPTIONS.map((option) => {
                         const active = value.activeWithin === option.value;
                         return (
@@ -216,7 +226,7 @@ export default function DiscoverFilters({
                         );
                     })}
                 </div>
-            </fieldset>
+            </div>
         </div>
     );
 }
