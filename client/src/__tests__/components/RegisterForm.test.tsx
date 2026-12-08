@@ -84,7 +84,7 @@ describe("RegisterForm", () => {
         registerMock.mockResolvedValue({ message: "ok" });
     });
 
-    it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
+it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
         render(<RegisterForm />);
 
         expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
@@ -102,7 +102,6 @@ describe("RegisterForm", () => {
         expect(screen.getByText("Etapa 4 de 4")).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole("button", { name: /Português/ }));
-        selectOption("Nível de Português", "Fluente");
         fireEvent.click(screen.getByRole("checkbox"));
         clickCreateAccount();
 
@@ -190,7 +189,7 @@ describe("RegisterForm", () => {
         expect(registerMock).not.toHaveBeenCalled();
     });
 
-    it("só habilita a criação após aceitar os termos", () => {
+it("só habilita a criação após aceitar os termos", () => {
         render(<RegisterForm />);
 
         goToLanguagesStep();
@@ -203,6 +202,48 @@ describe("RegisterForm", () => {
         expect(
             screen.getByRole("button", { name: "Criar conta" }),
         ).toBeEnabled();
+    });
+
+    it("primeiro idioma adicionado usa nível fluente por padrão", async () => {
+        render(<RegisterForm />);
+
+        goToLanguagesStep();
+        fireEvent.click(screen.getByRole("button", { name: /Português/ }));
+        fireEvent.click(screen.getByRole("checkbox"));
+        clickCreateAccount();
+
+        await waitFor(() =>
+            expect(registerMock).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    languages: ["pt"],
+                    languageLevels: { pt: "fluent" },
+                }),
+            ),
+        );
+    });
+
+    it("idiomas subsequentes usam nível intermediário por padrão", async () => {
+        render(<RegisterForm />);
+
+        goToLanguagesStep();
+        
+        // Adiciona o primeiro idioma
+        fireEvent.click(screen.getByRole("button", { name: /Português/ }));
+        
+        // Adiciona o segundo idioma
+        fireEvent.click(screen.getByRole("button", { name: /Inglês/ }));
+        
+        fireEvent.click(screen.getByRole("checkbox"));
+        clickCreateAccount();
+
+        await waitFor(() =>
+            expect(registerMock).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    languages: ["pt", "en"],
+                    languageLevels: { pt: "fluent", en: "intermediate" },
+                }),
+            ),
+        );
     });
 
     it("volta de etapa preservando os dados preenchidos", () => {

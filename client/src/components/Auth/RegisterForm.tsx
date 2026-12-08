@@ -126,10 +126,11 @@ export default function RegisterForm() {
             return;
         }
         if (languages.length >= MAX_LANGUAGES) return;
+        const isFirstLanguage = languages.length === 0;
         setLanguages((current) => [...current, id]);
         setLanguageLevels((current) => ({
             ...current,
-            [id]: current[id] ?? DEFAULT_LANGUAGE_LEVEL,
+            [id]: current[id] ?? (isFirstLanguage ? "fluent" : DEFAULT_LANGUAGE_LEVEL),
         }));
     };
 
