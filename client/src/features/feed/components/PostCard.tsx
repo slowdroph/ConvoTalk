@@ -200,25 +200,17 @@ export default function PostCard({
                             )}
                         </div>
                         <div className="flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-noir-text-muted">
-                            {post.author?.publicId && (
-                                <span className="truncate">
-                                    #{post.author.publicId}
-                                </span>
-                            )}
-                            {post.author?.publicId && (
-                                <span aria-hidden="true">•</span>
-                            )}
                             <time
                                 dateTime={post.createdAt}
                                 className="font-sans"
                             >
                                 {formatTimeAgo(post.createdAt)}
                             </time>
-                            {post.author?.city && (
+                            {post.author?.country && (
                                 <>
                                     <span aria-hidden="true">•</span>
                                     <span className="truncate font-sans">
-                                        {post.author.city}
+                                        {countryName(post.author.country)}
                                     </span>
                                 </>
                             )}

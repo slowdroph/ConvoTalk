@@ -38,6 +38,7 @@ interface PopulatedAuthor {
     avatar?: string;
     status?: string;
     country?: string;
+    city?: string;
 }
 
 export interface PostLean {
@@ -117,6 +118,7 @@ export function toPostPayload(
                       avatar: author.avatar ?? "",
                       status: author.status ?? "",
                       country: author.country ?? "",
+                      city: author.city ?? "",
                   }
                 : null,
         profileId: post.profile ? String(post.profile) : null,

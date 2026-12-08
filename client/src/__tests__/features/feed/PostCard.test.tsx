@@ -114,7 +114,7 @@ describe("PostCard", () => {
         expect(screen.getByText("2 curtidas")).toBeInTheDocument();
     });
 
-    it("mostra a cidade do autor quando disponível", () => {
+    it("mostra o país do autor quando disponível", () => {
         setup(
             makePost({
                 author: {
@@ -129,7 +129,7 @@ describe("PostCard", () => {
             }),
         );
 
-        expect(screen.getByText("São Paulo")).toBeInTheDocument();
+        expect(screen.getByText("Brasil")).toBeInTheDocument();
     });
 
     it("curte o post ao clicar no botão", async () => {
