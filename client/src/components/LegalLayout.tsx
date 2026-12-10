@@ -3,6 +3,7 @@ import LocalizedLink from "./ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 
 import LanguageSelector from "./ui/LanguageSelector";
+import PrivacyOptOut from "./PrivacyOptOut";
 
 interface LegalLayoutProps {
     title: string;
@@ -183,6 +184,9 @@ export default function LegalLayout({
             </main>
 
             <footer className="bg-surface-container-low w-full py-12 px-4 border-t border-outline-variant">
+                <div className="max-w-3xl mx-auto w-full mb-10">
+                    <PrivacyOptOut />
+                </div>
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex flex-col items-center md:items-start gap-2">
                         <span className="text-xl leading-7 font-semibold text-on-surface font-hanken">

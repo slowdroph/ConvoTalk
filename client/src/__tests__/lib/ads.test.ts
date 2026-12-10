@@ -23,6 +23,15 @@ describe("reportSignupConversion", () => {
         delete window.gtag;
     });
 
+    it("não dispara a conversão quando o usuário optou por sair (do-not-sell)", () => {
+        const gtag = vi.fn();
+        window.gtag = gtag;
+        localStorage.setItem("convotalk:do-not-sell-share", "1");
+        reportSignupConversion();
+        expect(gtag).not.toHaveBeenCalled();
+        delete window.gtag;
+    });
+
     it("não quebra quando o gtag está bloqueado (adblock)", () => {
         delete window.gtag;
         expect(() => reportSignupConversion()).not.toThrow();

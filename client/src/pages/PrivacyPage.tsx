@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import LegalLayout from "../components/LegalLayout";
+import PrivacyOptOut from "../components/PrivacyOptOut";
 import SEO from "../components/SEO";
 import Icon from "../components/ui/Icon";
 import { formatLegalLastUpdated } from "../i18n/legalDate";
@@ -61,9 +62,6 @@ export default function PrivacyPage() {
     const purposes = t("privacy.s3Items", {
         returnObjects: true,
     }) as string[];
-    const legalBases = t("privacy.s4Items", {
-        returnObjects: true,
-    }) as string[];
     const providers = t("privacy.s5Items", {
         returnObjects: true,
     }) as string[];
@@ -95,6 +93,7 @@ export default function PrivacyPage() {
                             items={notStoredItems}
                         />
                     </div>
+                    <p className="mt-4">{t("privacy.s2Text2")}</p>
                 </Section>
 
                 <Section icon="target" title={t("privacy.s3Title")}>
@@ -104,15 +103,11 @@ export default function PrivacyPage() {
                             <li key={item}>{item}</li>
                         ))}
                     </ul>
+                    <p className="mt-4">{t("privacy.s3Text2")}</p>
                 </Section>
 
-                <Section icon="balance" title={t("privacy.s4Title")}>
-                    <p>{t("privacy.s4Intro")}</p>
-                    <ul className="mt-4 space-y-2 list-disc list-inside">
-                        {legalBases.map((item) => (
-                            <li key={item}>{item}</li>
-                        ))}
-                    </ul>
+                <Section icon="info" title={t("privacy.s4Title")}>
+                    <p>{t("privacy.s4Text")}</p>
                 </Section>
 
                 <Section icon="share" title={t("privacy.s5Title")}>
@@ -128,6 +123,7 @@ export default function PrivacyPage() {
                 <Section icon="cookie" title={t("privacy.s6Title")}>
                     <p>{t("privacy.s6Text1")}</p>
                     <p className="mt-4">{t("privacy.s6Text2")}</p>
+                    <p className="mt-4">{t("privacy.s6Text3")}</p>
                 </Section>
 
                 <Section icon="schedule" title={t("privacy.s7Title")}>
@@ -148,29 +144,33 @@ export default function PrivacyPage() {
                     <p className="mt-4">{t("privacy.s8Text")}</p>
                 </Section>
 
-                <Section
-                    icon="shield"
-                    title={t("privacy.s9Title")}
-                    highlighted
-                >
+                <Section icon="shield" title={t("privacy.s9Title")}>
                     <p>{t("privacy.s9Text")}</p>
                 </Section>
 
-                <Section icon="person_off" title={t("privacy.s10Title")}>
+                <Section icon="admin_panel_settings" title={t("privacy.s10Title")}>
                     <p>{t("privacy.s10Text")}</p>
                 </Section>
 
-                <Section icon="support_agent" title={t("privacy.s11Title")}>
+                <Section icon="person_off" title={t("privacy.s11Title")}>
                     <p>{t("privacy.s11Text")}</p>
                 </Section>
 
-                <Section icon="update" title={t("privacy.s12Title")}>
-                    <p>{t("privacy.s12Text")}</p>
+                <Section icon="campaign" title={t("privacy.s12Title")}>
+                    <p>{t("privacy.s12Text1")}</p>
+                    <div className="mt-4">
+                        <PrivacyOptOut />
+                    </div>
+                    <p className="mt-4">{t("privacy.s12Text2")}</p>
                 </Section>
 
-                <Section icon="mail" title={t("privacy.s13Title")}>
-                    <p>{t("privacy.s13Text1")}</p>
-                    <p className="mt-4">{t("privacy.s13Text2")}</p>
+                <Section icon="update" title={t("privacy.s13Title")}>
+                    <p>{t("privacy.s13Text")}</p>
+                </Section>
+
+                <Section icon="mail" title={t("privacy.s14Title")}>
+                    <p>{t("privacy.s14Text1")}</p>
+                    <p className="mt-4">{t("privacy.s14Text2")}</p>
                 </Section>
             </div>
         </LegalLayout>

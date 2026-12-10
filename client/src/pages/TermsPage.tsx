@@ -49,7 +49,7 @@ function ProhibitedList({ items }: { items: string[] }) {
 export default function TermsPage() {
     const { t } = useTranslation("legal");
     const lastUpdated = formatLegalLastUpdated();
-    const prohibited = t("terms.s2Items", {
+    const prohibited = t("terms.s4Items", {
         returnObjects: true,
     }) as string[];
 
@@ -78,42 +78,70 @@ export default function TermsPage() {
                     </p>
                 </Section>
 
-                <Section icon="gavel" title={t("terms.s2Title")}>
-                    <p className="mb-4">{t("terms.s2Intro")}</p>
-                    <ProhibitedList items={prohibited} />
+                <Section icon="message" title={t("terms.s2Title")}>
+                    <p>{t("terms.s2Text1")}</p>
+                    <p className="mt-4">{t("terms.s2Text2")}</p>
                 </Section>
 
-                <Section icon="description" title={t("terms.s3Title")}>
+                <Section icon="verified" title={t("terms.s3Title")}>
                     <p>{t("terms.s3Text1")}</p>
                     <p className="mt-4">{t("terms.s3Text2")}</p>
                 </Section>
 
-                <Section icon="copyright" title={t("terms.s4Title")}>
-                    <p>{t("terms.s4Text")}</p>
+                <Section icon="gavel" title={t("terms.s4Title")}>
+                    <p className="mb-4">{t("terms.s4Intro")}</p>
+                    <ProhibitedList items={prohibited} />
                 </Section>
 
-                <Section icon="info" title={t("terms.s5Title")}>
-                    <p>{t("terms.s5Text")}</p>
+                <Section icon="description" title={t("terms.s5Title")}>
+                    <p>{t("terms.s5Text1")}</p>
+                    <p className="mt-4">{t("terms.s5Text2")}</p>
                 </Section>
 
-                <Section icon="balance" title={t("terms.s6Title")}>
-                    <p>{t("terms.s6Text")}</p>
+                <Section icon="copyright" title={t("terms.s6Title")}>
+                    <p>{t("terms.s6Text1")}</p>
+                    <p className="mt-4">{t("terms.s6Text2")}</p>
+                    <p className="mt-4">{t("terms.s6Text3")}</p>
                 </Section>
 
-                <Section icon="update" title={t("terms.s7Title")}>
-                    <p>{t("terms.s7Text")}</p>
+                <Section icon="graphic_eq" title={t("terms.s7Title")}>
+                    <p>{t("terms.s7Text1")}</p>
+                    <p className="mt-4">{t("terms.s7Text2")}</p>
                 </Section>
 
-                <Section icon="logout" title={t("terms.s8Title")}>
+                <Section icon="share" title={t("terms.s8Title")}>
                     <p>{t("terms.s8Text")}</p>
                 </Section>
 
-                <Section icon="gavel" title={t("terms.s9Title")}>
-                    <p>{t("terms.s9Text")}</p>
+                <Section icon="info" title={t("terms.s9Title")}>
+                    <p>{t("terms.s9Text1")}</p>
+                    <p className="mt-4">{t("terms.s9Text2")}</p>
                 </Section>
 
-                <Section icon="mail" title={t("terms.s10Title")}>
+                <Section icon="balance" title={t("terms.s10Title")}>
                     <p>{t("terms.s10Text")}</p>
+                </Section>
+
+                <Section icon="logout" title={t("terms.s11Title")}>
+                    <p>{t("terms.s11Text")}</p>
+                </Section>
+
+                <Section icon="gavel" title={t("terms.s12Title")}>
+                    <p>{t("terms.s12Text1")}</p>
+                    <p className="mt-4">{t("terms.s12Text2")}</p>
+                </Section>
+
+                <Section icon="update" title={t("terms.s13Title")}>
+                    <p>{t("terms.s13Text")}</p>
+                </Section>
+
+                <Section icon="balance" title={t("terms.s14Title")}>
+                    <p>{t("terms.s14Text1")}</p>
+                    <p className="mt-4">{t("terms.s14Text2")}</p>
+                </Section>
+
+                <Section icon="mail" title={t("terms.s15Title")}>
+                    <p>{t("terms.s15Text")}</p>
                 </Section>
             </div>
         </LegalLayout>
