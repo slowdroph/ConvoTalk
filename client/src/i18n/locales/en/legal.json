@@ -11,16 +11,7 @@
         "lastUpdated": "Last updated: {{date}}",
         "rights": "© {{year}} ConvoTalk. All rights reserved.",
         "privacy": "Privacy",
-        "terms": "Terms",
-        "doNotSell": "Do Not Sell or Share My Personal Information"
-    },
-    "optOut": {
-        "title": "Do Not Sell or Share My Personal Information",
-        "description": "When this is on, we stop loading Google Analytics and Google Ads measurement in this browser and do not report a signup conversion. Turning it off allows that measurement again.",
-        "on": "Opt-out is ON for this browser.",
-        "off": "Opt-out is OFF for this browser.",
-        "gpcNote": "Your browser sent a Global Privacy Control (GPC) signal, so we honor your opt-out automatically. You cannot turn measurement back on in this browser while GPC is on.",
-        "toggle": "Do not sell or share my personal information"
+        "terms": "Terms"
     },
     "terms": {
         "title": "Terms of Use",
@@ -91,8 +82,7 @@
             "Communications content: messages, files and images you send or upload, posts, comments, poll votes, reactions, mentions, friendships, blocks, group participation and administration, read receipts, and conversation metadata such as timestamps and participants.",
             "Network and device data: IP address, browser/application user-agent, session and device information, last-seen and presence data, push subscription endpoint and keys, and security/audit logs of account actions.",
             "Audio/video call data: signaling metadata needed to connect calls; call media travels peer-to-peer and is not recorded or stored by us.",
-            "AI feature data: when you request a summary or reply suggestion, the conversation excerpts and prompts needed to generate it are sent to our AI provider; generated results are cached in server memory for five minutes.",
-            "Website analytics data on our public pages: page views and measurement events collected by Google Analytics and Google Ads tags, subject to your opt-out choices in Section 12."
+            "AI feature data: when you request a summary or reply suggestion, the conversation excerpts and prompts needed to generate it are sent to our AI provider; generated results are cached in server memory for five minutes."
         ],
         "notStoredTitle": "What we do NOT collect:",
         "notStoredItems": [
@@ -109,10 +99,9 @@
             "Provide, operate and secure the messaging, feed, groups, calls and optional AI features you use;",
             "Authenticate you, verify your email, process password resets and email changes, and manage your sessions;",
             "Store and transmit your messages, files and calls, and enforce blocks and your privacy choices;",
-            "Measure our public website with Google Analytics, and measure signups attributed to Google Ads campaigns;",
             "Prevent fraud, abuse and security incidents, enforce these Terms, and comply with legal obligations."
         ],
-        "s3Text2": "We do not sell personal information for money. Under the CCPA, \"sharing\" means disclosing personal information to a third party for cross-context behavioral advertising. Our Google Ads measurement on public pages and after signup can constitute sharing. You may opt out of that sharing at any time using Section 12, and we honor Global Privacy Control signals.",
+        "s3Text2": "We do not sell personal information for money. We do not share personal information with third parties for cross-context behavioral advertising. We honor Global Privacy Control (GPC) signals.",
         "s4Title": "4. Sources of Information",
         "s4Text": "We obtain information directly from you when you register, complete your profile or use the service; automatically from your browser or device when you use the service (such as IP address, user-agent and cookies); from other users through their interactions with you (friend requests, mentions, messages and read receipts); and from service providers that help us operate (for example, email delivery confirmations).",
         "s5Title": "5. Sharing and Service Providers",
@@ -122,7 +111,6 @@
             "Cloudinary — hosting of avatars, images and uploaded files;",
             "Resend — transactional email (verification, password reset, email change);",
             "OpenRouter and its underlying model providers — generating AI summaries and reply suggestions from conversation excerpts you submit;",
-            "Google (Analytics and Ads) — measurement of public pages and signup conversions, subject to your Section 12 opt-out;",
             "Google STUN and, if configured, our TURN relay provider — establishing audio/video calls;",
             "Netlify (frontend hosting) and Railway (API hosting);",
             "Your browser's push service (e.g., Apple, Google or Mozilla push endpoints) — delivering web push notifications you enable;",
@@ -131,8 +119,7 @@
         "s5Text2": "We may also disclose information when required by law or valid legal process, to enforce our Terms, to protect the rights, safety or property of ConvoTalk or others, or in connection with a merger, acquisition or sale of assets, subject to applicable law. Other users can see information you choose to make public in your profile, posts and groups, and content you send them.",
         "s6Title": "6. Cookies and Similar Technologies",
         "s6Text1": "We use one strictly necessary cookie (\"refresh_token\") to keep you signed in. It is HTTP-only and its server-side session value is stored hashed. It is not used for advertising.",
-        "s6Text2": "We also use browser storage on your device that is not a cookie: localStorage (your signed-in user snapshot, language, theme and notification preferences, and any opt-out choice) and IndexedDB (a queue of messages you compose while offline). This data stays on your device unless sent to our servers to operate the feature.",
-        "s6Text3": "On public pages only — never inside the signed-in app — we load Google tags for Google Analytics page measurement and Google Ads signup conversion measurement. Google may set its own cookies and receive your IP address, browser information and page URLs. If you opt out under Section 12, or your browser sends a Global Privacy Control signal, we do not load those tags.",
+        "s6Text2": "We also use browser storage on your device that is not a cookie: localStorage (your signed-in user snapshot, language, theme and notification preferences) and IndexedDB (a queue of messages you compose while offline). This data stays on your device unless sent to our servers to operate the feature.",
         "s7Title": "7. Retention",
         "s7Text1": "We keep personal information only as long as needed for the purposes in Section 3 or as required by law. Account, profile, messages and posts are kept while your account is active and are deleted when you delete them or your account (deleting a message for everyone removes the message and its attachments; deleting \"for me\" only hides it from your view).",
         "s7Text2": "Some records expire automatically: inactive sessions are removed after 90 days, read-receipt logs after 30 days, and AI result caches after five minutes in memory. Security and audit logs containing IP addresses are retained only as long as needed for security, fraud prevention and legal compliance. Copies may persist for a period in backups and server logs before being overwritten or purged.",
@@ -155,13 +142,10 @@
         "s10Text": "We protect your information with measures appropriate to a service of our size, including bcrypt password hashing, SHA-256 hashing of refresh, verification and reset tokens, short-lived access tokens (15 minutes) with rotating HTTP-only refresh cookies, TLS encryption for connections, strict authorization checks so users only access conversations they belong to, input validation, and rate limiting on sensitive endpoints. No system is completely secure, and we cannot guarantee absolute security.",
         "s11Title": "11. Adults Only (18+)",
         "s11Text": "ConvoTalk is intended only for people aged 18 or older. Registration requires a birthdate and we reject birthdates showing an age under 18. We do not knowingly collect personal information from minors. If we learn that someone under 18 created an account, we will delete it and its data.",
-        "s12Title": "12. Opting Out of Sale or Sharing",
-        "s12Text1": "To opt out of the sale or sharing of your personal information for cross-context behavioral advertising, use the \"Do Not Sell or Share My Personal Information\" control in the footer of this Policy's pages or in Settings. The choice is stored in this browser; if you are signed in it also applies to signup-conversion measurement attributed to this browser. We also honor the Global Privacy Control (GPC) signal: if your browser sends GPC, we treat it as an opt-out for that browser and do not load Google measurement tags.",
-        "s12Text2": "Opting out stops future Google measurement and sharing from this browser; it does not delete data Google already received, which is subject to Google's policies, and it does not affect sharing necessary to operate the service, such as your content being visible to recipients you choose.",
-        "s13Title": "13. Changes to This Policy",
-        "s13Text": "We may update this Policy from time to time. Material changes will be announced in the service or by email at least 30 days before they take effect, consistent with our Terms. The \"Last updated\" date above reflects the most recent revision.",
-        "s14Title": "14. Contact Us",
-        "s14Text1": "Questions about this Policy or to exercise your rights: email [Privacy Contact Email], or use the support channels indicated in the service. [Operator Legal Name] is responsible for personal information handled under this Policy.",
-        "s14Text2": "You may also have the right to complain to your state attorney general or state privacy authority. We encourage you to contact us first so we can try to resolve the issue."
+        "s12Title": "13. Changes to This Policy",
+        "s12Text": "We may update this Policy from time to time. Material changes will be announced in the service or by email at least 30 days before they take effect, consistent with our Terms. The \"Last updated\" date above reflects the most recent revision.",
+        "s13Title": "14. Contact Us",
+        "s13Text1": "Questions about this Policy or to exercise your rights: email [Privacy Contact Email], or use the support channels indicated in the service. [Operator Legal Name] is responsible for personal information handled under this Policy.",
+        "s13Text2": "You may also have the right to complain to your state attorney general or state privacy authority. We encourage you to contact us first so we can try to resolve the issue."
     }
 }

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { getErrorMessage } from "../../utils/errors";
-import { reportSignupConversion } from "../../lib/ads";
 import {
     DEFAULT_LANGUAGE_LEVEL,
     GENDER_OPTIONS,
@@ -211,7 +210,6 @@ export default function RegisterForm() {
                 languages,
                 languageLevels,
             });
-            reportSignupConversion();
             if (!result?.token) {
                 setInfo(result?.message || t("register.verifyHint"));
             }

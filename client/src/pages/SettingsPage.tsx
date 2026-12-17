@@ -6,7 +6,6 @@ import Avatar from "../components/ui/Avatar";
 import ProfileForm from "../components/Settings/ProfileForm";
 import PasswordForm from "../components/Settings/PasswordForm";
 import NotificationSettings from "../components/Settings/NotificationSettings";
-import PrivacyOptOut from "../components/PrivacyOptOut";
 import DeleteAccountModal from "../components/Settings/DeleteAccountModal";
 import ThemeToggle from "../components/Settings/ThemeToggle";
 import LanguageSettings from "../components/Settings/LanguageSettings";
@@ -332,7 +331,6 @@ export default function SettingsPage() {
                         {activeTab === "security" && (
                             <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl space-y-6">
                                 <PasswordForm />
-                                <PrivacyOptOut />
                             </section>
                         )}
 

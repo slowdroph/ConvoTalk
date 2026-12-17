@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,11 +11,9 @@ import {
 } from "react-router-dom";
 import { DEFAULT_LANGUAGE } from "@shared/i18n";
 import {
-    isLocalizablePath,
     languageFromPath,
     stripLocale,
 } from "./i18n/routing";
-import { trackPublicPageView } from "./services/analytics";
 import { useAuth } from "./hooks/useAuth";
 import { LanguageProvider } from "./providers/LanguageProvider";
 import { SocketProvider } from "./providers/SocketProvider";
@@ -97,23 +95,10 @@ function LocaleLayout() {
     return <Outlet />;
 }
 
-/** Analytics runs on the public pages only, never inside the app. */
-function AnalyticsTracker() {
-    const { pathname, search } = useLocation();
-
-    useEffect(() => {
-        if (!isLocalizablePath(pathname)) return;
-        trackPublicPageView(`${pathname}${search}`);
-    }, [pathname, search]);
-
-    return null;
-}
-
 export default function App() {
     return (
         <BrowserRouter>
             <LanguageProvider>
-                <AnalyticsTracker />
                 <ErrorBoundary>
                     <Routes>
                         {/* Public pages, default locale (unprefixed). */}

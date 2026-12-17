@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import LegalLayout from "../components/LegalLayout";
-import PrivacyOptOut from "../components/PrivacyOptOut";
 import SEO from "../components/SEO";
 import Icon from "../components/ui/Icon";
 import { formatLegalLastUpdated } from "../i18n/legalDate";
@@ -156,21 +155,13 @@ export default function PrivacyPage() {
                     <p>{t("privacy.s11Text")}</p>
                 </Section>
 
-                <Section icon="campaign" title={t("privacy.s12Title")}>
-                    <p>{t("privacy.s12Text1")}</p>
-                    <div className="mt-4">
-                        <PrivacyOptOut />
-                    </div>
-                    <p className="mt-4">{t("privacy.s12Text2")}</p>
+                <Section icon="update" title={t("privacy.s12Title")}>
+                    <p>{t("privacy.s12Text")}</p>
                 </Section>
 
-                <Section icon="update" title={t("privacy.s13Title")}>
-                    <p>{t("privacy.s13Text")}</p>
-                </Section>
-
-                <Section icon="mail" title={t("privacy.s14Title")}>
-                    <p>{t("privacy.s14Text1")}</p>
-                    <p className="mt-4">{t("privacy.s14Text2")}</p>
+                <Section icon="mail" title={t("privacy.s13Title")}>
+                    <p>{t("privacy.s13Text1")}</p>
+                    <p className="mt-4">{t("privacy.s13Text2")}</p>
                 </Section>
             </div>
         </LegalLayout>

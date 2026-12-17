@@ -11,16 +11,7 @@
         "lastUpdated": "Última atualização: {{date}}",
         "rights": "© {{year}} ConvoTalk. Todos os direitos reservados.",
         "privacy": "Privacidade",
-        "terms": "Termos",
-        "doNotSell": "Não vender nem compartilhar minhas informações pessoais"
-    },
-    "optOut": {
-        "title": "Não vender nem compartilhar minhas informações pessoais",
-        "description": "Quando ativado, deixamos de carregar a medição do Google Analytics e do Google Ads neste navegador e não reportamos conversões de cadastro. Desativar permite essa medição novamente.",
-        "on": "A desativação da venda/compartilhamento está ATIVADA neste navegador.",
-        "off": "A desativação da venda/compartilhamento está DESATIVADA neste navegador.",
-        "gpcNote": "Seu navegador enviou um sinal Global Privacy Control (GPC), então honramos sua desativação automaticamente. Você não pode reativar a medição neste navegador enquanto o GPC estiver ativo.",
-        "toggle": "Não vender nem compartilhar minhas informações pessoais"
+        "terms": "Termos"
     },
     "terms": {
         "title": "Termos de Uso",
@@ -91,8 +82,7 @@
             "Conteúdo das comunicações: mensagens, arquivos e imagens que você envia ou carrega, posts, comentários, votos em enquetes, reações, menções, amizades, bloqueios, participação e administração de grupos, confirmações de leitura e metadados das conversas como horários e participantes.",
             "Dados de rede e dispositivo: endereço IP, user-agent do navegador/aplicativo, informações de sessão e dispositivo, última visita e presença online, endpoint e chaves de assinatura push, e logs de segurança/auditoria de ações da conta.",
             "Dados de chamadas de áudio/vídeo: metadados de sinalização necessários para conectar chamadas; a mídia das chamadas trafega ponto a ponto e não é gravada nem armazenada por nós.",
-            "Dados dos recursos de IA: quando você solicita um resumo ou resposta sugerida, os trechos da conversa e prompts necessários para gerá-lo são enviados ao nosso provedor de IA; os resultados gerados ficam em cache na memória do servidor por cinco minutos.",
-            "Dados de análise do site em nossas páginas públicas: visualizações de página e eventos de medição coletados pelas tags do Google Analytics e do Google Ads, sujeitos às suas escolhas de desativação na Seção 12."
+            "Dados dos recursos de IA: quando você solicita um resumo ou resposta sugerida, os trechos da conversa e prompts necessários para gerá-lo são enviados ao nosso provedor de IA; os resultados gerados ficam em cache na memória do servidor por cinco minutos."
         ],
         "notStoredTitle": "O que NÃO coletamos:",
         "notStoredItems": [
@@ -109,10 +99,9 @@
             "Fornecer, operar e proteger os recursos de mensagens, feed, grupos, chamadas e IA opcional que você usa;",
             "Autenticar você, verificar seu e-mail, processar redefinições de senha e trocas de e-mail e gerenciar suas sessões;",
             "Armazenar e transmitir suas mensagens, arquivos e chamadas e aplicar bloqueios e suas escolhas de privacidade;",
-            "Medir nosso site público com o Google Analytics e medir cadastros atribuídos a campanhas do Google Ads;",
             "Prevenir fraude, abuso e incidentes de segurança, aplicar estes Termos e cumprir obrigações legais."
         ],
-        "s3Text2": "Não vendemos informações pessoais por dinheiro. Sob a CCPA, \"compartilhar\" significa divulgar informações pessoais a terceiros para publicidade comportamental entre contextos. Nossa medição do Google Ads nas páginas públicas e após o cadastro pode constituir compartilhamento. Você pode optar por sair desse compartilhamento a qualquer momento usando a Seção 12, e honramos sinais Global Privacy Control.",
+        "s3Text2": "Não vendemos informações pessoais por dinheiro e não compartilhamos informações pessoais com terceiros para publicidade comportamental entre contextos. Honramos sinais Global Privacy Control (GPC).",
         "s4Title": "4. Fontes das Informações",
         "s4Text": "Obtemos informações diretamente de você quando você se registra, completa seu perfil ou usa o serviço; automaticamente do seu navegador ou dispositivo quando você usa o serviço (como endereço IP, user-agent e cookies); de outros usuários por meio de interações com você (solicitações de amizade, menções, mensagens e confirmações de leitura); e de provedores de serviços que nos ajudam a operar (por exemplo, confirmações de entrega de e-mail).",
         "s5Title": "5. Compartilhamento e Provedores de Serviços",
@@ -122,7 +111,6 @@
             "Cloudinary — hospedagem de avatares, imagens e arquivos enviados;",
             "Resend — e-mails transacionais (verificação, redefinição de senha, troca de e-mail);",
             "OpenRouter e seus provedores de modelos subjacentes — geração de resumos de IA e respostas sugeridas a partir dos trechos de conversa que você envia;",
-            "Google (Analytics e Ads) — medição de páginas públicas e conversões de cadastro, sujeito à sua desativação na Seção 12;",
             "Google STUN e, se configurado, nosso provedor de relay TURN — estabelecimento de chamadas de áudio/vídeo;",
             "Netlify (hospedagem do frontend) e Railway (hospedagem da API);",
             "Serviço push do seu navegador (ex.: endpoints push da Apple, Google ou Mozilla) — entrega de notificações push web que você ativar;",
@@ -131,8 +119,7 @@
         "s5Text2": "Também podemos divulgar informações quando exigido por lei ou processo legal válido, para aplicar nossos Termos, proteger os direitos, a segurança ou a propriedade do ConvoTalk ou de terceiros, ou em conexão com fusão, aquisição ou venda de ativos, sujeito à legislação aplicável. Outros usuários podem ver informações que você optar por tornar públicas no perfil, posts e grupos, e conteúdos que você enviar a eles.",
         "s6Title": "6. Cookies e Tecnologias Similares",
         "s6Text1": "Usamos um cookie estritamente necessário (\"refresh_token\") para manter você conectado. Ele é HTTP-only e o valor da sessão no servidor é armazenado com hash. Não é usado para publicidade.",
-        "s6Text2": "Também usamos armazenamento do navegador no seu dispositivo que não é cookie: localStorage (snapshot do usuário conectado, idioma, tema e preferências de notificação, e qualquer escolha de desativação) e IndexedDB (uma fila de mensagens que você compõe offline). Esses dados permanecem no seu dispositivo, salvo quando enviados aos nossos servidores para operar o recurso.",
-        "s6Text3": "Somente nas páginas públicas — nunca dentro do aplicativo conectado — carregamos tags do Google para medição de páginas do Google Analytics e medição de conversão de cadastro do Google Ads. O Google pode definir seus próprios cookies e receber seu endereço IP, informações do navegador e URLs de páginas. Se você optar por sair na Seção 12, ou seu navegador enviar um sinal Global Privacy Control, não carregamos essas tags.",
+        "s6Text2": "Também usamos armazenamento do navegador no seu dispositivo que não é cookie: localStorage (snapshot do usuário conectado, idioma, tema e preferências de notificação) e IndexedDB (uma fila de mensagens que você compõe offline). Esses dados permanecem no seu dispositivo, salvo quando enviados aos nossos servidores para operar o recurso.",
         "s7Title": "7. Retenção",
         "s7Text1": "Mantemos informações pessoais apenas pelo tempo necessário para as finalidades da Seção 3 ou conforme exigido por lei. Conta, perfil, mensagens e posts são mantidos enquanto sua conta estiver ativa e são excluídos quando você os exclui ou exclui sua conta (excluir uma mensagem para todos remove a mensagem e seus anexos; excluir \"para mim\" apenas a oculta da sua visualização).",
         "s7Text2": "Alguns registros expiram automaticamente: sessões inativas são removidas após 90 dias, logs de confirmação de leitura após 30 dias e caches de resultados de IA após cinco minutos em memória. Logs de segurança e auditoria com endereços IP são retidos apenas pelo tempo necessário para segurança, prevenção de fraudes e conformidade legal. Cópias podem persistir por um período em backups e logs de servidor antes de serem sobrescritas ou expurgadas.",
@@ -155,13 +142,10 @@
         "s10Text": "Protegemos suas informações com medidas apropriadas para um serviço do nosso porte, incluindo hash de senha bcrypt, hash SHA-256 de tokens de atualização, verificação e redefinição, tokens de acesso de curta duração (15 minutos) com cookies de atualização rotativos HTTP-only, criptografia TLS nas conexões, verificações rigorosas de autorização para que usuários acessem apenas conversas das quais participam, validação de entradas e limitação de taxa em endpoints sensíveis. Nenhum sistema é completamente seguro e não podemos garantir segurança absoluta.",
         "s11Title": "11. Apenas Adultos (18+)",
         "s11Text": "O ConvoTalk destina-se apenas a pessoas com 18 anos ou mais. O cadastro exige uma data de nascimento e rejeitamos datas que indiquem idade inferior a 18 anos. Não coletamos conscientemente informações pessoais de menores. Se soubermos que alguém com menos de 18 anos criou uma conta, excluiremos a conta e seus dados.",
-        "s12Title": "12. Desativação de Venda ou Compartilhamento",
-        "s12Text1": "Para optar por sair da venda ou compartilhamento das suas informações pessoais para publicidade comportamental entre contextos, use o controle \"Não vender nem compartilhar minhas informações pessoais\" no rodapé das páginas desta Política ou em Configurações. A escolha é armazenada neste navegador; se você estiver conectado, ela também se aplica à medição de conversão de cadastro atribuída a este navegador. Também honramos o sinal Global Privacy Control (GPC): se seu navegador enviar GPC, tratamos isso como desativação para esse navegador e não carregamos as tags de medição do Google.",
-        "s12Text2": "Optar por sair interrompe a futura medição e o compartilhamento pelo Google a partir deste navegador; não exclui dados que o Google já tenha recebido, sujeitos às políticas do Google, e não afeta o compartilhamento necessário para operar o serviço, como seu conteúdo ser visível aos destinatários que você escolher.",
-        "s13Title": "13. Alterações nesta Política",
-        "s13Text": "Podemos atualizar esta Política periodicamente. Alterações materiais serão anunciadas no serviço ou por e-mail pelo menos 30 dias antes de entrarem em vigor, em conformidade com nossos Termos. A data de \"Última atualização\" acima reflete a revisão mais recente.",
-        "s14Title": "14. Contato",
-        "s14Text1": "Dúvidas sobre esta Política ou para exercer seus direitos: envie um e-mail para [E-mail de Contato de Privacidade] ou use os canais de suporte indicados no serviço. [Nome Legal do Operador] é responsável pelas informações pessoais tratadas sob esta Política.",
-        "s14Text2": "Você também pode ter o direito de reclamar ao procurador-geral (attorney general) do seu estado ou à autoridade estadual de privacidade. Incentivamos que você entre em contato primeiro conosco para tentarmos resolver o problema."
+        "s12Title": "13. Alterações nesta Política",
+        "s12Text": "Podemos atualizar esta Política periodicamente. Alterações materiais serão anunciadas no serviço ou por e-mail pelo menos 30 dias antes de entrarem em vigor, em conformidade com nossos Termos. A data de \"Última atualização\" acima reflete a revisão mais recente.",
+        "s13Title": "14. Contato",
+        "s13Text1": "Dúvidas sobre esta Política ou para exercer seus direitos: envie um e-mail para [E-mail de Contato de Privacidade] ou use os canais de suporte indicados no serviço. [Nome Legal do Operador] é responsável pelas informações pessoais tratadas sob esta Política.",
+        "s13Text2": "Você também pode ter o direito de reclamar ao procurador-geral (attorney general) do seu estado ou à autoridade estadual de privacidade. Incentivamos que você entre em contato primeiro conosco para tentarmos resolver o problema."
     }
 }

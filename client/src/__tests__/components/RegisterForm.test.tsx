@@ -10,10 +10,6 @@ vi.mock("../../hooks/useAuth", () => ({
     useAuth: () => ({ register: registerMock }),
 }));
 
-vi.mock("../../lib/ads", () => ({
-    reportSignupConversion: vi.fn(),
-}));
-
 const continueButton = () => screen.getByRole("button", { name: "Continuar" });
 
 function selectOption(label: string, optionName: string) {
