@@ -94,7 +94,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     lastMessagePreview: lastMsg?.content ?? null,
                 });
             } catch (error) {
-                logger.error({ userId, error }, "erro ao excluir mensagem");
+                logger.error({ userId, error }, "failed to delete message");
             }
         },
     );
@@ -109,7 +109,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                 if (isRateLimited(socket.id)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Ação rápida demais. Aguarde um pouco.",
+                            error: "Too many actions. Please wait a moment.",
                         });
                     }
                     return;
@@ -128,19 +128,19 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     .select("sender room mentions")
                     .lean();
                 if (!message || !message.sender) {
-                    ack?.({ error: "Mensagem não encontrada." });
+                    ack?.({ error: "Message not found." });
                     return;
                 }
                 if (message.sender.toString() !== userId) {
-                    ack?.({ error: "Você não é o autor desta mensagem." });
+                    ack?.({ error: "You are not the author of this message." });
                     return;
                 }
                 if (message.room.toString() !== roomId) {
-                    ack?.({ error: "Mensagem não pertence a esta sala." });
+                    ack?.({ error: "Message does not belong to this room." });
                     return;
                 }
                 if (!(await isRoomParticipant(roomId, userId))) {
-                    ack?.({ error: "Você não participa desta conversa." });
+                    ack?.({ error: "You are not a member of this conversation." });
                     return;
                 }
 
@@ -155,7 +155,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     .select("content edited updatedAt mentions")
                     .lean();
                 if (!updated) {
-                    ack?.({ error: "Erro ao editar mensagem." });
+                    ack?.({ error: "Failed to edit message." });
                     return;
                 }
 
@@ -165,7 +165,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                 if (addedMentions.length > 0) {
                     const info = await getSenderInfo();
                     triggerMentionNotifications(io, roomId, userId, {
-                        name: info?.name || "Usuário",
+                        name: info?.name || "User",
                         avatar: info?.avatar || "",
                     }, {
                         _id: updated._id,
@@ -184,7 +184,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     ack({});
                 }
             } catch (error) {
-                logger.error({ userId, error }, "erro ao editar mensagem");
+                logger.error({ userId, error }, "failed to edit message");
             }
         },
     );
@@ -208,7 +208,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                 const { messageId, roomId, emoji } = parsed.data;
 
                 if (!(await isRoomParticipant(roomId, userId))) {
-                    ack?.({ error: "Você não participa desta conversa." });
+                    ack?.({ error: "You are not a member of this conversation." });
                     return;
                 }
 
@@ -219,7 +219,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     .select("_id")
                     .lean();
                 if (!messageExists) {
-                    ack?.({ error: "Mensagem não encontrada." });
+                    ack?.({ error: "Message not found." });
                     return;
                 }
 
@@ -299,9 +299,9 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
             } catch (error) {
                 logger.error(
                     { userId, error },
-                    "erro ao reagir à mensagem",
+                    "failed to react to message",
                 );
-                ack?.({ error: "Erro ao reagir à mensagem." });
+                ack?.({ error: "Failed to react to message." });
             }
         },
     );
@@ -321,7 +321,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                 const { roomId } = parsed.data;
 
                 if (!(await isRoomParticipant(roomId, userId))) {
-                    ack?.({ error: "Você não participa desta conversa." });
+                    ack?.({ error: "You are not a member of this conversation." });
                     return;
                 }
 
@@ -329,7 +329,7 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
                     .select("type createdBy admins")
                     .lean();
                 if (room?.type === "group" && !isRoomCreatorOrAdmin(room, userId)) {
-                    ack?.({ error: "Apenas o criador ou administradores podem limpar a conversa." });
+                    ack?.({ error: "Only the creator or admins can clear the conversation." });
                     return;
                 }
 
@@ -351,9 +351,9 @@ export function registerMessageActionsHandlers(ctx: ConnectionContext): void {
             } catch (error) {
                 logger.error(
                     { userId, error },
-                    "erro ao limpar conversa",
+                    "failed to clear conversation",
                 );
-                ack?.({ error: "Erro ao limpar conversa." });
+                ack?.({ error: "Failed to clear conversation." });
             }
         },
     );

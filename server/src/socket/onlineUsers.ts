@@ -44,7 +44,7 @@ export function broadcastOnlineUsers(io: SocketIOServer): void {
             const info = onlineUserInfo.get(userId);
             return {
                 userId,
-                name: info?.name || "Usuário",
+                name: info?.name || "User",
                 avatar: info?.avatar || "",
                 status: info?.status || "",
                 online: true,

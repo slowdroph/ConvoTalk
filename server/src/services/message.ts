@@ -115,7 +115,7 @@ export async function searchRoomMessages(
 ) {
     const room = await Room.findById(roomId).select("participants").lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (
@@ -139,7 +139,7 @@ export async function searchRoomMessages(
         }
     } else {
         if (!query || !query.trim()) {
-            throw new ValidationError("Termo de busca é obrigatório.");
+            throw new ValidationError("Search term is required.");
         }
         const escaped = escapeRegex(query);
         mongoQuery.content = { $regex: escaped, $options: "i" };
@@ -169,7 +169,7 @@ export async function getRoomMessages(
         .select("type participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (
@@ -219,7 +219,7 @@ export async function getThreadReplies(
         .select("participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (
@@ -235,7 +235,7 @@ export async function getThreadReplies(
         room: roomId,
     }).lean();
     if (!parent) {
-        throw new NotFoundError("Mensagem não encontrada.");
+        throw new NotFoundError("Message not found.");
     }
 
     const replies = await Message.find({
@@ -255,21 +255,21 @@ export async function getThreadReplies(
 export async function getMessageReadDetails(messageId: string, userId: string) {
     const message = await Message.findById(messageId).lean();
     if (!message) {
-        throw new NotFoundError("Mensagem não encontrada.");
+        throw new NotFoundError("Message not found.");
     }
 
     const room = await Room.findById(message.room)
         .select("participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     const isParticipant = room.participants.some(
         (p) => p.toString() === userId,
     );
     if (!isParticipant) {
-        throw new ForbiddenError("Você não tem acesso a esta mensagem.");
+        throw new ForbiddenError("You do not have access to this message.");
     }
 
     const readLogs = await ReadLog.find({ messageId })
@@ -281,7 +281,7 @@ export async function getMessageReadDetails(messageId: string, userId: string) {
         const user = log.userId as unknown as { _id?: { toString(): string }; name?: string; avatar?: string };
         return {
             userId: user._id?.toString() || (log.userId as unknown as { toString(): string }).toString(),
-            name: user.name || "Usuário",
+            name: user.name || "User",
             avatar: user.avatar || "",
             readAt: log.readAt.toISOString(),
             sessionId: log.sessionId.toString(),
@@ -296,14 +296,14 @@ export async function uploadAttachments(
 ) {
     const parsedRoomId = (await import("../validations")).objectId.safeParse(roomId);
     if (!parsedRoomId.success) {
-        throw new ValidationError("Sala inválida.");
+        throw new ValidationError("Invalid room.");
     }
 
     const room = await Room.findById(parsedRoomId.data)
         .select("participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (
@@ -349,14 +349,14 @@ export async function exportRoomToPdf(
 ) {
     const parsedRoomId = (await import("../validations")).objectId.safeParse(roomId);
     if (!parsedRoomId.success) {
-        throw new ValidationError("Sala inválida.");
+        throw new ValidationError("Invalid room.");
     }
 
     const room = await Room.findById(parsedRoomId.data)
         .select("name type participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (

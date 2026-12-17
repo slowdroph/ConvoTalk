@@ -89,17 +89,17 @@ const webrtcHandler = (io: SocketIOServer): void => {
 
                     if (calleeId === userId) {
                         if (typeof ack === "function")
-                            ack({ error: "Chamada inválida." });
+                            ack({ error: "Invalid call." });
                         return;
                     }
                     if (isInCall(userId)) {
                         if (typeof ack === "function")
-                            ack({ error: "Você já está em uma chamada." });
+                            ack({ error: "You are already in a call." });
                         return;
                     }
                     if (isInCall(calleeId)) {
                         if (typeof ack === "function")
-                            ack({ error: "O usuário já está em outra chamada." });
+                            ack({ error: "The user is already in another call." });
                         return;
                     }
 
@@ -108,7 +108,7 @@ const webrtcHandler = (io: SocketIOServer): void => {
                         .lean();
                     if (!room || room.type !== "direct") {
                         if (typeof ack === "function")
-                            ack({ error: "Sala não encontrada." });
+                            ack({ error: "Room not found." });
                         return;
                     }
                     if (
@@ -144,7 +144,7 @@ const webrtcHandler = (io: SocketIOServer): void => {
                     if (typeof ack === "function") ack({ callId: call.callId });
                 } catch {
                     if (typeof ack === "function")
-                        ack({ error: "Erro ao iniciar chamada." });
+                        ack({ error: "Failed to start call." });
                 }
             },
         );
@@ -170,7 +170,7 @@ const webrtcHandler = (io: SocketIOServer): void => {
                         calleeId !== userId
                     ) {
                         if (typeof ack === "function")
-                            ack({ error: "Chamada não encontrada." });
+                            ack({ error: "Call not found." });
                         return;
                     }
                     emitToUser(io, call.callerId, "call:accepted", {
@@ -182,7 +182,7 @@ const webrtcHandler = (io: SocketIOServer): void => {
                     if (typeof ack === "function") ack({});
                 } catch {
                     if (typeof ack === "function")
-                        ack({ error: "Erro ao aceitar chamada." });
+                        ack({ error: "Failed to accept call." });
                 }
             },
         );

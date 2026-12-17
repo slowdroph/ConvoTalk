@@ -239,7 +239,7 @@ export async function registerUser(
         }
     }
     if (!user) {
-        throw new Error("Não foi possível criar o usuário. Tente novamente.");
+        throw new Error("Could not create the user. Please try again.");
     }
 
     let emailSendingFailed = false;
@@ -253,7 +253,7 @@ export async function registerUser(
     } catch (error) {
         logger.error(
             { error },
-            "erro ao enviar email de verificação no cadastro",
+            "failed to send verification email during registration",
         );
         emailSendingFailed = true;
     }
@@ -273,12 +273,12 @@ export async function loginUser(
 ) {
     const user = await User.findOne({ email });
     if (!user) {
-        throw new UnauthorizedError("Credenciais inválidas.");
+        throw new UnauthorizedError("Invalid credentials.");
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-        throw new UnauthorizedError("Credenciais inválidas.");
+        throw new UnauthorizedError("Invalid credentials.");
     }
 
     return createUserSession(user, userAgent, ip);
@@ -288,16 +288,16 @@ export async function refreshSession(refreshToken: string, ip?: string) {
     const { userId, sessionId } = verifyRefreshToken(refreshToken);
     const user = await User.findById(userId);
     if (!user) {
-        throw new UnauthorizedError("Sessão expirada.");
+        throw new UnauthorizedError("Session expired.");
     }
 
     if (!sessionId) {
-        throw new UnauthorizedError("Sessão legada. Faça login novamente.");
+        throw new UnauthorizedError("Legacy session. Please log in again.");
     }
 
     const session = await Session.findById(sessionId);
     if (!session) {
-        throw new UnauthorizedError("Sessão expirada.");
+        throw new UnauthorizedError("Session expired.");
     }
 
     const presentedHash = hashRefreshToken(refreshToken);
@@ -327,7 +327,7 @@ export async function refreshSession(refreshToken: string, ip?: string) {
         session.previousExpiresAt &&
         session.previousExpiresAt.getTime() > Date.now()
     ) {
-        logger.warn({ userId, sessionId }, "refresh token reutilizado dentro da janela de tolerância");
+        logger.warn({ userId, sessionId }, "refresh token reused within tolerance window");
         session.lastActiveAt = new Date();
         await session.save();
 
@@ -340,7 +340,7 @@ export async function refreshSession(refreshToken: string, ip?: string) {
         };
     }
 
-    throw new UnauthorizedError("Sessão expirada.");
+    throw new UnauthorizedError("Session expired.");
 }
 
 export async function logoutSession(refreshToken: string) {
@@ -360,7 +360,7 @@ export async function verifyEmailToken(token: string) {
         verificationTokenExpiry: { $gt: new Date() },
     });
     if (!user) {
-        throw new ValidationError("Token inválido ou expirado.");
+        throw new ValidationError("Invalid or expired token.");
     }
 
     user.verified = true;
@@ -419,7 +419,7 @@ export async function resetPassword(token: string, newPassword: string) {
         resetTokenExpiry: { $gt: new Date() },
     });
     if (!user) {
-        throw new ValidationError("Token inválido ou expirado.");
+        throw new ValidationError("Invalid or expired token.");
     }
 
     const salt = await bcrypt.genSalt(SALT_ROUNDS);

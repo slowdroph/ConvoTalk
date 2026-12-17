@@ -89,6 +89,6 @@ async function start(): Promise<void> {
 }
 
 start().catch((err) => {
-    console.error("[e2e] falha ao iniciar:", err);
+    console.error("[e2e] failed to start:", err);
     process.exit(1);
 });

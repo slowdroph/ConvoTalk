@@ -8,7 +8,7 @@ const upload = multer({
         if (file.mimetype.startsWith("image/")) {
             cb(null, true);
         } else {
-            cb(new BadRequestError("Apenas imagens são permitidas."));
+            cb(new BadRequestError("Only images are allowed."));
         }
     },
 });

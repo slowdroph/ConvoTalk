@@ -27,7 +27,7 @@ export async function assertRoomParticipant(
 ): Promise<void> {
     const room = await Room.findById(roomId).select("participants").lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     const isParticipant = room.participants.some(
@@ -85,7 +85,7 @@ export async function buildConversationContext(
 
     const contextMessages = ordered
         .map((m) => ({
-            senderName: m.sender?.name || "Usuário",
+            senderName: m.sender?.name || "User",
             content: (m.content ?? "").trim(),
             createdAt: m.createdAt,
         }))
@@ -110,7 +110,7 @@ export async function buildMessageContext(
         .select("createdAt")
         .lean<{ createdAt: Date }>();
     if (!anchor) {
-        throw new NotFoundError("Mensagem não encontrada.");
+        throw new NotFoundError("Message not found.");
     }
 
     return buildConversationContext(roomId, userId, {

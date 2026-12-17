@@ -10,13 +10,13 @@ export const socketMessageSchema = z
         content: z
             .string()
             .trim()
-            .max(2000, "Mensagem deve ter no máximo 2000 caracteres.")
+            .max(2000, "Message must be at most 2000 characters.")
             .optional()
             .default(""),
         attachments: z
             .array(
                 z.object({
-                    url: z.string().url("URL inválida."),
+                    url: z.string().url("Invalid URL."),
                     publicId: z.string().trim().min(1),
                     filename: z.string().trim().min(1).max(255),
                     mimetype: z.string().trim().min(1).max(100),
@@ -27,14 +27,14 @@ export const socketMessageSchema = z
                         .max(10 * 1024 * 1024),
                 }),
             )
-            .max(5, "No máximo 5 anexos por mensagem.")
+            .max(5, "Maximum 5 attachments per message.")
             .optional()
             .default([]),
     })
     .refine(
         (data) =>
             data.content.length > 0 || (data.attachments?.length ?? 0) > 0,
-        { message: "Mensagem vazia." },
+        { message: "Message cannot be empty." },
     );
 
 export const socketReplySchema = z
@@ -45,13 +45,13 @@ export const socketReplySchema = z
         content: z
             .string()
             .trim()
-            .max(2000, "Mensagem deve ter no máximo 2000 caracteres.")
+            .max(2000, "Message must be at most 2000 characters.")
             .optional()
             .default(""),
         attachments: z
             .array(
                 z.object({
-                    url: z.string().url("URL inválida."),
+                    url: z.string().url("Invalid URL."),
                     publicId: z.string().trim().min(1),
                     filename: z.string().trim().min(1).max(255),
                     mimetype: z.string().trim().min(1).max(100),
@@ -62,14 +62,14 @@ export const socketReplySchema = z
                         .max(10 * 1024 * 1024),
                 }),
             )
-            .max(5, "No máximo 5 anexos por mensagem.")
+            .max(5, "Maximum 5 attachments per message.")
             .optional()
             .default([]),
     })
     .refine(
         (data) =>
             data.content.length > 0 || (data.attachments?.length ?? 0) > 0,
-        { message: "Mensagem vazia." },
+        { message: "Message cannot be empty." },
     );
 
 export const socketTypingSchema = z.object({
@@ -89,14 +89,14 @@ export const socketEditMessageSchema = z.object({
     content: z
         .string()
         .trim()
-        .min(1, "Mensagem vazia.")
-        .max(2000, "Mensagem deve ter no máximo 2000 caracteres."),
+        .min(1, "Message cannot be empty.")
+        .max(2000, "Message must be at most 2000 characters."),
 });
 
 export const socketReactionSchema = z.object({
     messageId: objectId,
     roomId: objectId,
-    emoji: z.string().min(1, "Emoji é obrigatório.").max(16, "Emoji inválido."),
+    emoji: z.string().min(1, "Emoji is required.").max(16, "Invalid emoji."),
 });
 
 export const socketReadSchema = z.object({
@@ -106,7 +106,7 @@ export const socketReadSchema = z.object({
 
 export const socketReadManySchema = z.object({
     roomId: objectId,
-    messageIds: z.array(objectId).max(200, "Muitas mensagens."),
+    messageIds: z.array(objectId).max(200, "Too many messages."),
 });
 
 export const socketPinMessageSchema = z.object({
@@ -163,6 +163,6 @@ export function safeParse<T extends z.ZodTypeAny>(
     const first = result.error.issues[0];
     return {
         success: false,
-        error: first?.message || "Dados inválidos.",
+        error: first?.message || "Invalid data.",
     };
 }

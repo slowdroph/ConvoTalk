@@ -13,7 +13,7 @@ const connectDB = async (): Promise<void> => {
         });
         logger.info({ host: conn.connection.host }, "MongoDB conectado");
     } catch (error) {
-        logger.error({ error }, "erro ao conectar ao MongoDB");
+        logger.error({ error }, "failed to connect to MongoDB");
         process.exit(1);
     }
 };

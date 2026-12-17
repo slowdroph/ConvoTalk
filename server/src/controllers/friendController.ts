@@ -13,7 +13,7 @@ export async function sendFriendRequest(
     try {
         const parsed = objectId.safeParse(req.body.userId);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await friendshipService.sendFriendRequest(
             req.user!._id,
@@ -27,7 +27,7 @@ export async function sendFriendRequest(
         });
         res.status(result.created ? 201 : 200).json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao enviar solicitação de amizade.");
+        handleError(error, res, "Failed to send friend request.");
     }
 }
 
@@ -38,7 +38,7 @@ export async function acceptFriendRequest(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await friendshipService.acceptFriendRequest(
             req.user!._id,
@@ -52,7 +52,7 @@ export async function acceptFriendRequest(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao aceitar solicitação de amizade.");
+        handleError(error, res, "Failed to accept friend request.");
     }
 }
 
@@ -63,7 +63,7 @@ export async function rejectFriendRequest(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await friendshipService.rejectFriendRequest(
             req.user!._id,
@@ -77,7 +77,7 @@ export async function rejectFriendRequest(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao rejeitar solicitação de amizade.");
+        handleError(error, res, "Failed to reject friend request.");
     }
 }
 
@@ -88,7 +88,7 @@ export async function cancelFriendRequest(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await friendshipService.cancelFriendRequest(
             req.user!._id,
@@ -102,7 +102,7 @@ export async function cancelFriendRequest(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao cancelar solicitação de amizade.");
+        handleError(error, res, "Failed to cancel friend request.");
     }
 }
 
@@ -113,7 +113,7 @@ export async function removeFriend(
     try {
         const parsed = objectId.safeParse(req.params.userId);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await friendshipService.removeFriend(
             req.user!._id,
@@ -127,7 +127,7 @@ export async function removeFriend(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao remover amizade.");
+        handleError(error, res, "Failed to remove friend.");
     }
 }
 
@@ -143,7 +143,7 @@ export async function listFriends(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar amigos.");
+        handleError(error, res, "Failed to fetch friends.");
     }
 }
 
@@ -161,7 +161,7 @@ export async function listFriendRequests(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar solicitações de amizade.");
+        handleError(error, res, "Failed to fetch friend requests.");
     }
 }
 
@@ -181,7 +181,7 @@ export async function getFriendshipStates(
         );
         res.json({ states });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar estado de amizade.");
+        handleError(error, res, "Failed to fetch friend status.");
     }
 }
 
@@ -192,7 +192,7 @@ export async function getFriendshipState(
     try {
         const parsed = objectId.safeParse(req.params.userId);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const friendship = await friendshipService.getFriendshipState(
             req.user!._id,
@@ -200,6 +200,6 @@ export async function getFriendshipState(
         );
         res.json({ friendship });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar estado de amizade.");
+        handleError(error, res, "Failed to fetch friend status.");
     }
 }

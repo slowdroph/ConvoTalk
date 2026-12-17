@@ -16,7 +16,7 @@ export async function previewLink(
         try {
             hostname = new URL(url).hostname;
         } catch {
-            sendError(res, 400, "INVALID_URL", "URL inválida.");
+            sendError(res, 400, "INVALID_URL", "Invalid URL.");
             return;
         }
 
@@ -25,7 +25,7 @@ export async function previewLink(
                 res,
                 400,
                 "BLOCKED_HOST",
-                "O domínio informado não é permitido.",
+                "The provided domain is not allowed.",
             );
             return;
         }
@@ -35,13 +35,13 @@ export async function previewLink(
     } catch (error) {
         logger.warn(
             { url, err: (error as Error).message },
-            "falha ao gerar preview de link",
+            "failed to generate link preview",
         );
         sendError(
             res,
             422,
             "PREVIEW_UNAVAILABLE",
-            "Não foi possível obter o preview deste link.",
+            "Could not fetch a preview for this link.",
         );
     }
 }

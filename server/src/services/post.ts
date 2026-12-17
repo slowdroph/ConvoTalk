@@ -113,7 +113,7 @@ export function toPostPayload(
             author && typeof author === "object" && "name" in author
                 ? {
                       _id: String(author._id),
-                      name: author.name ?? "Usuário",
+                      name: author.name ?? "User",
                       publicId: author.publicId ?? "",
                       avatar: author.avatar ?? "",
                       status: author.status ?? "",
@@ -253,7 +253,7 @@ export async function emitPostEvent(
             }
         }
     } catch (error) {
-        logger.warn({ error, event }, "falha ao emitir evento de post");
+        logger.warn({ error, event }, "failed to emit post event");
     }
 }
 
@@ -271,7 +271,7 @@ export async function emitSavedPostEvent(
             io.to(socketId).emit(event, payload);
         }
     } catch (error) {
-        logger.warn({ error, event }, "falha ao emitir evento de salvo");
+        logger.warn({ error, event }, "failed to emit saved event");
     }
 }
 
@@ -318,7 +318,7 @@ async function populatePost(
         .lean()) as unknown as PostLean | null;
 
     if (!post || post.deleted) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const savedPostIds = await getSavedPostIds(viewerId, [String(post._id)]);
@@ -405,7 +405,7 @@ export async function searchPosts(
     const term = opts.q?.trim() ?? "";
     if (term.length < 2) {
         throw new ValidationError(
-            "Informe pelo menos 2 caracteres para buscar.",
+            "Enter at least 2 characters to search.",
         );
     }
 
@@ -423,7 +423,7 @@ async function profileVisibilityClauses(
 ): Promise<QueryFilter<IPost>[]> {
     const owner = await User.findById(profileUserId).select("_id").lean();
     if (!owner) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (
@@ -598,7 +598,7 @@ export async function getPost(
         .lean()) as unknown as PostLean | null;
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const authorId = post.author?._id?.toString();
@@ -662,20 +662,20 @@ export async function createPost(
     const content = input.content?.trim() ?? "";
     if (!content && !file) {
         throw new ValidationError(
-            "Escreva algo ou adicione uma imagem para publicar.",
+            "Write something or add an image to publish.",
         );
     }
 
     if (input.poll && !content) {
         throw new ValidationError(
-            "Escreva a pergunta da enquete antes de publicar.",
+            "Write the poll question before publishing.",
         );
     }
 
     if (input.profileId) {
         const owner = await User.findById(input.profileId).select("_id").lean();
         if (!owner) {
-            throw new NotFoundError("Usuário não encontrado.");
+            throw new NotFoundError("User not found.");
         }
         await assertPostVisible(userId, userId, input.profileId);
     }
@@ -749,7 +749,7 @@ export async function deletePost(
         .lean();
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const authorId = post.author.toString();
@@ -757,8 +757,8 @@ export async function deletePost(
     if (authorId !== userId && profileId !== userId) {
         throw new ForbiddenError(
             profileId
-                ? "Você só pode excluir posts do seu mural ou de sua autoria."
-                : "Você só pode excluir seus próprios posts.",
+                ? "You can only delete posts from your wall or that you authored."
+                : "You can only delete your own posts.",
         );
     }
 
@@ -790,11 +790,11 @@ export async function setPollVote(
         .lean()) as unknown as PostLean | null;
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     if (!post.poll || post.poll.options.length === 0) {
-        throw new ValidationError("Este post não possui enquete.");
+        throw new ValidationError("This post does not have a poll.");
     }
 
     const authorId = post.author?._id?.toString() ?? "";
@@ -810,7 +810,7 @@ export async function setPollVote(
         ? post.poll.options.find((option) => String(option._id) === optionId)
         : null;
     if (optionId && !targetOption) {
-        throw new ValidationError("Opção de enquete inválida.");
+        throw new ValidationError("Invalid poll option.");
     }
 
     const voter = new mongoose.Types.ObjectId(userId);
@@ -838,7 +838,7 @@ export async function setPollVote(
     const poll = toPollPayload(updated?.poll ?? null, userId);
 
     if (!poll) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const event: PostPollEvent = {
@@ -897,7 +897,7 @@ export async function setPostLike(
         .lean();
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const authorId = post.author.toString();
@@ -938,7 +938,7 @@ export async function setPostLike(
         .lean();
 
     if (!updated) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const likeCount =

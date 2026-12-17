@@ -62,12 +62,12 @@ function normalizeError(error: unknown): AiError {
     if (error instanceof AiError) return error;
     if (error instanceof Error && error.name === "AbortError") {
         return new AiError(
-            "Tempo limite excedido ao contatar o assistente de IA.",
+            "The AI assistant timed out.",
             504,
             true,
         );
     }
-    return new AiError("Falha de rede ao contatar o assistente de IA.", 502, true);
+    return new AiError("Network failure while contacting the AI assistant.", 502, true);
 }
 
 interface OpenRouterResponse {
@@ -152,13 +152,13 @@ export async function createChatCompletion(
 ): Promise<AiCompletionResult> {
     const config = getAiConfig();
     if (!config.apiKey) {
-        throw new AiError("Assistente de IA não configurado.", 503, false);
+        throw new AiError("AI assistant is not configured.", 503, false);
     }
 
     const body = buildRequestBody(config, options);
 
     let lastError: AiError = new AiError(
-        "Falha ao contatar o assistente de IA.",
+        "Failed to contact the AI assistant.",
         502,
         true,
     );

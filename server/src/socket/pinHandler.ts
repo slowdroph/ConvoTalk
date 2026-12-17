@@ -21,7 +21,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                 ) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Muitas ações de fixar. Aguarde um pouco.",
+                            error: "Too many pin actions. Please wait a moment.",
                         });
                     }
                     return;
@@ -38,7 +38,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                 if (!(await isRoomParticipant(roomId, userId))) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você não participa desta conversa.",
+                            error: "You are not a member of this conversation.",
                         });
                     }
                     return;
@@ -49,7 +49,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                     .lean();
                 if (!room) {
                     if (typeof ack === "function") {
-                        ack({ error: "Conversa não encontrada." });
+                        ack({ error: "Conversation not found." });
                     }
                     return;
                 }
@@ -59,7 +59,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                 );
                 if (existing) {
                     if (typeof ack === "function") {
-                        ack({ error: "Mensagem já fixada." });
+                        ack({ error: "Message already pinned." });
                     }
                     return;
                 }
@@ -89,7 +89,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                     .lean();
                 if (!message) {
                     if (typeof ack === "function") {
-                        ack({ error: "Mensagem não encontrada." });
+                        ack({ error: "Message not found." });
                     }
                     return;
                 }
@@ -116,9 +116,9 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                     ack({});
                 }
             } catch (error) {
-                logger.error({ userId, error }, "erro ao fixar mensagem");
+                logger.error({ userId, error }, "failed to pin message");
                 if (typeof ack === "function") {
-                    ack({ error: "Erro ao fixar mensagem." });
+                    ack({ error: "Failed to pin message." });
                 }
             }
         },
@@ -143,7 +143,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                 if (!(await isRoomParticipant(roomId, userId))) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você não participa desta conversa.",
+                            error: "You are not a member of this conversation.",
                         });
                     }
                     return;
@@ -159,7 +159,7 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
                 );
                 if (updated.modifiedCount === 0) {
                     if (typeof ack === "function") {
-                        ack({ error: "Mensagem não está fixada." });
+                        ack({ error: "Message is not pinned." });
                     }
                     return;
                 }
@@ -174,10 +174,10 @@ export function registerPinHandlers(ctx: ConnectionContext): void {
             } catch (error) {
                 logger.error(
                     { userId, error },
-                    "erro ao desafixar mensagem",
+                    "failed to unpin message",
                 );
                 if (typeof ack === "function") {
-                    ack({ error: "Erro ao desafixar mensagem." });
+                    ack({ error: "Failed to unpin message." });
                 }
             }
         },

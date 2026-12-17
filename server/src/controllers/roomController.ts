@@ -18,7 +18,7 @@ export async function listRooms(
         const result = await roomService.getRoomsWithMeta(req.user!._id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar salas.");
+        handleError(error, res, "Failed to list rooms.");
     }
 }
 
@@ -44,7 +44,7 @@ export async function createDirectRoom(
         });
         res.status(created ? 201 : 200).json(room);
     } catch (error) {
-        handleError(error, res, "Erro ao criar conversa.");
+        handleError(error, res, "Failed to create conversation.");
     }
 }
 
@@ -76,7 +76,7 @@ export async function createGroupRoom(
         });
         res.status(201).json(populated);
     } catch (error) {
-        handleError(error, res, "Erro ao criar grupo.");
+        handleError(error, res, "Failed to create group.");
     }
 }
 
@@ -98,7 +98,7 @@ export async function updateGroupRoom(
         );
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao editar grupo.");
+        handleError(error, res, "Failed to edit group.");
     }
 }
 
@@ -124,7 +124,7 @@ export async function addMember(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao adicionar membro.");
+        handleError(error, res, "Failed to add member.");
     }
 }
 
@@ -152,7 +152,7 @@ export async function removeMember(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao remover membro.");
+        handleError(error, res, "Failed to remove member.");
     }
 }
 
@@ -169,9 +169,9 @@ export async function deleteRoom(
             ip: getHttpClientIp(req),
             details: { roomId: id, type: result.type },
         });
-        res.json({ message: "Conversa excluída com sucesso." });
+        res.json({ message: "Conversation deleted successfully." });
     } catch (error) {
-        handleError(error, res, "Erro ao excluir conversa.");
+        handleError(error, res, "Failed to delete conversation.");
     }
 }
 
@@ -194,7 +194,7 @@ export async function addAdmin(req: AuthRequest, res: Response): Promise<void> {
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao definir administrador.");
+        handleError(error, res, "Failed to set admin.");
     }
 }
 
@@ -222,7 +222,7 @@ export async function removeAdmin(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao remover administrador.");
+        handleError(error, res, "Failed to remove admin.");
     }
 }
 
@@ -245,7 +245,7 @@ export async function updateGroupVisibility(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao alterar visibilidade do grupo.");
+        handleError(error, res, "Failed to change group visibility.");
     }
 }
 
@@ -267,7 +267,7 @@ export async function listPublicRooms(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar grupos públicos.");
+        handleError(error, res, "Failed to list public groups.");
     }
 }
 
@@ -286,7 +286,7 @@ export async function joinPublicRoom(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao entrar no grupo.");
+        handleError(error, res, "Failed to join group.");
     }
 }
 
@@ -305,7 +305,7 @@ export async function leaveGroupRoom(
         });
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao sair do grupo.");
+        handleError(error, res, "Failed to leave group.");
     }
 }
 
@@ -318,7 +318,7 @@ export async function updateGroupAvatar(
 
         if (!req.file) {
             const { BadRequestError } = await import("../utils/errors");
-            throw new BadRequestError("Nenhuma imagem enviada.");
+            throw new BadRequestError("No image provided.");
         }
 
         const updated = await roomService.updateGroupAvatar(
@@ -329,7 +329,7 @@ export async function updateGroupAvatar(
         );
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar avatar do grupo.");
+        handleError(error, res, "Failed to update group avatar.");
     }
 }
 
@@ -345,7 +345,7 @@ export async function removeGroupAvatar(
         );
         res.json(updated);
     } catch (error) {
-        handleError(error, res, "Erro ao remover avatar do grupo.");
+        handleError(error, res, "Failed to remove group avatar.");
     }
 }
 
@@ -358,6 +358,6 @@ export async function getPinnedMessages(
         const result = await roomService.getPinnedMessages(id, req.user!._id);
         res.json({ pinnedMessages: result });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar mensagens fixadas.");
+        handleError(error, res, "Failed to fetch pinned messages.");
     }
 }

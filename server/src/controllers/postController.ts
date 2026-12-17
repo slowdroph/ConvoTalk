@@ -41,7 +41,7 @@ export async function listFeed(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar o feed.");
+        handleError(error, res, "Failed to load feed.");
     }
 }
 
@@ -64,7 +64,7 @@ export async function searchPosts(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar posts.");
+        handleError(error, res, "Failed to search posts.");
     }
 }
 
@@ -76,7 +76,7 @@ export async function getPostStats(
         const result = await postService.getPostStats(req.user!._id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar as estatísticas.");
+        handleError(error, res, "Failed to load statistics.");
     }
 }
 
@@ -92,7 +92,7 @@ export async function listTrendingTopics(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar os tópicos em alta.");
+        handleError(error, res, "Failed to load trending topics.");
     }
 }
 
@@ -112,7 +112,7 @@ export async function listUserPosts(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar os posts do usuário.");
+        handleError(error, res, "Failed to load user posts.");
     }
 }
 
@@ -128,7 +128,7 @@ export async function getProfileStats(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar as estatísticas do perfil.");
+        handleError(error, res, "Failed to load profile statistics.");
     }
 }
 
@@ -147,7 +147,7 @@ export async function listSavedPosts(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar os posts salvos.");
+        handleError(error, res, "Failed to load saved posts.");
     }
 }
 
@@ -159,7 +159,7 @@ export async function savePost(
         const result = await savedPostService.savePost(req.user!._id, id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao salvar o post.");
+        handleError(error, res, "Failed to save post.");
     }
 }
 
@@ -172,7 +172,7 @@ export async function unsavePost(
         const result = await savedPostService.unsavePost(req.user!._id, id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao remover o post dos salvos.");
+        handleError(error, res, "Failed to remove post from saved.");
     }
 }
 
@@ -185,7 +185,7 @@ export async function getPost(
         const post = await postService.getPost(req.user!._id, id);
         res.json(post);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar o post.");
+        handleError(error, res, "Failed to load post.");
     }
 }
 
@@ -208,7 +208,7 @@ export async function createPost(
         );
         res.status(201).json(post);
     } catch (error) {
-        handleError(error, res, "Erro ao publicar o post.");
+        handleError(error, res, "Failed to publish post.");
     }
 }
 
@@ -221,7 +221,7 @@ export async function deletePost(
         await postService.deletePost(req.user!._id, id);
         res.status(204).send();
     } catch (error) {
-        handleError(error, res, "Erro ao excluir o post.");
+        handleError(error, res, "Failed to delete post.");
     }
 }
 
@@ -234,7 +234,7 @@ export async function likePost(
         const result = await postService.setPostLike(req.user!._id, id, true);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao curtir o post.");
+        handleError(error, res, "Failed to like post.");
     }
 }
 
@@ -247,7 +247,7 @@ export async function unlikePost(
         const result = await postService.setPostLike(req.user!._id, id, false);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao descurtir o post.");
+        handleError(error, res, "Failed to unlike post.");
     }
 }
 
@@ -265,7 +265,7 @@ export async function votePoll(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao registrar o voto.");
+        handleError(error, res, "Failed to cast vote.");
     }
 }
 
@@ -278,7 +278,7 @@ export async function unvotePoll(
         const result = await postService.setPollVote(req.user!._id, id, null);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao remover o voto.");
+        handleError(error, res, "Failed to remove vote.");
     }
 }
 
@@ -304,7 +304,7 @@ export async function listComments(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar os comentários.");
+        handleError(error, res, "Failed to load comments.");
     }
 }
 
@@ -326,7 +326,7 @@ export async function createComment(
         );
         res.status(201).json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao comentar no post.");
+        handleError(error, res, "Failed to comment on post.");
     }
 }
 
@@ -347,6 +347,6 @@ export async function deleteComment(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao excluir o comentário.");
+        handleError(error, res, "Failed to delete comment.");
     }
 }

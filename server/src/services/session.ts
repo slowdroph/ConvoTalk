@@ -31,7 +31,7 @@ export async function deleteUserSession(
     });
 
     if (!session) {
-        throw new NotFoundError("Sessão não encontrada.");
+        throw new NotFoundError("Session not found.");
     }
 
     const io = getSocketIO();

@@ -17,7 +17,7 @@ export async function searchUsers(
         const result = await userService.searchUsers(q, req.user!._id, limit);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar usuários.");
+        handleError(error, res, "Failed to search users.");
     }
 }
 
@@ -30,7 +30,7 @@ export async function getSuggestions(
         const users = await userService.getSuggestedUsers(req.user!._id, limit);
         res.json(users);
     } catch (error) {
-        handleError(error, res, "Erro ao carregar sugestões.");
+        handleError(error, res, "Failed to load suggestions.");
     }
 }
 
@@ -46,6 +46,6 @@ export async function discoverUsers(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao descobrir usuários.");
+        handleError(error, res, "Failed to discover users.");
     }
 }

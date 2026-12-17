@@ -13,10 +13,12 @@ import {
 import { generateSecretToken, hashSecretToken } from "../services/token";
 import {
     createGroupRoom,
+    updateGroupRoom,
     updateGroupVisibility,
     getPublicRooms,
     joinPublicRoom,
     leaveGroupRoom,
+    addAdminToRoom,
 } from "../services/room";
 import { generatePublicId } from "../utils/publicId";
 import type { AuthRequest } from "../middleware/auth";
@@ -413,6 +415,93 @@ describe("integração: grupos públicos", () => {
         expect(
             (transferred?.participants ?? []).map((p) => p.toString()),
         ).not.toContain(creator._id.toString());
+    });
+
+    it("emite mensagens de sistema em inglês para operações de grupo", async () => {
+        const creator = await createUser("Dono", "dono-system@test.com");
+        const member = await createUser("Membro", "membro-system@test.com");
+
+        const createdRoom = (await createGroupRoom(
+            creator._id.toString(),
+            "Sistema",
+            "",
+            [member._id.toString()],
+        ))!;
+        const latestSystemMessage = async (roomId: string) =>
+            (await Message.findOne({ room: roomId, type: "system" })
+                .sort({ createdAt: -1 })
+                .lean()) as { content?: string } | null;
+        await vi.waitFor(async () => {
+            expect(
+                (await latestSystemMessage(createdRoom._id.toString()))?.content,
+            ).toBe("Dono created the group with 2 participants.");
+        });
+
+        const publicRoom = await Room.create({
+            type: "group",
+            name: "Público",
+            visibility: "public",
+            createdBy: creator._id,
+            participants: [creator._id],
+        });
+
+        await joinPublicRoom(publicRoom._id.toString(), member._id.toString());
+        await vi.waitFor(async () => {
+            expect((await latestSystemMessage(publicRoom._id.toString()))?.content).toBe(
+                "Membro joined the group.",
+            );
+        });
+
+        await updateGroupRoom(publicRoom._id.toString(), creator._id.toString(), {
+            name: "Novo Nome",
+        });
+        await vi.waitFor(async () => {
+            expect(
+                (await latestSystemMessage(publicRoom._id.toString()))?.content,
+            ).toBe('Dono renamed the group to "Novo Nome".');
+        });
+
+        await updateGroupVisibility(
+            publicRoom._id.toString(),
+            creator._id.toString(),
+            "private",
+        );
+        await vi.waitFor(async () => {
+            expect(
+                (await latestSystemMessage(publicRoom._id.toString()))?.content,
+            ).toBe("Dono made the group private.");
+        });
+
+        await leaveGroupRoom(publicRoom._id.toString(), member._id.toString());
+        await vi.waitFor(async () => {
+            expect((await latestSystemMessage(publicRoom._id.toString()))?.content).toBe(
+                "Membro left the group.",
+            );
+        });
+
+        const transferRoom = (await createGroupRoom(
+            creator._id.toString(),
+            "Transferência",
+            "",
+            [member._id.toString()],
+        ))!;
+        await addAdminToRoom(
+            transferRoom._id.toString(),
+            creator._id.toString(),
+            member._id.toString(),
+        );
+        await vi.waitFor(async () => {
+            expect(
+                (await latestSystemMessage(transferRoom._id.toString()))?.content,
+            ).toBe("Dono promoted Membro to an admin of the group.");
+        });
+
+        await leaveGroupRoom(transferRoom._id.toString(), creator._id.toString());
+        await vi.waitFor(async () => {
+            expect(
+                (await latestSystemMessage(transferRoom._id.toString()))?.content,
+            ).toBe("Dono left the group. Membro is now the creator.");
+        });
     });
 });
 

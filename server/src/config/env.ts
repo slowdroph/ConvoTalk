@@ -63,13 +63,13 @@ export function validateEnv(): void {
     const clientUrl = process.env.CLIENT_URL!;
     if (!isValidHttpUrl(clientUrl)) {
         throw new Error(
-            `CLIENT_URL inválida: "${clientUrl}". Deve ser uma URL http(s) válida.`,
+            `CLIENT_URL invalid: "${clientUrl}". Must be a valid http(s) URL.`,
         );
     }
 
     if (!isValidPort(process.env.PORT || "")) {
         throw new Error(
-            `PORT inválido: "${process.env.PORT}". Deve ser um número entre 1 e 65535.`,
+            `PORT invalid: "${process.env.PORT}". Must be a number between 1 and 65535.`,
         );
     }
 
@@ -80,12 +80,12 @@ export function validateEnv(): void {
         if (value.length < MIN_SECRET_LENGTH) {
             if (isProduction) {
                 throw new Error(
-                    `${key} deve ter pelo menos ${MIN_SECRET_LENGTH} caracteres em produção.`,
+                    `${key} must be at least ${MIN_SECRET_LENGTH} characters in production.`,
                 );
             }
             logger.warn(
                 { key, length: value.length },
-                "Segredo de autenticação muito curto. Use pelo menos 32 caracteres.",
+                "Authentication secret is too short. Use at least 32 characters.",
             );
         }
     }
@@ -93,12 +93,12 @@ export function validateEnv(): void {
     if (process.env.JWT_SECRET === process.env.REFRESH_TOKEN_SECRET) {
         if (isProduction) {
             throw new Error(
-                "JWT_SECRET e REFRESH_TOKEN_SECRET devem ser diferentes em produção.",
+                "JWT_SECRET and REFRESH_TOKEN_SECRET must be different in production.",
             );
         }
         logger.warn(
             {},
-            "JWT_SECRET e REFRESH_TOKEN_SECRET são iguais. Use valores distintos.",
+            "JWT_SECRET and REFRESH_TOKEN_SECRET are equal. Use distinct values.",
         );
     }
 
@@ -106,14 +106,14 @@ export function validateEnv(): void {
     if (missingOptional.length > 0) {
         logger.warn(
             { missingOptional },
-            "Variáveis de ambiente opcionais ausentes. Recursos correspondentes ficarão indisponíveis.",
+            "Optional environment variables are missing. Corresponding features will be unavailable.",
         );
     }
 
     if (!process.env.RESEND_API_KEY) {
         logger.warn(
             {},
-            "RESEND_API_KEY ausente: emails transacionais serão enfileirados e falharão no envio. Configure para ativar verificação de email e redefinição de senha.",
+            "RESEND_API_KEY is missing: transactional emails will be queued and fail to send. Configure it to enable email verification and password reset.",
         );
     }
 
@@ -121,7 +121,7 @@ export function validateEnv(): void {
     if (aiEnabled && !process.env.OPENROUTER_API_KEY) {
         logger.warn(
             {},
-            "OPENROUTER_API_KEY ausente: recursos do assistente de IA ficarão indisponíveis. Use AI_ENABLED=false para desativar explicitamente.",
+            "OPENROUTER_API_KEY is missing: AI assistant features will be unavailable. Set AI_ENABLED=false to disable it explicitly.",
         );
     }
 }

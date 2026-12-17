@@ -530,7 +530,7 @@ describe("user search validations", () => {
         expect(result.success).toBe(false);
         if (!result.success) {
             expect(result.error.issues[0].message).toContain(
-                "Busca por email foi desativada",
+                "Email search is disabled",
             );
         }
     });

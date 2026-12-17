@@ -39,7 +39,7 @@ export function registerReadHandlers(ctx: ConnectionContext): void {
                     }));
                     await ReadLog.insertMany(readLogEntries, { ordered: false }).catch((err) => {
                         if (err?.code !== 11000) {
-                            logger.error({ userId, error: err }, "erro ao salvar read logs");
+                            logger.error({ userId, error: err }, "failed to save read logs");
                         }
                     });
                 }
@@ -51,7 +51,7 @@ export function registerReadHandlers(ctx: ConnectionContext): void {
             } catch (error) {
                 logger.error(
                     { userId, error },
-                    "erro ao marcar mensagens como lidas",
+                    "failed to mark messages as read",
                 );
             }
         },

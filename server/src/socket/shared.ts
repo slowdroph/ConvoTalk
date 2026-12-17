@@ -45,7 +45,7 @@ export interface ConnectionContext {
 export function senderPayloadFrom(info: SenderInfo | null, userId: string) {
     return {
         _id: userId,
-        name: info?.name ?? "Usuário",
+        name: info?.name ?? "User",
         publicId: info?.publicId ?? "",
         avatar: info?.avatar ?? "",
         status: info?.status ?? "",
@@ -166,7 +166,7 @@ export async function triggerPushForRoom(
     } catch (error) {
         logger.error(
             { error, roomId, senderId },
-            "erro ao disparar notificação push",
+            "failed to dispatch push notification",
         );
     }
 }
@@ -265,6 +265,6 @@ export async function triggerMentionNotifications(
             },
         }));
     } catch (error) {
-        logger.error({ error, roomId, senderId }, "erro ao disparar notificação de menção");
+        logger.error({ error, roomId, senderId }, "failed to dispatch mention notification");
     }
 }

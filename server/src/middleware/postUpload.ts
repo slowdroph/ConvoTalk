@@ -9,7 +9,7 @@ const ALLOWED_IMAGE_TYPES = new Set([
 ]);
 
 const UNSUPPORTED_MESSAGE =
-    "Formato de imagem não suportado. Use JPEG, PNG, WebP ou GIF.";
+    "Unsupported image format. Use JPEG, PNG, WebP, or GIF.";
 
 const postUpload = multer({
     storage: multer.memoryStorage(),

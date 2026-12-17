@@ -11,7 +11,7 @@ declare module "socket.io" {
 export function socketAuth(socket: Socket, next: (err?: Error) => void): void {
     const token = socket.handshake.auth?.token;
     if (!token) {
-        return next(new Error("Autenticação necessária"));
+        return next(new Error("Authentication required"));
     }
 
     try {
@@ -20,6 +20,6 @@ export function socketAuth(socket: Socket, next: (err?: Error) => void): void {
         socket.sessionId = decoded.sessionId;
         next();
     } catch {
-        next(new Error("Token inválido"));
+        next(new Error("Invalid token"));
     }
 }

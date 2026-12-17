@@ -45,7 +45,7 @@ const COLORS = {
 };
 
 function formatTimestamp(date: Date): string {
-    return date.toLocaleString("pt-BR", {
+    return date.toLocaleString("en-US", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
@@ -123,7 +123,7 @@ export function createConversationPdfWriter(
     doc.font("Helvetica")
         .fontSize(10)
         .fillColor(COLORS.headerText)
-        .text(`Exportado em ${formatTimestamp(params.exportedAt)}`, 250, 30, {
+        .text(`Exported on ${formatTimestamp(params.exportedAt)}`, 250, 30, {
             width: pageWidth - marginX - 250,
             align: "right",
         });
@@ -153,7 +153,7 @@ export function createConversationPdfWriter(
     doc.font("Helvetica-Bold")
         .fontSize(10)
         .fillColor(COLORS.muted)
-        .text(`${params.messageCount} mensagens`, marginX, doc.y, {
+        .text(`${params.messageCount} message${params.messageCount === 1 ? "" : "s"}`, marginX, doc.y, {
             width: contentWidth,
             align: "right",
         });
@@ -216,7 +216,7 @@ export function createConversationPdfWriter(
                     const buffer = Buffer.from(await response.arrayBuffer());
                     const image = openImage(buffer);
                     if (!image.width || !image.height) {
-                        throw new Error("dimensões inválidas");
+                        throw new Error("invalid dimensions");
                     }
                     const scale = Math.min(
                         maxImageWidth / image.width,
@@ -238,7 +238,7 @@ export function createConversationPdfWriter(
                 }
             }
 
-            const label = `Anexo: ${attachment.filename}`;
+            const label = `Attachment: ${attachment.filename}`;
             doc.font("Helvetica").fontSize(9).fillColor(COLORS.muted);
             const labelLines = wrapLines(doc, label, textWidth);
             const labelHeight = labelLines.length * 12;
@@ -262,7 +262,7 @@ export function createConversationPdfWriter(
             doc.font("Helvetica-Oblique")
                 .fontSize(10)
                 .fillColor(COLORS.deleted)
-                .text("(mensagem excluída)", marginX, doc.y, {
+                .text("(deleted message)", marginX, doc.y, {
                     width: contentWidth,
                     align: "center",
                 });
@@ -339,7 +339,7 @@ export function createConversationPdfWriter(
                 doc.font("Helvetica-Oblique")
                     .fontSize(9)
                     .fillColor(COLORS.muted)
-                    .text("(continuação)", marginX + padding, contY, {
+                    .text("(continued)", marginX + padding, contY, {
                         width: textWidth,
                     });
                 const available = pageBottom - (contY + 16) - padding;

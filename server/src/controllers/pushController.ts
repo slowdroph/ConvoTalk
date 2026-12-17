@@ -15,7 +15,7 @@ export async function getVapidPublicKeyHandler(
         const publicKey = getVapidPublicKey();
         res.json({ publicKey });
     } catch (error) {
-        handleError(error, res, "Erro ao obter chave pública VAPID.");
+        handleError(error, res, "Failed to get VAPID public key.");
     }
 }
 
@@ -35,10 +35,10 @@ export async function subscribe(
 
         res.status(201).json({
             success: true,
-            message: "Inscrição de push registrada com sucesso.",
+            message: "Push subscription registered successfully.",
         });
     } catch (error) {
-        handleError(error, res, "Erro ao salvar inscrição de push.");
+        handleError(error, res, "Failed to save push subscription.");
     }
 }
 
@@ -54,9 +54,9 @@ export async function unsubscribe(
 
         res.json({
             success: true,
-            message: "Inscrição de push removida com sucesso.",
+            message: "Push subscription removed successfully.",
         });
     } catch (error) {
-        handleError(error, res, "Erro ao remover inscrição de push.");
+        handleError(error, res, "Failed to remove push subscription.");
     }
 }

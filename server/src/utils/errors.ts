@@ -52,62 +52,62 @@ export class AppError extends Error {
 }
 
 export class BadRequestError extends AppError {
-    constructor(message = "Requisição inválida.", details?: unknown) {
+    constructor(message = "Invalid request.", details?: unknown) {
         super(400, "BAD_REQUEST", message, details);
     }
 }
 
 export class ValidationError extends AppError {
-    constructor(message = "Dados inválidos.", details?: unknown) {
+    constructor(message = "Invalid data.", details?: unknown) {
         super(400, "VALIDATION_ERROR", message, details);
     }
 }
 
 export class NotFoundError extends AppError {
-    constructor(message = "Recurso não encontrado.") {
+    constructor(message = "Resource not found.") {
         super(404, "NOT_FOUND", message);
     }
 }
 
 export class UnauthorizedError extends AppError {
-    constructor(message = "Não autorizado.") {
+    constructor(message = "Unauthorized.") {
         super(401, "UNAUTHORIZED", message);
     }
 }
 
 export class ForbiddenError extends AppError {
-    constructor(message = "Acesso negado.") {
+    constructor(message = "Access denied.") {
         super(403, "FORBIDDEN", message);
     }
 }
 
 export class ConflictError extends AppError {
-    constructor(message = "Conflito com o estado atual do recurso.") {
+    constructor(message = "Conflict with the current resource state.") {
         super(409, "CONFLICT", message);
     }
 }
 
 export class AiDisabledError extends AppError {
-    constructor(message = "O assistente de IA está desativado.") {
+    constructor(message = "The AI assistant is disabled.") {
         super(503, "AI_DISABLED", message);
     }
 }
 
 export class AiUnavailableError extends AppError {
-    constructor(message = "O assistente de IA está indisponível no momento.") {
+    constructor(message = "The AI assistant is temporarily unavailable.") {
         super(503, "AI_UNAVAILABLE", message);
     }
 }
 
 export class AiBadOutputError extends AppError {
-    constructor(message = "O assistente retornou uma resposta inválida.") {
+    constructor(message = "The AI assistant returned an invalid response.") {
         super(502, "AI_BAD_OUTPUT", message);
     }
 }
 
 export class AiRateLimitedError extends AppError {
     constructor(
-        message = "O assistente está sobrecarregado. Tente novamente em instantes.",
+        message = "The AI assistant is overloaded. Try again in a moment.",
     ) {
         super(429, "AI_RATE_LIMITED", message);
     }
@@ -136,7 +136,7 @@ export function toAppError(error: unknown): AppError {
     }
 
     if (error instanceof mongoose.Error.CastError) {
-        return new ValidationError("Formato de dado inválido.", {
+        return new ValidationError("Invalid data format.", {
             path: error.path,
             value: error.value,
         });
@@ -146,14 +146,14 @@ export function toAppError(error: unknown): AppError {
         return new AppError(
             500,
             "INTERNAL_SERVER_ERROR",
-            "Erro interno do servidor.",
+            "Internal server error.",
         );
     }
 
     return new AppError(
         500,
         "INTERNAL_SERVER_ERROR",
-        "Erro interno do servidor.",
+        "Internal server error.",
     );
 }
 
@@ -179,7 +179,7 @@ export function handleMongooseError(
 export function handleError(
     error: unknown,
     res: Response,
-    fallback = "Erro interno do servidor.",
+    fallback = "Internal server error.",
 ): void {
     if (error instanceof AppError) {
         sendError(

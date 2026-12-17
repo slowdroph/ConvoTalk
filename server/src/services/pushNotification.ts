@@ -27,7 +27,7 @@ export function configureWebPush(): boolean {
             logger.info("WebPush VAPID configurado com sucesso.");
             return true;
         } catch (error) {
-            logger.error({ error }, "Erro ao configurar chaves VAPID do WebPush.");
+            logger.error({ error }, "Failed to configure VAPID keys for WebPush.");
             isVapidConfigured = false;
             return false;
         }
@@ -160,19 +160,19 @@ export async function sendPushToUsers(
                             (err) =>
                                 logger.warn(
                                     { err, subId: sub._id },
-                                    "Falha ao remover inscrição de push expirada.",
+                                    "Failed to remove expired push subscription.",
                                 ),
                         );
                     } else {
                         logger.warn(
                             { err, endpoint: sub.endpoint },
-                            "Falha ao enviar notificação push.",
+                            "Failed to send push notification.",
                         );
                     }
                 }
             }),
         );
     } catch (error) {
-        logger.error({ error, userIds }, "Erro no serviço de push notification.");
+        logger.error({ error, userIds }, "Error in push notification service.");
     }
 }

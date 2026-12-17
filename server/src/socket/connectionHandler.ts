@@ -49,7 +49,7 @@ export const registerConnectionAndLifecycle = (io: SocketIOServer): void => {
                     }>();
                 if (fetched) {
                     senderInfo = {
-                        name: fetched.name ?? "Usuário",
+                        name: fetched.name ?? "User",
                         publicId: fetched.publicId ?? "",
                         avatar: fetched.avatar ?? "",
                         status: fetched.status ?? "",

@@ -68,7 +68,7 @@ function toSafeUserObject(doc: ReturnType<typeof User.prototype.toObject>) {
 export async function getMe(userId: string) {
     const user = await User.findById(userId).select(SENSITIVE_SELECT).lean();
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
     const { messageQuotaDate, messageQuotaUsed, ...safeUser } = user;
     return {
@@ -93,7 +93,7 @@ export async function updatePreferences(
         .lean();
 
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     return { language: user.preferences?.language ?? language };
@@ -104,7 +104,7 @@ export async function getUserStatus(userId: string) {
         .select("name lastSeen avatar status country")
         .lean();
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     return {
@@ -127,7 +127,7 @@ export async function getPublicProfile(userId: string, requesterId: string) {
             User.exists({ _id: userId, blockedUsers: requesterId }),
         ]);
         if (blockedMeDoc) {
-            throw new NotFoundError("Usuário não encontrado.");
+            throw new NotFoundError("User not found.");
         }
         blockedByMe = Boolean(blockedByMeDoc);
     }
@@ -136,7 +136,7 @@ export async function getPublicProfile(userId: string, requesterId: string) {
         .select(PROFILE_USER_SELECT)
         .lean();
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const { birthdate, ...profile } = user;
@@ -166,7 +166,7 @@ export async function updateProfile(
 ) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     let emailChanged = false;
@@ -177,7 +177,7 @@ export async function updateProfile(
             throw new AppError(
                 403,
                 "EMAIL_NOT_VERIFIED",
-                "Confirme seu email para editar seu perfil.",
+                "Please verify your email to edit your profile.",
             );
         }
         user.name = input.name;
@@ -192,7 +192,7 @@ export async function updateProfile(
             _id: { $ne: userId },
         });
         if (existingUser) {
-            throw new BadRequestError("Email já está em uso.");
+            throw new BadRequestError("Email is already in use.");
         }
 
         const isMatch = await bcrypt.compare(
@@ -200,7 +200,7 @@ export async function updateProfile(
             user.password,
         );
         if (!isMatch) {
-            throw new UnauthorizedError("Senha atual incorreta.");
+            throw new UnauthorizedError("Current password is incorrect.");
         }
 
         if (!user.verified) {
@@ -275,11 +275,11 @@ export async function confirmEmailChange(token: string) {
         pendingEmailTokenExpiry: { $gt: new Date() },
     });
     if (!user) {
-        throw new ValidationError("Token inválido ou expirado.");
+        throw new ValidationError("Invalid or expired token.");
     }
 
     if (!user.pendingEmail) {
-        throw new ValidationError("Nenhuma alteração de email pendente.");
+        throw new ValidationError("No pending email change.");
     }
 
     const existingUser = await User.findOne({
@@ -287,7 +287,7 @@ export async function confirmEmailChange(token: string) {
         _id: { $ne: user._id },
     });
     if (existingUser) {
-        throw new ConflictError("Este email já está em uso por outra conta.");
+        throw new ConflictError("This email is already in use by another account.");
     }
 
     const previousEmail = user.email;
@@ -305,7 +305,7 @@ export async function confirmEmailChange(token: string) {
             (error as { code: number }).code === 11000
         ) {
             throw new ConflictError(
-                "Este email já está em uso por outra conta.",
+                "This email is already in use by another account.",
             );
         }
         throw error;
@@ -320,7 +320,7 @@ export async function confirmEmailChange(token: string) {
     } catch (error) {
         logger.error(
             { error },
-            "erro ao fazer logout forçado após confirmação de email",
+            "failed to force logout after email confirmation",
         );
     }
 
@@ -348,7 +348,7 @@ export async function updateAbout(
 ) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     user.bio = input.bio;
@@ -394,7 +394,7 @@ export async function updateLocation(
 ) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (input.country !== undefined) {
@@ -419,12 +419,12 @@ export async function updatePassword(
 ) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const isMatch = await bcrypt.compare(currentPassword, user.password);
     if (!isMatch) {
-        throw new UnauthorizedError("Senha atual incorreta.");
+        throw new UnauthorizedError("Current password is incorrect.");
     }
 
     const salt = await bcrypt.genSalt(SALT_ROUNDS);
@@ -435,12 +435,12 @@ export async function updatePassword(
 export async function deleteAccount(userId: string, password: string) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-        throw new UnauthorizedError("Senha incorreta.");
+        throw new UnauthorizedError("Incorrect password.");
     }
 
     const myId = userId;
@@ -527,7 +527,7 @@ export async function updateAvatar(
 ) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (user.avatar) {
@@ -557,11 +557,11 @@ export async function updateAvatar(
 export async function removeAvatar(userId: string) {
     const user = await User.findById(userId);
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (!user.avatar) {
-        throw new BadRequestError("Nenhum avatar para remover.");
+        throw new BadRequestError("No avatar to remove.");
     }
 
     const publicId = cloudinaryPublicIdFromUrl(
@@ -580,24 +580,24 @@ export async function removeAvatar(userId: string) {
 
 export async function blockUserService(myId: string, targetId: string) {
     if (targetId === myId.toString()) {
-        throw new BadRequestError("Você não pode bloquear a si mesmo.");
+        throw new BadRequestError("You cannot block yourself.");
     }
 
     const target = await User.findById(targetId).select("_id").lean();
     if (!target) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const me = await User.findById(myId).select("blockedUsers").lean();
     if (!me) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const alreadyBlocked = (me.blockedUsers ?? []).some(
         (id) => id.toString() === targetId,
     );
     if (alreadyBlocked) {
-        throw new ConflictError("Usuário já está bloqueado.");
+        throw new ConflictError("User is already blocked.");
     }
 
     await User.updateOne(

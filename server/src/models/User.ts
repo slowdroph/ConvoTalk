@@ -140,7 +140,7 @@ const userSchema = new Schema<IUser>({
                 values.length <= MAX_INTERESTS &&
                 new Set(values).size === values.length &&
                 values.every(isInterestId),
-            message: "Interesses inválidos.",
+            message: "Invalid interests.",
         },
     },
     gender: {
@@ -149,7 +149,7 @@ const userSchema = new Schema<IUser>({
         default: "",
         validate: {
             validator: (value: string) => !value || isGenderId(value),
-            message: "Gênero inválido.",
+            message: "Invalid gender.",
         },
     },
     birthdate: {
@@ -164,7 +164,7 @@ const userSchema = new Schema<IUser>({
                 values.length <= MAX_LANGUAGES &&
                 new Set(values).size === values.length &&
                 values.every(isLanguageId),
-            message: "Idiomas inválidos.",
+            message: "Invalid languages.",
         },
     },
     languageLevels: {
@@ -192,7 +192,7 @@ const userSchema = new Schema<IUser>({
                     )
                 );
             },
-            message: "Níveis de idioma inválidos.",
+            message: "Invalid language levels.",
         },
     },
     preferences: {

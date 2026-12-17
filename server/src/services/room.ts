@@ -156,7 +156,7 @@ export async function getRoomsWithMeta(userId: string) {
 export async function createDirectRoom(myId: string, otherUserId: string) {
     if (otherUserId === myId.toString()) {
         throw new BadRequestError(
-            "Não é possível iniciar conversa consigo mesmo.",
+            "Cannot start a conversation with yourself.",
         );
     }
 
@@ -164,13 +164,13 @@ export async function createDirectRoom(myId: string, otherUserId: string) {
         .select("_id")
         .lean();
     if (!targetUser) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     const isBlocked = await areUsersBlocked(myId, otherUserId);
     if (isBlocked) {
         throw new ForbiddenError(
-            "Não é possível iniciar conversa com este usuário.",
+            "Cannot start a conversation with this user.",
         );
     }
 
@@ -220,7 +220,7 @@ export async function createGroupRoom(
         .select("_id")
         .lean();
     if (existingUsers.length !== memberIds.length) {
-        throw new BadRequestError("Um ou mais usuários não existem.");
+        throw new BadRequestError("One or more users do not exist.");
     }
 
     const room = await Room.create({
@@ -242,7 +242,7 @@ export async function createGroupRoom(
         .lean();
     emitSystemMessage(
         room._id.toString(),
-        `${creator?.name || "Alguém"} criou o grupo com ${memberNames.length} participantes.`,
+        `${creator?.name || "Someone"} created the group with ${memberNames.length} participant${memberNames.length === 1 ? "" : "s"}.`,
     );
 
     return populated;
@@ -257,7 +257,7 @@ export async function updateGroupRoom(
         .select("type createdBy participants admins name description")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -275,7 +275,7 @@ export async function updateGroupRoom(
         updates.description !== undefined &&
         !isRoomCreatorOrAdmin(room, myId.toString())
     ) {
-        throw new ForbiddenError("Sem permissão para editar o grupo.");
+        throw new ForbiddenError("Only the creator or admins can edit the group.");
     }
 
     const filteredUpdates: { name?: string; description?: string } = {};
@@ -294,7 +294,7 @@ export async function updateGroupRoom(
     if (filteredUpdates.name && filteredUpdates.name !== room.name) {
         emitSystemMessage(
             roomId,
-            `${actor?.name || "Alguém"} renomeou o grupo para "${filteredUpdates.name}".`,
+            `${actor?.name || "Someone"} renamed the group to "${filteredUpdates.name}".`,
         );
     } else if (
         filteredUpdates.description !== undefined &&
@@ -302,7 +302,7 @@ export async function updateGroupRoom(
     ) {
         emitSystemMessage(
             roomId,
-            `${actor?.name || "Alguém"} atualizou a descrição do grupo.`,
+            `${actor?.name || "Someone"} updated the group description.`,
         );
     }
 
@@ -319,7 +319,7 @@ export async function updateGroupVisibility(
         .select("type visibility createdBy admins participants name")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -328,7 +328,7 @@ export async function updateGroupVisibility(
 
     if (!isRoomCreatorOrAdmin(room, myId.toString())) {
         throw new ForbiddenError(
-            "Apenas o criador ou administradores podem alterar a visibilidade.",
+            "Only the creator or admins can change the visibility.",
         );
     }
 
@@ -354,8 +354,8 @@ export async function updateGroupVisibility(
     emitSystemMessage(
         roomId,
         visibility === "public"
-            ? `${actor?.name || "Alguém"} tornou o grupo público. Qualquer pessoa pode entrar.`
-            : `${actor?.name || "Alguém"} tornou o grupo privado.`,
+            ? `${actor?.name || "Someone"} made the group public. Anyone can join.`
+            : `${actor?.name || "Someone"} made the group private.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -423,7 +423,7 @@ export async function joinPublicRoom(roomId: string, myId: string) {
         .select("type visibility participants")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -431,13 +431,13 @@ export async function joinPublicRoom(roomId: string, myId: string) {
     }
 
     if (room.visibility !== "public") {
-        throw new ForbiddenError("Este grupo é privado.");
+        throw new ForbiddenError("This group is private.");
     }
 
     if (
         (room.participants ?? []).some((p) => p.toString() === myId.toString())
     ) {
-        throw new BadRequestError("Você já participa deste grupo.");
+        throw new BadRequestError("You are already a member of this group.");
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -452,7 +452,7 @@ export async function joinPublicRoom(roomId: string, myId: string) {
     invalidateRoom(roomId);
 
     const actor = await User.findById(myId).select("name").lean();
-    emitSystemMessage(roomId, `${actor?.name || "Alguém"} entrou no grupo.`);
+    emitSystemMessage(roomId, `${actor?.name || "Someone"} joined the group.`);
 
     broadcastRoomUpdated(roomId, updated);
     return updated;
@@ -463,28 +463,28 @@ export async function addMemberToRoom(roomId: string, myId: string, newMemberId:
         .select("type createdBy participants admins")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
         throw new BadRequestError(
-            "Apenas grupos podem ter membros adicionados.",
+            "Only groups can have members added.",
         );
     }
 
     if (!isRoomCreatorOrAdmin(room, myId.toString())) {
-        throw new ForbiddenError("Sem permissão para adicionar membros.");
+        throw new ForbiddenError("Only the creator can add members.");
     }
 
     const targetUser = await User.findById(newMemberId)
         .select("_id")
         .lean();
     if (!targetUser) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (room.participants.some((p) => p.toString() === newMemberId)) {
-        throw new BadRequestError("Usuário já participa do grupo.");
+        throw new BadRequestError("User already belongs to the group.");
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -503,7 +503,7 @@ export async function addMemberToRoom(roomId: string, myId: string, newMemberId:
     ]);
     emitSystemMessage(
         roomId,
-        `${actor?.name || "Alguém"} adicionou ${targetUserDoc?.name || "um novo membro"} ao grupo.`,
+        `${actor?.name || "Someone"} added ${targetUserDoc?.name || "a new member"} to the group.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -515,27 +515,27 @@ export async function removeMemberFromRoom(roomId: string, myId: string, removeI
         .select("type createdBy participants admins")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
         throw new BadRequestError(
-            "Apenas grupos podem ter membros removidos.",
+            "Only groups can have members removed.",
         );
     }
 
     if (!isRoomCreatorOrAdmin(room, myId.toString())) {
-        throw new ForbiddenError("Sem permissão para remover membros.");
+        throw new ForbiddenError("Only the creator can remove members.");
     }
 
     if (!room.createdBy || removeId === room.createdBy.toString()) {
         throw new BadRequestError(
-            "O criador não pode ser removido do grupo.",
+            "The creator cannot be removed from the group.",
         );
     }
 
     if (!room.participants.some((p) => p.toString() === removeId)) {
-        throw new BadRequestError("Usuário não participa do grupo.");
+        throw new BadRequestError("User is not a member of the group.");
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -554,7 +554,7 @@ export async function removeMemberFromRoom(roomId: string, myId: string, removeI
     ]);
     emitSystemMessage(
         roomId,
-        `${actor?.name || "Alguém"} removeu ${targetUserDoc?.name || "um membro"} do grupo.`,
+        `${actor?.name || "Someone"} removed ${targetUserDoc?.name || "a member"} from the group.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -566,16 +566,16 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
         .select("type createdBy participants admins")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
-        throw new BadRequestError("Apenas grupos possuem saída de membros.");
+        throw new BadRequestError("Only groups support member removal.");
     }
 
     const participantIds = (room.participants ?? []).map((p) => p.toString());
     if (!participantIds.includes(myId.toString())) {
-        throw new ForbiddenError("Você não participa deste grupo.");
+        throw new ForbiddenError("You are not a member of this group.");
     }
 
     const isCreator = isRoomCreator(room, myId.toString());
@@ -583,7 +583,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
     if (isCreator) {
         if (participantIds.length <= 1) {
             throw new BadRequestError(
-                "Você é o único membro. Exclua o grupo em vez de sair.",
+                "You are the only member. Delete the group instead of leaving.",
             );
         }
         const otherAdmins = (room.admins ?? [])
@@ -591,7 +591,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
             .filter((id) => id !== myId.toString());
         if (otherAdmins.length === 0) {
             throw new BadRequestError(
-                "Promova um administrador antes de sair do grupo.",
+                "Promote an admin before leaving the group.",
             );
         }
         const successor = otherAdmins[0];
@@ -617,7 +617,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
         ]);
         emitSystemMessage(
             roomId,
-            `${actor?.name || "Alguém"} saiu do grupo. ${successorDoc?.name || "Um administrador"} agora é o criador.`,
+            `${actor?.name || "Someone"} left the group. ${successorDoc?.name || "an admin"} is now the creator.`,
         );
 
         broadcastRoomUpdated(roomId, updated);
@@ -640,7 +640,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
     invalidateRoom(roomId);
 
     const actor = await User.findById(myId).select("name").lean();
-    emitSystemMessage(roomId, `${actor?.name || "Alguém"} saiu do grupo.`);
+    emitSystemMessage(roomId, `${actor?.name || "Someone"} left the group.`);
 
     broadcastRoomUpdated(roomId, updated);
     return updated;
@@ -651,15 +651,15 @@ export async function deleteRoomService(roomId: string, myId: string) {
         .select("type participants createdBy avatar")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (!room.participants.some((p) => p.toString() === myId.toString())) {
-        throw new ForbiddenError("Você não participa desta conversa.");
+        throw new ForbiddenError("You are not a member of this conversation.");
     }
 
     if (room.type === "group" && !isRoomCreator(room, myId.toString())) {
-        throw new ForbiddenError("Apenas o criador pode excluir o grupo.");
+        throw new ForbiddenError("Only the creator can delete the group.");
     }
 
     const io = getSocketIO();
@@ -713,7 +713,7 @@ export async function deleteRoomService(roomId: string, myId: string) {
             } catch (error) {
                 logger.error(
                     { publicId, error },
-                    "erro ao remover avatar do grupo no Cloudinary",
+                    "failed to remove group avatar from Cloudinary",
                 );
             }
         }
@@ -746,7 +746,7 @@ export async function addAdminToRoom(roomId: string, myId: string, newAdminId: s
         .select("type createdBy participants admins")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -757,20 +757,20 @@ export async function addAdminToRoom(roomId: string, myId: string, newAdminId: s
 
     if (!isRoomCreator(room, myId.toString())) {
         throw new ForbiddenError(
-            "Apenas o criador pode definir administradores.",
+            "Only the creator can set admins.",
         );
     }
 
     if (!room.createdBy || newAdminId === room.createdBy.toString()) {
-        throw new BadRequestError("O criador já administra o grupo.");
+        throw new BadRequestError("The creator already administers the group.");
     }
 
     if (!room.participants.some((p) => p.toString() === newAdminId)) {
-        throw new BadRequestError("Usuário não participa do grupo.");
+        throw new BadRequestError("User is not a member of the group.");
     }
 
     if (room.admins.some((a) => a.toString() === newAdminId)) {
-        throw new BadRequestError("Usuário já é administrador do grupo.");
+        throw new BadRequestError("User is already an admin of the group.");
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -788,7 +788,7 @@ export async function addAdminToRoom(roomId: string, myId: string, newAdminId: s
     ]);
     emitSystemMessage(
         roomId,
-        `${actor?.name || "Alguém"} promoveu ${targetUserDoc?.name || "um membro"} a administrador do grupo.`,
+        `${actor?.name || "Someone"} promoted ${targetUserDoc?.name || "a member"} to an admin of the group.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -800,7 +800,7 @@ export async function removeAdminFromRoom(roomId: string, myId: string, removeAd
         .select("type createdBy participants admins")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -811,12 +811,12 @@ export async function removeAdminFromRoom(roomId: string, myId: string, removeAd
 
     if (!isRoomCreator(room, myId.toString())) {
         throw new ForbiddenError(
-            "Apenas o criador pode remover administradores.",
+            "Only the creator can remove admins.",
         );
     }
 
     if (!room.admins.some((a) => a.toString() === removeAdminId)) {
-        throw new BadRequestError("Usuário não é administrador do grupo.");
+        throw new BadRequestError("User is not an admin of the group.");
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -834,7 +834,7 @@ export async function removeAdminFromRoom(roomId: string, myId: string, removeAd
     ]);
     emitSystemMessage(
         roomId,
-        `${actor?.name || "Alguém"} rebaixou ${targetUserDoc?.name || "um administrador"} a membro.`,
+        `${actor?.name || "Someone"} demoted ${targetUserDoc?.name || "an admin"} to a member.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -851,7 +851,7 @@ export async function updateGroupAvatar(
         .select("type createdBy admins avatar")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -860,7 +860,7 @@ export async function updateGroupAvatar(
 
     if (!isRoomCreatorOrAdmin(room, myId.toString())) {
         throw new ForbiddenError(
-            "Sem permissão para alterar o avatar do grupo.",
+            "Only the creator can change the group avatar.",
         );
     }
 
@@ -877,7 +877,7 @@ export async function updateGroupAvatar(
             } catch (error) {
                 logger.error(
                     { publicId: oldPublicId, error },
-                    "erro ao remover avatar antigo do grupo",
+                    "failed to remove old group avatar",
                 );
             }
         }
@@ -900,7 +900,7 @@ export async function updateGroupAvatar(
     const actor = await User.findById(myId).select("name").lean();
     emitSystemMessage(
         roomId,
-        `${actor?.name || "Alguém"} alterou a foto do grupo.`,
+        `${actor?.name || "Someone"} changed the group photo.`,
     );
 
     broadcastRoomUpdated(roomId, updated);
@@ -912,7 +912,7 @@ export async function removeGroupAvatarService(roomId: string, myId: string) {
         .select("type createdBy admins avatar")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (room.type !== "group") {
@@ -921,7 +921,7 @@ export async function removeGroupAvatarService(roomId: string, myId: string) {
 
     if (!isRoomCreatorOrAdmin(room, myId.toString())) {
         throw new ForbiddenError(
-            "Sem permissão para alterar o avatar do grupo.",
+            "Only the creator can change the group avatar.",
         );
     }
 
@@ -936,7 +936,7 @@ export async function removeGroupAvatarService(roomId: string, myId: string) {
             } catch (error) {
                 logger.error(
                     { publicId, error },
-                    "erro ao remover avatar do grupo",
+                    "failed to remove group avatar",
                 );
             }
         }
@@ -960,7 +960,7 @@ export async function getPinnedMessages(roomId: string, myId: string) {
         .select("participants pinnedMessages")
         .lean();
     if (!room) {
-        throw new NotFoundError("Sala não encontrada.");
+        throw new NotFoundError("Room not found.");
     }
 
     if (!room.participants.some((p) => p.toString() === myId.toString())) {

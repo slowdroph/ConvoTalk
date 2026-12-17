@@ -229,7 +229,7 @@ async function shutdown(signal: string): Promise<void> {
         logger.info({ signal }, "Encerramento concluÃ­do");
         process.exit(0);
     } catch (error) {
-        logger.error({ signal, err: error }, "Erro durante o encerramento");
+        logger.error({ signal, err: error }, "Error during shutdown");
         process.exit(1);
     }
 }

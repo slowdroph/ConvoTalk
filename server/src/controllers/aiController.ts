@@ -22,7 +22,7 @@ export async function summarizeRoom(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao resumir a conversa.");
+        handleError(error, res, "Failed to summarize the conversation.");
     }
 }
 
@@ -44,6 +44,6 @@ export async function suggestReplies(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao sugerir respostas.");
+        handleError(error, res, "Failed to suggest replies.");
     }
 }

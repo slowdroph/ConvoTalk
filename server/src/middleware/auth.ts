@@ -15,7 +15,7 @@ const auth = (req: AuthRequest, res: Response, next: NextFunction): void => {
             res,
             401,
             "UNAUTHORIZED",
-            "Acesso negado. Token não fornecido.",
+            "Access denied. No token provided.",
         );
         return;
     }
@@ -25,7 +25,7 @@ const auth = (req: AuthRequest, res: Response, next: NextFunction): void => {
         req.user = { _id: decoded.userId, sessionId: decoded.sessionId };
         next();
     } catch {
-        sendError(res, 401, "UNAUTHORIZED", "Token inválido.");
+        sendError(res, 401, "UNAUTHORIZED", "Invalid token.");
     }
 };
 

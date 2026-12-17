@@ -36,7 +36,7 @@ export const messageUpload = multer({
         if (ALLOWED_MIME_TYPES.includes(file.mimetype)) {
             cb(null, true);
         } else {
-            cb(new ValidationError("Tipo de arquivo não permitido."));
+            cb(new ValidationError("File type not allowed."));
         }
     },
 });
@@ -53,13 +53,13 @@ export async function searchMessages(
         const userId = req.user!._id;
 
         if (typeof q !== "string" || q.trim().length === 0) {
-            throw new ValidationError("Termo de busca é obrigatório.");
+            throw new ValidationError("Search term is required.");
         }
 
         const result = await messageService.searchMessagesGlobally(q, userId, limit);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar mensagens.");
+        handleError(error, res, "Failed to fetch messages.");
     }
 }
 
@@ -84,7 +84,7 @@ export async function searchRoomMessages(
         );
         res.json({ messages });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar mensagens.");
+        handleError(error, res, "Failed to fetch messages.");
     }
 }
 
@@ -97,12 +97,12 @@ export async function exportRoom(
         await messageService.exportRoomToPdf(roomId, req.user!._id, res);
     } catch (error) {
         if (!res.headersSent) {
-            handleError(error, res, "Erro ao exportar a conversa.");
+            handleError(error, res, "Failed to export the conversation.");
             return;
         }
         logger.error(
             { error },
-            "Erro durante o streaming do PDF de exportação.",
+            "Error while streaming the PDF export.",
         );
         if (!res.writableEnded) {
             res.destroy();
@@ -118,7 +118,7 @@ export async function uploadAttachments(
         const roomId = req.params.roomId as string;
         const files = req.files as Express.Multer.File[] | undefined;
         if (!files || files.length === 0) {
-            throw new ValidationError("Nenhum arquivo enviado.");
+            throw new ValidationError("No file provided.");
         }
 
         const quota = await getMessageQuota(req.user!._id);
@@ -127,7 +127,7 @@ export async function uploadAttachments(
                 res,
                 429,
                 "MESSAGE_QUOTA_EXCEEDED",
-                "Você atingiu o limite diário de mensagens. Confirme seu email para enviar sem limites.",
+                "You have reached the daily message limit. Verify your email to send without limits.",
                 { quota: quota.quota },
             );
             return;
@@ -145,11 +145,11 @@ export async function uploadAttachments(
                 res,
                 400,
                 "VALIDATION_ERROR",
-                "Arquivo muito grande (máximo 10MB).",
+                "File too large (max 10MB).",
             );
             return;
         }
-        handleError(error, res, "Erro ao enviar anexo.");
+        handleError(error, res, "Failed to upload attachment.");
     }
 }
 
@@ -163,7 +163,7 @@ export async function getThreadMessages(
         const parsedRoomId = objectId.safeParse(roomId);
         const parsedMessageId = objectId.safeParse(messageId);
         if (!parsedRoomId.success || !parsedMessageId.success) {
-            throw new ValidationError("Parâmetros inválidos.");
+            throw new ValidationError("Invalid parameters.");
         }
 
         const replies = await messageService.getThreadReplies(
@@ -173,7 +173,7 @@ export async function getThreadMessages(
         );
         res.json({ replies });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar respostas.");
+        handleError(error, res, "Failed to fetch replies.");
     }
 }
 
@@ -196,7 +196,7 @@ export async function getRoomMessages(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar mensagens.");
+        handleError(error, res, "Failed to fetch messages.");
     }
 }
 
@@ -210,7 +210,7 @@ export async function getMessageReadDetails(
 
         const parsed = objectId.safeParse(messageId);
         if (!parsed.success) {
-            sendError(res, 400, "INVALID_ID", "ID da mensagem inválido.");
+            sendError(res, 400, "INVALID_ID", "Invalid message ID.");
             return;
         }
 
@@ -220,6 +220,6 @@ export async function getMessageReadDetails(
         );
         res.json({ readDetails });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar detalhes de leitura.");
+        handleError(error, res, "Failed to fetch read details.");
     }
 }

@@ -29,7 +29,7 @@ export function verifyAccessToken(token: string): { userId: string; sessionId?: 
         tokenType?: string;
     };
     if (decoded.tokenType !== "access") {
-        throw new Error("Tipo de token inválido");
+        throw new Error("Invalid token type");
     }
     if (!decoded.sessionId) {
         logger.warn("Token legacy sem sessionId detectado (access)");
@@ -44,7 +44,7 @@ export function verifyRefreshToken(token: string): { userId: string; sessionId?:
         tokenType?: string;
     };
     if (decoded.tokenType !== "refresh") {
-        throw new Error("Tipo de token inválido");
+        throw new Error("Invalid token type");
     }
     if (!decoded.sessionId) {
         logger.warn("Token legacy sem sessionId detectado (refresh)");

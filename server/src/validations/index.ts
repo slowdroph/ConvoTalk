@@ -12,56 +12,56 @@ import {
 import { SUPPORTED_LANGUAGES } from "../../../shared/i18n";
 
 export const languagePreferenceSchema = z.enum(SUPPORTED_LANGUAGES, {
-    message: "Idioma inválido.",
+    message: "Invalid language.",
 });
 
 const genderSchema = z
     .string()
     .trim()
-    .refine(isGenderId, "Gênero inválido.");
+    .refine(isGenderId, "Invalid gender.");
 
 const birthdateSchema = z
     .string()
     .trim()
     .refine((value) => !Number.isNaN(new Date(value).getTime()), {
-        message: "Data de nascimento inválida.",
+        message: "Invalid birthdate.",
     })
     .refine(
         (value) => {
             const age = calculateAge(value);
             return age !== null && age >= MIN_AGE;
         },
-        { message: `É necessário ter pelo menos ${MIN_AGE} anos.` },
+        { message: `You must be at least ${MIN_AGE} years old.` },
     )
     .refine(
         (value) => {
             const age = calculateAge(value);
             return age !== null && age <= MAX_AGE;
         },
-        { message: "Data de nascimento inválida." },
+        { message: "Invalid birthdate." },
     );
 
 const languagesSchema = z
-    .array(z.string().refine(isLanguageId, "Idioma inválido."))
-    .min(1, "Selecione pelo menos um idioma.")
-    .max(MAX_LANGUAGES, `Escolha no máximo ${MAX_LANGUAGES} idiomas.`)
+    .array(z.string().refine(isLanguageId, "Invalid language."))
+    .min(1, "Select at least one language.")
+    .max(MAX_LANGUAGES, `Select at most ${MAX_LANGUAGES} languages.`)
     .refine(
         (values) => new Set(values).size === values.length,
-        "Idiomas não podem se repetir.",
+        "Languages cannot be repeated.",
     );
 
 const languageLevelsSchema = z
     .record(
         z.string(),
-        z.string().refine(isLanguageLevelId, "Nível inválido."),
+        z.string().refine(isLanguageLevelId, "Invalid level."),
     )
     .refine(
         (levels) => Object.keys(levels).every(isLanguageId),
-        "Idioma inválido.",
+        "Invalid language.",
     )
     .refine(
         (levels) => Object.keys(levels).length <= MAX_LANGUAGES,
-        `Escolha no máximo ${MAX_LANGUAGES} idiomas.`,
+        `Select at most ${MAX_LANGUAGES} languages.`,
     );
 
 export function languageLevelsMatchLanguages(
@@ -76,18 +76,18 @@ export function languageLevelsMatchLanguages(
 const countrySchema = z
     .string()
     .trim()
-    .regex(/^[A-Z]{2}$/, "País inválido.");
+    .regex(/^[A-Z]{2}$/, "Invalid country.");
 
 const citySchema = z
     .string()
     .trim()
-    .min(1, "Informe sua cidade.")
-    .max(80, "Cidade deve ter no máximo 80 caracteres.");
+    .min(1, "Enter your city.")
+    .max(80, "City must be at most 80 characters.");
 
 export const objectId = z
     .string()
     .refine((val) => /^[0-9a-fA-F]{24}$/.test(val), {
-        message: "ID inválido.",
+        message: "Invalid ID.",
     });
 
 export const registerSchema = z
@@ -96,18 +96,18 @@ export const registerSchema = z
             name: z
                 .string()
                 .min(2, "Nome deve ter pelo menos 2 caracteres.")
-                .max(50, "Nome deve ter no máximo 50 caracteres."),
+                .max(50, "Name must be at most 50 characters."),
             email: z
                 .string()
-                .email("Email inválido.")
-                .max(100, "Email deve ter no máximo 100 caracteres."),
+                .email("Invalid email.")
+                .max(100, "Email must be at most 100 characters."),
             password: z
                 .string()
-                .min(8, "Senha deve ter pelo menos 8 caracteres.")
-                .max(128, "Senha deve ter no máximo 128 caracteres."),
+                .min(8, "Password must be at least 8 characters.")
+                .max(128, "Password must be at most 128 characters."),
             acceptedTerms: z.literal(true, {
                 message:
-                    "Você precisa aceitar os Termos de Uso e a Política de Privacidade.",
+                    "You must accept the Terms of Service and Privacy Policy.",
             }),
             gender: genderSchema,
             birthdate: birthdateSchema,
@@ -125,15 +125,15 @@ export const registerSchema = z
                 data.body.languageLevels,
             ),
         {
-            message: "Nível informado para um idioma não selecionado.",
+            message: "Level provided for a language that was not selected.",
             path: ["body", "languageLevels"],
         },
     );
 
 export const loginSchema = z.object({
     body: z.object({
-        email: z.string().email("Email inválido."),
-        password: z.string().min(1, "Senha é obrigatória."),
+        email: z.string().email("Invalid email."),
+        password: z.string().min(1, "Password is required."),
     }),
 });
 
@@ -148,14 +148,14 @@ export const profileSchema = z.object({
         name: z
             .string()
             .min(2, "Nome deve ter pelo menos 2 caracteres.")
-            .max(50, "Nome deve ter no máximo 50 caracteres."),
+            .max(50, "Name must be at most 50 characters."),
         email: z
             .string()
-            .email("Email inválido.")
-            .max(100, "Email deve ter no máximo 100 caracteres."),
+            .email("Invalid email.")
+            .max(100, "Email must be at most 100 characters."),
         currentPassword: z
             .string()
-            .max(128, "Senha deve ter no máximo 128 caracteres.")
+            .max(128, "Password must be at most 128 characters.")
             .optional()
             .default(""),
     }),
@@ -165,13 +165,13 @@ export const locationSchema = z.object({
     body: z.object({
         country: z
             .string()
-            .regex(/^[A-Z]{2}$/, "País inválido.")
+            .regex(/^[A-Z]{2}$/, "Invalid country.")
             .nullable()
             .optional(),
         city: z
             .string()
             .trim()
-            .max(80, "Cidade deve ter no máximo 80 caracteres.")
+            .max(80, "City must be at most 80 characters.")
             .nullable()
             .optional(),
     }),
@@ -179,7 +179,7 @@ export const locationSchema = z.object({
 
 export const confirmEmailChangeSchema = z.object({
     body: z.object({
-        token: z.string().min(1, "Token é obrigatório."),
+        token: z.string().min(1, "Token is required."),
     }),
 });
 
@@ -187,12 +187,12 @@ export const passwordSchema = z.object({
     body: z.object({
         currentPassword: z
             .string()
-            .min(1, "Senha atual é obrigatória.")
-            .max(128, "Senha deve ter no máximo 128 caracteres."),
+            .min(1, "Current password is required.")
+            .max(128, "Password must be at most 128 characters."),
         newPassword: z
             .string()
-            .min(8, "Nova senha deve ter pelo menos 8 caracteres.")
-            .max(128, "Nova senha deve ter no máximo 128 caracteres."),
+            .min(8, "New password must be at least 8 characters.")
+            .max(128, "New password must be at most 128 characters."),
     }),
 });
 
@@ -200,8 +200,8 @@ export const accountSchema = z.object({
     body: z.object({
         password: z
             .string()
-            .min(8, "Senha deve ter pelo menos 8 caracteres.")
-            .max(128, "Senha deve ter no máximo 128 caracteres."),
+            .min(8, "Password must be at least 8 characters.")
+            .max(128, "Password must be at most 128 characters."),
     }),
 });
 
@@ -223,16 +223,16 @@ export const createGroupRoomSchema = z.object({
             .string()
             .trim()
             .min(2, "Nome deve ter pelo menos 2 caracteres.")
-            .max(50, "Nome deve ter no máximo 50 caracteres."),
+            .max(50, "Name must be at most 50 characters."),
         description: z
             .string()
             .trim()
-            .max(200, "Descrição deve ter no máximo 200 caracteres.")
+            .max(200, "Description must be at most 200 characters.")
             .optional()
             .default(""),
         participantIds: z
             .array(objectId)
-            .max(50, "No máximo 50 participantes por grupo.")
+            .max(50, "Maximum 50 participants per group.")
             .optional()
             .default([]),
         visibility: z
@@ -248,7 +248,7 @@ export const patchVisibilitySchema = z.object({
     }),
     body: z.object({
         visibility: z.enum(["private", "public"], {
-            message: "Visibilidade inválida.",
+            message: "Invalid visibility.",
         }),
     }),
 });
@@ -258,14 +258,14 @@ export const publicRoomsQuerySchema = z.object({
         q: z
             .string()
             .trim()
-            .max(100, "Termo de busca deve ter no máximo 100 caracteres.")
+            .max(100, "Search term must be at most 100 characters.")
             .optional()
             .default(""),
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(50, "Limite deve ser no máximo 50.")
+            .min(1, "Limit must be at least 1.")
+            .max(50, "Limit must be at most 50.")
             .default(20),
         before: objectId.optional(),
     }),
@@ -280,12 +280,12 @@ export const updateGroupRoomSchema = z.object({
             .string()
             .trim()
             .min(2, "Nome deve ter pelo menos 2 caracteres.")
-            .max(50, "Nome deve ter no máximo 50 caracteres.")
+            .max(50, "Name must be at most 50 characters.")
             .optional(),
         description: z
             .string()
             .trim()
-            .max(200, "Descrição deve ter no máximo 200 caracteres.")
+            .max(200, "Description must be at most 200 characters.")
             .optional(),
     }),
 });
@@ -330,10 +330,10 @@ export const messagesQuerySchema = z.object({
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(100, "Limite deve ser no máximo 100.")
+            .min(1, "Limit must be at least 1.")
+            .max(100, "Limit must be at most 100.")
             .default(50),
-        before: z.string().datetime("Data inválida.").optional(),
+        before: z.string().datetime("Invalid date.").optional(),
         beforeId: objectId.optional(),
     }),
 });
@@ -345,7 +345,7 @@ export const messageSearchQuerySchema = z.object({
     query: z.object({
         q: z
             .string()
-            .max(100, "Termo de busca deve ter no máximo 100 caracteres.")
+            .max(100, "Search term must be at most 100 characters.")
             .optional()
             .default(""),
         filter: z
@@ -355,28 +355,28 @@ export const messageSearchQuerySchema = z.object({
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(50, "Limite deve ser no máximo 50.")
+            .min(1, "Limit must be at least 1.")
+            .max(50, "Limit must be at most 50.")
             .default(20),
     }).refine((data) => {
         if (data.filter === "all" && !data.q.trim()) {
             return false;
         }
         return true;
-    }, "Termo de busca é obrigatório quando filtro não é 'mentions'."),
+    }, "Search term is required when filter is not 'mentions'."),
 });
 
 export const searchQuerySchema = z.object({
     query: z.object({
         q: z
             .string()
-            .min(1, "Termo de busca é obrigatório.")
-            .max(100, "Termo de busca deve ter no máximo 100 caracteres."),
+            .min(1, "Search term is required.")
+            .max(100, "Search term must be at most 100 characters."),
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(50, "Limite deve ser no máximo 50.")
+            .min(1, "Limit must be at least 1.")
+            .max(50, "Limit must be at most 50.")
             .default(20),
     }),
 });
@@ -389,17 +389,17 @@ export const userSearchQuerySchema = z.object({
         q: z
             .string()
             .trim()
-            .min(3, "Digite pelo menos 3 caracteres para buscar.")
-            .max(50, "Termo de busca deve ter no máximo 50 caracteres.")
+            .min(3, "Enter at least 3 characters to search.")
+            .max(50, "Search term must be at most 50 characters.")
             .refine((val) => !val.includes("@"), {
                 message:
-                    "Busque por nome ou #ID. Busca por email foi desativada.",
+                    "Search by name or #ID. Email search is disabled.",
             }),
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(50, "Limite deve ser no máximo 50.")
+            .min(1, "Limit must be at least 1.")
+            .max(50, "Limit must be at most 50.")
             .default(20),
     }),
 });
@@ -409,8 +409,8 @@ export const userSuggestionsQuerySchema = z.object({
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(12, "Limite deve ser no máximo 12.")
+            .min(1, "Limit must be at least 1.")
+            .max(12, "Limit must be at most 12.")
             .default(8),
     }),
 });
@@ -436,7 +436,7 @@ function csvFilterSchema(
             .array(z.string().refine(isValid, invalidMessage))
             .max(
                 MAX_DISCOVER_FILTER_VALUES,
-                `Selecione no máximo ${MAX_DISCOVER_FILTER_VALUES} opções.`,
+                `Select at most ${MAX_DISCOVER_FILTER_VALUES} options.`,
             )
             .optional(),
     );
@@ -453,11 +453,11 @@ export const discoverQuerySchema = z.object({
                 z
                     .string()
                     .trim()
-                    .min(3, "Digite pelo menos 3 caracteres para buscar.")
-                    .max(50, "Termo de busca deve ter no máximo 50 caracteres.")
+                    .min(3, "Enter at least 3 characters to search.")
+                    .max(50, "Search term must be at most 50 characters.")
                     .refine((val) => !val.includes("@"), {
                         message:
-                            "Busque por nome ou #ID. Busca por email foi desativada.",
+                            "Search by name or #ID. Email search is disabled.",
                     })
                     .optional(),
             ),
@@ -470,7 +470,7 @@ export const discoverQuerySchema = z.object({
                     .string()
                     .trim()
                     .transform((value) => value.toUpperCase())
-                    .refine((value) => /^[A-Z]{2}$/.test(value), "País inválido.")
+                    .refine((value) => /^[A-Z]{2}$/.test(value), "Invalid country.")
                     .optional(),
             ),
             city: z.preprocess(
@@ -481,40 +481,40 @@ export const discoverQuerySchema = z.object({
                 z
                     .string()
                     .trim()
-                    .min(1, "Informe uma cidade.")
-                    .max(80, "Cidade deve ter no máximo 80 caracteres.")
+                    .min(1, "Enter a city.")
+                    .max(80, "City must be at most 80 characters.")
                     .optional(),
             ),
-            languages: csvFilterSchema(isLanguageId, "Idioma inválido."),
-            interests: csvFilterSchema(isInterestId, "Interesse inválido."),
+            languages: csvFilterSchema(isLanguageId, "Invalid language."),
+            interests: csvFilterSchema(isInterestId, "Invalid interest."),
             activeWithin: z
                 .enum(["24h", "7d", "30d"], {
-                    message: "Período de atividade inválido.",
+                    message: "Invalid activity period.",
                 })
                 .optional(),
             sort: z
                 .enum(["active", "recent", "name"], {
-                    message: "Ordenação inválida.",
+                    message: "Invalid sort.",
                 })
                 .default("active"),
             page: z.coerce
                 .number()
                 .int()
-                .min(1, "Página deve ser no mínimo 1.")
-                .max(20, "Página deve ser no máximo 20.")
+                .min(1, "Page must be at least 1.")
+                .max(20, "Page must be at most 20.")
                 .default(1),
             limit: z.coerce
                 .number()
                 .int()
-                .min(1, "Limite deve ser no mínimo 1.")
-                .max(24, "Limite deve ser no máximo 24.")
+                .min(1, "Limit must be at least 1.")
+                .max(24, "Limit must be at most 24.")
                 .default(12),
         })
         .superRefine((data, ctx) => {
             if (data.city && !data.country) {
                 ctx.addIssue({
                     code: "custom",
-                    message: "Selecione um país para filtrar por cidade.",
+                    message: "Select a country to filter by city.",
                     path: ["city"],
                 });
             }
@@ -525,8 +525,8 @@ export const resendVerificationSchema = z.object({
     body: z.object({
         email: z
             .string()
-            .email("Email inválido.")
-            .max(100, "Email deve ter no máximo 100 caracteres."),
+            .email("Invalid email.")
+            .max(100, "Email must be at most 100 characters."),
     }),
 });
 
@@ -534,18 +534,18 @@ export const forgotPasswordSchema = z.object({
     body: z.object({
         email: z
             .string()
-            .email("Email inválido.")
-            .max(100, "Email deve ter no máximo 100 caracteres."),
+            .email("Invalid email.")
+            .max(100, "Email must be at most 100 characters."),
     }),
 });
 
 export const resetPasswordSchema = z.object({
     body: z.object({
-        token: z.string().min(1, "Token é obrigatório."),
+        token: z.string().min(1, "Token is required."),
         password: z
             .string()
-            .min(8, "Senha deve ter pelo menos 8 caracteres.")
-            .max(128, "Senha deve ter no máximo 128 caracteres."),
+            .min(8, "Password must be at least 8 characters.")
+            .max(128, "Password must be at most 128 characters."),
     }),
 });
 
@@ -560,7 +560,7 @@ export const statusSchema = z.object({
         status: z
             .string()
             .trim()
-            .max(100, "Status deve ter no máximo 100 caracteres."),
+            .max(100, "Status must be at most 100 characters."),
     }),
 });
 
@@ -570,21 +570,21 @@ export const aboutSchema = z
             bio: z
                 .string()
                 .trim()
-                .max(1000, "Bio deve ter no máximo 1000 caracteres.")
+                .max(1000, "Bio must be at most 1000 characters.")
                 .default(""),
             interests: z
                 .array(
                     z
                         .string()
-                        .refine(isInterestId, "Interesse inválido."),
+                        .refine(isInterestId, "Invalid interest."),
                 )
                 .max(
                     MAX_INTERESTS,
-                    `Escolha no máximo ${MAX_INTERESTS} interesses.`,
+                    `Select at most ${MAX_INTERESTS} interests.`,
                 )
                 .refine(
                     (values) => new Set(values).size === values.length,
-                    "Interesses não podem se repetir.",
+                    "Interests cannot be repeated.",
                 )
                 .default([]),
             gender: genderSchema.optional(),
@@ -596,7 +596,7 @@ export const aboutSchema = z
             status: z
                 .string()
                 .trim()
-                .max(100, "Status deve ter no máximo 100 caracteres.")
+                .max(100, "Status must be at most 100 characters.")
                 .optional(),
         }),
     })
@@ -607,7 +607,7 @@ export const aboutSchema = z
                 data.body.languageLevels,
             ),
         {
-            message: "Nível informado para um idioma não selecionado.",
+            message: "Level provided for a language that was not selected.",
             path: ["body", "languageLevels"],
         },
     );
@@ -616,7 +616,7 @@ export const linkPreviewSchema = z.object({
     body: z.object({
         url: z
             .string()
-            .url("URL inválida.")
+            .url("Invalid URL.")
             .max(2048, "URL muito longa.")
             .refine((val) => {
                 try {
@@ -628,22 +628,22 @@ export const linkPreviewSchema = z.object({
                 } catch {
                     return false;
                 }
-            }, "Apenas URLs http/https são permitidas."),
+            }, "Only http/https URLs are allowed."),
     }),
 });
 
 export const pushSubscribeSchema = z.object({
     body: z.object({
-        endpoint: z.string().url("Endpoint de push inválido."),
+        endpoint: z.string().url("Invalid push endpoint."),
         keys: z.object({
             p256dh: z
                 .string()
-                .regex(/^[A-Za-z0-9_-]+$/, "Chave p256dh inválida.")
-                .min(1, "Chave p256dh é obrigatória."),
+                .regex(/^[A-Za-z0-9_-]+$/, "Invalid p256dh key.")
+                .min(1, "p256dh key is required."),
             auth: z
                 .string()
-                .regex(/^[A-Za-z0-9_-]+$/, "Chave auth inválida.")
-                .min(1, "Chave auth é obrigatória."),
+                .regex(/^[A-Za-z0-9_-]+$/, "Invalid auth key.")
+                .min(1, "Auth key is required."),
         }),
         userAgent: z.string().max(300).optional(),
     }),
@@ -651,7 +651,7 @@ export const pushSubscribeSchema = z.object({
 
 export const pushUnsubscribeSchema = z.object({
     body: z.object({
-        endpoint: z.string().url("Endpoint de push inválido."),
+        endpoint: z.string().url("Invalid push endpoint."),
     }),
 });
 
@@ -664,8 +664,8 @@ export const aiSummarizeSchema = z.object({
             limit: z.coerce
                 .number()
                 .int()
-                .min(1, "Limite deve ser no mínimo 1.")
-                .max(200, "Limite deve ser no máximo 200.")
+                .min(1, "Limit must be at least 1.")
+                .max(200, "Limit must be at most 200.")
                 .optional(),
             sinceMessageId: objectId.optional(),
             regenerate: z.boolean().optional(),
@@ -690,10 +690,10 @@ const postPaginationQuerySchema = z
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(30, "Limite deve ser no máximo 30.")
+            .min(1, "Limit must be at least 1.")
+            .max(30, "Limit must be at most 30.")
             .default(20),
-        before: z.string().datetime("Data inválida.").optional(),
+        before: z.string().datetime("Invalid date.").optional(),
         beforeId: objectId.optional(),
         media: z
             .enum(["true", "false"])
@@ -701,11 +701,11 @@ const postPaginationQuerySchema = z
             .optional(),
     })
     .refine((data) => !data.before || !!data.beforeId, {
-        message: "beforeId é obrigatório quando before é informado.",
+        message: "beforeId is required when before is provided.",
         path: ["beforeId"],
     })
     .refine((data) => !data.beforeId || !!data.before, {
-        message: "before é obrigatório quando beforeId é informado.",
+        message: "before is required when beforeId is provided.",
         path: ["before"],
     });
 
@@ -713,16 +713,16 @@ const postFeedQueryShape = {
     limit: z.coerce
         .number()
         .int()
-        .min(1, "Limite deve ser no mínimo 1.")
-        .max(30, "Limite deve ser no máximo 30.")
+        .min(1, "Limit must be at least 1.")
+        .max(30, "Limit must be at most 30.")
         .default(20),
     filter: z.enum(["all", "media", "mine"]).default("all"),
     sort: z.enum(["recent", "popular"]).default("recent"),
-    before: z.string().datetime("Data inválida.").optional(),
+    before: z.string().datetime("Invalid date.").optional(),
     beforeLikes: z.coerce
         .number()
         .int()
-        .min(0, "Curtidas inválidas.")
+        .min(0, "Invalid likes.")
         .optional(),
     beforeId: objectId.optional(),
 };
@@ -743,7 +743,7 @@ function refinePostFeedCursor(
             ctx.addIssue({
                 code: "custom",
                 message:
-                    "before não é permitido na ordenação por populares.",
+                    "before is not allowed when sorting by popular.",
                 path: ["before"],
             });
         }
@@ -751,7 +751,7 @@ function refinePostFeedCursor(
             ctx.addIssue({
                 code: "custom",
                 message:
-                    "beforeLikes é obrigatório quando beforeId é informado.",
+                    "beforeLikes is required when beforeId is provided.",
                 path: ["beforeLikes"],
             });
         }
@@ -759,7 +759,7 @@ function refinePostFeedCursor(
             ctx.addIssue({
                 code: "custom",
                 message:
-                    "beforeId é obrigatório quando beforeLikes é informado.",
+                    "beforeId is required when beforeLikes is provided.",
                 path: ["beforeId"],
             });
         }
@@ -770,21 +770,21 @@ function refinePostFeedCursor(
         ctx.addIssue({
             code: "custom",
             message:
-                "beforeLikes só é permitido na ordenação por populares.",
+                "beforeLikes is only allowed when sorting by popular.",
             path: ["beforeLikes"],
         });
     }
     if (data.before && !data.beforeId) {
         ctx.addIssue({
             code: "custom",
-            message: "beforeId é obrigatório quando before é informado.",
+            message: "beforeId is required when before is provided.",
             path: ["beforeId"],
         });
     }
     if (data.beforeId && !data.before) {
         ctx.addIssue({
             code: "custom",
-            message: "before é obrigatório quando beforeId é informado.",
+            message: "before is required when beforeId is provided.",
             path: ["before"],
         });
     }
@@ -800,7 +800,7 @@ export const postSearchQuerySchema = z
             .string()
             .trim()
             .min(2, "Busque por pelo menos 2 caracteres.")
-            .max(100, "Busca deve ter no máximo 100 caracteres."),
+            .max(100, "Search must be at most 100 characters."),
     })
     .superRefine(refinePostFeedCursor);
 
@@ -813,8 +813,8 @@ export const trendingTopicsQuerySchema = z.object({
         limit: z.coerce
             .number()
             .int()
-            .min(1, "Limite deve ser no mínimo 1.")
-            .max(10, "Limite deve ser no máximo 10.")
+            .min(1, "Limit must be at least 1.")
+            .max(10, "Limit must be at most 10.")
             .default(5),
     }),
 });
@@ -824,16 +824,16 @@ const pollOptionsSchema = z
         z
             .string()
             .trim()
-            .min(1, "Preencha todas as opções da enquete.")
-            .max(100, "Opção deve ter no máximo 100 caracteres."),
+            .min(1, "Fill in all poll options.")
+            .max(100, "Option must be at most 100 characters."),
     )
-    .min(2, "Informe pelo menos 2 opções.")
-    .max(4, "Informe no máximo 4 opções.")
+    .min(2, "Enter at least 2 options.")
+    .max(4, "Enter at most 4 options.")
     .refine(
         (options) =>
             new Set(options.map((option) => option.toLowerCase())).size ===
             options.length,
-        { message: "As opções da enquete não podem se repetir." },
+        { message: "Poll options cannot be repeated." },
     );
 
 const pollInputSchema = z.object({ options: pollOptionsSchema });
@@ -851,7 +851,7 @@ const pollBodySchema = z
         } catch {
             ctx.addIssue({
                 code: "custom",
-                message: "Enquete inválida.",
+                message: "Invalid poll.",
             });
             return z.NEVER;
         }
@@ -876,14 +876,14 @@ export const createPostSchema = z.object({
         content: z
             .string()
             .trim()
-            .max(2000, "Post deve ter no máximo 2000 caracteres.")
+            .max(2000, "Post must be at most 2000 characters.")
             .optional()
             .default(""),
         clientPostId: z
             .string()
             .trim()
-            .min(1, "ID do post inválido.")
-            .max(64, "ID do post inválido.")
+            .min(1, "Invalid post ID.")
+            .max(64, "Invalid post ID.")
             .optional(),
         profileId: objectId.optional(),
         poll: pollBodySchema,
@@ -940,24 +940,24 @@ export const commentsQuerySchema = z.object({
             limit: z.coerce
                 .number()
                 .int()
-                .min(1, "Limite deve ser no mínimo 1.")
-                .max(30, "Limite deve ser no máximo 30.")
+                .min(1, "Limit must be at least 1.")
+                .max(30, "Limit must be at most 30.")
                 .default(20),
-            before: z.string().datetime("Data inválida.").optional(),
+            before: z.string().datetime("Invalid date.").optional(),
             beforeId: objectId.optional(),
         })
         .superRefine((data, ctx) => {
             if (data.before && !data.beforeId) {
                 ctx.addIssue({
                     code: "custom",
-                    message: "beforeId é obrigatório quando before é informado.",
+                    message: "beforeId is required when before is provided.",
                     path: ["beforeId"],
                 });
             }
             if (data.beforeId && !data.before) {
                 ctx.addIssue({
                     code: "custom",
-                    message: "before é obrigatório quando beforeId é informado.",
+                    message: "before is required when beforeId is provided.",
                     path: ["before"],
                 });
             }
@@ -972,13 +972,13 @@ export const createCommentSchema = z.object({
         content: z
             .string()
             .trim()
-            .min(1, "Escreva um comentário.")
-            .max(500, "Comentário deve ter no máximo 500 caracteres."),
+            .min(1, "Write a comment.")
+            .max(500, "Comment must be at most 500 characters."),
         clientCommentId: z
             .string()
             .trim()
-            .min(1, "ID do comentário inválido.")
-            .max(64, "ID do comentário inválido.")
+            .min(1, "Invalid comment ID.")
+            .max(64, "Invalid comment ID.")
             .optional(),
     }),
 });
@@ -1008,30 +1008,30 @@ export const friendListQuerySchema = z.object({
             q: z
                 .string()
                 .trim()
-                .max(50, "Termo de busca deve ter no máximo 50 caracteres.")
+                .max(50, "Search term must be at most 50 characters.")
                 .optional()
                 .default(""),
             limit: z.coerce
                 .number()
                 .int()
-                .min(1, "Limite deve ser no mínimo 1.")
-                .max(50, "Limite deve ser no máximo 50.")
+                .min(1, "Limit must be at least 1.")
+                .max(50, "Limit must be at most 50.")
                 .default(20),
-            before: z.string().datetime("Data inválida.").optional(),
+            before: z.string().datetime("Invalid date.").optional(),
             beforeId: objectId.optional(),
         })
         .superRefine((data, ctx) => {
             if (data.before && !data.beforeId) {
                 ctx.addIssue({
                     code: "custom",
-                    message: "beforeId é obrigatório quando before é informado.",
+                    message: "beforeId is required when before is provided.",
                     path: ["beforeId"],
                 });
             }
             if (data.beforeId && !data.before) {
                 ctx.addIssue({
                     code: "custom",
-                    message: "before é obrigatório quando beforeId é informado.",
+                    message: "before is required when beforeId is provided.",
                     path: ["before"],
                 });
             }
@@ -1042,7 +1042,7 @@ export const friendRequestsQuerySchema = z.object({
     query: z.object({
         direction: z
             .enum(["incoming", "outgoing"], {
-                message: "Direção inválida.",
+                message: "Invalid direction.",
             })
             .default("incoming"),
     }),
@@ -1065,7 +1065,7 @@ export const friendStatesQuerySchema = z.object({
             },
             z
                 .array(objectId)
-                .max(50, "Selecione no máximo 50 usuários."),
+                .max(50, "Select at most 50 users."),
         ),
     }),
 });

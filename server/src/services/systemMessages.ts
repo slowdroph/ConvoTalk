@@ -22,6 +22,6 @@ export async function emitSystemMessage(
 
         getSocketIO()?.to(roomId).emit("message", populated.toObject());
     } catch (error) {
-        logger.error({ error }, "erro ao criar mensagem de sistema");
+        logger.error({ error }, "failed to create system message");
     }
 }

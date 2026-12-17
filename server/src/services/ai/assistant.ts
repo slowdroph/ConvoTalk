@@ -149,7 +149,7 @@ export async function summarizeRoom(
         async () => {
             if (context.messages.length < MIN_MESSAGES) {
                 throw new ValidationError(
-                    "Não há mensagens suficientes para resumir.",
+                    "Not enough messages to summarize.",
                 );
             }
 
@@ -195,7 +195,7 @@ export async function suggestReplies(
         async () => {
             if (context.messages.length < 1) {
                 throw new ValidationError(
-                    "Não há mensagens suficientes para sugerir respostas.",
+                    "Not enough messages to suggest replies.",
                 );
             }
 

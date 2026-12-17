@@ -47,7 +47,7 @@ async function reserveMessageQuota(
         if (typeof ack === "function") {
             ack({
                 error:
-                    "Você atingiu o limite diário de mensagens. Confirme seu email para enviar sem limites.",
+                    "You have reached the daily message limit. Verify your email to send without limits.",
                 code: "MESSAGE_QUOTA_EXCEEDED",
                 quota: result.quota ?? undefined,
             });
@@ -72,7 +72,7 @@ async function refundReservedQuota(
     } catch (error) {
         logger.error(
             { error, userId: ctx.userId },
-            "erro ao devolver cota de mensagem",
+            "failed to return message quota",
         );
     }
 }
@@ -85,7 +85,7 @@ function publishQuotaUpdate(
     void emitToUser(ctx.io, ctx.userId, "quota:update", quota).catch((error) => {
         logger.error(
             { error, userId: ctx.userId },
-            "erro ao emitir quota:update",
+            "failed to emit quota:update",
         );
     });
 }
@@ -123,7 +123,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (isRateLimited(socket.id)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você está enviando mensagens rápido demais. Aguarde um pouco.",
+                            error: "You are sending messages too quickly. Please wait a moment.",
                         });
                     }
                     return;
@@ -151,7 +151,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (isRoomRateLimited(roomId, socket.id)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Esta conversa está recebendo muitas mensagens. Aguarde um pouco.",
+                            error: "This conversation is receiving too many messages. Please wait a moment.",
                         });
                     }
                     return;
@@ -160,7 +160,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (!(await isRoomParticipant(roomId, userId))) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você não participa desta conversa.",
+                            error: "You are not a member of this conversation.",
                         });
                     }
                     return;
@@ -169,7 +169,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (await isRoomBlocked(roomId, userId)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Não é possível enviar mensagem para este usuário.",
+                            error: "Cannot send a message to this user.",
                         });
                     }
                     return;
@@ -206,7 +206,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     { _id: roomId },
                     { $set: { [`lastReadAt.${userId}`]: new Date(), lastMessageAt: new Date() } },
                 ).catch((err) => {
-                    logger.error({ userId, roomId, error: err }, "erro ao atualizar lastReadAt/lastMessageAt");
+                    logger.error({ userId, roomId, error: err }, "failed to update lastReadAt/lastMessageAt");
                 });
 
                 const payload = {
@@ -236,12 +236,12 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 triggerPushForRoom(
                     roomId,
                     userId,
-                    info?.name || "Usuário",
+                    info?.name || "User",
                     message.content || "",
                     String(message._id),
                 ).catch(() => {});
                 triggerMentionNotifications(io, roomId, userId, {
-                    name: info?.name || "Usuário",
+                    name: info?.name || "User",
                     avatar: info?.avatar || "",
                 }, {
                     _id: message._id,
@@ -260,9 +260,9 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     }
                     return;
                 }
-                logger.error({ userId, error }, "erro ao salvar mensagem");
+                logger.error({ userId, error }, "failed to save message");
                 if (typeof ack === "function") {
-                    ack({ error: "Erro ao enviar mensagem." });
+                    ack({ error: "Failed to send message." });
                 }
             }
         },
@@ -290,7 +290,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (isRateLimited(socket.id)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você está enviando mensagens rápido demais. Aguarde um pouco.",
+                            error: "You are sending messages too quickly. Please wait a moment.",
                         });
                     }
                     return;
@@ -323,7 +323,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (isRoomRateLimited(roomId, socket.id)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Esta conversa está recebendo muitas mensagens. Aguarde um pouco.",
+                            error: "This conversation is receiving too many messages. Please wait a moment.",
                         });
                     }
                     return;
@@ -332,7 +332,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (!(await isRoomParticipant(roomId, userId))) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você não participa desta conversa.",
+                            error: "You are not a member of this conversation.",
                         });
                     }
                     return;
@@ -341,7 +341,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 if (await isRoomBlocked(roomId, userId)) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Não é possível enviar mensagem para este usuário.",
+                            error: "Cannot send a message to this user.",
                         });
                     }
                     return;
@@ -363,7 +363,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     .lean<ParentMessageLean>();
                 if (!parent) {
                     if (typeof ack === "function") {
-                        ack({ error: "Mensagem original não encontrada." });
+                        ack({ error: "Original message not found." });
                     }
                     return;
                 }
@@ -393,7 +393,7 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     { _id: roomId },
                     { $set: { [`lastReadAt.${userId}`]: new Date(), lastMessageAt: new Date() } },
                 ).catch((err) => {
-                    logger.error({ userId, roomId, error: err }, "erro ao atualizar lastReadAt/lastMessageAt");
+                    logger.error({ userId, roomId, error: err }, "failed to update lastReadAt/lastMessageAt");
                 });
 
                 const payload = {
@@ -427,12 +427,12 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 triggerPushForRoom(
                     roomId,
                     userId,
-                    info?.name || "Usuário",
+                    info?.name || "User",
                     message.content || "",
                     String(message._id),
                 ).catch(() => {});
                 triggerMentionNotifications(io, roomId, userId, {
-                    name: info?.name || "Usuário",
+                    name: info?.name || "User",
                     avatar: info?.avatar || "",
                 }, {
                     _id: message._id,
@@ -451,9 +451,9 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     }
                     return;
                 }
-                logger.error({ userId, error }, "erro ao salvar resposta");
+                logger.error({ userId, error }, "failed to save reply");
                 if (typeof ack === "function") {
-                    ack({ error: "Erro ao enviar resposta." });
+                    ack({ error: "Failed to send reply." });
                 }
             }
         },

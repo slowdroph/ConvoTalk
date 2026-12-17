@@ -136,7 +136,7 @@ describe("segurança: 404 JSON para API", () => {
         expect(result.status).toBe(404);
         expect(result.json).toEqual({
             success: false,
-            error: { code: "NOT_FOUND", message: "Rota não encontrada." },
+            error: { code: "NOT_FOUND", message: "Route not found." },
         });
     });
 
@@ -169,7 +169,7 @@ describe("segurança: validateEnv em produção", () => {
         process.env.CLIENT_URL = "https://chat.example.com";
         process.env.MONGO_URI = "mongodb://localhost:27017/test";
 
-        expect(() => validateEnv()).toThrow(/pelo menos 32 caracteres/);
+        expect(() => validateEnv()).toThrow(/at least 32 characters/);
     });
 
     it("lança erro se secrets forem iguais em produção", () => {
@@ -179,7 +179,7 @@ describe("segurança: validateEnv em produção", () => {
         process.env.CLIENT_URL = "https://chat.example.com";
         process.env.MONGO_URI = "mongodb://localhost:27017/test";
 
-        expect(() => validateEnv()).toThrow(/devem ser diferentes/);
+        expect(() => validateEnv()).toThrow(/must be different in production/);
     });
 
     it("não lança erro em produção com secrets válidos", () => {

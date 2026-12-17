@@ -24,6 +24,6 @@ export async function notifyUserVerified(userId: string): Promise<void> {
     try {
         await emitToUser(io, userId, "user:verified", { verified: true });
     } catch (error) {
-        logger.error({ error, userId }, "erro ao emitir user:verified");
+        logger.error({ error, userId }, "failed to emit user:verified");
     }
 }

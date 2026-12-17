@@ -121,12 +121,12 @@ async function processQueue(): Promise<void> {
                 if (job.attempts + 1 >= MAX_ATTEMPTS) {
                     logger.error(
                         { error, kind: job.kind, to: job.to },
-                        "desistindo do envio de email após tentativas",
+                        "giving up on email send after attempts",
                     );
                 } else {
                     logger.warn(
                         { kind: job.kind, to: job.to, attempt: job.attempts + 1 },
-                        "falha no envio de email, reagendando",
+                        "email send failed, rescheduling",
                     );
                     scheduleRetry(job);
                 }
@@ -150,7 +150,7 @@ export async function flushEmailQueue(timeoutMs = 5_000): Promise<void> {
     const start = Date.now();
     while (queue.length > 0 || processing) {
         if (Date.now() - start > timeoutMs) {
-            throw new Error("Timeout aguardando fila de emails.");
+            throw new Error("Timed out waiting for the email queue.");
         }
         await new Promise((resolve) => setTimeout(resolve, 10));
     }

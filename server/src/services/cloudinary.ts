@@ -38,7 +38,7 @@ export async function deleteCloudinaryAttachments(
         } catch (error) {
             logger.error(
                 { publicId, error },
-                "erro ao remover anexo do Cloudinary",
+                "failed to remove attachment from Cloudinary",
             );
         }
     }

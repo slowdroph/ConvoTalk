@@ -48,7 +48,7 @@ export async function register(req: Request, res: Response): Promise<void> {
         if (result.alreadyExists) {
             res.status(201).json({
                 message:
-                    "Se o email for válido, enviamos um link de confirmação. Verifique sua caixa de entrada.",
+                    "If the email is valid, we send a confirmation link. Check your inbox.",
             });
             return;
         }
@@ -67,8 +67,8 @@ export async function register(req: Request, res: Response): Promise<void> {
 
         res.status(201).json({
             message: result.emailSendingFailed
-                ? "Conta criada, mas não foi possível enviar o email de verificação. Solicite um novo email na tela de verificação."
-                : "Conta criada! Enviamos um link de confirmação para o seu email.",
+                ? "Account created, but the verification email could not be sent. Request a new email on the verification screen."
+                : "Account created! We sent a confirmation link to your email.",
             ...(result.emailSendingFailed
                 ? { emailSendingFailed: true }
                 : {}),
@@ -118,7 +118,7 @@ export async function refresh(req: Request, res: Response): Promise<void> {
             | undefined;
         if (!refreshToken) {
             const { UnauthorizedError } = await import("../utils/errors");
-            throw new UnauthorizedError("Sessão expirada.");
+            throw new UnauthorizedError("Session expired.");
         }
 
         const result = await authService.refreshSession(refreshToken, getHttpClientIp(req));
@@ -144,7 +144,7 @@ export async function logout(req: Request, res: Response): Promise<void> {
         await authService.logoutSession(refreshToken);
     }
     res.clearCookie(REFRESH_COOKIE_NAME, refreshCookieOptions());
-    res.json({ message: "Sessão encerrada." });
+    res.json({ message: "Session ended." });
 }
 
 export async function verifyEmail(req: Request, res: Response): Promise<void> {
@@ -153,7 +153,7 @@ export async function verifyEmail(req: Request, res: Response): Promise<void> {
         const token = Array.isArray(rawToken) ? rawToken[0] : rawToken;
         await authService.verifyEmailToken(token);
         res.json({
-            message: "Email verificado com sucesso! Você já pode continuar no app.",
+            message: "Email verified successfully! You can continue in the app.",
         });
     } catch (error) {
         handleError(error, res);
@@ -169,7 +169,7 @@ export async function resendVerification(
         await authService.resendVerification(email);
         res.json({
             message:
-                "Se o email for válido e ainda não confirmado, enviamos um novo link de confirmação.",
+                "If the email is valid and not yet confirmed, we send a new confirmation link.",
         });
     } catch (error) {
         handleError(error, res);
@@ -185,7 +185,7 @@ export async function forgotPassword(
         await authService.requestPasswordReset(email);
         res.json({
             message:
-                "Se existir uma conta com este email, enviaremos um link de redefinição de senha.",
+                "If an account exists with this email, we send a password reset link.",
         });
     } catch (error) {
         handleError(error, res);
@@ -200,7 +200,7 @@ export async function resetPassword(
         const { token, password } = req.body;
         await authService.resetPassword(token, password);
         res.json({
-            message: "Senha redefinida com sucesso! Faça login para continuar.",
+            message: "Password reset successfully! Log in to continue.",
         });
     } catch (error) {
         handleError(error, res);

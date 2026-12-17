@@ -18,7 +18,7 @@ export const generalLimiter = rateLimit({
     legacyHeaders: false,
     skip: skipHealth,
     keyGenerator,
-    message: { message: "Muitas requisições. Tente novamente mais tarde." },
+    message: { message: "Too many requests. Please try again later." },
 });
 
 export const authLimiter = rateLimit({
@@ -28,7 +28,7 @@ export const authLimiter = rateLimit({
     legacyHeaders: false,
     skip: (req) => req.path === "/refresh",
     keyGenerator,
-    message: { message: "Muitas tentativas. Aguarde 15 minutos." },
+    message: { message: "Too many attempts. Please wait 15 minutes." },
 });
 
 export const refreshLimiter = rateLimit({
@@ -37,7 +37,7 @@ export const refreshLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator,
-    message: { message: "Muitas renovações de sessão. Aguarde um pouco." },
+    message: { message: "Too many session refreshes. Please wait a moment." },
 });
 
 export const searchLimiter = rateLimit({
@@ -46,7 +46,7 @@ export const searchLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator,
-    message: { message: "Muitas buscas. Aguarde um minuto." },
+    message: { message: "Too many searches. Please wait a minute." },
 });
 
 export function searchUserKeyGenerator(req: Request): string {
@@ -61,7 +61,7 @@ export const searchUserLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
-    message: { message: "Muitas buscas. Aguarde um minuto." },
+    message: { message: "Too many searches. Please wait a minute." },
 });
 
 export const resetLimiter = rateLimit({
@@ -71,7 +71,7 @@ export const resetLimiter = rateLimit({
     legacyHeaders: false,
     keyGenerator,
     message: {
-        message: "Muitas tentativas de redefinição. Aguarde 15 minutos.",
+        message: "Too many reset attempts. Please wait 15 minutes.",
     },
 });
 
@@ -83,7 +83,7 @@ export const emailChangeLimiter = rateLimit({
     keyGenerator,
     message: {
         message:
-            "Muitas solicitações de alteração de email. Aguarde 15 minutos.",
+            "Too many email change requests. Please wait 15 minutes.",
     },
 });
 
@@ -99,7 +99,7 @@ export const profileEmailGuardLimiter = rateLimit({
     skip: (req) => !req.body?.currentPassword,
     message: {
         message:
-            "Muitas solicitações de alteração de email. Aguarde 15 minutos.",
+            "Too many email change requests. Please wait 15 minutes.",
     },
 });
 
@@ -110,7 +110,7 @@ export const profileUpdateLimiter = rateLimit({
     legacyHeaders: false,
     keyGenerator,
     message: {
-        message: "Muitas atualizações de perfil. Aguarde 15 minutos.",
+        message: "Too many profile updates. Please wait 15 minutes.",
     },
 });
 
@@ -120,7 +120,7 @@ export const previewLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator,
-    message: { message: "Muitos previews de link. Aguarde um minuto." },
+    message: { message: "Too many link previews. Please wait a minute." },
 });
 
 export const pushLimiter = rateLimit({
@@ -129,7 +129,7 @@ export const pushLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator,
-    message: { message: "Muitas requisições de push. Aguarde um minuto." },
+    message: { message: "Too many push requests. Please wait a minute." },
 });
 
 export const aiLimiter = rateLimit({
@@ -139,7 +139,7 @@ export const aiLimiter = rateLimit({
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
     message: {
-        message: "Muitas solicitações ao assistente. Aguarde um pouco.",
+        message: "Too many assistant requests. Please wait a moment.",
     },
 });
 
@@ -150,7 +150,7 @@ export const postWriteLimiter = rateLimit({
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
     message: {
-        message: "Você está publicando rápido demais. Aguarde alguns minutos.",
+        message: "You are posting too quickly. Please wait a few minutes.",
     },
 });
 
@@ -160,7 +160,7 @@ export const postReadLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
-    message: { message: "Muitas requisições ao feed. Aguarde um minuto." },
+    message: { message: "Too many feed requests. Please wait a minute." },
 });
 
 export const postSearchLimiter = rateLimit({
@@ -169,7 +169,7 @@ export const postSearchLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
-    message: { message: "Muitas buscas no feed. Aguarde um minuto." },
+    message: { message: "Too many feed searches. Please wait a minute." },
 });
 
 export const postInteractionLimiter = rateLimit({
@@ -178,5 +178,5 @@ export const postInteractionLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator: searchUserKeyGenerator,
-    message: { message: "Muitas interações. Aguarde um minuto." },
+    message: { message: "Too many interactions. Please wait a minute." },
 });

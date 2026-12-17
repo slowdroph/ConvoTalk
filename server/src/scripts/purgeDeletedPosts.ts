@@ -20,6 +20,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error) => {
-    console.error("Falha ao remover posts excluídos:", error);
+    console.error("Failed to remove deleted posts:", error);
     process.exitCode = 1;
 });

@@ -38,13 +38,13 @@ export async function deleteSession(
                 success: false,
                 error: {
                     code: "CANNOT_DELETE_CURRENT_SESSION",
-                    message: "Não é possível excluir a sessão atual. Use o logout normal.",
+                    message: "You cannot delete the current session. Use normal logout.",
                 },
             });
             return;
         }
 
-        res.json({ message: "Sessão encerrada com sucesso." });
+        res.json({ message: "Session ended successfully." });
     } catch (error) {
         handleError(error, res);
     }
@@ -59,7 +59,7 @@ export async function deleteAllSessions(
             req.user!._id,
             req.user!.sessionId ?? "",
         );
-        res.json({ message: "Todas as outras sessões foram encerradas." });
+        res.json({ message: "All other sessions were ended." });
     } catch (error) {
         handleError(error, res);
     }

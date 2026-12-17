@@ -58,7 +58,7 @@ function toCommentPayload(comment: CommentLean): CommentPayload {
             author && typeof author === "object" && "name" in author
                 ? {
                       _id: String(author._id),
-                      name: author.name ?? "Usuário",
+                      name: author.name ?? "User",
                       publicId: author.publicId ?? "",
                       avatar: author.avatar ?? "",
                       status: author.status ?? "",
@@ -86,7 +86,7 @@ async function findVisiblePost(
         .lean();
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const authorId = post.author.toString();
@@ -143,7 +143,7 @@ async function populateComment(commentId: string): Promise<CommentPayload> {
         .lean()) as unknown as CommentLean | null;
 
     if (!comment) {
-        throw new NotFoundError("Comentário não encontrado.");
+        throw new NotFoundError("Comment not found.");
     }
 
     return toCommentPayload(comment);
@@ -195,11 +195,11 @@ export async function createComment(
 ): Promise<{ comment: CommentPayload; commentCount: number }> {
     const content = input.content?.trim() ?? "";
     if (!content) {
-        throw new ValidationError("Escreva um comentário.");
+        throw new ValidationError("Write a comment.");
     }
     if (content.length > MAX_CONTENT) {
         throw new ValidationError(
-            "Comentário deve ter no máximo 500 caracteres.",
+            "Comment must be at most 500 characters.",
         );
     }
 
@@ -249,7 +249,7 @@ export async function createComment(
 
     if (!updatedPost) {
         await Comment.deleteOne({ _id: created._id });
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const comment = await populateComment(created._id.toString());
@@ -280,7 +280,7 @@ export async function deleteComment(
         .lean();
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     const comment = await Comment.findOne({ _id: commentId, post: postId })
@@ -288,7 +288,7 @@ export async function deleteComment(
         .lean();
 
     if (!comment) {
-        throw new NotFoundError("Comentário não encontrado.");
+        throw new NotFoundError("Comment not found.");
     }
 
     const postAuthorId = post.author.toString();
@@ -300,7 +300,7 @@ export async function deleteComment(
         userId !== postAuthorId &&
         userId !== profileId
     ) {
-        throw new ForbiddenError("Você não pode excluir este comentário.");
+        throw new ForbiddenError("You cannot delete this comment.");
     }
 
     const removed = await Comment.findOneAndDelete({
@@ -309,7 +309,7 @@ export async function deleteComment(
     }).lean();
 
     if (!removed) {
-        throw new NotFoundError("Comentário não encontrado.");
+        throw new NotFoundError("Comment not found.");
     }
 
     const updatedPost = await Post.findOneAndUpdate(

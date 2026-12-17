@@ -11,7 +11,7 @@ export async function getMe(req: AuthRequest, res: Response): Promise<void> {
         const result = await userService.getMe(req.user!._id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar usuário.");
+        handleError(error, res, "Failed to fetch user.");
     }
 }
 
@@ -27,7 +27,7 @@ export async function updatePreferences(
         );
         res.json({ preferences });
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar preferências.");
+        handleError(error, res, "Failed to update preferences.");
     }
 }
 
@@ -38,12 +38,12 @@ export async function getUserStatus(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await userService.getUserStatus(parsed.data);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar status.");
+        handleError(error, res, "Failed to fetch status.");
     }
 }
 
@@ -54,7 +54,7 @@ export async function getUserProfile(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         const result = await userService.getPublicProfile(
             parsed.data,
@@ -62,7 +62,7 @@ export async function getUserProfile(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao buscar perfil.");
+        handleError(error, res, "Failed to fetch profile.");
     }
 }
 
@@ -86,7 +86,7 @@ export async function updateProfile(
         }
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar perfil.");
+        handleError(error, res, "Failed to update profile.");
     }
 }
 
@@ -105,7 +105,7 @@ export async function confirmEmailChange(
         });
         res.json({
             message:
-                "Email atualizado com sucesso! Faça login para continuar.",
+                "Email updated successfully! Log in to continue.",
         });
     } catch (error) {
         handleError(error, res);
@@ -121,7 +121,7 @@ export async function updateStatus(
         const result = await userService.updateStatus(req.user!._id, status);
         res.json({ status: result });
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar status.");
+        handleError(error, res, "Failed to update status.");
     }
 }
 
@@ -154,7 +154,7 @@ export async function updateAbout(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar o perfil.");
+        handleError(error, res, "Failed to update profile.");
     }
 }
 
@@ -170,7 +170,7 @@ export async function updateLocation(
         });
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao atualizar localização.");
+        handleError(error, res, "Failed to update location.");
     }
 }
 
@@ -190,9 +190,9 @@ export async function updatePassword(
             actorId: req.user!._id.toString(),
             ip: getHttpClientIp(req),
         });
-        res.json({ message: "Senha alterada com sucesso." });
+        res.json({ message: "Password changed successfully." });
     } catch (error) {
-        handleError(error, res, "Erro ao alterar senha.");
+        handleError(error, res, "Failed to change password.");
     }
 }
 
@@ -209,9 +209,9 @@ export async function deleteAccount(
             ip: getHttpClientIp(req),
             details: { email: result.email },
         });
-        res.json({ message: "Conta excluída com sucesso." });
+        res.json({ message: "Account deleted successfully." });
     } catch (error) {
-        handleError(error, res, "Erro ao excluir conta.");
+        handleError(error, res, "Failed to delete account.");
     }
 }
 
@@ -222,7 +222,7 @@ export async function updateAvatar(
     try {
         if (!req.file) {
             const { BadRequestError } = await import("../utils/errors");
-            throw new BadRequestError("Nenhum arquivo enviado.");
+            throw new BadRequestError("No file provided.");
         }
         const result = await userService.updateAvatar(
             req.user!._id,
@@ -231,7 +231,7 @@ export async function updateAvatar(
         );
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao fazer upload da imagem.");
+        handleError(error, res, "Failed to upload image.");
     }
 }
 
@@ -243,7 +243,7 @@ export async function removeAvatar(
         const result = await userService.removeAvatar(req.user!._id);
         res.json(result);
     } catch (error) {
-        handleError(error, res, "Erro ao remover avatar.");
+        handleError(error, res, "Failed to remove avatar.");
     }
 }
 
@@ -254,7 +254,7 @@ export async function blockUser(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         await userService.blockUserService(req.user!._id, parsed.data);
         audit({
@@ -265,7 +265,7 @@ export async function blockUser(
         });
         res.json({ blocked: true });
     } catch (error) {
-        handleError(error, res, "Erro ao bloquear usuário.");
+        handleError(error, res, "Failed to block user.");
     }
 }
 
@@ -276,7 +276,7 @@ export async function unblockUser(
     try {
         const parsed = objectId.safeParse(req.params.id);
         if (!parsed.success) {
-            throw new ValidationError("ID inválido.");
+            throw new ValidationError("Invalid ID.");
         }
         await userService.unblockUserService(req.user!._id, parsed.data);
         audit({
@@ -287,7 +287,7 @@ export async function unblockUser(
         });
         res.json({ blocked: false });
     } catch (error) {
-        handleError(error, res, "Erro ao desbloquear usuário.");
+        handleError(error, res, "Failed to unblock user.");
     }
 }
 
@@ -299,6 +299,6 @@ export async function listBlockedUsers(
         const blockedUsers = await userService.getBlockedUsers(req.user!._id);
         res.json({ blockedUsers });
     } catch (error) {
-        handleError(error, res, "Erro ao buscar usuários bloqueados.");
+        handleError(error, res, "Failed to fetch blocked users.");
     }
 }

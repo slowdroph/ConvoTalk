@@ -13,7 +13,7 @@ export default async function requireVerified(
         .lean();
 
     if (!user) {
-        sendError(res, 401, "UNAUTHORIZED", "Sessão expirada.");
+        sendError(res, 401, "UNAUTHORIZED", "Session expired.");
         return;
     }
 
@@ -22,7 +22,7 @@ export default async function requireVerified(
             res,
             403,
             "EMAIL_NOT_VERIFIED",
-            "Confirme seu email para continuar.",
+            "Please verify your email to continue.",
             { needsVerification: true },
         );
         return;

@@ -80,7 +80,7 @@ function otherId(doc: FriendshipDoc, viewerId: string): string {
 async function toPublicUser(userId: string): Promise<FriendUserPayload> {
     const user = await User.findById(userId).select(FRIEND_USER_SELECT).lean();
     if (!user) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
     return {
         _id: user._id.toString(),
@@ -107,7 +107,7 @@ function emitFriendRemoved(
         userId: actedUserId,
         reason,
     }).catch((error) =>
-        logger.error({ error, targetUserId }, "erro ao emitir friend:removed"),
+        logger.error({ error, targetUserId }, "failed to emit friend:removed"),
     );
 }
 
@@ -117,18 +117,18 @@ export async function sendFriendRequest(
 ): Promise<{ friendship: FriendshipState; created: boolean }> {
     if (targetId === myId) {
         throw new BadRequestError(
-            "Não é possível enviar solicitação para si mesmo.",
+            "Cannot send a friend request to yourself.",
         );
     }
 
     const target = await User.findById(targetId).select("_id").lean();
     if (!target) {
-        throw new NotFoundError("Usuário não encontrado.");
+        throw new NotFoundError("User not found.");
     }
 
     if (await areUsersBlocked(myId, targetId)) {
         throw new ForbiddenError(
-            "Não é possível enviar solicitação para este usuário.",
+            "Cannot send a friend request to this user.",
         );
     }
 
@@ -176,7 +176,7 @@ export async function sendFriendRequest(
             }).catch((error) =>
                 logger.error(
                     { error, targetId },
-                    "erro ao emitir friend:request",
+                    "failed to emit friend:request",
                 ),
             );
         }
@@ -192,22 +192,22 @@ export async function sendFriendRequest(
         } catch (error) {
             logger.error(
                 { error, targetId },
-                "erro ao enviar push de friend:request",
+                "failed to send friend request push",
             );
         }
         return { friendship: stateFor(created, myId), created: true };
     }
 
     if (!existing) {
-        throw new ConflictError("Não foi possível criar a solicitação.");
+        throw new ConflictError("Could not create the request.");
     }
 
     if (existing.status === "accepted") {
-        throw new ConflictError("Vocês já são amigos.");
+        throw new ConflictError("You are already friends.");
     }
 
     const reciprocal = existing.recipient.toString() === myId;
-    throw new AppError(409, "CONFLICT", "Já existe uma solicitação pendente.", {
+    throw new AppError(409, "CONFLICT", "A friend request is already pending.", {
         code: "FRIEND_REQUEST_EXISTS",
         friendship: stateFor(existing, myId),
         reciprocal,
@@ -220,14 +220,14 @@ export async function acceptFriendRequest(
 ): Promise<{ friendship: FriendshipState }> {
     const doc = await Friendship.findById(requestId).lean();
     if (!doc) {
-        throw new NotFoundError("Solicitação não encontrada.");
+        throw new NotFoundError("Friend request not found.");
     }
     if (doc.status !== "pending" || doc.recipient.toString() !== myId) {
-        throw new ConflictError("A solicitação não está mais pendente.");
+        throw new ConflictError("The friend request is no longer pending.");
     }
     if (await areUsersBlocked(myId, doc.requester.toString())) {
         throw new ForbiddenError(
-            "Não é possível aceitar a solicitação deste usuário.",
+            "Cannot accept this user's friend request.",
         );
     }
 
@@ -237,7 +237,7 @@ export async function acceptFriendRequest(
         { new: true, runValidators: true },
     );
     if (!updated) {
-        throw new ConflictError("A solicitação não está mais pendente.");
+        throw new ConflictError("The friend request is no longer pending.");
     }
 
     const io = getSocketIO();
@@ -251,7 +251,7 @@ export async function acceptFriendRequest(
         }).catch((error) =>
             logger.error(
                 { error, requesterId },
-                "erro ao emitir friend:accepted",
+                "failed to emit friend:accepted",
             ),
         );
     }
@@ -267,7 +267,7 @@ export async function acceptFriendRequest(
     } catch (error) {
         logger.error(
             { error, requesterId },
-            "erro ao enviar push de friend:accepted",
+            "failed to send friend accepted push",
         );
     }
 
@@ -286,9 +286,9 @@ export async function rejectFriendRequest(
     if (!removed) {
         const doc = await Friendship.findById(requestId).lean();
         if (!doc) {
-            throw new NotFoundError("Solicitação não encontrada.");
+            throw new NotFoundError("Friend request not found.");
         }
-        throw new ConflictError("A solicitação não está mais pendente.");
+        throw new ConflictError("The friend request is no longer pending.");
     }
     emitFriendRemoved(
         removed.requester.toString(),
@@ -311,9 +311,9 @@ export async function cancelFriendRequest(
     if (!removed) {
         const doc = await Friendship.findById(requestId).lean();
         if (!doc) {
-            throw new NotFoundError("Solicitação não encontrada.");
+            throw new NotFoundError("Friend request not found.");
         }
-        throw new ConflictError("A solicitação não está mais pendente.");
+        throw new ConflictError("The friend request is no longer pending.");
     }
     emitFriendRemoved(
         removed.recipient.toString(),
@@ -340,9 +340,9 @@ export async function removeFriend(
             userHigh: pair.userHigh,
         }).lean();
         if (!doc) {
-            throw new NotFoundError("Amizade não encontrada.");
+            throw new NotFoundError("Friendship not found.");
         }
-        throw new ConflictError("Vocês ainda não são amigos.");
+        throw new ConflictError("You are not friends yet.");
     }
     emitFriendRemoved(
         targetId,

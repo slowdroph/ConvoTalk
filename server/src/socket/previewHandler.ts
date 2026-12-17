@@ -64,7 +64,7 @@ export default function previewHandler(io: SocketIOServer): void {
                 if (timestamps.length >= RATE_LIMIT) {
                     if (typeof ack === "function") {
                         ack({
-                            error: "Você está enviando mensagens rápido demais. Aguarde um pouco.",
+                            error: "You are sending messages too quickly. Please wait a moment.",
                         });
                     }
                     return;

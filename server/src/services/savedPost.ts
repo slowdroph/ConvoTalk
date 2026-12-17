@@ -68,7 +68,7 @@ export async function savePost(
         .lean();
 
     if (!post) {
-        throw new NotFoundError("Post não encontrado.");
+        throw new NotFoundError("Post not found.");
     }
 
     await assertPostVisible(
