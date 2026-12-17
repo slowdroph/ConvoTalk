@@ -2,6 +2,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useFeed } from "../../../features/feed/hooks/useFeed";
 import {
+    getCacheEntry,
+    setCacheEntry,
+} from "../../../lib/dataCache";
+import {
     getFeed,
     getSavedPosts,
     likePost,
@@ -135,6 +139,64 @@ describe("useFeed", () => {
         await waitFor(() => expect(result.current.loading).toBe(false));
         expect(result.current.posts).toHaveLength(1);
         expect(result.current.hasMore).toBe(false);
+    });
+
+    it("mostra posts em cache sem loading e preserva em falha de revalidação", async () => {
+        setCacheEntry("anonymous", "feed:list:all:recent", {
+            posts: [makePost({ content: "Do cache" })],
+            nextCursor: null,
+            hasMore: false,
+        });
+        getFeedMock.mockRejectedValue(new Error("offline"));
+
+        const { result } = renderHook(() => useFeed());
+
+        expect(result.current.loading).toBe(false);
+        expect(result.current.posts.map((post) => post.content)).toEqual([
+            "Do cache",
+        ]);
+
+        await waitFor(() => expect(getFeedMock).toHaveBeenCalledTimes(1));
+        expect(result.current.posts.map((post) => post.content)).toEqual([
+            "Do cache",
+        ]);
+        expect(result.current.error).toBeNull();
+        expect(
+            getCacheEntry<{ posts: Post[] }>(
+                "anonymous",
+                "feed:list:all:recent",
+            )?.data.posts[0].content,
+        ).toBe("Do cache");
+    });
+
+    it("distingue erro de feed vazio quando não há cache", async () => {
+        getFeedMock.mockRejectedValue(new Error("falhou"));
+
+        const { result } = renderHook(() => useFeed());
+
+        await waitFor(() => expect(result.current.loading).toBe(false));
+        expect(result.current.posts).toEqual([]);
+        expect(result.current.error).toBeTruthy();
+    });
+
+    it("grava no cache as atualizações recebidas pelo socket", async () => {
+        getFeedMock.mockResolvedValue({ posts: [], nextCursor: null });
+
+        const { result } = renderHook(() => useFeed());
+        await waitFor(() => expect(result.current.loading).toBe(false));
+
+        emit("post:new", makePost({ _id: "post-2", content: "Novo" }));
+
+        await waitFor(
+            () =>
+                expect(
+                    getCacheEntry<{ posts: Post[] }>(
+                        "anonymous",
+                        "feed:list:all:recent",
+                    )?.data.posts[0].content,
+                ).toBe("Novo"),
+        );
+        expect(result.current.posts[0].content).toBe("Novo");
     });
 
     it("registra os listeners uma única vez", async () => {

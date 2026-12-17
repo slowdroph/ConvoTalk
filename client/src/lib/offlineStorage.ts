@@ -2,11 +2,22 @@ const DB_NAME = "convo-talk-offline";
 const DB_VERSION = 1;
 const STORE_PENDING = "pendingMessages";
 
+let offlineUserId: string | null = null;
+
 export interface PendingMessage {
     id: string;
     roomId: string;
     content: string;
     createdAt: string;
+    userId: string | null;
+}
+
+export function setOfflineUserId(userId: string | null): void {
+    offlineUserId = userId;
+}
+
+export function getOfflineUserId(): string | null {
+    return offlineUserId;
 }
 
 function openDB(): Promise<IDBDatabase> {
@@ -36,6 +47,7 @@ export async function queuePendingMessage(
             roomId,
             content,
             createdAt: new Date().toISOString(),
+            userId: offlineUserId,
         });
         tx.oncomplete = () => {
             db.close();
@@ -49,13 +61,17 @@ export async function queuePendingMessage(
 }
 
 export async function getPendingMessages(): Promise<PendingMessage[]> {
+    if (!offlineUserId) return [];
     const db = await openDB();
     return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_PENDING, "readonly");
         const req = tx.objectStore(STORE_PENDING).getAll();
         req.onsuccess = () => {
             db.close();
-            resolve((req.result ?? []) as PendingMessage[]);
+            const pending = ((req.result ?? []) as PendingMessage[]).filter(
+                (message) => message.userId === offlineUserId,
+            );
+            resolve(pending);
         };
         req.onerror = () => {
             db.close();

@@ -56,6 +56,12 @@
         "hoursAgo": "il y a {{count}} h",
         "daysAgo": "il y a {{count}} j"
     },
+    "session": {
+        "changed": "Votre compte a changé dans un autre onglet. L'application a été synchronisée avec le compte actuel.",
+        "loggedOut": "Votre session a pris fin dans un autre onglet.",
+        "syncing": "Synchronisation de la session...",
+        "syncError": "Impossible de synchroniser la session. Veuillez réessayer."
+    },
     "notifications": {
         "close": "Fermer la notification",
         "newMessage": "Nouveau message",

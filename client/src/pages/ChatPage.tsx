@@ -294,11 +294,11 @@ function ChatPageInner() {
                     isOpen={sidebarOpen}
                     onClose={() => setSidebarOpen(false)}
                 />
-                {roomsLoading ? (
+                {roomsLoading && rooms.length === 0 ? (
                     <div className="flex-1 flex items-center justify-center">
                         <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin dark:border-green-500" />
                     </div>
-                ) : roomsError ? (
+                ) : roomsError && rooms.length === 0 ? (
                     <div className="flex-1 flex flex-col items-center justify-center gap-4">
                         <p className="text-red-600 text-sm dark:text-red-400">
                             {roomsError}

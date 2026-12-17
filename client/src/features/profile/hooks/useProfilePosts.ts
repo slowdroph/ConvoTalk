@@ -2,6 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../hooks/useAuth";
 import { useSocket } from "../../../hooks/useSocket";
+import { useCacheScope } from "../../../hooks/useCacheScope";
+import {
+    getCacheEntry,
+    setCacheEntry,
+    type CacheEntry,
+} from "../../../lib/dataCache";
 import { getErrorMessage } from "../../../utils/errors";
 import type {
     CommentCreatedEvent,
@@ -41,6 +47,19 @@ interface LikeEventRecord {
     liked: boolean;
 }
 
+interface ProfilePostsCache {
+    posts: Post[];
+    nextCursor: PostCursor | null;
+    hasMore: boolean;
+}
+
+function profilePostsCacheKey(
+    profileUserId: string,
+    authored: boolean,
+): string {
+    return `profile-posts:${profileUserId}:${authored ? "authored" : "wall"}`;
+}
+
 export function useProfilePosts(
     profileUserId: string | null,
     options: { authored?: boolean } = {},
@@ -49,22 +68,48 @@ export function useProfilePosts(
     const authored = options.authored ?? false;
     const { user } = useAuth();
     const { socket, connected } = useSocket();
-    const [posts, setPosts] = useState<Post[]>([]);
-    const [postsOwner, setPostsOwner] = useState<string | null>(null);
-    const [nextCursor, setNextCursor] = useState<PostCursor | null>(null);
-    const [loading, setLoading] = useState(Boolean(profileUserId));
+    const scope = useCacheScope();
+    const cacheKey = profileUserId
+        ? profilePostsCacheKey(profileUserId, authored)
+        : null;
+    const viewKey = cacheKey ? `${scope}\u0000${cacheKey}` : null;
+    const [initialCache] = useState<CacheEntry<ProfilePostsCache> | undefined>(
+        () =>
+            cacheKey
+                ? getCacheEntry<ProfilePostsCache>(scope, cacheKey)
+                : undefined,
+    );
+    const [posts, setPosts] = useState<Post[]>(
+        () => initialCache?.data.posts ?? [],
+    );
+    const [postsLoadedKey, setPostsLoadedKey] = useState<string | null>(
+        () => (initialCache ? viewKey : null),
+    );
+    const [nextCursor, setNextCursor] = useState<PostCursor | null>(
+        () => initialCache?.data.nextCursor ?? null,
+    );
+    const [loading, setLoading] = useState(
+        Boolean(profileUserId) && !initialCache,
+    );
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [hasMore, setHasMore] = useState(false);
+    const [hasMore, setHasMore] = useState(
+        () => initialCache?.data.hasMore ?? false,
+    );
 
     const viewerId = user?._id ?? "";
     const requestIdRef = useRef(0);
     const loadingMoreRef = useRef(false);
-    const hasLoadedRef = useRef(false);
+    const hasLoadedRef = useRef(Boolean(initialCache));
     const prevConnectedRef = useRef(connected);
     const hasConnectedRef = useRef(connected);
     const likeEventSeqRef = useRef(0);
     const likeEventsRef = useRef<Map<string, LikeEventRecord>>(new Map());
+    const displayKeyRef = useRef<string | null>(viewKey);
+    const loadedKeyRef = useRef<string | null>(
+        initialCache ? viewKey : null,
+    );
+    const firstPageInFlightRef = useRef(false);
 
     const applyEvent = useCallback((event: FeedEvent) => {
         setPosts((prev) =>
@@ -73,19 +118,47 @@ export function useProfilePosts(
     }, [viewerId]);
 
     const load = useCallback(async () => {
-        if (!profileUserId) {
+        if (!profileUserId || !cacheKey || !viewKey) {
+            requestIdRef.current += 1;
+            displayKeyRef.current = null;
+            loadedKeyRef.current = null;
+            firstPageInFlightRef.current = false;
+            loadingMoreRef.current = false;
             setPosts([]);
+            setPostsLoadedKey(null);
             setNextCursor(null);
             setHasMore(false);
+            setLoadingMore(false);
             setLoading(false);
             return;
         }
 
         const requestId = ++requestIdRef.current;
         loadingMoreRef.current = false;
-        setLoading(true);
         setLoadingMore(false);
         setError(null);
+
+        const cached = getCacheEntry<ProfilePostsCache>(scope, cacheKey);
+        if (displayKeyRef.current !== viewKey) {
+            displayKeyRef.current = viewKey;
+            if (cached) {
+                setPosts(cached.data.posts);
+                setPostsLoadedKey(viewKey);
+                setNextCursor(cached.data.nextCursor);
+                setHasMore(cached.data.hasMore);
+                loadedKeyRef.current = viewKey;
+            } else {
+                setPosts([]);
+                setPostsLoadedKey(viewKey);
+                setNextCursor(null);
+                setHasMore(false);
+                loadedKeyRef.current = null;
+            }
+        } else if (cached) {
+            loadedKeyRef.current = viewKey;
+        }
+        firstPageInFlightRef.current = true;
+        setLoading(!cached);
 
         try {
             const data = await getProfilePosts(profileUserId, {
@@ -94,32 +167,53 @@ export function useProfilePosts(
             });
             if (requestId !== requestIdRef.current) return;
 
+            displayKeyRef.current = viewKey;
+            loadedKeyRef.current = viewKey;
             setPosts(data.posts);
-            setPostsOwner(profileUserId);
+            setPostsLoadedKey(viewKey);
             setNextCursor(data.nextCursor);
             setHasMore(Boolean(data.nextCursor));
             hasLoadedRef.current = true;
         } catch (err) {
             if (requestId !== requestIdRef.current) return;
-            setPosts([]);
-            setPostsOwner(profileUserId);
-            setError(
-                getErrorMessage(
-                    err,
-                    authored
-                        ? t("publications.loadError")
-                        : t("wall.loadError"),
-                ),
-            );
+            if (!cached) {
+                setPosts([]);
+                setPostsLoadedKey(viewKey);
+                setError(
+                    getErrorMessage(
+                        err,
+                        authored
+                            ? t("publications.loadError")
+                            : t("wall.loadError"),
+                    ),
+                );
+            }
         } finally {
             if (requestId === requestIdRef.current) {
+                firstPageInFlightRef.current = false;
                 setLoading(false);
             }
         }
-    }, [profileUserId, authored, t]);
+    }, [profileUserId, authored, cacheKey, scope, t, viewKey]);
+
+    useEffect(() => {
+        if (!cacheKey || !viewKey || loadedKeyRef.current !== viewKey) return;
+        setCacheEntry<ProfilePostsCache>(scope, cacheKey, {
+            posts,
+            nextCursor,
+            hasMore,
+        });
+    }, [posts, nextCursor, hasMore, scope, cacheKey, viewKey]);
 
     const loadMore = useCallback(async () => {
-        if (loadingMoreRef.current || !nextCursor || !profileUserId) return;
+        if (
+            loadingMoreRef.current ||
+            firstPageInFlightRef.current ||
+            !nextCursor ||
+            !profileUserId
+        ) {
+            return;
+        }
 
         const requestId = requestIdRef.current;
         loadingMoreRef.current = true;
@@ -368,14 +462,28 @@ export function useProfilePosts(
         [applyEvent],
     );
 
-    const isOwnerLoaded = Boolean(profileUserId) && postsOwner === profileUserId;
+    const isOwnerLoaded =
+        Boolean(viewKey) && postsLoadedKey === viewKey;
+    const switchedCache =
+        profileUserId && !isOwnerLoaded && cacheKey
+            ? getCacheEntry<ProfilePostsCache>(scope, cacheKey)
+            : undefined;
 
     return {
-        posts: profileUserId && isOwnerLoaded ? posts : [],
-        loading: Boolean(profileUserId) && (loading || !isOwnerLoaded),
-        loadingMore,
-        error: profileUserId && isOwnerLoaded ? error : null,
-        hasMore: isOwnerLoaded ? hasMore : false,
+        posts: profileUserId
+            ? isOwnerLoaded
+                ? posts
+                : (switchedCache?.data.posts ?? [])
+            : [],
+        loading:
+            Boolean(profileUserId) &&
+            !switchedCache &&
+            (loading || !isOwnerLoaded),
+        loadingMore: isOwnerLoaded ? loadingMore : false,
+        error: isOwnerLoaded ? error : null,
+        hasMore: isOwnerLoaded
+            ? hasMore
+            : (switchedCache?.data.hasMore ?? false),
         load,
         loadMore,
         addPost,

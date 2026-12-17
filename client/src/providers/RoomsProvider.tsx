@@ -10,8 +10,18 @@ import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { useAuth } from "../hooks/useAuth";
 import { useSocket } from "../hooks/useSocket";
+import { useCacheScope } from "../hooks/useCacheScope";
+import { getCacheEntry, setCacheEntry } from "../lib/dataCache";
 import { RoomsContext } from "../contexts/RoomsContext";
 import type { MentionNotificationPayload, Message, Room } from "../types";
+
+interface CachedRooms {
+    rooms: Room[];
+    unreadCounts: Record<string, number>;
+    mentionUnreadCounts: Record<string, number>;
+}
+
+const ROOMS_CACHE_KEY = "rooms";
 
 function unreadFromRooms(
     rooms: Room[],
@@ -38,21 +48,28 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     const { t } = useTranslation("chat");
     const { user } = useAuth();
     const { socket, connected } = useSocket();
-    const [rooms, setRooms] = useState<Room[]>([]);
+    const scope = useCacheScope();
+    const [initialCache] = useState<
+        ReturnType<typeof getCacheEntry<CachedRooms>>
+    >(() => getCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY));
+    const [rooms, setRooms] = useState<Room[]>(
+        () => initialCache?.data.rooms ?? [],
+    );
     const [activeRoom, setActiveRoomState] = useState<string | null>(null);
     const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>(
-        {},
+        () => initialCache?.data.unreadCounts ?? {},
     );
     const [mentionUnreadCounts, setMentionUnreadCounts] = useState<
         Record<string, number>
-    >({});
-    const [roomsLoading, setRoomsLoading] = useState(true);
+    >(() => initialCache?.data.mentionUnreadCounts ?? {});
+    const [roomsLoading, setRoomsLoading] = useState(!initialCache);
     const [roomsError, setRoomsError] = useState<string | null>(null);
 
-    const roomsRef = useRef<Room[]>([]);
+    const roomsRef = useRef<Room[]>(rooms);
     const activeRoomRef = useRef<string | null>(null);
     const initialLoadRef = useRef(false);
     const firstConnectRef = useRef(true);
+    const loadedRef = useRef(Boolean(initialCache));
 
     useEffect(() => {
         roomsRef.current = rooms;
@@ -62,25 +79,42 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
         activeRoomRef.current = activeRoom;
     }, [activeRoom]);
 
+    useEffect(() => {
+        if (!loadedRef.current) return;
+        setCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY, {
+            rooms,
+            unreadCounts,
+            mentionUnreadCounts,
+        });
+    }, [rooms, unreadCounts, mentionUnreadCounts, scope]);
+
     const loadRooms = useCallback(async (): Promise<Room[] | null> => {
         setRoomsError(null);
-        setRoomsLoading(true);
+        if (!loadedRef.current) setRoomsLoading(true);
         try {
             const { data } = await api.get<Room[]>("/rooms");
+            const unread = unreadFromRooms(data, "unreadCount");
+            const mentions = unreadFromRooms(data, "mentionUnreadCount");
+            loadedRef.current = true;
             roomsRef.current = data;
             setRooms(data);
-            setUnreadCounts(unreadFromRooms(data, "unreadCount"));
-            setMentionUnreadCounts(
-                unreadFromRooms(data, "mentionUnreadCount"),
-            );
+            setUnreadCounts(unread);
+            setMentionUnreadCounts(mentions);
+            setCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY, {
+                rooms: data,
+                unreadCounts: unread,
+                mentionUnreadCounts: mentions,
+            });
             return data;
         } catch {
-            setRoomsError(t("sidebar.roomsLoadError"));
+            if (!loadedRef.current) {
+                setRoomsError(t("sidebar.roomsLoadError"));
+            }
             return null;
         } finally {
             setRoomsLoading(false);
         }
-    }, [t]);
+    }, [scope, t]);
 
     const setActiveRoom = useCallback((roomId: string | null) => {
         setActiveRoomState(roomId);

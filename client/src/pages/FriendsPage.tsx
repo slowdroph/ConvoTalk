@@ -160,6 +160,7 @@ export default function FriendsPage() {
     const renderState = (
         loading: boolean,
         error: string | null,
+        onRetry: () => void | Promise<void>,
         empty: boolean,
         emptyNode: ReactNode,
         content: ReactNode,
@@ -189,12 +190,19 @@ export default function FriendsPage() {
                 </div>
             );
         }
-        if (error) {
+        if (error && empty) {
             return (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
                     <p role="alert" className="text-sm text-red-600 dark:text-red-400">
                         {error}
                     </p>
+                    <button
+                        type="button"
+                        onClick={() => void onRetry()}
+                        className={`mt-3 inline-flex min-h-10 items-center rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border ${FOCUS_RING}`}
+                    >
+                        {t("common:actions.retry")}
+                    </button>
                 </div>
             );
         }
@@ -282,6 +290,7 @@ export default function FriendsPage() {
                             {renderState(
                                 friendsQuery.loading && friendsQuery.friends.length === 0,
                                 friendsQuery.error,
+                                friendsQuery.retry,
                                 friendsQuery.friends.length === 0,
                                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
                                     <p className="text-sm text-slate-500 dark:text-noir-text-muted">
@@ -307,7 +316,25 @@ export default function FriendsPage() {
                                     ))}
                                 </ul>,
                             )}
-                            {friendsQuery.nextCursor && !friendsQuery.error && (
+                            {friendsQuery.error && friendsQuery.friends.length > 0 && (
+                                <div className="flex flex-col items-center gap-2 py-2">
+                                    <p
+                                        role="alert"
+                                        className="text-xs text-red-600 dark:text-red-400"
+                                    >
+                                        {friendsQuery.error}
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={friendsQuery.loadMore}
+                                        className={`text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
+                                    >
+                                        {t("common:actions.retry")}
+                                    </button>
+                                </div>
+                            )}
+                            {friendsQuery.nextCursor &&
+                                !friendsQuery.error && (
                                 <div className="text-center">
                                     <button
                                         type="button"
@@ -328,6 +355,7 @@ export default function FriendsPage() {
                         renderState(
                             incoming.loading,
                             incoming.error,
+                            incoming.reload,
                             incoming.requests.length === 0,
                             <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
                                 <p className="text-sm text-slate-500 dark:text-noir-text-muted">
@@ -353,6 +381,7 @@ export default function FriendsPage() {
                         renderState(
                             outgoing.loading,
                             outgoing.error,
+                            outgoing.reload,
                             outgoing.requests.length === 0,
                             <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
                                 <p className="text-sm text-slate-500 dark:text-noir-text-muted">

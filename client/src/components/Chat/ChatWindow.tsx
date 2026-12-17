@@ -22,8 +22,20 @@ import {
     useAssistant,
 } from "../../features/ai";
 import api from "../../services/api";
+import { useCacheScope } from "../../hooks/useCacheScope";
+import { getCacheEntry, setCacheEntry } from "../../lib/dataCache";
+import { mergeFetchedMessages } from "../../features/chat/utils/mergeMessages";
 import type { Message, PublicUser, Room } from "../../types";
 import { getErrorMessage } from "../../utils/errors";
+
+interface MessagesCache {
+    messages: Message[];
+    hasMore: boolean;
+}
+
+function messagesCacheKey(roomId: string): string {
+    return `messages:${roomId}`;
+}
 
 interface ChatWindowProps {
     roomId: string;
@@ -65,8 +77,12 @@ export default function ChatWindow({
     const { t } = useTranslation("chat");
     const { socket, onlineUsers, connected } = useSocket();
     const { user } = useAuth();
+    const scope = useCacheScope();
     const navigate = useNavigate();
     const { showToast } = useToast();
+    const [initialMessagesCache] = useState(() =>
+        getCacheEntry<MessagesCache>(scope, messagesCacheKey(roomId)),
+    );
     const {
         messages,
         setMessages,
@@ -82,6 +98,7 @@ export default function ChatWindow({
         currentUserId: user?._id ?? null,
         onError: (message) => showToast({ type: "error", message }),
         initialPinnedMessageIds,
+        initialMessages: initialMessagesCache?.data.messages,
     });
     const {
         summary: assistantSummary,
@@ -92,10 +109,19 @@ export default function ChatWindow({
         suggest: suggestReplies,
         clearError: clearAssistantError,
     } = useAssistant(roomId);
-    const [messagesLoading, setMessagesLoading] = useState(true);
+    const [messagesLoading, setMessagesLoading] = useState(
+        !initialMessagesCache,
+    );
+    const [messagesReady, setMessagesReady] = useState(
+        Boolean(initialMessagesCache),
+    );
+    const messagesReadyRef = useRef(Boolean(initialMessagesCache));
+    const messagesRequestIdRef = useRef(0);
     const [messagesError, setMessagesError] = useState<string | null>(null);
     const [loadingMore, setLoadingMore] = useState(false);
-    const [hasMore, setHasMore] = useState(true);
+    const [hasMore, setHasMore] = useState(
+        initialMessagesCache?.data.hasMore ?? true,
+    );
     const [otherUserLastSeen, setOtherUserLastSeen] = useState<string | null>(
         null,
     );
@@ -123,28 +149,9 @@ export default function ChatWindow({
     const loadLatestMessages = useCallback(async () => {
         try {
             const { data } = await api.get(`/messages/${roomId}`);
-            setMessages((prev) => {
-                const confirmedClientIds = new Set(
-                    (data.messages as Message[])
-                        .map((m) => m.clientMessageId)
-                        .filter(Boolean),
-                );
-                const existingIds = new Set(prev.map((m) => m._id));
-                // Descarta mensagens otimistas que já foram confirmadas pelo servidor
-                const kept = prev.filter(
-                    (m) =>
-                        !(
-                            m.status &&
-                            m.status !== "failed" &&
-                            m.clientMessageId &&
-                            confirmedClientIds.has(m.clientMessageId)
-                        ),
-                );
-                const fresh = (data.messages as Message[]).filter(
-                    (m) => !existingIds.has(m._id),
-                );
-                return [...kept, ...fresh];
-            });
+            setMessages((prev) =>
+                mergeFetchedMessages(data.messages as Message[], prev),
+            );
             setHasMore(data.hasMore);
         } catch {
             // Falha silenciosa na reconciliação de mensagens
@@ -186,36 +193,47 @@ export default function ChatWindow({
         };
     }, [socket, messages, roomId, user]);
 
-    useEffect(() => {
-        let cancelled = false;
-
-        const loadMessages = async () => {
-            setMessagesError(null);
-            setMessagesLoading(true);
-            try {
-                const { data } = await api.get(`/messages/${roomId}`);
-                if (!cancelled) {
-                    setMessages(data.messages);
-                    setHasMore(data.hasMore);
-                }
-            } catch (error) {
-                console.error("Failed to load messages:", error);
-                if (!cancelled) {
-                    setMessagesError(t("window.loadError"));
-                }
-            } finally {
-                if (!cancelled) {
-                    setMessagesLoading(false);
-                }
+    const loadMessages = useCallback(async () => {
+        const requestId = ++messagesRequestIdRef.current;
+        setMessagesError(null);
+        if (!messagesReadyRef.current) setMessagesLoading(true);
+        try {
+            const { data } = await api.get(`/messages/${roomId}`);
+            if (requestId !== messagesRequestIdRef.current) return;
+            setMessages((prev) =>
+                mergeFetchedMessages(data.messages as Message[], prev),
+            );
+            setHasMore(data.hasMore);
+            messagesReadyRef.current = true;
+            setMessagesReady(true);
+        } catch (error) {
+            if (requestId !== messagesRequestIdRef.current) return;
+            console.error("Failed to load messages:", error);
+            if (!messagesReadyRef.current) {
+                setMessagesError(t("window.loadError"));
             }
-        };
-
-        loadMessages();
-
-        return () => {
-            cancelled = true;
-        };
+        } finally {
+            if (requestId === messagesRequestIdRef.current) {
+                setMessagesLoading(false);
+            }
+        }
     }, [roomId, setMessages, t]);
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        void loadMessages();
+        return () => {
+            messagesRequestIdRef.current += 1;
+        };
+    }, [loadMessages]);
+
+    useEffect(() => {
+        if (!messagesReady || !user?._id) return;
+        setCacheEntry<MessagesCache>(scope, messagesCacheKey(roomId), {
+            messages,
+            hasMore,
+        });
+    }, [messages, hasMore, messagesReady, roomId, scope, user?._id]);
 
     const displayName =
         roomType === "direct"
@@ -656,23 +674,7 @@ export default function ChatWindow({
                     <div className="flex-1 flex flex-col items-center justify-center gap-3">
                         <p className="text-red-400 text-sm">{messagesError}</p>
                         <button
-                            onClick={() => {
-                                setMessagesError(null);
-                                setMessagesLoading(true);
-                                api.get(`/messages/${roomId}`)
-                                    .then(({ data }) => {
-                                        setMessages(data.messages);
-                                        setHasMore(data.hasMore);
-                                    })
-                                    .catch(() => {
-                                        setMessagesError(
-                                            t("window.loadError"),
-                                        );
-                                    })
-                                    .finally(() => {
-                                        setMessagesLoading(false);
-                                    });
-                            }}
+                            onClick={() => void loadMessages()}
                             className="px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm rounded-lg transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-card dark:text-noir-text-bright"
                         >
                             {t("window.retry")}

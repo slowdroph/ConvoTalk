@@ -96,7 +96,7 @@ export default function AppRail() {
                 <RailLink item={SETTINGS_ITEM} />
                 <button
                     type="button"
-                    onClick={logout}
+                    onClick={() => void logout()}
                     title={t("nav.logoutTitle")}
                     aria-label={t("nav.logoutTitle")}
                     className="flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"

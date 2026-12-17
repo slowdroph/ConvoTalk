@@ -16,6 +16,7 @@ import TouchActions from "./TouchActions";
 import EmojiPicker from "./EmojiPicker";
 import MentionText from "./MentionText";
 import { formatTime } from "../../i18n/formatters";
+import type { GroupPosition } from "../../features/chat/utils/messageRows";
 
 interface MessageBubbleProps {
     message: Message;
@@ -31,6 +32,10 @@ interface MessageBubbleProps {
     roomType: "group" | "direct";
     currentUserId: string;
     participants?: PublicUser[];
+    groupPosition?: GroupPosition;
+    showHeader?: boolean;
+    showTime?: boolean;
+    isLastInGroup?: boolean;
 }
 
 function formatFileSize(bytes: number): string {
@@ -164,6 +169,10 @@ function MessageBubbleComponent({
     roomType,
     currentUserId,
     participants,
+    groupPosition = "single",
+    showHeader = true,
+    showTime = true,
+    isLastInGroup = true,
 }: MessageBubbleProps) {
     const { t } = useTranslation("chat");
     const { user } = useAuth();
@@ -332,11 +341,22 @@ function MessageBubbleComponent({
         );
     }
 
+    const bubbleSpacing =
+        groupPosition === "first" || groupPosition === "middle"
+            ? "mb-1"
+            : "mb-3";
+    const showMetaRow =
+        showTime ||
+        isPinned ||
+        (message.edited && !editing) ||
+        isPending ||
+        isFailed;
+
     return (
         <>
             <div
                 {...gesture.handlers}
-                className={`flex items-end ${isOwn ? "justify-end" : "justify-start"} ${"mb-3"} group ${highlighted ? "relative" : ""} [touch-action:pan-y]`}
+                className={`flex items-end ${isOwn ? "justify-end" : "justify-start"} ${bubbleSpacing} group ${highlighted ? "relative" : ""} [touch-action:pan-y]`}
             >
                 <div
                     className={`relative max-w-[85%] sm:max-w-[70%] ${
@@ -365,7 +385,7 @@ function MessageBubbleComponent({
                                 : "bg-white text-slate-900 border border-slate-200/80 rounded-bl-none dark:bg-noir-card dark:border-noir-border dark:text-noir-text-bright"
                         } ${isPending ? "opacity-70" : ""}`}
                     >
-                        {!isOwn && (
+                        {!isOwn && showHeader && (
                             <div className="flex items-center gap-2 mb-1">
                                 <UserProfilePopover
                                     userId={message.sender._id}
@@ -468,63 +488,76 @@ function MessageBubbleComponent({
                                 )}
                             </>
                         )}
-                        <div
-                            className={`flex items-center justify-end gap-1 text-[10px] mt-1 ${isOwn ? "text-emerald-700/70 dark:text-emerald-400/80" : "text-slate-400 dark:text-noir-text-muted"}`}
-                        >
-                            <span>
-                                {time}
-                                {isPinned && " 📌"}
-                                {message.edited && !editing && ` ${t("message.edited")}`}
-                                {isRead &&
-                                    !disableActions &&
-                                    isOwn &&
-                                    ` · ${t("message.read")}`}
-                            </span>
-                            {isPending && (
-                                <svg
-                                    className="animate-spin h-3 w-3 shrink-0"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    aria-label={t("message.sending")}
-                                    role="status"
-                                >
-                                    <circle
-                                        className="opacity-25"
-                                        cx="12"
-                                        cy="12"
-                                        r="10"
-                                        stroke="currentColor"
-                                        strokeWidth="4"
-                                    />
-                                    <path
-                                        className="opacity-75"
-                                        fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                                    />
-                                </svg>
-                            )}
-                            {isFailed && (
-                                <span
-                                    className="flex items-center gap-1 font-semibold text-red-500 dark:text-red-400"
-                                    title={t("message.failedTitle")}
-                                >
+                        {showMetaRow && (
+                            <div
+                                className={`flex items-center justify-end gap-1 text-[10px] mt-1 ${isOwn ? "text-emerald-700/70 dark:text-emerald-400/80" : "text-slate-400 dark:text-noir-text-muted"}`}
+                            >
+                                {(showTime ||
+                                    isPinned ||
+                                    (message.edited && !editing)) && (
+                                    <span>
+                                        {showTime ? time : null}
+                                        {isPinned
+                                            ? `${showTime ? " " : ""}📌`
+                                            : null}
+                                        {message.edited && !editing
+                                            ? `${showTime || isPinned ? " " : ""}${t("message.edited")}`
+                                            : null}
+                                        {showTime &&
+                                        isLastInGroup &&
+                                        isRead &&
+                                        !disableActions &&
+                                        isOwn
+                                            ? ` · ${t("message.read")}`
+                                            : null}
+                                    </span>
+                                )}
+                                {isPending && (
                                     <svg
-                                        className="h-3 w-3 shrink-0"
-                                        fill="none"
+                                        className="animate-spin h-3 w-3 shrink-0"
                                         viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        strokeWidth={2}
+                                        fill="none"
+                                        aria-label={t("message.sending")}
+                                        role="status"
                                     >
+                                        <circle
+                                            className="opacity-25"
+                                            cx="12"
+                                            cy="12"
+                                            r="10"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                        />
                                         <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                                            className="opacity-75"
+                                            fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                                         />
                                     </svg>
-                                    {t("message.failed")}
-                                </span>
-                            )}
-                        </div>
+                                )}
+                                {isFailed && (
+                                    <span
+                                        className="flex items-center gap-1 font-semibold text-red-500 dark:text-red-400"
+                                        title={t("message.failedTitle")}
+                                    >
+                                        <svg
+                                            className="h-3 w-3 shrink-0"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            strokeWidth={2}
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                                            />
+                                        </svg>
+                                        {t("message.failed")}
+                                    </span>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* Reaction chips */}

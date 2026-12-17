@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type {
     DiscoverMode,
@@ -79,6 +79,14 @@ export default function DiscoverResults({
 }: DiscoverResultsProps) {
     const { t } = useTranslation("discover");
     const sentinelRef = useRef<HTMLDivElement>(null);
+    const [hasShownResults, setHasShownResults] = useState(false);
+
+    useEffect(() => {
+        if (users.length > 0 && !hasShownResults) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setHasShownResults(true);
+        }
+    }, [hasShownResults, users.length]);
 
     useEffect(() => {
         const sentinel = sentinelRef.current;
@@ -95,19 +103,63 @@ export default function DiscoverResults({
         return () => observer.disconnect();
     }, [error, hasMore, loading, loadingMore, onLoadMore]);
 
-    if (loading && users.length === 0) {
-        return (
-            <div
-                role="status"
-                aria-live="polite"
-                aria-label={t("results.loading")}
-            >
-                <div className={GRID_CLASS}>
-                    {Array.from({ length: 6 }).map((_, index) => (
-                        <CardSkeleton key={index} />
-                    ))}
-                </div>
+    const header = (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                {mode === "suggested"
+                    ? t("results.titleSuggested")
+                    : t("results.titleResults")}
+            </h2>
+            <div className="flex items-center gap-3">
+                <span
+                    aria-live="polite"
+                    className="font-mono text-[11px] text-slate-500 dark:text-noir-text-muted"
+                >
+                    {t("results.count", { count: users.length })}
+                </span>
+                <label htmlFor="discover-sort" className="sr-only">
+                    {t("filters.sort")}
+                </label>
+                <Select
+                    id="discover-sort"
+                    ariaLabel={t("filters.sort")}
+                    fullWidth={false}
+                    className="min-h-9"
+                    value={sort}
+                    onChange={(value) => onSortChange(value as DiscoverSort)}
+                    options={SORT_OPTIONS.map((option) => ({
+                        value: option.value,
+                        label: t(option.labelKey),
+                    }))}
+                />
             </div>
+        </div>
+    );
+
+    const loadingState = (
+        <div
+            role="status"
+            aria-live="polite"
+            aria-label={t("results.loading")}
+        >
+            <div className={GRID_CLASS}>
+                {Array.from({ length: 6 }).map((_, index) => (
+                    <CardSkeleton key={index} />
+                ))}
+            </div>
+        </div>
+    );
+
+    if (loading && users.length === 0) {
+        if (!hasShownResults) return loadingState;
+        return (
+            <section
+                aria-label={t("results.titleResults")}
+                className="space-y-4"
+            >
+                {header}
+                {loadingState}
+            </section>
         );
     }
 
@@ -157,38 +209,7 @@ export default function DiscoverResults({
 
     return (
         <section aria-label={t("results.titleResults")} className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
-                    {mode === "suggested"
-                        ? t("results.titleSuggested")
-                        : t("results.titleResults")}
-                </h2>
-                <div className="flex items-center gap-3">
-                    <span
-                        aria-live="polite"
-                        className="font-mono text-[11px] text-slate-500 dark:text-noir-text-muted"
-                    >
-                        {t("results.count", { count: users.length })}
-                    </span>
-                    <label htmlFor="discover-sort" className="sr-only">
-                        {t("filters.sort")}
-                    </label>
-                    <Select
-                        id="discover-sort"
-                        ariaLabel={t("filters.sort")}
-                        fullWidth={false}
-                        className="min-h-9"
-                        value={sort}
-                        onChange={(value) =>
-                            onSortChange(value as DiscoverSort)
-                        }
-                        options={SORT_OPTIONS.map((option) => ({
-                            value: option.value,
-                            label: t(option.labelKey),
-                        }))}
-                    />
-                </div>
-            </div>
+            {header}
 
             <ul className={GRID_CLASS}>
                 {users.map((user) => (

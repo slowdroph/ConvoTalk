@@ -132,7 +132,10 @@ export function SocketProvider({ children }: { children: ReactNode }) {
                         "chat:connection.sessionEnded",
                 );
                 showToast({ type: "warning", message });
-                logout();
+                void logout({
+                    remote: false,
+                    reason: "force_logout",
+                });
             });
 
             currentSocket = newSocket;

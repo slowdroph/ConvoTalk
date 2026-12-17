@@ -6,12 +6,14 @@ interface ProfileGalleryProps {
     images: Post[];
     loading: boolean;
     error: string | null;
+    onRetry?: () => void;
 }
 
 export default function ProfileGallery({
     images,
     loading,
     error,
+    onRetry,
 }: ProfileGalleryProps) {
     const { t } = useTranslation("profile");
 
@@ -56,9 +58,20 @@ export default function ProfileGallery({
                     ))}
                 </div>
             ) : error ? (
-                <p className="mt-3 text-xs text-red-600 dark:text-red-400">
-                    {error}
-                </p>
+                <div className="mt-3 flex flex-col items-start gap-2">
+                    <p className="text-xs text-red-600 dark:text-red-400">
+                        {error}
+                    </p>
+                    {onRetry && (
+                        <button
+                            type="button"
+                            onClick={onRetry}
+                            className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
+                        >
+                            {t("common:actions.retry")}
+                        </button>
+                    )}
+                </div>
             ) : images.length === 0 ? (
                 <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-noir-border dark:text-noir-text-muted">
                     {t("gallery.empty")}

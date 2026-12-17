@@ -16,6 +16,12 @@ export interface RegisterInput {
     languageLevels: Record<string, string>;
 }
 
+export interface LogoutOptions {
+    remote?: boolean;
+    notify?: boolean;
+    reason?: "logout" | "force_logout";
+}
+
 export interface AuthContextType {
     user: User | null;
     token: string | null;
@@ -24,7 +30,7 @@ export interface AuthContextType {
     updateUser: (user: User) => void;
     refreshUser: () => Promise<void>;
     setMessageQuota: (quota: MessageQuotaPayload | null) => void;
-    logout: () => void;
+    logout: (options?: LogoutOptions) => Promise<void>;
     loading: boolean;
 }
 

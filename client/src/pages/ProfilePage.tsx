@@ -54,6 +54,7 @@ export default function ProfilePage() {
         images,
         loading: galleryLoading,
         error: galleryError,
+        retry: retryGallery,
     } = useProfileGallery(
         contentHidden ? null : profileUserId,
         stats?.photoCount ?? 0,
@@ -359,6 +360,7 @@ export default function ProfilePage() {
                                             images={images}
                                             loading={galleryLoading}
                                             error={galleryError}
+                                            onRetry={retryGallery}
                                         />
                                     )}
                                 </div>

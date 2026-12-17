@@ -9,6 +9,7 @@ interface UseChatSocketOptions {
     currentUserId: string | null;
     onError?: (message: string) => void;
     initialPinnedMessageIds?: string[];
+    initialMessages?: Message[];
 }
 
 export function useChatSocket({
@@ -17,8 +18,11 @@ export function useChatSocket({
     currentUserId,
     onError,
     initialPinnedMessageIds,
+    initialMessages,
 }: UseChatSocketOptions) {
-    const [messages, setMessages] = useState<Message[]>([]);
+    const [messages, setMessages] = useState<Message[]>(
+        () => initialMessages ?? [],
+    );
     const [typingUsers, setTypingUsers] = useState<TypingUser[]>([]);
     const [pinnedMessageIds, setPinnedMessageIds] = useState<string[]>(
         initialPinnedMessageIds ?? [],

@@ -56,6 +56,12 @@
         "hoursAgo": "{{count}}h ago",
         "daysAgo": "{{count}}d ago"
     },
+    "session": {
+        "changed": "Your account was changed in another tab. The app was synchronized with the current account.",
+        "loggedOut": "Your session ended in another tab.",
+        "syncing": "Synchronizing session...",
+        "syncError": "Could not synchronize the session. Please try again."
+    },
     "notifications": {
         "close": "Dismiss notification",
         "newMessage": "New message",

@@ -2,6 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../hooks/useAuth";
 import { useSocket } from "../../../hooks/useSocket";
+import { useCacheScope } from "../../../hooks/useCacheScope";
+import {
+    getCacheEntry,
+    setCacheEntry,
+    type CacheEntry,
+} from "../../../lib/dataCache";
 import { getErrorMessage } from "../../../utils/errors";
 import type {
     CommentCreatedEvent,
@@ -48,6 +54,20 @@ interface LikeEventRecord {
     liked: boolean;
 }
 
+interface FeedCache {
+    posts: Post[];
+    nextCursor: PostCursor | null;
+    hasMore: boolean;
+}
+
+function getFeedCacheKey(filter: FeedFilter, searchQuery: string): string {
+    const { filter: apiFilter, sort } = resolveFeedQuery(filter);
+    const isSearch = searchQuery.length >= 2 && filter !== "saved";
+    if (isSearch) return `feed:search:${apiFilter}:${sort}:${searchQuery}`;
+    if (filter === "saved") return "feed:saved";
+    return `feed:list:${apiFilter}:${sort}`;
+}
+
 export function useFeed(
     filter: FeedFilter = "all",
     options: { query?: string } = {},
@@ -55,24 +75,39 @@ export function useFeed(
     const { t } = useTranslation("feed");
     const { user } = useAuth();
     const { socket, connected } = useSocket();
+    const scope = useCacheScope();
     const { filter: apiFilter, sort } = resolveFeedQuery(filter);
     const searchQuery = options.query?.trim() ?? "";
     const isSearch = searchQuery.length >= 2 && filter !== "saved";
     const isSavedFeed = filter === "saved" && !isSearch;
-    const [posts, setPosts] = useState<Post[]>([]);
-    const [nextCursor, setNextCursor] = useState<PostCursor | null>(null);
-    const [loading, setLoading] = useState(true);
+    const cacheKey = getFeedCacheKey(filter, searchQuery);
+    const viewKey = `${scope}\u0000${cacheKey}`;
+    const [initialCache] = useState<CacheEntry<FeedCache> | undefined>(() =>
+        getCacheEntry<FeedCache>(scope, cacheKey),
+    );
+    const [posts, setPosts] = useState<Post[]>(
+        () => initialCache?.data.posts ?? [],
+    );
+    const [nextCursor, setNextCursor] = useState<PostCursor | null>(
+        () => initialCache?.data.nextCursor ?? null,
+    );
+    const [loading, setLoading] = useState(!initialCache);
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [hasMore, setHasMore] = useState(true);
+    const [hasMore, setHasMore] = useState(
+        () => initialCache?.data.hasMore ?? true,
+    );
 
     const loadingMoreRef = useRef(false);
-    const hasLoadedRef = useRef(false);
+    const hasLoadedRef = useRef(Boolean(initialCache));
     const syncingRef = useRef(false);
     const requestIdRef = useRef(0);
     const pendingEventsRef = useRef<FeedEvent[]>([]);
     const prevConnectedRef = useRef(connected);
     const hasConnectedRef = useRef(connected);
+    const displayKeyRef = useRef(viewKey);
+    const loadedKeyRef = useRef<string | null>(initialCache ? viewKey : null);
+    const firstPageInFlightRef = useRef(false);
 
     const likeEventSeqRef = useRef(0);
     const likeEventsRef = useRef<Map<string, LikeEventRecord>>(new Map());
@@ -108,10 +143,30 @@ export function useFeed(
         const requestId = ++requestIdRef.current;
         syncingRef.current = true;
         loadingMoreRef.current = false;
-        pendingEventsRef.current = [];
         setLoadingMore(false);
-        setLoading(true);
         setError(null);
+
+        const cached = getCacheEntry<FeedCache>(scope, cacheKey);
+        const viewChanged = displayKeyRef.current !== viewKey;
+        if (viewChanged) {
+            pendingEventsRef.current = [];
+            displayKeyRef.current = viewKey;
+            if (cached) {
+                setPosts(cached.data.posts);
+                setNextCursor(cached.data.nextCursor);
+                setHasMore(cached.data.hasMore);
+                loadedKeyRef.current = viewKey;
+            } else {
+                setPosts([]);
+                setNextCursor(null);
+                setHasMore(true);
+                loadedKeyRef.current = null;
+            }
+        } else if (cached) {
+            loadedKeyRef.current = viewKey;
+        }
+        firstPageInFlightRef.current = true;
+        setLoading(!cached);
 
         try {
             const data = isSearch
@@ -141,33 +196,66 @@ export function useFeed(
                 });
             }
 
+            displayKeyRef.current = viewKey;
+            loadedKeyRef.current = viewKey;
             setPosts(nextPosts);
             setNextCursor(data.nextCursor);
             setHasMore(Boolean(data.nextCursor));
             hasLoadedRef.current = true;
         } catch (err) {
             if (requestId !== requestIdRef.current) return;
-            setError(getErrorMessage(err, t("hooks.feedLoadError")));
+            if (!cached) {
+                setError(getErrorMessage(err, t("hooks.feedLoadError")));
+            } else if (pendingEventsRef.current.length > 0) {
+                const events = pendingEventsRef.current;
+                setPosts((prev) =>
+                    events.reduce(
+                        (current, event) =>
+                            applyFeedEvent(current, event, {
+                                viewerId,
+                                filter,
+                                sort,
+                                query: isSearch ? searchQuery : undefined,
+                            }),
+                        prev,
+                    ),
+                );
+            }
         } finally {
             if (requestId === requestIdRef.current) {
                 pendingEventsRef.current = [];
                 syncingRef.current = false;
+                firstPageInFlightRef.current = false;
                 setLoading(false);
             }
         }
     }, [
         apiFilter,
+        cacheKey,
         filter,
         isSavedFeed,
         isSearch,
+        scope,
         searchQuery,
         sort,
         t,
         viewerId,
+        viewKey,
     ]);
 
+    useEffect(() => {
+        if (loadedKeyRef.current !== viewKey) return;
+        setCacheEntry<FeedCache>(scope, cacheKey, { posts, nextCursor, hasMore });
+    }, [posts, nextCursor, hasMore, scope, cacheKey, viewKey]);
+
     const loadMore = useCallback(async () => {
-        if (loadingMoreRef.current || !nextCursor) return;
+        if (
+            loadingMoreRef.current ||
+            firstPageInFlightRef.current ||
+            !nextCursor
+        ) {
+            return;
+        }
 
         const requestId = requestIdRef.current;
         loadingMoreRef.current = true;
