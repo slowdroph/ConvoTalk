@@ -185,7 +185,19 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
         expect(registerMock).not.toHaveBeenCalled();
     });
 
-it("só habilita a criação após aceitar os termos", () => {
+    it("usa bandeira SVG no seletor de idiomas", async () => {
+        render(<RegisterForm />);
+
+        goToLanguagesStep();
+        const portuguese = screen.getByRole("button", { name: /Português/ });
+
+        expect(portuguese).not.toHaveTextContent("🇧🇷");
+        await waitFor(() =>
+            expect(portuguese.querySelector("svg")).not.toBeNull(),
+        );
+    });
+
+    it("só habilita a criação após aceitar os termos", () => {
         render(<RegisterForm />);
 
         goToLanguagesStep();

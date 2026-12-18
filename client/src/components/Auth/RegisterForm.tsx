@@ -27,6 +27,7 @@ import DateOfBirthInput from "../ui/DateOfBirthInput";
 import OptionSearch from "../ui/OptionSearch";
 import Select from "../ui/Select";
 import CountryFlag from "../ui/CountryFlag";
+import LanguageFlag from "../ui/LanguageFlag";
 import GenderIcon from "../ui/GenderIcon";
 import AuthSubmitButton from "./AuthSubmitButton";
 import RegisterProgress from "./RegisterProgress";
@@ -629,9 +630,11 @@ export default function RegisterForm() {
                                                                     : "border-white/10 bg-[#131c13]/60 text-zinc-400 hover:border-emerald-500/30 hover:text-emerald-300"
                                                             }`}
                                                         >
-                                                            <span aria-hidden="true">
-                                                                {option.emoji}
-                                                            </span>
+                                                            <LanguageFlag
+                                                                language={option.id}
+                                                                fallbackEmoji={option.emoji}
+                                                                className="h-3 w-4"
+                                                            />
                                                             {spokenLanguageLabel(option.id)}
                                                         </button>
                                                     );
@@ -664,9 +667,11 @@ export default function RegisterForm() {
                                                     className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#131c13]/60 px-2.5 py-1.5"
                                                 >
                                                     <span className="text-[11px] text-zinc-300">
-                                                        <span aria-hidden="true">
-                                                            {option.emoji}
-                                                        </span>{" "}
+                                                        <LanguageFlag
+                                                            language={option.id}
+                                                            fallbackEmoji={option.emoji}
+                                                            className="h-3 w-4"
+                                                        />{" "}
                                                         {spokenLanguageLabel(option.id)}
                                                     </span>
                                                     <Select
