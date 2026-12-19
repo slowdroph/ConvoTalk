@@ -2,56 +2,60 @@ import { test, expect } from "@playwright/test";
 
 async function login(page, email: string, password: string) {
     await page.goto("/login");
-    await page.getByPlaceholder("Email").fill(email);
-    await page.getByPlaceholder("Senha").fill(password);
-    await page.locator("form").getByRole("button", { name: "Entrar" }).click();
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Log in" }).click();
+}
+
+function roomButton(page) {
+    return page.getByRole("listitem").getByRole("button", { name: /Sala E2E/i });
 }
 
 test.describe("ConvoTalk E2E", () => {
-    test("login e acesso à lista de conversas", async ({ page }) => {
+    test("login and open the conversation list", async ({ page }) => {
         await login(page, "alice@e2e.com", "senha123");
 
         await expect(page).toHaveURL(/\/chat/, { timeout: 10_000 });
         await expect(
-            page.getByRole("button", { name: /Sala E2E/i }),
+            roomButton(page),
         ).toBeVisible({ timeout: 10_000 });
     });
 
-    test("abre uma conversa e vê mensagens persistidas", async ({ page }) => {
+    test("opens a conversation and sees persisted messages", async ({ page }) => {
         await login(page, "alice@e2e.com", "senha123");
 
-        await page
-            .getByRole("button", { name: /Sala E2E/i })
-            .click({ timeout: 10_000 });
+        await roomButton(page).click({ timeout: 10_000 });
         await expect(
-            page.getByText("Mensagem de boas-vindas E2E"),
+            page
+                .getByLabel("Conversation messages")
+                .getByText("Mensagem de boas-vindas E2E"),
         ).toBeVisible({ timeout: 10_000 });
     });
 
-    test("envia uma mensagem em tempo real", async ({ page, context }) => {
+    test("sends a message in real time", async ({ page, context }) => {
         await login(page, "alice@e2e.com", "senha123");
-        await page
-            .getByRole("button", { name: /Sala E2E/i })
-            .click({ timeout: 10_000 });
+        await roomButton(page).click({ timeout: 10_000 });
 
-        const messageInput = page.getByPlaceholder("Digite sua mensagem...");
+        const messageInput = page.getByLabel("Write a message");
         await expect(messageInput).toBeVisible({ timeout: 10_000 });
 
         const uniqueText = `mensagem-e2e-${Date.now()}`;
         await messageInput.fill(uniqueText);
-        await page.getByRole("button", { name: "Enviar mensagem" }).click();
+        await page.getByRole("button", { name: "Send message" }).click();
 
         await expect(
-            page.getByText(uniqueText, { exact: true }).first(),
+            page
+                .getByLabel("Conversation messages")
+                .getByText(uniqueText, { exact: true }),
         ).toBeVisible({ timeout: 10_000 });
 
         await context.close();
     });
 
-    test("login falha com credenciais inválidas", async ({ page }) => {
+    test("login fails with invalid credentials", async ({ page }) => {
         await login(page, "alice@e2e.com", "senha-errada");
         await expect(
-            page.getByText(/Credenciais inválidas/i),
+            page.getByText(/Your session expired\. Please log in again\./i),
         ).toBeVisible({ timeout: 10_000 });
         await expect(page).not.toHaveURL(/\/chat/);
     });

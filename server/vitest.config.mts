@@ -18,6 +18,7 @@ export default defineConfig({
             NODE_ENV: "test",
         },
         setupFiles: ["src/__tests__/setup.ts"],
+        globalSetup: ["src/__tests__/globalSetup.ts"],
         include: ["src/__tests__/**/*.test.ts"],
     },
 });

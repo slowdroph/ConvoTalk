@@ -9,6 +9,7 @@
         "start": "node dist/server/src/index.js",
         "test": "vitest run",
         "test:watch": "vitest",
+        "test:changed": "vitest run --changed",
         "purge:deleted-posts": "tsx src/scripts/purgeDeletedPosts.ts"
     },
     "keywords": [],

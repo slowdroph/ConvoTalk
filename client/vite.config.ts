@@ -59,10 +59,54 @@ export default defineConfig({
         },
     },
     test: {
-        environment: "jsdom",
-        globals: true,
-        setupFiles: ["src/__tests__/setup.ts"],
-        include: ["src/__tests__/**/*.test.{ts,tsx}"],
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: "unit",
+                    environment: "node",
+                    globals: true,
+                    setupFiles: [],
+                    include: [
+                        "src/__tests__/components/navigation.test.ts",
+                        "src/__tests__/features/chat/mergeMessages.test.ts",
+                        "src/__tests__/features/chat/messageRows.test.ts",
+                        "src/__tests__/features/discover/utils.test.ts",
+                        "src/__tests__/features/feed/utils.test.ts",
+                        "src/__tests__/lib/languageFlags.test.ts",
+                        "src/__tests__/lib/profileCatalog.test.ts",
+                        "src/__tests__/utils/countries.test.ts",
+                        "src/__tests__/utils/options.test.ts",
+                        "src/__tests__/lib/dataCache.test.ts",
+                    ],
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    name: "dom",
+                    environment: "jsdom",
+                    globals: true,
+                    setupFiles: ["src/__tests__/setup.ts"],
+                    include: [
+                        "src/__tests__/**/*.test.ts",
+                        "src/__tests__/**/*.test.tsx",
+                    ],
+                    exclude: [
+                        "src/__tests__/components/navigation.test.ts",
+                        "src/__tests__/features/chat/mergeMessages.test.ts",
+                        "src/__tests__/features/chat/messageRows.test.ts",
+                        "src/__tests__/features/discover/utils.test.ts",
+                        "src/__tests__/features/feed/utils.test.ts",
+                        "src/__tests__/lib/languageFlags.test.ts",
+                        "src/__tests__/lib/profileCatalog.test.ts",
+                        "src/__tests__/utils/countries.test.ts",
+                        "src/__tests__/utils/options.test.ts",
+                        "src/__tests__/lib/dataCache.test.ts",
+                    ],
+                },
+            },
+        ],
         coverage: {
             provider: "v8",
             include: ["src/**/*.{ts,tsx}"],

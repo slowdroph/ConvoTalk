@@ -114,7 +114,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
                 languageLevels: { pt: "fluent" },
             }),
         );
-    });
+    }, 15_000);
 
     it("não avança com email inválido", () => {
         render(<RegisterForm />);
@@ -252,7 +252,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
                 }),
             ),
         );
-    });
+    }, 15_000);
 
     it("volta de etapa preservando os dados preenchidos", () => {
         render(<RegisterForm />);

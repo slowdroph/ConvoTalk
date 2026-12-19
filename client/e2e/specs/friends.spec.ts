@@ -8,8 +8,8 @@ async function login(page, email: string, password: string) {
     await expect(page).toHaveURL(/\/chat/, { timeout: 10_000 });
 }
 
-test.describe("ConvoTalk E2E — amizades", () => {
-    test("lista amigo aceito e abre o perfil", async ({ page }) => {
+test.describe("ConvoTalk E2E — friendships", () => {
+    test("lists an accepted friend and opens the profile", async ({ page }) => {
         await login(page, "alice@e2e.com", "senha123");
         await page.goto("/friends");
 
@@ -21,7 +21,7 @@ test.describe("ConvoTalk E2E — amizades", () => {
         await expect(page).toHaveURL(/\/profile\//);
     });
 
-    test("envia solicitação e aceita em outro dispositivo", async ({
+    test("sends a request and accepts it on another device", async ({
         page,
         browser,
     }) => {
@@ -46,6 +46,7 @@ test.describe("ConvoTalk E2E — amizades", () => {
             .locator("article", { hasText: "Alice E2E" })
             .getByRole("button", { name: "Accept" })
             .click();
+        await carolPage.getByRole("tab", { name: /Friends/ }).click();
         await expect(
             carolPage.getByText("Alice E2E", { exact: true }).first(),
         ).toBeVisible({ timeout: 10_000 });

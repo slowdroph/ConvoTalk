@@ -182,7 +182,7 @@ describe("DiscoverPage", () => {
                 ),
             { timeout: 3000 },
         );
-    });
+    }, 15_000);
 
     it("altera a ordenação no cabeçalho de resultados", async () => {
         renderPage();

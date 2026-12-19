@@ -3,6 +3,10 @@
     "private": true,
     "scripts": {
         "client": "npm run dev --prefix client",
-        "server": "npm run dev --prefix server"
+        "server": "npm run dev --prefix server",
+        "test:client": "npm --prefix client test",
+        "test:server": "npm --prefix server test",
+        "test:e2e": "npm --prefix client run test:e2e",
+        "test:changed": "npm --prefix client run test:changed && npm --prefix server run test:changed"
     }
 }

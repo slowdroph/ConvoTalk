@@ -1,13 +1,30 @@
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
+import { inject } from "vitest";
 
+const SHARED_URI_KEY = "mongoUri";
 let mongoServer: MongoMemoryServer | null = null;
+
+function getSharedUri(): string | undefined {
+    try {
+        return (inject as unknown as (key: string) => string | undefined)(
+            SHARED_URI_KEY,
+        );
+    } catch {
+        return undefined;
+    }
+}
 
 export async function startTestDb(): Promise<void> {
     if (mongoose.connection.readyState === 1) return;
+    const uri = getSharedUri();
+    if (uri) {
+        const workerId = process.env.VITEST_WORKER_ID ?? "0";
+        await mongoose.connect(uri, { dbName: `test_worker_${workerId}` });
+        return;
+    }
     mongoServer = await MongoMemoryServer.create();
-    const uri = mongoServer.getUri();
-    await mongoose.connect(uri, { dbName: "test" });
+    await mongoose.connect(mongoServer.getUri(), { dbName: "test" });
 }
 
 export async function stopTestDb(): Promise<void> {
