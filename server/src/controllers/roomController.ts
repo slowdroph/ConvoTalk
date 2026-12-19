@@ -53,13 +53,15 @@ export async function createGroupRoom(
     res: Response,
 ): Promise<void> {
     try {
-        const { name, description, participantIds, visibility } = req.body;
+        const { name, description, participantIds, visibility, interests } =
+            req.body;
         const populated = await roomService.createGroupRoom(
             req.user!._id,
             name,
             description,
             participantIds,
             visibility,
+            interests,
         );
         audit({
             action: "room.create_group",
@@ -86,10 +88,16 @@ export async function updateGroupRoom(
 ): Promise<void> {
     try {
         const id = getParamId(req.params.id);
-        const updates: { name?: string; description?: string } = {};
+        const updates: {
+            name?: string;
+            description?: string;
+            interests?: string[];
+        } = {};
         if (req.body.name !== undefined) updates.name = req.body.name;
         if (req.body.description !== undefined)
             updates.description = req.body.description;
+        if (req.body.interests !== undefined)
+            updates.interests = req.body.interests;
 
         const updated = await roomService.updateGroupRoom(
             id,
@@ -254,20 +262,42 @@ export async function listPublicRooms(
     res: Response,
 ): Promise<void> {
     try {
-        const { q, limit, before } = req.query as unknown as {
-            q: string;
-            limit: number;
-            before?: string;
-        };
-        const result = await roomService.getPublicRooms(
-            req.user!._id,
+        const { q, interests, activeWithin, sort, page, limit } =
+            req.query as unknown as {
+                q: string;
+                interests?: string[];
+                activeWithin?: "24h" | "7d" | "30d";
+                sort: "active" | "popular" | "new" | "name";
+                page: number;
+                limit: number;
+            };
+        const result = await roomService.getPublicRooms(req.user!._id, {
             q,
+            interests,
+            activeWithin,
+            sort,
+            page,
             limit,
-            before,
-        );
+        });
         res.json(result);
     } catch (error) {
         handleError(error, res, "Failed to list public groups.");
+    }
+}
+
+export async function getPublicRoomPreview(
+    req: AuthRequest,
+    res: Response,
+): Promise<void> {
+    try {
+        const id = getParamId(req.params.id);
+        const preview = await roomService.getPublicRoomPreview(
+            id,
+            req.user!._id,
+        );
+        res.json(preview);
+    } catch (error) {
+        handleError(error, res, "Failed to load group preview.");
     }
 }
 
@@ -277,14 +307,14 @@ export async function joinPublicRoom(
 ): Promise<void> {
     try {
         const id = getParamId(req.params.id);
-        const updated = await roomService.joinPublicRoom(id, req.user!._id);
+        const result = await roomService.joinPublicRoom(id, req.user!._id);
         audit({
             action: "room.join_public",
             actorId: req.user!._id.toString(),
             ip: getHttpClientIp(req),
-            details: { roomId: id },
+            details: { roomId: id, alreadyMember: result.alreadyMember },
         });
-        res.json(updated);
+        res.json(result);
     } catch (error) {
         handleError(error, res, "Failed to join group.");
     }

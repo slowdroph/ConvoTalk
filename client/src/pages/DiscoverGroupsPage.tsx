@@ -1,0 +1,162 @@
+import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "../contexts/ToastContext";
+import { useRooms } from "../hooks/useRooms";
+import { getErrorMessage } from "../utils/errors";
+import DiscoverTabs from "../features/discover/components/DiscoverTabs";
+import { FOCUS_RING } from "../features/discover/utils";
+import GroupActiveFilters from "../features/groups/components/GroupActiveFilters";
+import GroupFilters from "../features/groups/components/GroupFilters";
+import GroupFiltersSheet from "../features/groups/components/GroupFiltersSheet";
+import GroupPreviewDialog from "../features/groups/components/GroupPreviewDialog";
+import GroupSearchBar from "../features/groups/components/GroupSearchBar";
+import PublicGroupResults from "../features/groups/components/PublicGroupResults";
+import { useGroupParams } from "../features/groups/hooks/useGroupParams";
+import { usePublicGroups } from "../features/groups/hooks/usePublicGroups";
+import { joinPublicGroup } from "../features/groups/services/groupsApi";
+import { countActiveGroupFilters } from "../features/groups/utils";
+
+export default function DiscoverGroupsPage() {
+    const { t } = useTranslation("discover");
+    const navigate = useNavigate();
+    const { showToast } = useToast();
+    const { loadRooms } = useRooms();
+    const { filters, updateFilters, clearFilters, hasFilters } =
+        useGroupParams();
+    const {
+        groups,
+        mode,
+        loading,
+        loadingMore,
+        error,
+        hasMore,
+        loadMore,
+        retry,
+        retryLoadMore,
+    } = usePublicGroups(filters);
+
+    const [joiningId, setJoiningId] = useState<string | null>(null);
+    const [previewId, setPreviewId] = useState<string | null>(null);
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    const activeFilterCount = countActiveGroupFilters(filters);
+    const filtersButtonRef = useRef<HTMLButtonElement>(null);
+    const closeFilters = useCallback(() => {
+        setFiltersOpen(false);
+        filtersButtonRef.current?.focus();
+    }, []);
+
+    const handleJoin = useCallback(
+        async (groupId: string) => {
+            if (joiningId) return;
+            setJoiningId(groupId);
+            try {
+                const { room } = await joinPublicGroup(groupId);
+                await loadRooms();
+                setPreviewId(null);
+                navigate(`/chat/${room._id}`);
+            } catch (err) {
+                showToast({
+                    type: "error",
+                    message: getErrorMessage(err, t("groups.errors.join")),
+                });
+            } finally {
+                setJoiningId(null);
+            }
+        },
+        [joiningId, loadRooms, navigate, showToast, t],
+    );
+
+    return (
+        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+            <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+                <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
+                    <header className="flex flex-col gap-1">
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                            {t("title")}
+                        </h1>
+                        <p className="mt-0.5 text-sm text-slate-500 dark:text-noir-text-muted">
+                            {t("groups.subtitle")}
+                        </p>
+                        <div className="mt-2">
+                            <DiscoverTabs />
+                        </div>
+                    </header>
+
+                    <div className="flex flex-col gap-3">
+                        <GroupSearchBar
+                            value={filters.q}
+                            onSearch={(q) => updateFilters({ q })}
+                        />
+                        <GroupActiveFilters
+                            filters={filters}
+                            onChange={updateFilters}
+                        />
+                        <button
+                            ref={filtersButtonRef}
+                            type="button"
+                            onClick={() => setFiltersOpen(true)}
+                            aria-haspopup="dialog"
+                            className={`inline-flex min-h-10 items-center self-start rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 dark:border-noir-border dark:text-noir-text-bright lg:hidden ${FOCUS_RING}`}
+                        >
+                            {t("filters.open", { count: activeFilterCount })}
+                        </button>
+                    </div>
+
+                    <div className="grid grid-cols-12 items-start gap-6">
+                        <aside
+                            aria-label={t("filters.title")}
+                            className="custom-scrollbar sticky top-6 hidden max-h-[calc(100vh-3rem)] self-start overflow-y-auto pr-1 lg:col-span-4 lg:block xl:col-span-3"
+                        >
+                            <GroupFilters
+                                value={filters}
+                                hasFilters={hasFilters}
+                                onChange={updateFilters}
+                                onClear={clearFilters}
+                            />
+                        </aside>
+
+                        <div className="col-span-12 lg:col-span-8 xl:col-span-9">
+                            <PublicGroupResults
+                                groups={groups}
+                                mode={mode}
+                                loading={loading}
+                                loadingMore={loadingMore}
+                                error={error}
+                                hasMore={hasMore}
+                                hasFilters={hasFilters}
+                                sort={filters.sort}
+                                joiningId={joiningId}
+                                onSortChange={(sort) =>
+                                    updateFilters({ sort })
+                                }
+                                onPreview={(group) => setPreviewId(group._id)}
+                                onJoin={(group) => void handleJoin(group._id)}
+                                onLoadMore={() => void loadMore()}
+                                onRetry={retry}
+                                onRetryMore={retryLoadMore}
+                                onClearFilters={clearFilters}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <GroupFiltersSheet
+                open={filtersOpen}
+                onClose={closeFilters}
+                value={filters}
+                hasFilters={hasFilters}
+                onChange={updateFilters}
+                onClear={clearFilters}
+            />
+
+            <GroupPreviewDialog
+                groupId={previewId}
+                joining={previewId !== null && joiningId === previewId}
+                onClose={() => setPreviewId(null)}
+                onJoin={(groupId) => void handleJoin(groupId)}
+            />
+        </div>
+    );
+}

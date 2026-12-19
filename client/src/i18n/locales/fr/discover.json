@@ -1,6 +1,11 @@
 {
     "title": "Découvrir",
     "subtitle": "Trouvez des personnes par nom ou ID. Affinez par lieu, langues et centres d'intérêt.",
+    "tabs": {
+        "aria": "Sections de découverte",
+        "people": "Personnes",
+        "groups": "Groupes"
+    },
     "search": {
         "placeholder": "Rechercher par nom ou #ID",
         "aria": "Rechercher des personnes",
@@ -70,5 +75,65 @@
     "errors": {
         "load": "Échec du chargement des utilisateurs.",
         "startChat": "Échec du démarrage de la conversation."
+    },
+    "groups": {
+        "subtitle": "Trouvez des groupes publics par nom, description ou centres d'intérêt.",
+        "search": {
+            "placeholder": "Rechercher des groupes...",
+            "aria": "Rechercher des groupes",
+            "clear": "Effacer la recherche"
+        },
+        "sort": {
+            "active": "Actifs récemment",
+            "popular": "Les plus populaires",
+            "new": "Les plus récents",
+            "name": "Nom (A–Z)"
+        },
+        "results": {
+            "titleSuggested": "Groupes suggérés",
+            "titleResults": "Résultats",
+            "count_one": "{{count}} groupe affiché",
+            "count_other": "{{count}} groupes affichés",
+            "loading": "Chargement des groupes...",
+            "emptyTitle": "Aucun groupe trouvé",
+            "emptyDescription": "Essayez d'ajuster la recherche ou les filtres.",
+            "emptySuggestedTitle": "Pas encore de groupes publics",
+            "emptySuggestedDescription": "Créez un groupe public pour que d'autres puissent le trouver.",
+            "end": "Vous avez atteint la fin de la liste.",
+            "loadMore": "Charger plus"
+        },
+        "card": {
+            "view": "Voir le groupe",
+            "viewAria": "Voir les détails de {{name}}",
+            "join": "Rejoindre",
+            "joining": "Adhésion...",
+            "participants_one": "{{count}} participant",
+            "participants_other": "{{count}} participants",
+            "lastActivity": "Dernière activité : {{date}}",
+            "createdAt": "Créé le {{date}}",
+            "noDescription": "Aucune description."
+        },
+        "preview": {
+            "title": "À propos du groupe",
+            "loading": "Chargement du groupe...",
+            "description": "Description",
+            "noDescription": "Ce groupe n'a pas encore de description.",
+            "interests": "Centres d'intérêt",
+            "members": "Membres",
+            "membersCount_one": "{{count}} membre",
+            "membersCount_other": "{{count}} membres",
+            "online_one": "{{count}} en ligne",
+            "online_other": "{{count}} en ligne",
+            "noMembers": "Aucun membre pour le moment.",
+            "close": "Fermer",
+            "join": "Rejoindre le groupe",
+            "joining": "Adhésion...",
+            "open": "Ouvrir la conversation"
+        },
+        "errors": {
+            "load": "Échec du chargement des groupes.",
+            "preview": "Échec du chargement du groupe.",
+            "join": "Échec de l'adhésion au groupe."
+        }
     }
 }

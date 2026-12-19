@@ -2,6 +2,7 @@ import { Router } from "express";
 import auth from "../middleware/auth";
 import { validate } from "../middleware/validate";
 import upload from "../middleware/upload";
+import { searchUserLimiter } from "../middleware/rateLimiter";
 import {
     directRoomSchema,
     createGroupRoomSchema,
@@ -17,6 +18,7 @@ import {
 import {
     listRooms,
     listPublicRooms,
+    getPublicRoomPreview,
     joinPublicRoom,
     leaveGroupRoom,
     createDirectRoom,
@@ -36,7 +38,20 @@ import {
 const router = Router();
 
 router.get("/", auth, listRooms);
-router.get("/public", auth, validate(publicRoomsQuerySchema), listPublicRooms);
+router.get(
+    "/public",
+    auth,
+    searchUserLimiter,
+    validate(publicRoomsQuerySchema),
+    listPublicRooms,
+);
+router.get(
+    "/public/:id",
+    auth,
+    searchUserLimiter,
+    validate(deleteRoomParams),
+    getPublicRoomPreview,
+);
 router.get("/:id/pinned", auth, getPinnedMessages);
 router.post("/direct", auth, validate(directRoomSchema), createDirectRoom);
 router.post("/group", auth, validate(createGroupRoomSchema), createGroupRoom);

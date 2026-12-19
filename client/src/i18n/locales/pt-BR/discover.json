@@ -1,6 +1,11 @@
 {
     "title": "Descobrir",
     "subtitle": "Encontre pessoas por nome ou ID. Refine por localização, idiomas e interesses.",
+    "tabs": {
+        "aria": "Seções de descoberta",
+        "people": "Pessoas",
+        "groups": "Grupos"
+    },
     "search": {
         "placeholder": "Buscar por nome ou #ID",
         "aria": "Buscar pessoas",
@@ -70,5 +75,65 @@
     "errors": {
         "load": "Erro ao carregar usuários.",
         "startChat": "Erro ao iniciar conversa."
+    },
+    "groups": {
+        "subtitle": "Encontre grupos públicos por nome, descrição ou interesses.",
+        "search": {
+            "placeholder": "Buscar grupos...",
+            "aria": "Buscar grupos",
+            "clear": "Limpar busca"
+        },
+        "sort": {
+            "active": "Ativos recentemente",
+            "popular": "Mais populares",
+            "new": "Mais recentes",
+            "name": "Nome (A–Z)"
+        },
+        "results": {
+            "titleSuggested": "Grupos sugeridos",
+            "titleResults": "Resultados",
+            "count_one": "Mostrando {{count}} grupo",
+            "count_other": "Mostrando {{count}} grupos",
+            "loading": "Carregando grupos...",
+            "emptyTitle": "Nenhum grupo encontrado",
+            "emptyDescription": "Tente ajustar a busca ou os filtros.",
+            "emptySuggestedTitle": "Ainda não há grupos públicos",
+            "emptySuggestedDescription": "Crie um grupo público para que outras pessoas possam encontrá-lo.",
+            "end": "Você chegou ao fim da lista.",
+            "loadMore": "Carregar mais"
+        },
+        "card": {
+            "view": "Ver grupo",
+            "viewAria": "Ver detalhes de {{name}}",
+            "join": "Entrar",
+            "joining": "Entrando...",
+            "participants_one": "{{count}} participante",
+            "participants_other": "{{count}} participantes",
+            "lastActivity": "Última atividade: {{date}}",
+            "createdAt": "Criado em {{date}}",
+            "noDescription": "Sem descrição."
+        },
+        "preview": {
+            "title": "Sobre o grupo",
+            "loading": "Carregando grupo...",
+            "description": "Descrição",
+            "noDescription": "Este grupo ainda não tem descrição.",
+            "interests": "Interesses",
+            "members": "Membros",
+            "membersCount_one": "{{count}} membro",
+            "membersCount_other": "{{count}} membros",
+            "online_one": "{{count}} online",
+            "online_other": "{{count}} online",
+            "noMembers": "Nenhum membro ainda.",
+            "close": "Fechar",
+            "join": "Entrar no grupo",
+            "joining": "Entrando...",
+            "open": "Abrir conversa"
+        },
+        "errors": {
+            "load": "Erro ao carregar grupos.",
+            "preview": "Erro ao carregar o grupo.",
+            "join": "Erro ao entrar no grupo."
+        }
     }
 }

@@ -1,9 +1,14 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import api from "../../services/api";
-import { getErrorMessage } from "../../utils/errors";
-import Avatar from "../ui/Avatar";
+import { INTEREST_OPTIONS } from "@shared/interests";
+import api from "../../../services/api";
+import { getErrorMessage } from "../../../utils/errors";
+import { filterOptions } from "../../../utils/options";
+import { interestLabel } from "../../../i18n/catalogs";
+import Avatar from "../../../components/ui/Avatar";
+import { createGroup, uploadGroupAvatar } from "../services/groupsApi";
+import { MAX_GROUP_FILTER_INTERESTS } from "../utils";
 
 interface SearchResult {
     _id: string;
@@ -15,17 +20,17 @@ interface SearchResult {
 
 type Visibility = "private" | "public";
 
-interface CreateGroupModalProps {
+interface CreateGroupDialogProps {
     isOpen: boolean;
     onClose: () => void;
     onCreated: (roomId: string) => void;
 }
 
-export default function CreateGroupModal({
+export default function CreateGroupDialog({
     isOpen,
     onClose,
     onCreated,
-}: CreateGroupModalProps) {
+}: CreateGroupDialogProps) {
     const { t } = useTranslation("chat");
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
@@ -34,6 +39,8 @@ export default function CreateGroupModal({
     const [loading, setLoading] = useState(false);
     const [selected, setSelected] = useState<SearchResult[]>([]);
     const [visibility, setVisibility] = useState<Visibility>("private");
+    const [interests, setInterests] = useState<string[]>([]);
+    const [interestQuery, setInterestQuery] = useState("");
     const [photo, setPhoto] = useState<File | null>(null);
     const [photoPreview, setPhotoPreview] = useState<string | null>(null);
     const [error, setError] = useState("");
@@ -77,6 +84,8 @@ export default function CreateGroupModal({
             setResults([]);
             setSelected([]);
             setVisibility("private");
+            setInterests([]);
+            setInterestQuery("");
             setPhoto(null);
             setPhotoPreview(null);
             setError("");
@@ -113,6 +122,26 @@ export default function CreateGroupModal({
         );
     };
 
+    const toggleInterest = (id: string) => {
+        setInterests((prev) => {
+            if (prev.includes(id)) {
+                return prev.filter((value) => value !== id);
+            }
+            if (prev.length >= MAX_GROUP_FILTER_INTERESTS) return prev;
+            return [...prev, id];
+        });
+    };
+
+    const interestOptions = INTEREST_OPTIONS.map((interest) => ({
+        id: interest.id,
+        emoji: interest.emoji,
+        label: interestLabel(interest.id),
+    }));
+    const availableInterests = filterOptions(
+        interestOptions,
+        interestQuery,
+    ).filter((option) => !interests.includes(option.id));
+
     const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -131,27 +160,24 @@ export default function CreateGroupModal({
         setError("");
         setCreating(true);
         try {
-            const { data } = await api.post("/rooms/group", {
+            const room = await createGroup({
                 name: name.trim(),
                 description: description.trim(),
                 participantIds: selected.map((s) => s._id),
                 visibility,
+                interests,
             });
 
             if (photo) {
                 try {
-                    const formData = new FormData();
-                    formData.append("avatar", photo);
-                    await api.put(`/rooms/${data._id}/avatar`, formData, {
-                        headers: { "Content-Type": "multipart/form-data" },
-                    });
+                    await uploadGroupAvatar(room._id, photo);
                 } catch {
                     setError(t("createGroup.photoUploadError"));
                 }
             }
 
             setCreating(false);
-            onCreated(data._id);
+            onCreated(room._id);
             onClose();
         } catch (err: unknown) {
             setCreating(false);
@@ -384,6 +410,103 @@ export default function CreateGroupModal({
                             placeholder={t("createGroup.descriptionPlaceholder")}
                             className="w-full bg-[#090f09] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-noir-text-bright placeholder-noir-text-muted focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none resize-none transition"
                         />
+                    </div>
+
+                    <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold tracking-wider text-noir-text-bright uppercase">
+                                {t("createGroup.interests")}
+                            </span>
+                            <span className="text-[10px] font-mono text-noir-text-muted">
+                                {interests.length}/{MAX_GROUP_FILTER_INTERESTS}
+                            </span>
+                        </div>
+                        <p className="text-[11px] text-noir-text-muted">
+                            {t("createGroup.interestsHint")}
+                        </p>
+                        {interests.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                                {interests.map((id) => {
+                                    const option = INTEREST_OPTIONS.find(
+                                        (item) => item.id === id,
+                                    );
+                                    return (
+                                        <button
+                                            key={id}
+                                            type="button"
+                                            onClick={() => toggleInterest(id)}
+                                            aria-label={`${t("createGroup.remove")} ${interestLabel(id)}`}
+                                            className="inline-flex min-h-7 items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-2.5 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-900/60"
+                                        >
+                                            {option?.emoji && (
+                                                <span aria-hidden="true">
+                                                    {option.emoji}
+                                                </span>
+                                            )}
+                                            {interestLabel(id)}
+                                            <span aria-hidden="true">×</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                        <div className="relative">
+                            <svg
+                                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-400/80"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                />
+                            </svg>
+                            <input
+                                type="text"
+                                name="interest-search"
+                                value={interestQuery}
+                                onChange={(e) =>
+                                    setInterestQuery(e.target.value)
+                                }
+                                placeholder={t("createGroup.searchInterests")}
+                                aria-label={t("createGroup.searchInterests")}
+                                maxLength={50}
+                                autoComplete="off"
+                                className="w-full rounded-xl border border-white/10 bg-[#090f09] py-2 pl-9 pr-3 text-xs text-white placeholder-noir-text-muted focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                            />
+                        </div>
+                        <div className="custom-scrollbar flex max-h-32 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#090f09]/70 p-2">
+                            {availableInterests.map((option) => {
+                                const disabled =
+                                    interests.length >=
+                                    MAX_GROUP_FILTER_INTERESTS;
+                                return (
+                                    <button
+                                        key={option.id}
+                                        type="button"
+                                        onClick={() =>
+                                            toggleInterest(option.id)
+                                        }
+                                        disabled={disabled}
+                                        className="inline-flex min-h-7 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 text-[11px] text-noir-text-muted transition hover:border-emerald-500/40 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+                                    >
+                                        <span aria-hidden="true">
+                                            {option.emoji}
+                                        </span>
+                                        {option.label}
+                                    </button>
+                                );
+                            })}
+                            {availableInterests.length === 0 && (
+                                <p className="w-full py-1 text-center text-[11px] text-noir-text-muted">
+                                    {t("discover:filters.noOptions")}
+                                </p>
+                            )}
+                        </div>
                     </div>
 
                     <div className="space-y-2">

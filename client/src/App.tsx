@@ -34,6 +34,7 @@ const HomePage = lazy(() => import("./pages/HomePage"));
 const ChatPage = lazy(() => import("./pages/ChatPage"));
 const FeedPage = lazy(() => import("./pages/FeedPage"));
 const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
+const DiscoverGroupsPage = lazy(() => import("./pages/DiscoverGroupsPage"));
 const FriendsPage = lazy(() => import("./pages/FriendsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
@@ -217,6 +218,10 @@ export default function App() {
                             <Route
                                 path="/discover"
                                 element={page(<DiscoverPage />)}
+                            />
+                            <Route
+                                path="/discover/groups"
+                                element={page(<DiscoverGroupsPage />)}
                             />
                             <Route
                                 path="/friends"

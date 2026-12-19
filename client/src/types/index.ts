@@ -36,6 +36,11 @@ import type {
     DiscoverSort as DiscoverSortShared,
     DiscoverActivityWindow as DiscoverActivityWindowShared,
     DiscoverMode as DiscoverModeShared,
+    GroupSort as GroupSortShared,
+    PublicGroupPayload as PublicGroupPayloadShared,
+    PublicGroupPreviewPayload as PublicGroupPreviewPayloadShared,
+    PublicGroupsPagePayload as PublicGroupsPagePayloadShared,
+    JoinPublicGroupPayload as JoinPublicGroupPayloadShared,
     FriendshipStatus as FriendshipStatusShared,
     FriendRemovalReason as FriendRemovalReasonShared,
     FriendshipState as FriendshipStateShared,
@@ -86,6 +91,11 @@ export type DiscoverPage = DiscoverPagePayloadShared;
 export type DiscoverSort = DiscoverSortShared;
 export type DiscoverActivityWindow = DiscoverActivityWindowShared;
 export type DiscoverMode = DiscoverModeShared;
+export type GroupSort = GroupSortShared;
+export type PublicGroup = PublicGroupPayloadShared;
+export type PublicGroupPreview = PublicGroupPreviewPayloadShared;
+export type PublicGroupsPage = PublicGroupsPagePayloadShared;
+export type JoinPublicGroupResult = JoinPublicGroupPayloadShared;
 
 export type FriendshipStatus = FriendshipStatusShared;
 export type FriendRemovalReason = FriendRemovalReasonShared;

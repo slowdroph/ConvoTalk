@@ -1,9 +1,18 @@
-import mongoose, { type QueryFilter } from "mongoose";
+import mongoose from "mongoose";
+import type {
+    DiscoverActivityWindow,
+    DiscoverMode,
+    GroupSort,
+    JoinPublicGroupPayload,
+    PublicGroupPayload,
+    PublicGroupPreviewPayload,
+    PublicGroupsPagePayload,
+} from "../../../shared/types";
 import Room from "../models/Room";
 import User from "../models/User";
 import Message from "../models/Message";
-import type { IRoom } from "../types";
 import { emitSystemMessage } from "./systemMessages";
+import { getOnlineUserIds } from "../socket/onlineUsers";
 import { escapeRegex } from "../utils/regex";
 import cloudinary from "../config/cloudinary";
 import { getSocketIO } from "../config/io";
@@ -204,6 +213,7 @@ export async function createGroupRoom(
     description: string,
     participantIds: string[],
     visibility: "private" | "public" = "private",
+    interests: string[] = [],
 ) {
     const memberIds = Array.from(
         new Set<string>([
@@ -228,6 +238,7 @@ export async function createGroupRoom(
         description: description || "",
         type: "group",
         visibility,
+        interests,
         createdBy: creatorId,
         participants: memberIds,
     });
@@ -251,10 +262,10 @@ export async function createGroupRoom(
 export async function updateGroupRoom(
     roomId: string,
     myId: string,
-    updates: { name?: string; description?: string },
+    updates: { name?: string; description?: string; interests?: string[] },
 ) {
     const room = await Room.findById(roomId)
-        .select("type createdBy participants admins name description")
+        .select("type createdBy participants admins name description interests")
         .lean();
     if (!room) {
         throw new NotFoundError("Room not found.");
@@ -272,15 +283,20 @@ export async function updateGroupRoom(
         throw new ForbiddenError("Apenas o criador pode renomear o grupo.");
     }
     if (
-        updates.description !== undefined &&
+        (updates.description !== undefined || updates.interests !== undefined) &&
         !isRoomCreatorOrAdmin(room, myId.toString())
     ) {
         throw new ForbiddenError("Only the creator or admins can edit the group.");
     }
 
-    const filteredUpdates: { name?: string; description?: string } = {};
+    const filteredUpdates: {
+        name?: string;
+        description?: string;
+        interests?: string[];
+    } = {};
     if (updates.name !== undefined) filteredUpdates.name = updates.name;
     if (updates.description !== undefined) filteredUpdates.description = updates.description;
+    if (updates.interests !== undefined) filteredUpdates.interests = updates.interests;
 
     const updated = await Room.findByIdAndUpdate(roomId, filteredUpdates, {
         new: true,
@@ -362,63 +378,198 @@ export async function updateGroupVisibility(
     return updated;
 }
 
-export interface PublicRoomListing {
+export interface PublicRoomsQuery {
+    q?: string;
+    interests?: string[];
+    activeWithin?: DiscoverActivityWindow;
+    sort: GroupSort;
+    page: number;
+    limit: number;
+}
+
+const ACTIVITY_WINDOW_MS: Record<DiscoverActivityWindow, number> = {
+    "24h": 24 * 60 * 60 * 1000,
+    "7d": 7 * 24 * 60 * 60 * 1000,
+    "30d": 30 * 24 * 60 * 60 * 1000,
+};
+
+const GROUP_SORT_MAP: Record<GroupSort, Record<string, 1 | -1>> = {
+    active: { lastMessageAt: -1, createdAt: -1, _id: -1 },
+    popular: { participantCount: -1, createdAt: -1, _id: -1 },
+    new: { createdAt: -1, _id: -1 },
+    name: { name: 1, _id: 1 },
+};
+
+interface PublicRoomAggregateDoc {
     _id: mongoose.Types.ObjectId;
-    name: string;
-    description: string;
-    avatar: string;
-    participantCount: number;
-    createdAt: Date;
-    visibility: "public";
+    name?: string;
+    description?: string;
+    avatar?: string;
+    interests?: string[];
+    participantCount?: number;
+    lastMessageAt?: Date | null;
+    createdAt?: Date;
+}
+
+function toPublicGroupPayload(doc: PublicRoomAggregateDoc): PublicGroupPayload {
+    return {
+        _id: doc._id.toString(),
+        name: doc.name ?? "",
+        description: doc.description ?? "",
+        avatar: doc.avatar ?? "",
+        participantCount: doc.participantCount ?? 0,
+        lastMessageAt: doc.lastMessageAt
+            ? new Date(doc.lastMessageAt).toISOString()
+            : null,
+        createdAt: doc.createdAt
+            ? new Date(doc.createdAt).toISOString()
+            : new Date(0).toISOString(),
+        interests: doc.interests ?? [],
+    };
 }
 
 export async function getPublicRooms(
     userId: string,
-    query: string,
-    limit: number,
-    before?: string,
-) {
-    const filter: QueryFilter<IRoom> = {
+    query: PublicRoomsQuery,
+): Promise<PublicGroupsPagePayload> {
+    const match: Record<string, unknown> = {
         visibility: "public",
         type: "group",
         participants: { $ne: new mongoose.Types.ObjectId(userId) },
     };
-
-    const term = query.trim();
+    const term = (query.q ?? "").trim();
     if (term) {
-        filter.name = { $regex: escapeRegex(term), $options: "i" };
+        const regex = new RegExp(escapeRegex(term), "i");
+        match.$or = [{ name: regex }, { description: regex }];
     }
 
-    if (before) {
-        filter._id = { $gt: new mongoose.Types.ObjectId(before) };
+    if (query.interests?.length) {
+        match.interests = { $in: query.interests };
     }
 
-    const found = await Room.find(filter)
-        .sort({ _id: 1 })
-        .limit(limit + 1)
-        .select("name description avatar participants createdAt visibility")
-        .lean();
+    if (query.activeWithin) {
+        const cutoff = new Date(
+            Date.now() - ACTIVITY_WINDOW_MS[query.activeWithin],
+        );
+        match.$and = [
+            {
+                $or: [
+                    { lastMessageAt: { $gte: cutoff } },
+                    { lastMessageAt: null, createdAt: { $gte: cutoff } },
+                ],
+            },
+        ];
+    }
 
-    const hasMore = found.length > limit;
-    const page = hasMore ? found.slice(0, limit) : found;
+    const hasFilters = Boolean(term || query.interests?.length || query.activeWithin);
+    const mode: DiscoverMode = hasFilters ? "results" : "suggested";
+    const skip = (query.page - 1) * query.limit;
 
-    const rooms: PublicRoomListing[] = page.map((r) => ({
-        _id: r._id,
-        name: r.name,
-        description: r.description ?? "",
-        avatar: r.avatar ?? "",
-        participantCount: (r.participants ?? []).length,
-        createdAt: r.createdAt,
-        visibility: "public" as const,
-    }));
+    const pipeline = [
+        { $match: match },
+        {
+            $addFields: {
+                participantCount: {
+                    $size: { $ifNull: ["$participants", []] },
+                },
+            },
+        },
+        { $sort: GROUP_SORT_MAP[query.sort] },
+        { $skip: skip },
+        { $limit: query.limit + 1 },
+        {
+            $project: {
+                name: 1,
+                description: 1,
+                avatar: 1,
+                interests: 1,
+                participantCount: 1,
+                lastMessageAt: 1,
+                createdAt: 1,
+            },
+        },
+    ];
+
+    const aggregation = Room.aggregate<PublicRoomAggregateDoc>(pipeline);
+    if (query.sort === "name") {
+        aggregation.collation({ locale: "pt", strength: 1 });
+    }
+    const docs = await aggregation;
+
+    const hasMore = docs.length > query.limit;
+    const groups = docs.slice(0, query.limit).map(toPublicGroupPayload);
 
     return {
-        rooms,
-        nextCursor: hasMore ? page[page.length - 1]._id.toString() : null,
+        mode,
+        page: query.page,
+        hasMore,
+        groups,
     };
 }
 
-export async function joinPublicRoom(roomId: string, myId: string) {
+interface PopulatedMemberDoc {
+    _id: mongoose.Types.ObjectId | string;
+    name?: string;
+    publicId?: string;
+    avatar?: string;
+    status?: string;
+    country?: string;
+}
+
+interface PublicRoomPreviewDoc {
+    _id: mongoose.Types.ObjectId;
+    name?: string;
+    description?: string;
+    avatar?: string;
+    interests?: string[];
+    participants?: PopulatedMemberDoc[];
+    lastMessageAt?: Date | null;
+    createdAt?: Date;
+}
+
+export async function getPublicRoomPreview(
+    roomId: string,
+    viewerId: string,
+): Promise<PublicGroupPreviewPayload> {
+    const room = await Room.findOne({
+        _id: roomId,
+        type: "group",
+        visibility: "public",
+    })
+        .select(
+            "name description avatar interests participants lastMessageAt createdAt visibility type",
+        )
+        .populate("participants", PUBLIC_USER_SELECT)
+        .lean<PublicRoomPreviewDoc>();
+
+    if (!room) {
+        throw new NotFoundError("Room not found.");
+    }
+
+    const participants = room.participants ?? [];
+    const onlineIds = new Set(getOnlineUserIds());
+    const members = participants.map((member) => ({
+        _id: String(member._id),
+        name: member.name ?? "",
+        publicId: member.publicId ?? "",
+        avatar: member.avatar ?? "",
+        status: member.status ?? "",
+        country: member.country ?? "",
+    }));
+
+    return {
+        ...toPublicGroupPayload(room as unknown as PublicRoomAggregateDoc),
+        participantCount: members.length,
+        isMember: members.some((member) => member._id === viewerId),
+        onlineCount: members.filter((member) => onlineIds.has(member._id)).length,
+        members,
+    };
+}
+
+export async function joinPublicRoom(
+    roomId: string,
+    myId: string,
+): Promise<JoinPublicGroupPayload> {
     const room = await Room.findById(roomId)
         .select("type visibility participants")
         .lean();
@@ -437,7 +588,17 @@ export async function joinPublicRoom(roomId: string, myId: string) {
     if (
         (room.participants ?? []).some((p) => p.toString() === myId.toString())
     ) {
-        throw new BadRequestError("You are already a member of this group.");
+        const existing = await Room.findById(roomId)
+            .populate("participants", PUBLIC_USER_SELECT)
+            .populate("admins", PUBLIC_USER_SELECT)
+            .lean();
+        if (!existing) {
+            throw new NotFoundError("Room not found.");
+        }
+        return {
+            room: existing as unknown as JoinPublicGroupPayload["room"],
+            alreadyMember: true,
+        };
     }
 
     const updated = await Room.findByIdAndUpdate(
@@ -449,13 +610,20 @@ export async function joinPublicRoom(roomId: string, myId: string) {
         .populate("admins", PUBLIC_USER_SELECT)
         .lean();
 
+    if (!updated) {
+        throw new NotFoundError("Room not found.");
+    }
+
     invalidateRoom(roomId);
 
     const actor = await User.findById(myId).select("name").lean();
     emitSystemMessage(roomId, `${actor?.name || "Someone"} joined the group.`);
 
     broadcastRoomUpdated(roomId, updated);
-    return updated;
+    return {
+        room: updated as unknown as JoinPublicGroupPayload["room"],
+        alreadyMember: false,
+    };
 }
 
 export async function addMemberToRoom(roomId: string, myId: string, newMemberId: string) {

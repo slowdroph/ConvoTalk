@@ -16,6 +16,7 @@ import {
     updateGroupRoom,
     updateGroupVisibility,
     getPublicRooms,
+    getPublicRoomPreview,
     joinPublicRoom,
     leaveGroupRoom,
     addAdminToRoom,
@@ -258,23 +259,26 @@ describe("integração: grupos públicos", () => {
         ).rejects.toThrow();
     });
 
-    it("lista apenas públicos não participados, com busca e paginação", async () => {
+    it("lista públicos não participados com busca, filtros, ordenação e paginação", async () => {
         const creator = await createUser("Dono", "dono-list@test.com");
+        const second = await createUser("Segundo", "segundo-list@test.com");
         const outsider = await createUser("Fora", "fora-list@test.com");
 
         await createGroupRoom(
             creator._id.toString(),
             "Xadrez Aberto",
-            "",
+            "Partidas casuais",
             [],
             "public",
+            ["gaming"],
         );
         await createGroupRoom(
             creator._id.toString(),
             "Culinária Aberta",
-            "",
-            [],
+            "Receitas para todos",
+            [second._id.toString()],
             "public",
+            ["cooking"],
         );
         await createGroupRoom(
             creator._id.toString(),
@@ -283,40 +287,165 @@ describe("integração: grupos públicos", () => {
             [],
             "private",
         );
-
-        const all = await getPublicRooms(outsider._id.toString(), "", 20);
-        expect(all.rooms).toHaveLength(2);
-        expect(all.rooms.every((r) => r.visibility === "public")).toBe(true);
-        expect(all.nextCursor).toBeNull();
-
-        const filtered = await getPublicRooms(
-            outsider._id.toString(),
-            "xadrez",
-            20,
-        );
-        expect(filtered.rooms).toHaveLength(1);
-        expect(filtered.rooms[0].name).toBe("Xadrez Aberto");
-
-        const page1 = await getPublicRooms(outsider._id.toString(), "", 1);
-        expect(page1.rooms).toHaveLength(1);
-        expect(page1.nextCursor).not.toBeNull();
-
-        const page2 = await getPublicRooms(
-            outsider._id.toString(),
-            "",
-            1,
-            page1.nextCursor!,
-        );
-        expect(page2.rooms).toHaveLength(1);
-        expect(page2.rooms[0]._id.toString()).not.toBe(
-            page1.rooms[0]._id.toString(),
+        await createGroupRoom(
+            creator._id.toString(),
+            "Clube de Programação",
+            "Estudos em grupo",
+            [],
+            "public",
+            ["programming"],
         );
 
-        const mine = await getPublicRooms(creator._id.toString(), "", 20);
-        expect(mine.rooms).toHaveLength(0);
+        const base = {
+            q: "",
+            sort: "popular" as const,
+            page: 1,
+            limit: 20,
+        };
+
+        const all = await getPublicRooms(outsider._id.toString(), base);
+        expect(all.mode).toBe("suggested");
+        expect(all.groups).toHaveLength(3);
+        expect(all.groups.every((g) => g.interests !== undefined)).toBe(true);
+        expect(all.groups[0].name).toBe("Culinária Aberta");
+        expect(all.groups[0].participantCount).toBe(2);
+
+        const byName = await getPublicRooms(outsider._id.toString(), {
+            ...base,
+            q: "xadrez",
+            sort: "name",
+        });
+        expect(byName.mode).toBe("results");
+        expect(byName.groups).toHaveLength(1);
+        expect(byName.groups[0].name).toBe("Xadrez Aberto");
+
+        const byDescription = await getPublicRooms(outsider._id.toString(), {
+            ...base,
+            q: "receitas",
+        });
+        expect(byDescription.groups).toHaveLength(1);
+        expect(byDescription.groups[0].name).toBe("Culinária Aberta");
+
+        const byInterests = await getPublicRooms(outsider._id.toString(), {
+            ...base,
+            interests: ["programming", "gaming"],
+        });
+        expect(byInterests.mode).toBe("results");
+        expect(byInterests.groups).toHaveLength(2);
+        expect(byInterests.groups.map((g) => g.name).sort()).toEqual([
+            "Clube de Programação",
+            "Xadrez Aberto",
+        ]);
+
+        const page1 = await getPublicRooms(outsider._id.toString(), {
+            ...base,
+            sort: "name",
+            page: 1,
+            limit: 1,
+        });
+        expect(page1.groups).toHaveLength(1);
+        expect(page1.hasMore).toBe(true);
+
+        const page2 = await getPublicRooms(outsider._id.toString(), {
+            ...base,
+            sort: "name",
+            page: 2,
+            limit: 1,
+        });
+        expect(page2.groups).toHaveLength(1);
+        expect(page2.groups[0]._id).not.toBe(page1.groups[0]._id);
+
+        const mine = await getPublicRooms(creator._id.toString(), base);
+        expect(mine.groups).toHaveLength(0);
     });
 
-    it("permite entrar em grupo público e bloqueia privado e duplicado", async () => {
+    it("filtra grupos públicos por atividade recente", async () => {
+        const creator = await createUser("Dono", "dono-active@test.com");
+        const outsider = await createUser("Fora", "fora-active@test.com");
+        const day = 24 * 60 * 60 * 1000;
+
+        await Room.create({
+            type: "group",
+            name: "Ativo Hoje",
+            visibility: "public",
+            createdBy: creator._id,
+            participants: [creator._id],
+            lastMessageAt: new Date(Date.now() - day),
+        });
+        await Room.create({
+            type: "group",
+            name: "Ativo Antigo",
+            visibility: "public",
+            createdBy: creator._id,
+            participants: [creator._id],
+            lastMessageAt: new Date(Date.now() - 10 * day),
+        });
+        await Room.create({
+            type: "group",
+            name: "Criado Hoje Sem Mensagens",
+            visibility: "public",
+            createdBy: creator._id,
+            participants: [creator._id],
+        });
+
+        const recent = await getPublicRooms(outsider._id.toString(), {
+            q: "",
+            activeWithin: "7d",
+            sort: "active",
+            page: 1,
+            limit: 20,
+        });
+        expect(recent.mode).toBe("results");
+        expect(recent.groups.map((g) => g.name).sort()).toEqual([
+            "Ativo Hoje",
+            "Criado Hoje Sem Mensagens",
+        ]);
+    });
+
+    it("expõe preview de grupo público e oculta privados", async () => {
+        const creator = await createUser("Dono", "dono-preview@test.com");
+        const outsider = await createUser("Fora", "fora-preview@test.com");
+
+        const pub = (await createGroupRoom(
+            creator._id.toString(),
+            "Aberto",
+            "Descrição",
+            [],
+            "public",
+            ["gaming"],
+        ))!;
+        const priv = (await createGroupRoom(
+            creator._id.toString(),
+            "Fechado",
+            "",
+            [],
+            "private",
+        ))!;
+
+        const preview = await getPublicRoomPreview(
+            pub._id.toString(),
+            outsider._id.toString(),
+        );
+        expect(preview.name).toBe("Aberto");
+        expect(preview.description).toBe("Descrição");
+        expect(preview.participantCount).toBe(1);
+        expect(preview.isMember).toBe(false);
+        expect(preview.members).toHaveLength(1);
+        expect(preview.members[0]._id).toBe(creator._id.toString());
+        expect(preview.interests).toEqual(["gaming"]);
+
+        const asMember = await getPublicRoomPreview(
+            pub._id.toString(),
+            creator._id.toString(),
+        );
+        expect(asMember.isMember).toBe(true);
+
+        await expect(
+            getPublicRoomPreview(priv._id.toString(), outsider._id.toString()),
+        ).rejects.toThrow();
+    });
+
+    it("entra em grupo público de forma idempotente e bloqueia privado", async () => {
         const creator = await createUser("Dono", "dono-join@test.com");
         const joiner = await createUser("Novo", "novo-join@test.com");
 
@@ -335,10 +464,11 @@ describe("integração: grupos públicos", () => {
             participants: [creator._id],
         });
 
-        await joinPublicRoom(
+        const first = await joinPublicRoom(
             pub._id.toString(),
             joiner._id.toString(),
         );
+        expect(first.alreadyMember).toBe(false);
         const after = (await Room.findById(pub._id)
             .select("participants")
             .lean()) as { participants?: { toString(): string }[] } | null;
@@ -346,9 +476,19 @@ describe("integração: grupos públicos", () => {
             joiner._id.toString(),
         );
 
-        await expect(
-            joinPublicRoom(pub._id.toString(), joiner._id.toString()),
-        ).rejects.toThrow();
+        const second = await joinPublicRoom(
+            pub._id.toString(),
+            joiner._id.toString(),
+        );
+        expect(second.alreadyMember).toBe(true);
+        const afterSecond = (await Room.findById(pub._id)
+            .select("participants")
+            .lean()) as { participants?: { toString(): string }[] } | null;
+        expect(
+            (afterSecond?.participants ?? []).filter(
+                (p) => p.toString() === joiner._id.toString(),
+            ),
+        ).toHaveLength(1);
 
         await expect(
             joinPublicRoom(priv._id.toString(), joiner._id.toString()),

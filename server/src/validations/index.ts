@@ -11,6 +11,43 @@ import {
 } from "../../../shared/profile";
 import { SUPPORTED_LANGUAGES } from "../../../shared/i18n";
 
+export const MAX_DISCOVER_FILTER_VALUES = 5;
+const MAX_GROUP_INTERESTS = 5;
+
+function csvFilterSchema(
+    isValid: (value: string) => boolean,
+    invalidMessage: string,
+) {
+    return z.preprocess(
+        (value) => {
+            if (value === undefined || value === "") return undefined;
+            const raw = Array.isArray(value) ? value.join(",") : value;
+            if (typeof raw !== "string") return raw;
+            const items = raw
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean);
+            return items.length ? Array.from(new Set(items)) : undefined;
+        },
+        z
+            .array(z.string().refine(isValid, invalidMessage))
+            .max(
+                MAX_DISCOVER_FILTER_VALUES,
+                `Select at most ${MAX_DISCOVER_FILTER_VALUES} options.`,
+            )
+            .optional(),
+    );
+}
+
+const groupInterestsSchema = z
+    .array(z.string().refine(isInterestId, "Invalid interest."))
+    .max(
+        MAX_GROUP_INTERESTS,
+        `Select at most ${MAX_GROUP_INTERESTS} interests.`,
+    )
+    .optional()
+    .default([]);
+
 export const languagePreferenceSchema = z.enum(SUPPORTED_LANGUAGES, {
     message: "Invalid language.",
 });
@@ -239,6 +276,7 @@ export const createGroupRoomSchema = z.object({
             .enum(["private", "public"])
             .optional()
             .default("private"),
+        interests: groupInterestsSchema,
     }),
 });
 
@@ -261,13 +299,29 @@ export const publicRoomsQuerySchema = z.object({
             .max(100, "Search term must be at most 100 characters.")
             .optional()
             .default(""),
+        interests: csvFilterSchema(isInterestId, "Invalid interest."),
+        activeWithin: z
+            .enum(["24h", "7d", "30d"], {
+                message: "Invalid activity period.",
+            })
+            .optional(),
+        sort: z
+            .enum(["active", "popular", "new", "name"], {
+                message: "Invalid sort.",
+            })
+            .default("active"),
+        page: z.coerce
+            .number()
+            .int()
+            .min(1, "Page must be at least 1.")
+            .max(100, "Page must be at most 100.")
+            .default(1),
         limit: z.coerce
             .number()
             .int()
             .min(1, "Limit must be at least 1.")
             .max(50, "Limit must be at most 50.")
-            .default(20),
-        before: objectId.optional(),
+            .default(12),
     }),
 });
 
@@ -286,6 +340,13 @@ export const updateGroupRoomSchema = z.object({
             .string()
             .trim()
             .max(200, "Description must be at most 200 characters.")
+            .optional(),
+        interests: z
+            .array(z.string().refine(isInterestId, "Invalid interest."))
+            .max(
+                MAX_GROUP_INTERESTS,
+                `Select at most ${MAX_GROUP_INTERESTS} interests.`,
+            )
             .optional(),
     }),
 });
@@ -414,33 +475,6 @@ export const userSuggestionsQuerySchema = z.object({
             .default(8),
     }),
 });
-
-export const MAX_DISCOVER_FILTER_VALUES = 5;
-
-function csvFilterSchema(
-    isValid: (value: string) => boolean,
-    invalidMessage: string,
-) {
-    return z.preprocess(
-        (value) => {
-            if (value === undefined || value === "") return undefined;
-            const raw = Array.isArray(value) ? value.join(",") : value;
-            if (typeof raw !== "string") return raw;
-            const items = raw
-                .split(",")
-                .map((item) => item.trim())
-                .filter(Boolean);
-            return items.length ? Array.from(new Set(items)) : undefined;
-        },
-        z
-            .array(z.string().refine(isValid, invalidMessage))
-            .max(
-                MAX_DISCOVER_FILTER_VALUES,
-                `Select at most ${MAX_DISCOVER_FILTER_VALUES} options.`,
-            )
-            .optional(),
-    );
-}
 
 export const discoverQuerySchema = z.object({
     query: z

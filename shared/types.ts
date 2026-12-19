@@ -89,6 +89,37 @@ export interface DiscoverPagePayload {
     users: DiscoverUserPayload[];
 }
 
+export type GroupSort = "active" | "popular" | "new" | "name";
+
+export interface PublicGroupPayload {
+    _id: string;
+    name: string;
+    description: string;
+    avatar: string;
+    participantCount: number;
+    lastMessageAt: string | null;
+    createdAt: string;
+    interests: string[];
+}
+
+export interface PublicGroupPreviewPayload extends PublicGroupPayload {
+    isMember: boolean;
+    onlineCount: number;
+    members: PublicUserPayload[];
+}
+
+export interface PublicGroupsPagePayload {
+    mode: DiscoverMode;
+    page: number;
+    hasMore: boolean;
+    groups: PublicGroupPayload[];
+}
+
+export interface JoinPublicGroupPayload {
+    room: RoomPayload;
+    alreadyMember: boolean;
+}
+
 export type FriendshipStatus = "pending" | "accepted";
 
 export type FriendRemovalReason =
@@ -182,6 +213,7 @@ export interface RoomPayload {
     unreadCount?: number;
     mentionUnreadCount?: number;
     pinnedMessages?: PinnedMessagePayload[];
+    interests?: string[];
     lastMessageAt?: string;
     lastMessagePreview?: string | null;
 }

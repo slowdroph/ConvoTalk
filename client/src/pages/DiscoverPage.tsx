@@ -10,6 +10,7 @@ import DiscoverFilters from "../features/discover/components/DiscoverFilters";
 import DiscoverFiltersSheet from "../features/discover/components/DiscoverFiltersSheet";
 import DiscoverResults from "../features/discover/components/DiscoverResults";
 import DiscoverSearchBar from "../features/discover/components/DiscoverSearchBar";
+import DiscoverTabs from "../features/discover/components/DiscoverTabs";
 import { useDiscover } from "../features/discover/hooks/useDiscover";
 import { useDiscoverParams } from "../features/discover/hooks/useDiscoverParams";
 import { countActiveDiscoverFilters, FOCUS_RING } from "../features/discover/utils";
@@ -79,6 +80,9 @@ export default function DiscoverPage() {
                         <p className="mt-0.5 text-sm text-slate-500 dark:text-noir-text-muted">
                             {t("subtitle")}
                         </p>
+                        <div className="mt-2">
+                            <DiscoverTabs />
+                        </div>
                     </header>
 
                     <div className="flex flex-col gap-3">

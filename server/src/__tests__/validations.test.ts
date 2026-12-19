@@ -17,6 +17,7 @@ import {
     deleteRoomParams,
     directRoomSchema,
     createGroupRoomSchema,
+    updateGroupRoomSchema,
     patchVisibilitySchema,
     publicRoomsQuerySchema,
 } from "../validations";
@@ -489,8 +490,41 @@ describe("room validations", () => {
         expect(result.success).toBe(true);
         if (result.success) {
             expect(result.data.query.q).toBe("");
-            expect(result.data.query.limit).toBe(20);
+            expect(result.data.query.limit).toBe(12);
+            expect(result.data.query.page).toBe(1);
+            expect(result.data.query.sort).toBe("active");
         }
+    });
+
+    it("interpreta interesses e filtros na busca de grupos públicos", () => {
+        const result = publicRoomsQuerySchema.safeParse({
+            query: {
+                q: "estudos",
+                interests: "programming, gaming,programming",
+                activeWithin: "7d",
+                sort: "popular",
+                page: "2",
+                limit: "5",
+            },
+        });
+        expect(result.success).toBe(true);
+        if (result.success) {
+            expect(result.data.query.interests).toEqual([
+                "programming",
+                "gaming",
+            ]);
+            expect(result.data.query.activeWithin).toBe("7d");
+            expect(result.data.query.sort).toBe("popular");
+            expect(result.data.query.page).toBe(2);
+            expect(result.data.query.limit).toBe(5);
+        }
+    });
+
+    it("rejeita sort inválido na busca de grupos públicos", () => {
+        const result = publicRoomsQuerySchema.safeParse({
+            query: { sort: "aleatorio" },
+        });
+        expect(result.success).toBe(false);
     });
 
     it("rejeita limit acima do máximo na busca de grupos públicos", () => {
@@ -498,6 +532,47 @@ describe("room validations", () => {
             query: { q: "estudos", limit: 51 },
         });
         expect(result.success).toBe(false);
+    });
+
+    it("aceita interesses válidos na criação e edição de grupo", () => {
+        const created = createGroupRoomSchema.safeParse({
+            body: { name: "Estudos", interests: ["programming", "gaming"] },
+        });
+        expect(created.success).toBe(true);
+        if (created.success) {
+            expect(created.data.body.interests).toEqual([
+                "programming",
+                "gaming",
+            ]);
+        }
+
+        const updated = updateGroupRoomSchema.safeParse({
+            params: { id: "507f1f77bcf86cd799439011" },
+            body: { interests: ["music"] },
+        });
+        expect(updated.success).toBe(true);
+    });
+
+    it("rejeita interesse inválido e excesso de interesses no grupo", () => {
+        const invalid = createGroupRoomSchema.safeParse({
+            body: { name: "Estudos", interests: ["nao-existe"] },
+        });
+        expect(invalid.success).toBe(false);
+
+        const tooMany = createGroupRoomSchema.safeParse({
+            body: {
+                name: "Estudos",
+                interests: [
+                    "programming",
+                    "gaming",
+                    "music",
+                    "cooking",
+                    "travel",
+                    "sports",
+                ],
+            },
+        });
+        expect(tooMany.success).toBe(false);
     });
 });
 

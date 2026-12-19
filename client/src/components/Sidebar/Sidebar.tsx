@@ -1,7 +1,7 @@
 import RoomList from "./RoomList";
 import { useTranslation } from "react-i18next";
 import UserSearchModal from "./UserSearchModal";
-import CreateGroupModal from "./CreateGroupModal";
+import CreateGroupDialog from "../../features/groups/components/CreateGroupDialog";
 import Avatar from "../ui/Avatar";
 import api from "../../services/api";
 import { useEffect, useRef, useState } from "react";
@@ -284,7 +284,7 @@ export default function Sidebar({
                     </div>
                 </div>
 
-                <CreateGroupModal
+                <CreateGroupDialog
                     isOpen={groupModalOpen}
                     onClose={() => setGroupModalOpen(false)}
                     onCreated={onGroupCreated}
@@ -294,10 +294,6 @@ export default function Sidebar({
                     onClose={() => setUserSearchOpen(false)}
                     rooms={rooms}
                     onConversationCreated={(roomId) => {
-                        setUserSearchOpen(false);
-                        onConversationCreated(roomId);
-                    }}
-                    onGroupJoined={(roomId) => {
                         setUserSearchOpen(false);
                         onConversationCreated(roomId);
                     }}

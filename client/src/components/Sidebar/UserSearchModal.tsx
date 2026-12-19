@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useSocket } from "../../hooks/useSocket";
 import api from "../../services/api";
@@ -16,14 +16,6 @@ interface UserResult {
     status?: string;
 }
 
-interface PublicGroup {
-    _id: string;
-    name: string;
-    description: string;
-    avatar: string;
-    participantCount: number;
-}
-
 type Tab = "all" | "users" | "groups";
 
 type Item =
@@ -36,7 +28,6 @@ interface UserSearchModalProps {
     onConversationCreated: (roomId: string) => void;
     onSelectRoom?: (roomId: string) => void;
     onCreateGroup?: () => void;
-    onGroupJoined?: (roomId: string) => void;
     rooms?: Room[];
 }
 
@@ -46,7 +37,6 @@ export default function UserSearchModal({
     onConversationCreated,
     onSelectRoom,
     onCreateGroup,
-    onGroupJoined,
     rooms = [],
 }: UserSearchModalProps) {
     const { t } = useTranslation("chat");
@@ -55,9 +45,6 @@ export default function UserSearchModal({
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [creatingId, setCreatingId] = useState<string | null>(null);
-    const [publicGroups, setPublicGroups] = useState<PublicGroup[]>([]);
-    const [publicLoading, setPublicLoading] = useState(false);
-    const [joiningId, setJoiningId] = useState<string | null>(null);
     const [tab, setTab] = useState<Tab>("all");
     const [selectedIndex, setSelectedIndex] = useState(0);
     const navigate = useNavigate();
@@ -80,8 +67,6 @@ export default function UserSearchModal({
             setTab("all");
             setSelectedIndex(0);
             setCreatingId(null);
-            setPublicGroups([]);
-            setJoiningId(null);
         }
     }
 
@@ -92,8 +77,6 @@ export default function UserSearchModal({
         setTab("all");
         setSelectedIndex(0);
         setCreatingId(null);
-        setPublicGroups([]);
-        setJoiningId(null);
         onClose();
     }, [onClose]);
 
@@ -128,32 +111,15 @@ export default function UserSearchModal({
         }
     }, [t]);
 
-    const searchPublic = useCallback(async (term: string) => {
-        setPublicLoading(true);
-        try {
-            const { data } = await api.get("/rooms/public", {
-                params: { q: term.trim(), limit: 8 },
-            });
-            setPublicGroups(
-                Array.isArray(data?.rooms) ? data.rooms : [],
-            );
-        } catch {
-            setPublicGroups([]);
-        } finally {
-            setPublicLoading(false);
-        }
-    }, []);
-
     useEffect(() => {
         if (debounceRef.current) clearTimeout(debounceRef.current);
         debounceRef.current = setTimeout(() => {
             search(query);
-            searchPublic(query);
         }, 300);
         return () => {
             if (debounceRef.current) clearTimeout(debounceRef.current);
         };
-    }, [query, search, searchPublic]);
+    }, [query, search]);
 
     const selectTab = (next: Tab) => {
         setTab(next);
@@ -204,21 +170,6 @@ export default function UserSearchModal({
     const handleSelectGroup = (roomId: string) => {
         handleClose();
         onSelectRoom?.(roomId);
-    };
-
-    const handleJoinPublic = async (roomId: string) => {
-        if (joiningId) return;
-        setJoiningId(roomId);
-        setError("");
-        try {
-            const { data } = await api.post(`/rooms/${roomId}/join`);
-            onGroupJoined?.(data._id);
-            handleClose();
-        } catch (err: unknown) {
-            setError(getErrorMessage(err, t("newConversation.joinError")));
-        } finally {
-            setJoiningId(null);
-        }
     };
 
     const activateItem = (item: Item) => {
@@ -591,86 +542,9 @@ export default function UserSearchModal({
                             </div>
                         );
                     })}
-                    {tab !== "users" && (
-                        <>
-                            <div className="px-2 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-noir-text-muted flex items-center justify-between">
-                                <span>{t("newConversation.publicGroups")}</span>
-                                <span className="text-[10px] font-mono text-emerald-400/80 lowercase">
-                                    {t("newConversation.publicAvailable", {
-                                        count: publicGroups.length,
-                                    })}
-                                </span>
-                            </div>
-
-                            {publicLoading && publicGroups.length === 0 && (
-                                <p className="px-2 py-4 text-center text-noir-text-muted text-sm">
-                                    {t("newConversation.searchingGroups")}
-                                </p>
-                            )}
-
-                            {!publicLoading && publicGroups.length === 0 && (
-                                <p className="px-2 py-4 text-center text-noir-text-muted text-sm">
-                                    {t("newConversation.noPublicGroups")}
-                                </p>
-                            )}
-
-                            {publicGroups.map((g) => {
-                                const joining = joiningId === g._id;
-                                return (
-                                    <div
-                                        key={`public-${g._id}`}
-                                        className="flex items-center justify-between p-2.5 rounded-xl border border-transparent hover:bg-noir-surface-alt/70 hover:border-noir-border/60 transition"
-                                    >
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <div className="flex-shrink-0">
-                                                <Avatar
-                                                    src={g.avatar}
-                                                    name={g.name}
-                                                    size="md"
-                                                />
-                                            </div>
-                                            <div className="min-w-0">
-                                                <div className="flex items-center gap-2">
-                                                    <span className="font-bold text-sm text-noir-text-bright truncate">
-                                                        {g.name}
-                                                    </span>
-                                                    <span className="text-[10px] bg-noir-surface border border-noir-border/80 text-emerald-400 font-mono px-1.5 py-0.2 rounded shrink-0">
-                                                        {t("newConversation.publicBadge")}
-                                                    </span>
-                                                </div>
-                                                <p className="text-xs text-noir-text-muted truncate mt-0.5">
-                                                    {g.description ||
-                                                        t(
-                                                            "newConversation.participantCount",
-                                                            {
-                                                                count: g.participantCount,
-                                                            },
-                                                        )}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            disabled={joining}
-                                            onClick={() =>
-                                                handleJoinPublic(g._id)
-                                            }
-                                            className="flex-shrink-0 ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 bg-emerald-600/20 border border-emerald-500/40 px-2 py-1 rounded-lg hover:bg-emerald-600/30 transition disabled:opacity-50"
-                                        >
-                                            {joining ? (
-                                                <span className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
-                                            ) : (
-                                                t("newConversation.join")
-                                            )}
-                                        </button>
-                                    </div>
-                                );
-                            })}
-                        </>
-                    )}
                 </div>
 
-                <div className="px-4 py-3 bg-[#0d1310] border-t border-noir-border/70 flex items-center justify-between text-xs text-noir-text-muted">
+                <div className="px-4 py-3 bg-[#0d1310] border-t border-noir-border/70 flex flex-wrap items-center justify-between gap-2 text-xs text-noir-text-muted">
                     <div className="flex items-center gap-3 font-mono text-[11px]">
                         <span className="flex items-center gap-1">
                             <kbd className="px-1.5 py-0.5 rounded bg-noir-surface border border-noir-border text-noir-text-bright">
@@ -691,29 +565,52 @@ export default function UserSearchModal({
                             {t("newConversation.closeHint")}
                         </span>
                     </div>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            handleClose();
-                            onCreateGroup?.();
-                        }}
-                        className="flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-medium transition"
-                    >
-                        <svg
-                            className="w-3.5 h-3.5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
+                    <div className="flex items-center gap-3">
+                        <Link
+                            to="/discover/groups"
+                            onClick={handleClose}
+                            className="flex items-center gap-1.5 text-xs text-noir-text-muted hover:text-emerald-300 font-medium transition"
                         >
-                            <path
-                                d="M12 4v16m8-8H4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                            />
-                        </svg>
-                        <span>{t("newConversation.createGroup")}</span>
-                    </button>
+                            <svg
+                                className="w-3.5 h-3.5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                />
+                            </svg>
+                            <span>{t("newConversation.explorePublicGroups")}</span>
+                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                handleClose();
+                                onCreateGroup?.();
+                            }}
+                            className="flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-medium transition"
+                        >
+                            <svg
+                                className="w-3.5 h-3.5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 4v16m8-8H4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                />
+                            </svg>
+                            <span>{t("newConversation.createGroup")}</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>,

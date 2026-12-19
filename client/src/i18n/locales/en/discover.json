@@ -1,6 +1,11 @@
 {
     "title": "Discover",
     "subtitle": "Find people by name or ID. Refine by location, languages and interests.",
+    "tabs": {
+        "aria": "Discovery sections",
+        "people": "People",
+        "groups": "Groups"
+    },
     "search": {
         "placeholder": "Search by name or #ID",
         "aria": "Search people",
@@ -70,5 +75,65 @@
     "errors": {
         "load": "Failed to load users.",
         "startChat": "Failed to start the conversation."
+    },
+    "groups": {
+        "subtitle": "Find public groups by name, description or interests.",
+        "search": {
+            "placeholder": "Search groups...",
+            "aria": "Search groups",
+            "clear": "Clear search"
+        },
+        "sort": {
+            "active": "Recently active",
+            "popular": "Most popular",
+            "new": "Newest",
+            "name": "Name (A–Z)"
+        },
+        "results": {
+            "titleSuggested": "Suggested groups",
+            "titleResults": "Results",
+            "count_one": "Showing {{count}} group",
+            "count_other": "Showing {{count}} groups",
+            "loading": "Loading groups...",
+            "emptyTitle": "No groups found",
+            "emptyDescription": "Try adjusting your search or filters.",
+            "emptySuggestedTitle": "No public groups yet",
+            "emptySuggestedDescription": "Create a public group so others can find it.",
+            "end": "You have reached the end of the list.",
+            "loadMore": "Load more"
+        },
+        "card": {
+            "view": "View group",
+            "viewAria": "View details for {{name}}",
+            "join": "Join",
+            "joining": "Joining...",
+            "participants_one": "{{count}} participant",
+            "participants_other": "{{count}} participants",
+            "lastActivity": "Last activity: {{date}}",
+            "createdAt": "Created on {{date}}",
+            "noDescription": "No description."
+        },
+        "preview": {
+            "title": "About the group",
+            "loading": "Loading group...",
+            "description": "Description",
+            "noDescription": "This group has no description yet.",
+            "interests": "Interests",
+            "members": "Members",
+            "membersCount_one": "{{count}} member",
+            "membersCount_other": "{{count}} members",
+            "online_one": "{{count}} online",
+            "online_other": "{{count}} online",
+            "noMembers": "No members yet.",
+            "close": "Close",
+            "join": "Join group",
+            "joining": "Joining...",
+            "open": "Open chat"
+        },
+        "errors": {
+            "load": "Failed to load groups.",
+            "preview": "Failed to load the group.",
+            "join": "Failed to join the group."
+        }
     }
 }

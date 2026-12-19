@@ -42,6 +42,10 @@ const roomSchema = new Schema<IRoom>({
         type: String,
         default: "",
     },
+    interests: {
+        type: [String],
+        default: [],
+    },
     lastReadAt: {
         type: Map,
         of: Date,
@@ -78,5 +82,8 @@ const roomSchema = new Schema<IRoom>({
 roomSchema.index({ type: 1, participants: 1 });
 roomSchema.index({ participants: 1, lastMessageAt: -1 });
 roomSchema.index({ visibility: 1, type: 1, name: 1 });
+roomSchema.index({ visibility: 1, type: 1, lastMessageAt: -1 });
+roomSchema.index({ visibility: 1, type: 1, createdAt: -1 });
+roomSchema.index({ visibility: 1, type: 1, interests: 1 });
 
 export default mongoose.model<IRoom>("Room", roomSchema);

@@ -44,6 +44,7 @@ export interface IRoom extends Document {
     participants: IUser["_id"][];
     admins: IUser["_id"][];
     avatar: string;
+    interests: string[];
     lastReadAt: Map<string, Date>;
     lastMessageAt: Date | null;
     pinnedMessages: IPinnedMessage[];
