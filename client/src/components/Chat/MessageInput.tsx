@@ -11,11 +11,11 @@ import { useTranslation } from "react-i18next";
 import { useSocket } from "../../hooks/useSocket";
 import { useAuth } from "../../hooks/useAuth";
 import { useBottomNav } from "../../hooks/useBottomNav";
+import { formatDuration, useAudioRecorder } from "../../hooks/useAudioRecorder";
 import { getErrorMessage } from "../../utils/errors";
 import { useToast } from "../../contexts/ToastContext";
 import api from "../../services/api";
 import EmojiPicker from "./EmojiPicker";
-import AudioRecorder from "./AudioRecorder";
 import MentionAutocomplete from "./MentionAutocomplete";
 import { queuePendingMessage } from "../../lib/offlineStorage";
 import { parseMentionTokens, getUniqueMentionUserIds } from "@shared/mentions";
@@ -83,7 +83,6 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
     const [emojiOpen, setEmojiOpen] = useState(false);
     const [actionsOpen, setActionsOpen] = useState(false);
     const [focused, setFocused] = useState(false);
-    const [isRecording, setIsRecording] = useState(false);
     const [dragDepth, setDragDepth] = useState(0);
     const [dragging, setDragging] = useState(false);
     const [mentionQuery, setMentionQuery] = useState("");
@@ -104,23 +103,6 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
             user.messageQuota &&
             user.messageQuota.remaining <= 0,
     );
-
-    const composerActive =
-        focused ||
-        actionsOpen ||
-        uploading ||
-        isRecording ||
-        message.trim().length > 0 ||
-        files.length > 0 ||
-        Boolean(replyingTo);
-
-    useEffect(() => {
-        setComposerActive(composerActive);
-    }, [composerActive, setComposerActive]);
-
-    useEffect(() => {
-        return () => setComposerActive(false);
-    }, [setComposerActive]);
 
     useEffect(() => {
         if (!actionsOpen) return;
@@ -521,7 +503,6 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
     };
 
     const handleAudioFinish = async (blob: Blob) => {
-        setIsRecording(false);
         setError("");
 
         if (quotaBlocked) {
@@ -582,6 +563,100 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
             setUploading(false);
         }
     };
+
+    const {
+        start,
+        stop,
+        cancel,
+        isRecording: isRecordingAudio,
+        elapsed,
+        error: recorderError,
+    } = useAudioRecorder({ onFinish: handleAudioFinish });
+
+    const composerActive =
+        focused ||
+        actionsOpen ||
+        uploading ||
+        isRecordingAudio ||
+        message.trim().length > 0 ||
+        files.length > 0 ||
+        Boolean(replyingTo);
+
+    useEffect(() => {
+        setComposerActive(composerActive);
+    }, [composerActive, setComposerActive]);
+
+    useEffect(() => {
+        return () => setComposerActive(false);
+    }, [setComposerActive]);
+
+    const recordPointerIdRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        const handlePointerUp = (event: PointerEvent) => {
+            if (
+                recordPointerIdRef.current === null ||
+                event.pointerId !== recordPointerIdRef.current
+            ) {
+                return;
+            }
+            recordPointerIdRef.current = null;
+            stop(true);
+        };
+        const handlePointerCancel = (event: PointerEvent) => {
+            if (
+                recordPointerIdRef.current === null ||
+                event.pointerId !== recordPointerIdRef.current
+            ) {
+                return;
+            }
+            recordPointerIdRef.current = null;
+            cancel();
+        };
+        const handleWindowBlur = () => {
+            if (recordPointerIdRef.current === null) return;
+            recordPointerIdRef.current = null;
+            cancel();
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape" || recordPointerIdRef.current === null) {
+                return;
+            }
+            recordPointerIdRef.current = null;
+            cancel();
+        };
+        window.addEventListener("pointerup", handlePointerUp);
+        window.addEventListener("pointercancel", handlePointerCancel);
+        window.addEventListener("blur", handleWindowBlur);
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("pointerup", handlePointerUp);
+            window.removeEventListener("pointercancel", handlePointerCancel);
+            window.removeEventListener("blur", handleWindowBlur);
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [stop, cancel]);
+
+    const showMic =
+        !isRecordingAudio &&
+        !uploading &&
+        message.trim() === "" &&
+        files.length === 0;
+    const micDisabled = isBlocked || quotaBlocked || offline;
+
+    const handleRecordStart = (event: React.PointerEvent<HTMLButtonElement>) => {
+        if (event.button !== 0) return;
+        if (micDisabled || isRecordingAudio) return;
+        setError("");
+        setActionsOpen(false);
+        recordPointerIdRef.current = event.pointerId;
+        void start();
+    };
+
+    useEffect(() => {
+        if (recorderError) setError(recorderError);
+    }, [recorderError]);
+
     const charCount = message.length;
     const isOverLimit = charCount > MAX_LENGTH;
     const isNearLimit = charCount > WARN_LENGTH && charCount <= MAX_LENGTH;
@@ -728,7 +803,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                 </div>
             )}
 
-            {!isRecording && (
+            {!isRecordingAudio && (
                 <div
                     ref={actionsTrayRef}
                     id="composer-actions"
@@ -774,32 +849,6 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             />
                         )}
                     </div>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setActionsOpen(false);
-                                setIsRecording(true);
-                            }}
-                            disabled={uploading || files.length > 0 || quotaBlocked}
-                            className="p-2 text-slate-500 hover:text-red-600 hover:bg-slate-200 rounded-xl transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed dark:text-noir-text-muted dark:hover:text-red-400 dark:hover:bg-noir-card"
-                        title={t("input.recordVoice")}
-                        aria-label={t("input.recordVoice")}
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4 sm:h-5 sm:w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M19 11a7 7 0 01-14 0m7 7v4m-4 0h8M12 11a2 2 0 002-2V6a2 2 0 10-4 0v3a2 2 0 002 2z"
-                            />
-                        </svg>
-                    </button>
                     <input
                         ref={fileInputRef}
                         type="file"
@@ -811,7 +860,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         disabled={
                             uploading ||
                             files.length >= MAX_FILES ||
-                            isRecording
+                            isRecordingAudio
                         }
                         className="hidden"
                     />
@@ -821,7 +870,12 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             setActionsOpen(false);
                             fileInputRef.current?.click();
                         }}
-                        disabled={uploading || files.length >= MAX_FILES || quotaBlocked}
+                        disabled={
+                            uploading ||
+                            files.length >= MAX_FILES ||
+                            quotaBlocked ||
+                            isRecordingAudio
+                        }
                         className="p-2 text-slate-500 hover:text-blue-600 hover:bg-slate-200 rounded-xl transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed dark:text-noir-text-muted dark:hover:text-emerald-400 dark:hover:bg-noir-card"
                         title={t("input.attachFile")}
                     >
@@ -855,13 +909,8 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                     )}
                 </div>
             )}
-            {isRecording ? (
-                <AudioRecorder
-                    onCancel={() => setIsRecording(false)}
-                    onFinish={handleAudioFinish}
-                />
-            ) : (
-                <div className="flex gap-2 items-end">
+            <div className="flex gap-2 items-end">
+                {!isRecordingAudio && (
                     <button
                         ref={actionsButtonRef}
                         type="button"
@@ -893,32 +942,97 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             />
                         </svg>
                     </button>
-                    <textarea
-                        ref={textareaRef}
-                        name="message"
-                        id="message"
-                        value={message}
-                        aria-label={t("input.writeMessage")}
-                        rows={1}
-                        onChange={handleTextareaChange}
-                        onKeyDown={handleTextareaKeyDown}
-                        onFocus={() => setFocused(true)}
-                        onBlur={() => setFocused(false)}
-                        placeholder={
-                            isBlocked
-                                ? t("input.blockedPlaceholder")
-                                : quotaBlocked
-                                  ? t("input.quotaBlockedPlaceholder")
-                                  : uploading
+                )}
+                <textarea
+                    ref={textareaRef}
+                    name="message"
+                    id="message"
+                    value={message}
+                    aria-label={t("input.writeMessage")}
+                    rows={1}
+                    onChange={handleTextareaChange}
+                    onKeyDown={handleTextareaKeyDown}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    placeholder={
+                        isBlocked
+                            ? t("input.blockedPlaceholder")
+                            : quotaBlocked
+                                ? t("input.quotaBlockedPlaceholder")
+                                : uploading
                                     ? t("input.uploadingPlaceholder")
                                     : files.length > 0
-                                      ? t("input.captionPlaceholder")
-                                      : t("input.placeholder")
-                        }
-                        disabled={uploading || isBlocked}
-                        maxLength={MAX_LENGTH + 100}
-                        className="flex-1 min-w-0 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-slate-300 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition resize-none overflow-y-hidden max-h-30 disabled:opacity-50 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-bright dark:placeholder-noir-text-muted/70 dark:focus:border-emerald-500/80 dark:focus:ring-emerald-500/80"
-                    />
+                                        ? t("input.captionPlaceholder")
+                                        : t("input.placeholder")
+                    }
+                    disabled={uploading || isBlocked || isRecordingAudio}
+                    maxLength={MAX_LENGTH + 100}
+                    className="flex-1 min-w-0 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-slate-300 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition resize-none overflow-y-hidden max-h-30 disabled:opacity-50 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-bright dark:placeholder-noir-text-muted/70 dark:focus:border-emerald-500/80 dark:focus:ring-emerald-500/80"
+                />
+                {isRecordingAudio ? (
+                    <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-2 h-11 pl-3 pr-1.5 rounded-2xl bg-zinc-800/60 border border-zinc-700">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0"
+                                aria-hidden
+                            />
+                            <span className="text-sm text-white tabular-nums font-medium">
+                                {formatDuration(elapsed)}
+                            </span>
+                            {recorderError && (
+                                <span className="text-xs text-red-400 max-w-32 truncate">
+                                    {recorderError}
+                                </span>
+                            )}
+                            <button
+                                type="button"
+                                onClick={cancel}
+                                aria-label={t("recorder.cancel")}
+                                title={t("recorder.cancel")}
+                                className="p-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-zinc-200 transition-colors"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-4 w-4"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                ) : showMic ? (
+                    <button
+                        type="button"
+                        onPointerDown={handleRecordStart}
+                        disabled={micDisabled}
+                        aria-label={t("input.recordVoice")}
+                        title={t("input.recordVoice")}
+                        className="w-11 h-11 shrink-0 rounded-2xl border flex items-center justify-center transition-colors touch-action-none disabled:opacity-30 disabled:cursor-not-allowed bg-slate-100 border-slate-200 text-slate-500 hover:text-red-600 hover:bg-slate-200 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-muted dark:hover:text-red-400 dark:hover:bg-noir-card"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M19 11a7 7 0 01-14 0m7 7v4m-4 0h8M12 11a2 2 0 002-2V6a2 2 0 10-4 0v3a2 2 0 002 2z"
+                            />
+                        </svg>
+                    </button>
+                ) : (
                     <button
                         type="submit"
                         disabled={!canSubmit}
@@ -938,8 +1052,8 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             </svg>
                         )}
                     </button>
-                </div>
-            )}
+                )}
+            </div>
             {mentionActive && participants.length > 0 && (
                 <MentionAutocomplete
                     isOpen={mentionActive}
