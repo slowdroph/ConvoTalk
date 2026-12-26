@@ -3,6 +3,7 @@
     "INVALID_ID": "Identificador inválido.",
     "NOT_FOUND": "Não encontrado.",
     "UNAUTHORIZED": "Sua sessão expirou. Entre novamente.",
+    "INVALID_CREDENTIALS": "Email ou senha inválidos.",
     "FORBIDDEN": "Você não tem permissão para realizar esta ação.",
     "CONFLICT": "Não foi possível concluir: já existe um registro com esses dados.",
     "BAD_REQUEST": "Requisição inválida.",

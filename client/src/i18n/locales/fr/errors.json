@@ -3,6 +3,7 @@
     "INVALID_ID": "Identifiant invalide.",
     "NOT_FOUND": "Introuvable.",
     "UNAUTHORIZED": "Votre session a expiré. Veuillez vous reconnecter.",
+    "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrects.",
     "FORBIDDEN": "Vous n'avez pas la permission d'effectuer cette action.",
     "CONFLICT": "Impossible de terminer : un enregistrement avec ces informations existe déjà.",
     "BAD_REQUEST": "Requête invalide.",

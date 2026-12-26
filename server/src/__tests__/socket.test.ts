@@ -126,6 +126,73 @@ describe("socket handlers", () => {
         ).resolves.toBeUndefined();
     });
 
+    it("rejeita envio de mensagem por não participante", async () => {
+        const owner = await createUser("Owner", "owner-s@test.com");
+        const outsider = await createUser("Outsider", "outsider-s@test.com");
+        const room = await Room.create({
+            type: "group",
+            name: "Privada",
+            participants: [owner._id],
+        });
+        const outsiderRoom = await Room.create({
+            type: "group",
+            name: "Outra",
+            participants: [outsider._id],
+        });
+        const client = await connectClient(outsider._id.toString());
+        await joinRoom(client, outsiderRoom._id.toString());
+
+        const ackError = await new Promise<string | undefined>((resolve) => {
+            client.emit(
+                "message",
+                {
+                    roomId: room._id.toString(),
+                    content: "invasão",
+                    attachments: [],
+                },
+                (res: { error?: string }) => resolve(res?.error),
+            );
+        });
+
+        expect(ackError).toBe("You are not a member of this conversation.");
+        expect(await Message.countDocuments({ room: room._id })).toBe(0);
+        client.close();
+    });
+
+    it("impede que não autor edite a mensagem", async () => {
+        const alice = await createUser("Alice", "alice-edit@test.com");
+        const bob = await createUser("Bob", "bob-edit@test.com");
+        const room = await Room.create({
+            type: "group",
+            participants: [alice._id, bob._id],
+        });
+        const message = await Message.create({
+            sender: alice._id,
+            room: room._id,
+            content: "original",
+        });
+        const clientBob = await connectClient(bob._id.toString());
+        await joinRoom(clientBob, room._id.toString());
+
+        const ackError = await new Promise<string | undefined>((resolve) => {
+            clientBob.emit(
+                "edit_message",
+                {
+                    messageId: message._id.toString(),
+                    roomId: room._id.toString(),
+                    content: "alterada",
+                },
+                (res: { error?: string }) => resolve(res?.error),
+            );
+        });
+
+        expect(ackError).toBe("You are not the author of this message.");
+        const stored = await Message.findById(message._id).lean();
+        expect(stored?.content).toBe("original");
+        expect(stored?.edited).toBe(false);
+        clientBob.close();
+    });
+
     it("persiste mensagem e a transmite para os participantes", async () => {
         const alice = await createUser("Alice", "alice-s@test.com");
         const bob = await createUser("Bob", "bob-s@test.com");

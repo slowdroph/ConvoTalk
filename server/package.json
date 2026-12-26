@@ -8,6 +8,7 @@
         "build": "tsc",
         "start": "node dist/server/src/index.js",
         "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
         "test:watch": "vitest",
         "test:changed": "vitest run --changed",
         "purge:deleted-posts": "tsx src/scripts/purgeDeletedPosts.ts"
@@ -48,6 +49,7 @@
         "@types/pdfkit": "^0.17.6",
         "@types/supertest": "^7.2.1",
         "@types/web-push": "^3.6.4",
+        "@vitest/coverage-v8": "^4.1.10",
         "mongodb-memory-server": "^9.5.0",
         "nodemon": "^3.1.14",
         "pino-pretty": "^13.1.3",

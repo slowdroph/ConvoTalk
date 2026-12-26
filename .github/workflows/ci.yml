@@ -29,13 +29,21 @@ jobs:
         working-directory: server
         run: npm run build
 
-      - name: Test
+      - name: Test (with coverage)
         working-directory: server
-        run: npm test
+        run: npm run test:coverage
         env:
           JWT_SECRET: ci-jwt-secret
           REFRESH_TOKEN_SECRET: ci-refresh-secret
           CLIENT_URL: http://localhost:5173
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-coverage
+          path: server/coverage
+          retention-days: 14
 
   client:
     name: Client (lint, build & test)
@@ -116,3 +124,11 @@ jobs:
         run: npx playwright test
         env:
           CI: "true"
+
+      - name: Upload Playwright artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts
+          path: client/test-results
+          retention-days: 14

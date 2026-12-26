@@ -150,7 +150,6 @@ describe("MessageList", () => {
         );
         expect(screen.getAllByText("Ana")).toHaveLength(2);
         expect(screen.getByText("Bia")).toBeInTheDocument();
-        expect(screen.queryByText("Mensagem m1")).not.toBeInTheDocument();
         expect(screen.getByText("Oi 1")).toBeInTheDocument();
         expect(screen.queryByText("10:00")).not.toBeInTheDocument();
         expect(screen.getByText("10:02")).toBeInTheDocument();

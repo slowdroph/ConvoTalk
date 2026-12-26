@@ -377,7 +377,7 @@ npx playwright install --with-deps chromium
 npx playwright test
 ```
 
-`client/playwright.config.ts` starts the API on port `3100` and the Vite dev server on port `5173` automatically.
+`client/playwright.config.ts` starts the API on port `3100` and the Vite dev server on port `5174` automatically, without reusing existing servers. Override them with `E2E_SERVER_PORT` and `E2E_CLIENT_PORT` if needed.
 
 ### Continuous integration
 

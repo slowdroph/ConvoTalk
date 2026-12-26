@@ -20,5 +20,16 @@ export default defineConfig({
         setupFiles: ["src/__tests__/setup.ts"],
         globalSetup: ["src/__tests__/globalSetup.ts"],
         include: ["src/__tests__/**/*.test.ts"],
+        coverage: {
+            provider: "v8",
+            include: ["src/**/*.ts"],
+            exclude: ["src/__tests__/**", "src/e2e/**"],
+            thresholds: {
+                lines: 50,
+                functions: 56,
+                branches: 45,
+                statements: 50,
+            },
+        },
     },
 });

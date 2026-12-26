@@ -5,9 +5,16 @@ import {
     loginUser,
     registerUser,
     verifyEmailToken,
+    requestPasswordReset,
+    resetPassword,
 } from "../services/auth";
 import { hashSecretToken } from "../services/token";
 import { utcDayKey } from "../services/messageQuota";
+import {
+    InvalidCredentialsError,
+    ValidationError,
+} from "../utils/errors";
+import { enqueueEmail } from "../services/emailQueue";
 import { startTestDb, stopTestDb, clearTestDb } from "./db";
 
 vi.mock("../services/email", () => ({
@@ -60,6 +67,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
     await clearTestDb();
+    vi.clearAllMocks();
     counter = 0;
 });
 
@@ -174,5 +182,97 @@ describe("login", () => {
         );
         expect(result.user.verified).toBe(true);
         expect(result.user.messageQuota).toBeNull();
+    });
+
+    it("rejeita senha incorreta com código de credenciais inválidas", async () => {
+        const { email } = await registerFreshUser();
+
+        const error = await loginUser(
+            email,
+            "senha-incorreta",
+            USER_AGENT,
+            "127.0.0.1",
+        ).catch((err: unknown) => err);
+
+        expect(error).toBeInstanceOf(InvalidCredentialsError);
+        expect(error).toMatchObject({
+            statusCode: 401,
+            code: "INVALID_CREDENTIALS",
+        });
+    });
+});
+
+describe("redefinição de senha", () => {
+    it("troca a senha, limpa o token e revoga todas as sessões", async () => {
+        const { email, user } = await registerFreshUser();
+
+        await requestPasswordReset(email);
+        const resetPayload = vi
+            .mocked(enqueueEmail)
+            .mock.calls.map(
+                (call) => call[0] as { kind?: string; token?: string },
+            )
+            .find((payload) => payload.kind === "passwordReset");
+
+        expect(resetPayload?.token).toBeTruthy();
+
+        await resetPassword(resetPayload!.token!, "novaSenha123");
+
+        const stored = await User.findById(user._id).lean();
+        expect(stored?.resetToken).toBeNull();
+        expect(stored?.resetTokenExpiry).toBeNull();
+        expect(await Session.countDocuments({ userId: user._id })).toBe(0);
+
+        await expect(
+            loginUser(email, "password123", USER_AGENT, "127.0.0.1"),
+        ).rejects.toThrow();
+
+        const result = await loginUser(
+            email,
+            "novaSenha123",
+            USER_AGENT,
+            "127.0.0.1",
+        );
+        expect(result.accessToken).toBeTruthy();
+    });
+
+    it("rejeita token inválido sem alterar a senha", async () => {
+        const { email } = await registerFreshUser();
+
+        await expect(
+            resetPassword("token-invalido", "novaSenha123"),
+        ).rejects.toBeInstanceOf(ValidationError);
+
+        const result = await loginUser(
+            email,
+            "password123",
+            USER_AGENT,
+            "127.0.0.1",
+        );
+        expect(result.accessToken).toBeTruthy();
+    });
+
+    it("rejeita token expirado sem alterar a senha", async () => {
+        const { email, user } = await registerFreshUser();
+        const plainToken = "token-expirado";
+        await User.updateOne(
+            { _id: user._id },
+            {
+                resetToken: hashSecretToken(plainToken),
+                resetTokenExpiry: new Date(Date.now() - 60_000),
+            },
+        );
+
+        await expect(
+            resetPassword(plainToken, "novaSenha123"),
+        ).rejects.toBeInstanceOf(ValidationError);
+
+        const result = await loginUser(
+            email,
+            "password123",
+            USER_AGENT,
+            "127.0.0.1",
+        );
+        expect(result.accessToken).toBeTruthy();
     });
 });

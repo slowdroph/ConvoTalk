@@ -4,6 +4,7 @@ import User from "../models/User";
 import Session from "../models/Session";
 import type { IUser } from "../types";
 import {
+    InvalidCredentialsError,
     UnauthorizedError,
     ValidationError,
 } from "../utils/errors";
@@ -273,12 +274,12 @@ export async function loginUser(
 ) {
     const user = await User.findOne({ email });
     if (!user) {
-        throw new UnauthorizedError("Invalid credentials.");
+        throw new InvalidCredentialsError();
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-        throw new UnauthorizedError("Invalid credentials.");
+        throw new InvalidCredentialsError();
     }
 
     return createUserSession(user, userAgent, ip);

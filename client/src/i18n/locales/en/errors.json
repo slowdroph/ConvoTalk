@@ -3,6 +3,7 @@
     "INVALID_ID": "Invalid identifier.",
     "NOT_FOUND": "Not found.",
     "UNAUTHORIZED": "Your session expired. Please log in again.",
+    "INVALID_CREDENTIALS": "Invalid email or password.",
     "FORBIDDEN": "You don't have permission to do this.",
     "CONFLICT": "Could not complete the request: a record with this information already exists.",
     "BAD_REQUEST": "Invalid request.",

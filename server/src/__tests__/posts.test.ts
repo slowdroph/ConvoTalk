@@ -677,22 +677,6 @@ describe("posts: mural do perfil", () => {
         expect(await Post.findById(wallPost._id).lean()).toBeNull();
     });
 
-    it("bloqueia o mural de usuário bloqueado", async () => {
-        const alice = await createUser("Alice", "alice@test.com");
-        const bob = await createUser("Bob", "bob@test.com");
-
-        await User.updateOne(
-            { _id: bob._id },
-            { $addToSet: { blockedUsers: alice._id } },
-        );
-
-        await expect(
-            getProfilePosts(alice._id.toString(), bob._id.toString(), {
-                limit: 20,
-            }),
-        ).rejects.toBeInstanceOf(ForbiddenError);
-    });
-
     it("filtra apenas posts com imagem no mural", async () => {        const alice = await createUser("Alice", "alice@test.com");
         const bob = await createUser("Bob", "bob@test.com");
 

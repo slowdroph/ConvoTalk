@@ -6,6 +6,7 @@ export type ErrorCode =
     | "INVALID_ID"
     | "NOT_FOUND"
     | "UNAUTHORIZED"
+    | "INVALID_CREDENTIALS"
     | "FORBIDDEN"
     | "CONFLICT"
     | "BAD_REQUEST"
@@ -72,6 +73,12 @@ export class NotFoundError extends AppError {
 export class UnauthorizedError extends AppError {
     constructor(message = "Unauthorized.") {
         super(401, "UNAUTHORIZED", message);
+    }
+}
+
+export class InvalidCredentialsError extends AppError {
+    constructor(message = "Invalid credentials.") {
+        super(401, "INVALID_CREDENTIALS", message);
     }
 }
 

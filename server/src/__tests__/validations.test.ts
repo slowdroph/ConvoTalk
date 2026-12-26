@@ -397,7 +397,7 @@ describe("message validations", () => {
         expect(result.success).toBe(false);
     });
 
-    it("rejeita limit acima do máximo", () => {
+    it("rejeita limit acima do máximo na busca de mensagens", () => {
         const result = messageSearchQuerySchema.safeParse({
             params: { roomId: validRoomId },
             query: { q: "olá", limit: 999 },
@@ -405,7 +405,7 @@ describe("message validations", () => {
         expect(result.success).toBe(false);
     });
 
-    it("rejeita limit acima do máximo", () => {
+    it("rejeita limit acima do máximo na listagem de mensagens", () => {
         const result = messagesQuerySchema.safeParse({
             params: { roomId: validRoomId },
             query: { limit: 101 },

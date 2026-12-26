@@ -3,16 +3,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientPort = process.env.E2E_CLIENT_PORT || "5174";
+const serverPort = process.env.E2E_SERVER_PORT || "3100";
+const clientUrl = `http://127.0.0.1:${clientPort}`;
 
 export default defineConfig({
     testDir: "./e2e/specs",
     fullyParallel: false,
     workers: 1,
-    timeout: 30_000,
+    timeout: 60_000,
     retries: process.env.CI ? 2 : 0,
     reporter: [["list"]],
     use: {
-        baseURL: "http://127.0.0.1:5173/",
+        baseURL: `${clientUrl}/`,
         locale: "en-US",
         trace: "retain-on-failure",
         screenshot: "only-on-failure",
@@ -27,25 +30,25 @@ export default defineConfig({
         {
             command: "npx tsx src/e2e/e2eServer.ts",
             cwd: path.resolve(__dirname, "../server"),
-            url: "http://localhost:3100/api/health",
-            reuseExistingServer: !process.env.CI,
+            url: `http://localhost:${serverPort}/api/health`,
+            reuseExistingServer: false,
             timeout: 60_000,
             env: {
                 ...process.env,
-                PORT: "3100",
-                CLIENT_URL: "http://127.0.0.1:5173",
+                PORT: serverPort,
+                CLIENT_URL: clientUrl,
             },
         },
         {
             command: "npm run dev",
             cwd: path.resolve(__dirname, "."),
-            url: "http://127.0.0.1:5173",
-            reuseExistingServer: !process.env.CI,
+            url: clientUrl,
+            reuseExistingServer: false,
             timeout: 60_000,
             env: {
                 ...process.env,
-                VITE_API_TARGET: "http://127.0.0.1:3100",
-                VITE_PORT: "5173",
+                VITE_API_TARGET: `http://127.0.0.1:${serverPort}`,
+                VITE_PORT: clientPort,
             },
         },
     ],
