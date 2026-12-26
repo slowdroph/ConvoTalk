@@ -17,16 +17,16 @@ export default function LoginPage() {
     });
 
     return (
-        <div className="login-dark min-h-dvh-fallback text-zinc-100 flex flex-col justify-between relative overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+        <div className="auth-dark min-h-dvh-fallback text-zinc-100 flex flex-col justify-between relative overflow-x-hidden selection:bg-emerald-500 selection:text-white">
             <SEO
                 title={t("auth:login.seoTitle")}
                 description={t("auth:login.seoDescription")}
                 canonical="/login"
             />
             <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute inset-0 login-dot-matrix opacity-70" />
-                <div className="absolute inset-0 login-radial-glow" />
-                <div className="absolute inset-0 login-radial-glow-right" />
+                <div className="absolute inset-0 auth-dot-matrix opacity-70" />
+                <div className="absolute inset-0 auth-radial-glow" />
+                <div className="absolute inset-0 auth-radial-glow-right" />
             </div>
 
             <header className="relative z-10 w-full px-6 py-6 lg:px-12">
