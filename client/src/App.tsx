@@ -20,6 +20,7 @@ import { useLanguage } from "./hooks/useLanguage";
 import { LanguageProvider } from "./providers/LanguageProvider";
 import { SocketProvider } from "./providers/SocketProvider";
 import ErrorBoundary from "./components/ErrorBoundary";
+import ScrollToTop from "./components/ScrollToTop";
 import ChatSkeleton from "./components/Skeletons/ChatSkeleton";
 import SettingsSkeleton from "./components/Skeletons/SettingsSkeleton";
 import AppLayout from "./layouts/AppLayout";
@@ -104,6 +105,7 @@ export default function App() {
         <BrowserRouter>
             <LanguageProvider>
                 <ErrorBoundary>
+                    <ScrollToTop />
                     <Routes>
                         {/* Public pages, default locale (unprefixed). */}
                         <Route element={<DefaultLocaleLayout />}>

@@ -27,6 +27,10 @@ document.head
     .querySelectorAll(PRERENDERED_HEAD_TAGS)
     .forEach((element) => element.remove());
 
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <HelmetProvider>
