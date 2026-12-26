@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import LocalizedLink from "../ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { getErrorMessage } from "../../utils/errors";
@@ -111,12 +111,12 @@ export default function LoginForm() {
             </div>
 
             <div className="flex items-center pt-1 justify-end">
-                <Link
+                <LocalizedLink
                     to="/forgot-password"
                     className="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors focus:outline-none focus:underline"
                 >
                     {t("login.forgotPassword")}
-                </Link>
+                </LocalizedLink>
             </div>
 
             <div className="pt-2">

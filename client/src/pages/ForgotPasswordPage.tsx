@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import LocalizedLink from "../components/ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
@@ -68,12 +68,12 @@ export default function ForgotPasswordPage() {
                                 </svg>
                             </div>
                             <p className="text-zinc-300 text-sm">{message}</p>
-                            <Link
+                            <LocalizedLink
                                 to="/login"
                                 className="block w-full py-3 bg-green-600 hover:bg-green-700 text-on-accent font-medium rounded-lg transition-colors text-sm"
                             >
                                 {t("forgot.backToLogin")}
-                            </Link>
+                            </LocalizedLink>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} className="space-y-4">
@@ -114,12 +114,12 @@ export default function ForgotPasswordPage() {
                                     : t("forgot.submit")}
                             </button>
 
-                            <Link
+                            <LocalizedLink
                                 to="/login"
                                 className="block text-center text-sm text-zinc-400 hover:text-zinc-200 transition-colors"
                             >
                                 {t("forgot.backToLogin")}
-                            </Link>
+                            </LocalizedLink>
                         </form>
                     )}
                 </div>

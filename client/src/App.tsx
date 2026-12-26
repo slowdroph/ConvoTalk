@@ -12,9 +12,11 @@ import {
 import { DEFAULT_LANGUAGE } from "@shared/i18n";
 import {
     languageFromPath,
+    localizePath,
     stripLocale,
 } from "./i18n/routing";
 import { useAuth } from "./hooks/useAuth";
+import { useLanguage } from "./hooks/useLanguage";
 import { LanguageProvider } from "./providers/LanguageProvider";
 import { SocketProvider } from "./providers/SocketProvider";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -63,13 +65,14 @@ function page(node: ReactNode) {
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
     const { user, loading } = useAuth();
+    const { language } = useLanguage();
 
     if (loading) return <LoadingScreen />;
 
     return user ? (
         <SocketProvider>{children}</SocketProvider>
     ) : (
-        <Navigate to="/login" />
+        <Navigate to={localizePath(language, "/login")} />
     );
 }
 
