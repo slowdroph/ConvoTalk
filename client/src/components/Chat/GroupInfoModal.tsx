@@ -298,7 +298,9 @@ export default function GroupInfoModal({
                     </div>
                 </footer>
             </div>
-
+        </div>,
+        document.body,
+    )}
             <ConfirmDialog
                 isOpen={confirmLeave}
                 title={t("group.leaveConfirmTitle")}
@@ -312,9 +314,6 @@ export default function GroupInfoModal({
                 onCancel={() => setConfirmLeave(false)}
                 onConfirm={handleLeave}
             />
-        </div>,
-        document.body,
-    )}
         </>
     );
 }

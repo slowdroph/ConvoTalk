@@ -15,16 +15,23 @@ function getSharedUri(): string | undefined {
     }
 }
 
+async function connect(uri: string, dbName: string): Promise<void> {
+    await mongoose.connect(uri, { dbName });
+    await Promise.all(
+        Object.values(mongoose.models).map((model) => model.init()),
+    );
+}
+
 export async function startTestDb(): Promise<void> {
     if (mongoose.connection.readyState === 1) return;
     const uri = getSharedUri();
     if (uri) {
         const workerId = process.env.VITEST_WORKER_ID ?? "0";
-        await mongoose.connect(uri, { dbName: `test_worker_${workerId}` });
+        await connect(uri, `test_worker_${workerId}`);
         return;
     }
     mongoServer = await MongoMemoryServer.create();
-    await mongoose.connect(mongoServer.getUri(), { dbName: "test" });
+    await connect(mongoServer.getUri(), "test");
 }
 
 export async function stopTestDb(): Promise<void> {

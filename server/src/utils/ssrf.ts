@@ -2,7 +2,7 @@ import { isIP } from "net";
 import { lookup } from "dns/promises";
 
 const PRIVATE_IPV4_RE =
-    /^(10\.|127\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.|169\.254\.|100\.(6[4-9]|[7-9]\d)|100\.1\d\d|100\.12[0-8])/;
+    /^(10\.|127\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/;
 
 export function isPrivateIp(ip: string): boolean {
     if (isIP(ip) === 4) {

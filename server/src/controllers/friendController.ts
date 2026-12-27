@@ -170,9 +170,8 @@ export async function getFriendshipStates(
     res: Response,
 ): Promise<void> {
     try {
-        const raw = (req.query as unknown as { ids?: string }).ids ?? "";
-        const ids = raw
-            .split(",")
+        const raw = (req.query as unknown as { ids?: string | string[] }).ids ?? [];
+        const ids = (Array.isArray(raw) ? raw : raw.split(","))
             .map((id) => id.trim())
             .filter(Boolean);
         const states = await friendshipService.getFriendshipStates(
