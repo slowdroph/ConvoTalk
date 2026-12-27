@@ -121,7 +121,7 @@ export default function ProfileForm() {
                         required
                         maxLength={50}
                         disabled={!canEditName}
-                        className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition disabled:cursor-not-allowed disabled:opacity-60"
+                        className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none transition disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     />
                     {!canEditName && (
                         <p className="mt-1.5 text-[11px] text-noir-text-muted">
@@ -159,7 +159,7 @@ export default function ProfileForm() {
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         maxLength={100}
-                        className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition"
+                        className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     />
                 </div>
 
@@ -180,7 +180,7 @@ export default function ProfileForm() {
                             required
                             autoComplete="current-password"
                             placeholder={t("profile.currentPasswordPlaceholder")}
-                            className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2 text-sm text-noir-text-bright focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition"
+                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         />
                         <p className="text-[11px] text-noir-text-muted">
                             {t("profile.emailHint")}
@@ -192,7 +192,7 @@ export default function ProfileForm() {
                     <button
                         type="submit"
                         disabled={profileLoading}
-                        className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs tracking-wide shadow-md shadow-emerald-500/20 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold tracking-wide text-zinc-950 shadow-md shadow-emerald-500/20 transition hover:scale-[1.01] hover:bg-emerald-400 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {profileLoading ? t("profile.saving") : t("profile.save")}
                     </button>

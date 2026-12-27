@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { focusRingClasses } from "../../../components/ui/buttonStyles";
 
 export type ProfileTab = "about" | "publications" | "gallery";
 
@@ -118,7 +119,7 @@ export default function ProfileTabs({
                                 focusTab(TABS.length - 1);
                             }
                         }}
-                        className={`relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
+                        className={`relative flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${focusRingClasses} ${
                             selected
                                 ? "text-on-primary"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"

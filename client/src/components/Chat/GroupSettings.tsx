@@ -1,12 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { primaryActionClasses } from "../ui/buttonStyles";
-import { createPortal } from "react-dom";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
 import { useAuth } from "../../hooks/useAuth";
 import Avatar from "../ui/Avatar";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import Modal from "../ui/Modal";
 import type { Room, PublicUser } from "../../types";
 
 interface SearchResult {
@@ -231,13 +234,6 @@ export default function GroupSettings({
         }
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === "Escape") {
-            e.stopPropagation();
-            onClose();
-        }
-    };
-
     const { participants } = room;
     const admins = room.admins ?? [];
     const isMemberInSearch = (u: SearchResult) =>
@@ -259,24 +255,28 @@ export default function GroupSettings({
                 type="button"
                 onClick={() => setVisibility(value)}
                 aria-pressed={active}
-                className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${focusRingClasses} ${
                     active
-                        ? "border-emerald-500/50 bg-emerald-950/25 shadow-sm hover:border-emerald-400"
-                        : "border-white/10 bg-[#090f09] hover:border-white/20"
+                        ? "border-primary/50 bg-primary/10 shadow-sm hover:border-primary"
+                        : "border-outline-variant bg-surface-container-low hover:border-outline"
                 }`}
             >
                 <span className="min-w-0">
                     <span className="flex items-center gap-1.5">
                         <span
-                            className={`text-xs font-semibold ${active ? "text-white" : "text-noir-text-muted"}`}
+                            className={`text-xs font-semibold ${
+                                active
+                                    ? "text-on-surface"
+                                    : "text-on-surface-variant"
+                            }`}
                         >
                             {title}
                         </span>
                         {active && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                         )}
                     </span>
-                    <span className="block text-[10px] text-noir-text-muted leading-tight truncate">
+                    <span className="block truncate text-[10px] leading-tight text-on-surface-variant">
                         {hint}
                     </span>
                 </span>
@@ -284,29 +284,28 @@ export default function GroupSettings({
         );
     };
 
-    return createPortal(
-        <div
-            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-            onClick={onClose}
-            onKeyDown={handleKeyDown}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("group.settingsAria")}
-        >
-            <div
-                className="relative w-full max-w-xl bg-[#111711] border border-emerald-500/25 rounded-2xl p-6 text-noir-text-bright flex flex-col gap-5 overflow-hidden max-h-[90vh] shadow-2xl shadow-black/90"
-                onClick={(e) => e.stopPropagation()}
+    return (
+        <>
+            <Modal
+                open={isOpen}
+                onClose={onClose}
+                label={t("group.settingsAria")}
+                panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl shadow-black/40"
             >
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+                />
 
                 <header className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                             <svg
-                                className="w-5 h-5"
+                                className="h-5 w-5"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
+                                aria-hidden="true"
                             >
                                 <path
                                     d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
@@ -323,10 +322,10 @@ export default function GroupSettings({
                             </svg>
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-white tracking-tight">
+                            <h2 className="text-xl font-bold tracking-tight text-on-surface">
                                 {t("group.settingsTitle")}
                             </h2>
-                            <p className="text-xs text-noir-text-muted mt-0.5">
+                            <p className="mt-0.5 text-xs text-on-surface-variant">
                                 {t("group.settingsSubtitle")}
                             </p>
                         </div>
@@ -335,16 +334,17 @@ export default function GroupSettings({
                         type="button"
                         onClick={onClose}
                         title={t("group.closeWithEsc")}
-                        className="group flex items-center gap-1.5 p-1.5 rounded-lg text-noir-text-muted hover:text-white hover:bg-white/5 transition"
+                        className={`group inline-flex h-11 w-11 items-center justify-center gap-1.5 rounded-lg text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                     >
-                        <kbd className="text-[10px] uppercase font-mono px-1.5 py-0.5 bg-black/40 border border-white/10 rounded text-noir-text-muted group-hover:text-noir-text-bright">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] uppercase text-on-surface-variant group-hover:text-on-surface">
                             esc
                         </kbd>
                         <svg
-                            className="w-4 h-4"
+                            className="h-4 w-4"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
+                            aria-hidden="true"
                         >
                             <path
                                 d="M6 18L18 6M6 6l12 12"
@@ -356,9 +356,9 @@ export default function GroupSettings({
                     </button>
                 </header>
 
-                <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
+                <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                     {error && (
-                        <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-3 py-2 rounded-xl text-xs">
+                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
                             {error}
                         </div>
                     )}
@@ -376,7 +376,7 @@ export default function GroupSettings({
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={avatarLoading}
-                                className="px-3 py-1.5 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
+                                className={`inline-flex min-h-11 items-center rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20 disabled:opacity-50 ${focusRingClasses}`}
                             >
                                 {avatarLoading
                                     ? t("group.uploading")
@@ -387,7 +387,7 @@ export default function GroupSettings({
                                     type="button"
                                     onClick={handleRemoveAvatar}
                                     disabled={avatarLoading}
-                                    className="px-3 py-1.5 bg-red-600/10 hover:bg-red-600/20 text-red-400 text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
+                                    className={`inline-flex min-h-11 items-center rounded-lg bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-500/20 disabled:opacity-50 dark:text-red-400 ${focusRingClasses}`}
                                 >
                                     {t("group.removePhoto")}
                                 </button>
@@ -406,14 +406,14 @@ export default function GroupSettings({
 
                     {isCreator && (
                         <div>
-                            <div className="flex justify-between items-center mb-1.5">
+                            <div className="mb-1.5 flex items-center justify-between">
                                 <label
                                     htmlFor="groupSettingsName"
-                                    className="text-[11px] font-semibold tracking-wider text-noir-text-bright uppercase"
+                                    className="text-[11px] font-semibold uppercase tracking-wider text-on-surface"
                                 >
                                     {t("group.groupName")}
                                 </label>
-                                <span className="text-[10px] text-noir-text-muted font-mono">
+                                <span className="font-mono text-[10px] text-on-surface-variant">
                                     {name.length}/50
                                 </span>
                             </div>
@@ -425,7 +425,7 @@ export default function GroupSettings({
                                 onChange={(e) => setName(e.target.value)}
                                 maxLength={50}
                                 autoComplete="off"
-                                className="w-full bg-[#090f09] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-noir-text-muted focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition shadow-sm"
+                                className={`min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface shadow-sm transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none ${focusRingClasses}`}
                             />
                         </div>
                     )}
@@ -433,7 +433,7 @@ export default function GroupSettings({
                     <div>
                         <label
                             htmlFor="groupSettingsDescription"
-                            className="block text-[11px] font-semibold tracking-wider text-noir-text-muted uppercase mb-1.5"
+                            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant"
                         >
                             {t("group.description")}
                         </label>
@@ -445,12 +445,12 @@ export default function GroupSettings({
                             maxLength={200}
                             rows={2}
                             placeholder={t("group.descriptionPlaceholder")}
-                            className="w-full bg-[#090f09] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-noir-text-bright placeholder-noir-text-muted focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none resize-none transition"
+                            className={`min-h-11 w-full resize-none rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2 text-sm text-on-surface transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none ${focusRingClasses}`}
                         />
                     </div>
 
                     <div>
-                        <span className="block text-[11px] font-semibold tracking-wider text-noir-text-muted uppercase mb-1.5">
+                        <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                             {t("group.privacy")}
                         </span>
                         <div className="grid grid-cols-2 gap-2.5">
@@ -470,16 +470,17 @@ export default function GroupSettings({
                     <div className="space-y-2">
                         <label
                             htmlFor="settingsAddMemberSearch"
-                            className="block text-[11px] font-semibold tracking-wider text-noir-text-bright uppercase"
+                            className="block text-[11px] font-semibold uppercase tracking-wider text-on-surface"
                         >
                             {t("group.addMember")}
                         </label>
                         <div className="relative">
                             <svg
-                                className="w-4 h-4 absolute left-3.5 top-3 text-emerald-400"
+                                className="absolute left-3.5 top-3 h-4 w-4 text-primary"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
+                                aria-hidden="true"
                             >
                                 <path
                                     d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"
@@ -498,16 +499,16 @@ export default function GroupSettings({
                                 placeholder={t("group.searchPlaceholder")}
                                 maxLength={50}
                                 autoComplete="off"
-                                className="w-full bg-[#090f09] border border-emerald-500/40 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-noir-text-muted focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 focus:outline-none transition"
+                                className={`min-h-11 w-full rounded-xl border border-primary/40 bg-surface-container-low py-2 pl-9 pr-4 text-xs text-on-surface transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none ${focusRingClasses}`}
                             />
                         </div>
                         {loading && (
-                            <p className="text-noir-text-muted text-xs px-1">
+                            <p className="px-1 text-xs text-on-surface-variant">
                                 {t("group.searching")}
                             </p>
                         )}
                         {results.length > 0 && (
-                            <div className="border border-white/10 rounded-xl bg-[#090f09]/80 divide-y divide-white/5 overflow-hidden max-h-40 overflow-y-auto custom-scrollbar">
+                            <div className="custom-scrollbar max-h-40 divide-y divide-outline-variant/60 overflow-hidden overflow-y-auto rounded-xl border border-outline-variant bg-surface-container-low">
                                 {results.map((u) => {
                                     const member = isMemberInSearch(u);
                                     return (
@@ -517,28 +518,28 @@ export default function GroupSettings({
                                                 !member &&
                                                 handleAddMember(u._id)
                                             }
-                                            className={`px-3 py-2 flex items-center justify-between transition ${
+                                            className={`flex min-h-11 items-center justify-between px-3 py-2 transition ${
                                                 member
-                                                    ? "opacity-50 cursor-not-allowed"
-                                                    : "hover:bg-emerald-950/20 cursor-pointer"
+                                                    ? "cursor-not-allowed opacity-50"
+                                                    : "cursor-pointer hover:bg-primary/10"
                                             }`}
                                         >
-                                            <div className="flex items-center gap-2.5 min-w-0">
+                                            <div className="flex min-w-0 items-center gap-2.5">
                                                 <Avatar
                                                     src={u.avatar}
                                                     name={u.name}
                                                     size="sm"
                                                 />
                                                 <div className="min-w-0">
-                                                    <p className="text-xs font-semibold text-white truncate">
+                                                    <p className="truncate text-xs font-semibold text-on-surface">
                                                         {u.name}
                                                     </p>
-                                                    <p className="text-[11px] text-noir-text-muted truncate font-mono">
+                                                    <p className="truncate font-mono text-[11px] text-on-surface-variant">
                                                         #{u.publicId}
                                                     </p>
                                                 </div>
                                             </div>
-                                            <span className="text-[11px] text-emerald-400 shrink-0">
+                                            <span className="shrink-0 text-[11px] text-primary">
                                                 {member
                                                     ? t("group.alreadyMember")
                                                     : t("group.add")}
@@ -551,12 +552,12 @@ export default function GroupSettings({
                     </div>
 
                     <div>
-                        <span className="block text-[11px] font-semibold tracking-wider text-noir-text-muted uppercase mb-1.5">
+                        <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                             {t("group.participantsCount", {
                                 count: participants.length,
                             })}
                         </span>
-                        <ul className="border border-white/10 rounded-xl bg-[#090f09]/80 divide-y divide-white/5 overflow-hidden">
+                        <ul className="divide-y divide-outline-variant/60 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
                             {participants.map((p: PublicUser) => (
                                 <li
                                     key={p._id}
@@ -568,19 +569,19 @@ export default function GroupSettings({
                                         size="sm"
                                     />
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-xs font-semibold text-white truncate">
+                                        <p className="truncate text-xs font-semibold text-on-surface">
                                             {p.name}
                                         </p>
                                         {p._id === room.createdBy ? (
-                                            <p className="text-[11px] text-emerald-400">
+                                            <p className="text-[11px] text-primary">
                                                 {t("group.creator")}
                                             </p>
                                         ) : isAdminOf(p._id) ? (
-                                            <p className="text-[11px] text-amber-400">
+                                            <p className="text-[11px] text-amber-600 dark:text-amber-400">
                                                 {t("group.admin")}
                                             </p>
                                         ) : (
-                                            <p className="text-[11px] text-noir-text-muted">
+                                            <p className="text-[11px] text-on-surface-variant">
                                                 {t("group.member")}
                                             </p>
                                         )}
@@ -591,7 +592,7 @@ export default function GroupSettings({
                                             onClick={() =>
                                                 handleRemoveMember(p._id)
                                             }
-                                            className="text-noir-text-muted hover:text-red-400 transition-colors p-1"
+                                            className={`inline-flex h-11 w-11 items-center justify-center rounded-lg p-1 text-on-surface-variant transition-colors hover:text-red-600 dark:hover:text-red-400 ${focusRingClasses}`}
                                             title={t("group.removeFromGroup")}
                                         >
                                             <svg
@@ -599,6 +600,7 @@ export default function GroupSettings({
                                                 fill="none"
                                                 stroke="currentColor"
                                                 viewBox="0 0 24 24"
+                                                aria-hidden="true"
                                             >
                                                 <path
                                                     strokeLinecap="round"
@@ -618,7 +620,7 @@ export default function GroupSettings({
                                                 onClick={() =>
                                                     handleDemoteAdmin(p._id)
                                                 }
-                                                className="text-noir-text-muted hover:text-amber-400 transition-colors p-1"
+                                                className={`inline-flex h-11 w-11 items-center justify-center rounded-lg p-1 text-on-surface-variant transition-colors hover:text-amber-600 dark:hover:text-amber-400 ${focusRingClasses}`}
                                                 title={t("group.demoteAdmin")}
                                             >
                                                 <svg
@@ -626,6 +628,7 @@ export default function GroupSettings({
                                                     fill="none"
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
+                                                    aria-hidden="true"
                                                 >
                                                     <path
                                                         strokeLinecap="round"
@@ -641,7 +644,7 @@ export default function GroupSettings({
                                                 onClick={() =>
                                                     handlePromoteAdmin(p._id)
                                                 }
-                                                className="text-noir-text-muted hover:text-emerald-400 transition-colors p-1"
+                                                className={`inline-flex h-11 w-11 items-center justify-center rounded-lg p-1 text-on-surface-variant transition-colors hover:text-primary ${focusRingClasses}`}
                                                 title={t("group.promoteAdmin")}
                                             >
                                                 <svg
@@ -649,6 +652,7 @@ export default function GroupSettings({
                                                     fill="none"
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
+                                                    aria-hidden="true"
                                                 >
                                                     <path
                                                         strokeLinecap="round"
@@ -669,7 +673,7 @@ export default function GroupSettings({
                             <button
                                 type="button"
                                 onClick={() => setDeleteConfirm(true)}
-                                className="w-full px-4 py-2.5 bg-red-600/10 hover:bg-red-600/20 border border-red-500/20 text-red-400 font-medium rounded-xl transition-colors text-xs"
+                                className={`inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-500/20 dark:text-red-400 ${focusRingClasses}`}
                             >
                                 {t("group.deleteGroup")}
                             </button>
@@ -677,19 +681,19 @@ export default function GroupSettings({
                     )}
                 </div>
 
-                <footer className="border-t border-white/10 pt-4 mt-2 flex items-center justify-between">
-                    <span className="text-xs text-noir-text-muted hidden sm:inline-block">
+                <footer className="mt-2 flex items-center justify-between border-t border-outline-variant pt-4">
+                    <span className="hidden text-xs text-on-surface-variant sm:inline-block">
                         {t("group.pressEscPrefix")}{" "}
-                        <kbd className="px-1 py-0.5 bg-black/40 border border-white/10 rounded font-mono text-[10px] text-noir-text-muted">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1 py-0.5 font-mono text-[10px] text-on-surface-variant">
                             esc
                         </kbd>{" "}
                         {t("group.pressEscSuffix")}
                     </span>
-                    <div className="flex items-center gap-2 ml-auto">
+                    <div className="ml-auto flex items-center gap-2">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 rounded-xl text-xs font-medium text-noir-text-muted hover:text-white hover:bg-white/5 transition"
+                            className={`inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                         >
                             {t("group.closeAction")}
                         </button>
@@ -699,7 +703,7 @@ export default function GroupSettings({
                             disabled={
                                 saving || (isCreator && name.trim().length < 2)
                             }
-                            className={`px-5 py-2.5 rounded-xl text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 shadow-lg shadow-emerald-950/60 ${primaryActionClasses}`}
+                            className={`inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2.5 text-xs font-semibold shadow-lg shadow-primary/20 transition duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                         >
                             {saving
                                 ? t("common:actions.saving")
@@ -707,8 +711,7 @@ export default function GroupSettings({
                         </button>
                     </div>
                 </footer>
-            </div>
-
+            </Modal>
             <ConfirmDialog
                 isOpen={deleteConfirm}
                 title={t("group.deleteConfirmTitle")}
@@ -723,7 +726,6 @@ export default function GroupSettings({
                     onRoomDeleted(room._id);
                 }}
             />
-        </div>,
-        document.body,
+        </>
     );
 }

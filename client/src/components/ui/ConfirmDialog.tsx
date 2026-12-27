@@ -64,6 +64,7 @@ export default function ConfirmDialog({
                         variant="ghost"
                         className="whitespace-nowrap"
                         onClick={onCancel}
+                        data-autofocus="true"
                     >
                         {cancelLabel ?? t("actions.cancel")}
                     </Button>

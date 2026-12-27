@@ -79,7 +79,7 @@ export default function SessionManager() {
                         onClick={handleRemoveAll}
                         disabled={removingAll}
                         aria-label={t("sessions.endAllAria")}
-                        className="text-xs text-red-400 hover:text-red-300 font-medium hover:underline self-start sm:self-auto cursor-pointer disabled:opacity-50"
+                        className="inline-flex min-h-11 items-center self-start rounded px-2 text-xs font-medium text-red-400 hover:text-red-300 hover:underline disabled:opacity-50 sm:self-auto cursor-pointer"
                     >
                         {removingAll
                             ? t("sessions.ending")
@@ -180,7 +180,7 @@ export default function SessionManager() {
                                             session.deviceLabel ||
                                             t("sessions.device"),
                                     })}
-                                    className="text-xs font-medium text-red-400 hover:text-red-300 px-3 py-1.5 rounded-lg hover:bg-red-950/20 border border-transparent hover:border-red-900/40 transition cursor-pointer disabled:opacity-50 shrink-0"
+                                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-red-400 transition hover:border-red-900/40 hover:bg-red-950/20 hover:text-red-300 disabled:opacity-50"
                                 >
                                     {removingId === session._id
                                         ? t("sessions.ending")
@@ -202,7 +202,7 @@ export default function SessionManager() {
                 <button
                     type="button"
                     onClick={() => void logout()}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-900/40 bg-red-950/20 px-4 py-2.5 text-xs font-semibold text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 sm:w-auto cursor-pointer"
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-900/40 bg-red-950/20 px-4 py-2.5 text-xs font-semibold text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 sm:w-auto"
                 >
                     <svg
                         className="h-4 w-4"

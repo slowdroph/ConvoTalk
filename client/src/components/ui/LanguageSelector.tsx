@@ -19,7 +19,7 @@ const LANGUAGE_FLAGS: Record<LanguageCode, string> = {
 };
 
 interface LanguageSelectorProps {
-    tone?: "default" | "dark" | "header";
+    tone?: "default" | "dark" | "header" | "auth";
     align?: "left" | "right";
     className?: string;
     id?: string;
@@ -40,17 +40,17 @@ export default function LanguageSelector({
         LANGUAGE_OPTIONS[0];
 
     const triggerClass =
-        tone === "dark"
-            ? "flex items-center gap-2 rounded-full border border-emerald-500/20 bg-[#131c13]/80 px-3 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md transition-colors hover:border-emerald-500/40 hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 disabled:opacity-60"
+        tone === "auth" || tone === "dark"
+            ? "inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur-md transition-colors hover:border-primary/40 hover:bg-surface-container-high/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60"
             : tone === "header"
-              ? "inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60"
-              : "flex w-full items-center justify-between gap-2 rounded-xl border border-noir-border bg-noir-surface px-3.5 py-2.5 text-sm text-noir-text-bright transition-colors hover:border-noir-border-light focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 disabled:opacity-60";
+              ? "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60"
+              : "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface transition-colors hover:border-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60";
 
     const itemClass = (active: boolean) =>
-        `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${
+        `flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring ${
             active
-                ? "bg-emerald-500/15 text-emerald-700 ring-1 ring-inset ring-emerald-500/25 dark:text-emerald-300"
-                : "text-noir-text-bright hover:bg-slate-200/80 dark:hover:bg-noir-card"
+                ? "bg-primary/15 text-primary ring-1 ring-inset ring-primary/25"
+                : "text-on-surface hover:bg-surface-container-high"
         }`;
 
     return (
@@ -168,7 +168,7 @@ export default function LanguageSelector({
                                 <span className="truncate font-medium">
                                     {option.nativeName}
                                 </span>
-                                <span className="truncate text-[11px] text-noir-text-muted">
+                                <span className="truncate text-[11px] text-on-surface-variant">
                                     {option.englishName}
                                 </span>
                             </span>

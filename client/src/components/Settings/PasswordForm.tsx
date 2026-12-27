@@ -92,13 +92,14 @@ export default function PasswordForm() {
                             onChange={(e) => setCurrentPassword(e.target.value)}
                             required
                             maxLength={128}
-                            className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright pr-10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition"
+                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         />
                         <button
                             type="button"
                             onClick={() => setShowCurrent((prev) => !prev)}
-                            className="absolute right-3 top-3 text-zinc-500 hover:text-zinc-300 transition-colors"
+                            className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center rounded text-on-surface-variant transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             title={showCurrent ? t("password.hide") : t("password.show")}
+                            aria-label={showCurrent ? t("password.hide") : t("password.show")}
                         >
                             {showCurrent ? (
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -132,13 +133,14 @@ export default function PasswordForm() {
                             required
                             minLength={8}
                             maxLength={128}
-                            className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright pr-10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition"
+                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         />
                         <button
                             type="button"
                             onClick={() => setShowNew((prev) => !prev)}
-                            className="absolute right-3 top-3 text-zinc-500 hover:text-zinc-300 transition-colors"
+                            className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center rounded text-on-surface-variant transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             title={showNew ? t("password.hide") : t("password.show")}
+                            aria-label={showNew ? t("password.hide") : t("password.show")}
                         >
                             {showNew ? (
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -172,13 +174,14 @@ export default function PasswordForm() {
                             required
                             minLength={8}
                             maxLength={128}
-                            className="w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright pr-10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition"
+                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         />
                         <button
                             type="button"
                             onClick={() => setShowConfirm((prev) => !prev)}
-                            className="absolute right-3 top-3 text-zinc-500 hover:text-zinc-300 transition-colors"
+                            className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center rounded text-on-surface-variant transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             title={showConfirm ? t("password.hide") : t("password.show")}
+                            aria-label={showConfirm ? t("password.hide") : t("password.show")}
                         >
                             {showConfirm ? (
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,7 +201,7 @@ export default function PasswordForm() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs tracking-wide shadow-md shadow-emerald-500/20 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold tracking-wide text-zinc-950 shadow-md shadow-emerald-500/20 transition hover:scale-[1.01] hover:bg-emerald-400 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {loading ? t("password.submitting") : t("password.submit")}
                     </button>

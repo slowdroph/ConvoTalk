@@ -7,10 +7,17 @@ import {
     useState,
 } from "react";
 import { createPortal } from "react-dom";
-import type { MouseEventHandler, ReactNode } from "react";
+import type {
+    KeyboardEvent as ReactKeyboardEvent,
+    MouseEventHandler,
+    ReactNode,
+    Ref,
+} from "react";
 
 interface DropdownTriggerProps {
+    ref: Ref<HTMLButtonElement>;
     onClick: MouseEventHandler;
+    onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => void;
     "aria-haspopup": "menu";
     "aria-expanded": boolean;
     "aria-controls": string;
@@ -31,6 +38,32 @@ interface MenuPosition {
 
 const VIEWPORT_MARGIN = 12;
 const TRIGGER_OFFSET = 8;
+const MENU_ITEM_SELECTOR = [
+    '[role="menuitem"]:not([disabled]):not([hidden])',
+    '[role="menuitemradio"]:not([disabled]):not([hidden])',
+    '[role="menuitemcheckbox"]:not([disabled]):not([hidden])',
+].join(",");
+
+function getMenuItems(panel: HTMLElement | null) {
+    if (!panel) return [];
+    return Array.from(
+        panel.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR),
+    ).filter((item) => {
+        let node: HTMLElement | null = item;
+        while (node && node !== panel) {
+            const style = window.getComputedStyle(node);
+            if (
+                node.hasAttribute("hidden") ||
+                style.display === "none" ||
+                style.visibility === "hidden"
+            ) {
+                return false;
+            }
+            node = node.parentElement;
+        }
+        return true;
+    });
+}
 
 export default function DropdownMenu({
     trigger,
@@ -42,7 +75,9 @@ export default function DropdownMenu({
     const [open, setOpen] = useState(false);
     const [position, setPosition] = useState<MenuPosition | null>(null);
     const anchorRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
+    const focusOnOpenRef = useRef<"first" | "last" | null>(null);
     const panelId = useId();
 
     const updatePosition = useCallback(() => {
@@ -85,10 +120,62 @@ export default function DropdownMenu({
         );
     }, [align]);
 
+    const focusItem = useCallback((index: number) => {
+        const items = getMenuItems(panelRef.current);
+        const panel = panelRef.current;
+        if (!panel) return;
+        if (items.length === 0) {
+            panel.focus({ preventScroll: true });
+            return;
+        }
+        const target = ((index % items.length) + items.length) % items.length;
+        items[target]?.focus({ preventScroll: true });
+    }, []);
+
+    const focusRelativeItem = useCallback(
+        (delta: number) => {
+            const items = getMenuItems(panelRef.current);
+            if (items.length === 0) {
+                panelRef.current?.focus({ preventScroll: true });
+                return;
+            }
+            const activeIndex = items.indexOf(
+                document.activeElement as HTMLElement,
+            );
+            const nextIndex =
+                activeIndex === -1
+                    ? delta > 0
+                        ? 0
+                        : items.length - 1
+                    : activeIndex + delta;
+            focusItem(nextIndex);
+        },
+        [focusItem],
+    );
+
+    const closeMenu = useCallback(() => {
+        setOpen(false);
+        setPosition(null);
+        onClose?.();
+        triggerRef.current?.focus({ preventScroll: true });
+    }, [onClose]);
+
     useLayoutEffect(() => {
         if (!open) return;
         updatePosition();
     }, [open, updatePosition]);
+
+    useEffect(() => {
+        if (!open || !position || !focusOnOpenRef.current) return;
+        const target = focusOnOpenRef.current;
+        focusOnOpenRef.current = null;
+        const items = getMenuItems(panelRef.current);
+        if (items.length === 0) {
+            panelRef.current?.focus({ preventScroll: true });
+            return;
+        }
+        focusItem(target === "last" ? items.length - 1 : 0);
+    }, [open, position, focusItem]);
 
     useEffect(() => {
         if (!open) return;
@@ -102,11 +189,15 @@ export default function DropdownMenu({
                 return;
             }
             setOpen(false);
+            setPosition(null);
         };
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
+                event.preventDefault();
                 setOpen(false);
+                setPosition(null);
+                triggerRef.current?.focus({ preventScroll: true });
             }
         };
 
@@ -123,24 +214,70 @@ export default function DropdownMenu({
         };
     }, [open, updatePosition]);
 
-    const closeMenu = () => {
-        setOpen(false);
-        onClose?.();
+    const openMenu = (focus: "first" | "last") => {
+        focusOnOpenRef.current = focus;
+        setPosition(null);
+        setOpen(true);
     };
 
     const toggle = () => {
         if (open) {
             setOpen(false);
+            setPosition(null);
             return;
         }
-        setPosition(null);
-        setOpen(true);
+        openMenu("first");
+    };
+
+    const handleTriggerKeyDown = (
+        event: ReactKeyboardEvent<HTMLButtonElement>,
+    ) => {
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            if (!open) {
+                openMenu("first");
+            } else {
+                focusItem(0);
+            }
+        } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            if (!open) {
+                openMenu("last");
+            } else {
+                focusRelativeItem(-1);
+            }
+        }
+    };
+
+    const handleMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            focusRelativeItem(1);
+        } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            focusRelativeItem(-1);
+        } else if (event.key === "Home") {
+            event.preventDefault();
+            focusItem(0);
+        } else if (event.key === "End") {
+            event.preventDefault();
+            focusItem(-1);
+        } else if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            closeMenu();
+        } else if (event.key === "Tab") {
+            event.preventDefault();
+            closeMenu();
+        }
     };
 
     return (
         <div ref={anchorRef} className="relative flex items-center">
             {trigger({
+                ref: triggerRef,
                 onClick: toggle,
+                onKeyDown: handleTriggerKeyDown,
                 "aria-haspopup": "menu",
                 "aria-expanded": open,
                 "aria-controls": panelId,
@@ -152,13 +289,16 @@ export default function DropdownMenu({
                         ref={panelRef}
                         id={panelId}
                         role="menu"
+                        aria-orientation="vertical"
+                        tabIndex={-1}
                         onClick={closeMenu}
+                        onKeyDown={handleMenuKeyDown}
                         style={{
                             top: position?.top ?? 0,
                             left: position?.left ?? 0,
                             visibility: position ? "visible" : "hidden",
                         }}
-                        className={`fixed z-[100] w-64 max-w-[calc(100vw-1.5rem)] max-h-[70vh] overflow-y-auto custom-scrollbar rounded-2xl bg-noir-surface-alt/95 backdrop-blur-md border border-noir-border shadow-2xl p-1.5 animate-popIn ${className}`}
+                        className={`fixed z-[100] w-64 max-w-[calc(100vw-1.5rem)] max-h-[70vh] overflow-y-auto custom-scrollbar rounded-2xl border border-outline-variant bg-surface-container-high/95 shadow-2xl backdrop-blur-md p-1.5 animate-popIn outline-none ${className}`}
                     >
                         {children}
                     </div>,

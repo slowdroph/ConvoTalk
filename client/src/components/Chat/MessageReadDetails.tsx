@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
+import Modal from "../ui/Modal";
+import { focusRingClasses } from "../ui/buttonStyles";
 import { formatTimeAgo, formatDateTime } from "../../utils/format";
 
 interface ReadDetail {
@@ -44,35 +46,43 @@ export default function MessageReadDetails({
     }, [messageId, t]);
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden dark:bg-noir-surface">
-                <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-noir-border">
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-noir-text-bright">
-                        {t("readDetails.title")}
-                    </h3>
-                    <button
-                        onClick={onClose}
-                        aria-label={t("readDetails.close")}
-                        className="text-slate-500 hover:text-slate-700 dark:text-noir-text-muted dark:hover:text-noir-text-bright transition-colors cursor-pointer"
+        <Modal
+            open
+            onClose={onClose}
+            label={t("readDetails.title")}
+            overlayClassName="bg-black/50"
+            panelClassName="max-h-[80vh] w-full max-w-md overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest text-on-surface shadow-2xl shadow-black/40"
+        >
+            <div className="flex items-center justify-between border-b border-outline-variant p-4">
+                <h3 className="text-lg font-semibold text-on-surface">
+                    {t("readDetails.title")}
+                </h3>
+                <button
+                    type="button"
+                    data-autofocus="true"
+                    onClick={onClose}
+                    aria-label={t("readDetails.close")}
+                    className={`cursor-pointer rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden="true"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
-                    </button>
-                </div>
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                        />
+                    </svg>
+                </button>
+            </div>
 
-                <div className="p-4 overflow-y-auto max-h-[60vh]">
+            <div className="max-h-[60vh] overflow-y-auto p-4">
                     {loading ? (
                         <div className="space-y-3">
                             {[1, 2, 3].map((i) => (
@@ -80,10 +90,10 @@ export default function MessageReadDetails({
                                     key={i}
                                     className="animate-pulse flex items-center gap-3"
                                 >
-                                    <div className="w-10 h-10 bg-slate-200 rounded-full dark:bg-noir-surface-alt" />
+                                    <div className="h-10 w-10 rounded-full bg-surface-container" />
                                     <div className="flex-1 space-y-2">
-                                        <div className="h-4 bg-slate-200 rounded w-1/3 dark:bg-noir-surface-alt" />
-                                        <div className="h-3 bg-slate-200 rounded w-1/2 dark:bg-noir-surface-alt" />
+                                        <div className="h-4 w-1/3 rounded bg-surface-container" />
+                                        <div className="h-3 w-1/2 rounded bg-surface-container" />
                                     </div>
                                 </div>
                             ))}
@@ -96,7 +106,7 @@ export default function MessageReadDetails({
                         </div>
                     ) : readDetails.length === 0 ? (
                         <div className="text-center py-4">
-                            <p className="text-slate-500 dark:text-noir-text-muted">
+                            <p className="text-on-surface-variant">
                                 {t("readDetails.empty")}
                             </p>
                         </div>
@@ -114,17 +124,17 @@ export default function MessageReadDetails({
                                             className="w-10 h-10 rounded-full object-cover"
                                         />
                                     ) : (
-                                        <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-noir-surface-alt flex items-center justify-center">
-                                            <span className="text-slate-500 dark:text-noir-text-muted font-medium">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container">
+                                            <span className="font-medium text-on-surface-variant">
                                                 {detail.name.charAt(0).toUpperCase()}
                                             </span>
                                         </div>
                                     )}
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-medium text-slate-900 dark:text-noir-text-bright truncate">
+                                        <p className="truncate text-sm font-medium text-on-surface">
                                             {detail.name}
                                         </p>
-                                        <p className="text-xs text-slate-500 dark:text-noir-text-muted">
+                                        <p className="text-xs text-on-surface-variant">
                                             {t("readDetails.at", {
                                                 time: formatTimeAgo(
                                                     detail.readAt,
@@ -139,8 +149,7 @@ export default function MessageReadDetails({
                             ))}
                         </div>
                     )}
-                </div>
             </div>
-        </div>
+        </Modal>
     );
 }

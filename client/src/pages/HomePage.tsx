@@ -463,7 +463,7 @@ export default function HomePage() {
                                         {/* Input footer */}
                                         <div className="p-3 border-t border-outline-variant/50 bg-surface-container/60 flex items-center gap-2">
                                             <input
-                                                className="bg-surface-container-high border border-outline-variant rounded-lg px-3 py-1.5 text-xs text-on-surface flex-1 focus:outline-none focus:border-primary"
+                                                className="flex-1 rounded-lg border border-outline-variant bg-surface-container-high px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                                 placeholder={t(
                                                     "chatMockup.inputPlaceholder",
                                                 )}
@@ -1459,7 +1459,7 @@ export default function HomePage() {
                                                 aria-expanded={isOpen}
                                                 aria-controls={panelId}
                                                 onClick={() => toggleFaq(index)}
-                                                className="w-full p-5 text-left flex items-center justify-between gap-4 hover:text-primary transition-colors focus:outline-none cursor-pointer"
+                                                className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left transition-colors hover:text-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                             >
                                                 <span className="font-bold text-sm sm:text-base text-on-surface">
                                                     {t(`faq.q${faq}`)}

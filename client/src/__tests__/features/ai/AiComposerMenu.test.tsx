@@ -180,4 +180,28 @@ describe("AiComposerMenu", () => {
 
         expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     });
+
+    it("navega com setas e restaura o foco no gatilho ao fechar", () => {
+        setup();
+        const trigger = screen.getByRole("button", {
+            name: "Assistente de IA",
+        });
+
+        fireEvent.keyDown(trigger, { key: "ArrowDown" });
+        const items = screen.getAllByRole("menuitem");
+        expect(items[0]).toHaveFocus();
+
+        fireEvent.keyDown(items[0], { key: "ArrowDown" });
+        expect(items[1]).toHaveFocus();
+
+        fireEvent.keyDown(items[1], { key: "Home" });
+        expect(items[0]).toHaveFocus();
+
+        fireEvent.keyDown(items[0], { key: "End" });
+        expect(items[items.length - 1]).toHaveFocus();
+
+        fireEvent.keyDown(document, { key: "Escape" });
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        expect(trigger).toHaveFocus();
+    });
 });

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import DropdownMenu from "../ui/DropdownMenu";
 import Tooltip from "../ui/Tooltip";
+import { focusRingClasses } from "../ui/buttonStyles";
 
 interface ChatHeaderActionsProps {
     roomType: "group" | "direct";
@@ -18,14 +19,11 @@ interface ChatHeaderActionsProps {
     pinnedCount?: number;
 }
 
-const callButtonClass =
-    "hidden sm:inline-flex p-2 sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt disabled:opacity-40 disabled:cursor-not-allowed";
+const callButtonClass = `hidden min-h-11 min-w-11 items-center justify-center p-2 sm:inline-flex sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt disabled:opacity-40 disabled:cursor-not-allowed ${focusRingClasses}`;
 
-const menuItemClass =
-    "w-full flex items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition group";
+const menuItemClass = `flex min-h-11 w-full items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition group ${focusRingClasses}`;
 
-const moreButtonClass =
-    "inline-flex items-center justify-center p-2 sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt";
+const moreButtonClass = `inline-flex min-h-11 min-w-11 items-center justify-center p-2 sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt ${focusRingClasses}`;
 
 export default function ChatHeaderActions({
     roomType,

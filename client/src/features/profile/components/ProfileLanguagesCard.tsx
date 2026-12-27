@@ -31,7 +31,7 @@ interface ProfileLanguagesCardProps {
 }
 
 const chipClass = (selected: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
+    `inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
         selected
             ? "border-emerald-600/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/40 dark:text-emerald-300"
             : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
@@ -169,7 +169,7 @@ function LanguagesEditor({
                                                 option.id,
                                             ),
                                         })}
-                                        className="rounded p-1 text-slate-400 transition-colors hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
+                                        className="inline-flex h-11 w-11 items-center justify-center rounded text-slate-400 transition-colors hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -368,7 +368,7 @@ export default function ProfileLanguagesCard({
                         <button
                             type="button"
                             onClick={() => editor.start("languages")}
-                            className="mt-1.5 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
+                            className="mt-1.5 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
                         >
                             {t("languagesCard.select")}
                         </button>

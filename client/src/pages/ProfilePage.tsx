@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useSocket } from "../hooks/useSocket";
 import { useToast } from "../contexts/ToastContext";
 import { getErrorMessage } from "../utils/errors";
@@ -26,6 +27,7 @@ import {
 
 export default function ProfilePage() {
     const { t } = useTranslation("profile");
+    const { t: tCommon } = useTranslation("common");
     const { userId } = useParams();
     const navigate = useNavigate();
     const { user, updateUser } = useAuth();
@@ -47,6 +49,8 @@ export default function ProfilePage() {
         refreshStats,
         reload,
     } = useProfile(profileUserId);
+
+    usePageTitle(profile?.name ?? tCommon("nav.profile"));
 
     const contentHidden = Boolean(profile?.blockedByMe) && !isSelf;
 
@@ -187,9 +191,9 @@ export default function ProfilePage() {
     if (!profileUserId) {
         return (
             <div className="flex h-full min-h-0 flex-col bg-noir-base">
-                <main className="flex flex-1 items-center justify-center p-6 text-sm text-slate-500 dark:text-noir-text-muted">
+                <div className="flex flex-1 items-center justify-center p-6 text-sm text-slate-500 dark:text-noir-text-muted">
                     {t("page.loading")}
-                </main>
+                </div>
             </div>
         );
     }
@@ -197,7 +201,7 @@ export default function ProfilePage() {
     if (loading && !profile) {
         return (
             <div className="flex h-full min-h-0 flex-col bg-noir-base">
-                <main className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                     <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-start gap-6 px-4 py-6 pb-8 sm:px-6">
                         <aside className="col-span-12 lg:col-span-4">
                             <div className="h-80 animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface" />
@@ -207,7 +211,7 @@ export default function ProfilePage() {
                             <div className="h-48 animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface" />
                         </section>
                     </div>
-                </main>
+                </div>
             </div>
         );
     }
@@ -215,7 +219,7 @@ export default function ProfilePage() {
     if (notFound || error || !profile) {
         return (
             <div className="flex h-full min-h-0 flex-col bg-noir-base">
-                <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+                <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
                     <p className="text-sm font-medium text-slate-700 dark:text-noir-text-bright">
                         {notFound
                             ? t("page.notFound")
@@ -238,14 +242,14 @@ export default function ProfilePage() {
                             {t("page.backToFeed")}
                         </Link>
                     </div>
-                </main>
+                </div>
             </div>
         );
     }
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
-            <main className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                 <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-start gap-6 px-4 py-6 pb-20 sm:px-6">
                     <aside className="col-span-12 self-start lg:sticky lg:top-6 lg:col-span-4">
                         <ProfileSidebar
@@ -370,7 +374,7 @@ export default function ProfilePage() {
                         <AppFooter className="pt-2" />
                     </section>
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

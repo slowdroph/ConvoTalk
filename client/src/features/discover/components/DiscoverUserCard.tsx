@@ -145,7 +145,7 @@ export default function DiscoverUserCard({
                 <div className="grid grid-cols-2 gap-2">
                     <span
                         aria-hidden="true"
-                        className="flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors group-hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:group-hover:bg-noir-surface-alt"
+                        className="flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors group-hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:group-hover:bg-noir-surface-alt"
                     >
                         {t("card.viewProfile")}
                     </span>
@@ -154,7 +154,7 @@ export default function DiscoverUserCard({
                         onClick={() => onStartConversation(user)}
                         disabled={busy}
                         aria-busy={starting}
-                        className={`relative z-10 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`}
+                        className={`relative z-10 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`}
                     >
                         {starting ? (
                             <span

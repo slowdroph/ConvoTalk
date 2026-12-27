@@ -107,7 +107,7 @@ export default function PostComments({
                     maxLength={MAX_CONTENT}
                     placeholder={t("comments.placeholder")}
                     aria-label={t("comments.writeAria")}
-                    className="min-h-[44px] w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted"
+                    className="min-h-[44px] w-full resize-none rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 <button
                     type="submit"
@@ -132,7 +132,7 @@ export default function PostComments({
                     <button
                         type="button"
                         onClick={() => void load()}
-                        className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {t("comments.retry")}
                     </button>
@@ -165,7 +165,7 @@ export default function PostComments({
                         type="button"
                         onClick={() => void loadMore()}
                         disabled={loadingMore}
-                        className="text-xs font-medium text-emerald-700 hover:underline disabled:opacity-60 dark:text-emerald-400"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline disabled:opacity-60 dark:text-emerald-400"
                     >
                         {loadingMore
                             ? t("comments.loading")
@@ -182,7 +182,7 @@ export default function PostComments({
                     <button
                         type="button"
                         onClick={retryLoadMore}
-                        className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {t("comments.retry")}
                     </button>

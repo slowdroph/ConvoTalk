@@ -4,7 +4,9 @@ import UserSearchModal from "./UserSearchModal";
 import CreateGroupDialog from "../../features/groups/components/CreateGroupDialog";
 import Avatar from "../ui/Avatar";
 import api from "../../services/api";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useModalDialog } from "../../hooks/useModalDialog";
 import type { Room } from "../../types";
 
 interface SearchResult {
@@ -48,17 +50,22 @@ export default function Sidebar({
     const [searchLoading, setSearchLoading] = useState(false);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+    const isDesktop = useMediaQuery("(min-width: 1024px)");
+    const drawerOpen = !isDesktop && isOpen;
+    const handleClose = useCallback(() => onClose?.(), [onClose]);
+    const { panelRef, layerRef } = useModalDialog(drawerOpen, handleClose);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+                if (!isDesktop && !isOpen) return;
                 e.preventDefault();
                 searchInputRef.current?.focus();
             }
         };
         document.addEventListener("keydown", handleKeyDown);
         return () => document.removeEventListener("keydown", handleKeyDown);
-    }, []);
+    }, [isDesktop, isOpen]);
 
     useEffect(() => {
         if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -100,30 +107,44 @@ export default function Sidebar({
     };
 
     return (
-        <>
-            {isOpen && (
+        <div
+            ref={layerRef}
+            className={
+                isDesktop
+                    ? "contents"
+                    : drawerOpen
+                      ? "fixed inset-0 z-50"
+                      : "pointer-events-none fixed inset-0 z-50"
+            }
+        >
+            {drawerOpen && (
                 <div
-                    className="fixed inset-0 z-50 bg-black/60 md:hidden"
-                    onClick={onClose}
+                    className="absolute inset-0 bg-black/60"
+                    onClick={handleClose}
                     aria-hidden="true"
                 />
             )}
             <aside
-                className={`fixed inset-y-0 left-0 z-50 w-[380px] max-w-[85vw] md:min-w-[340px] md:max-w-[420px] bg-noir-surface border-r border-noir-border flex flex-col h-full transition-transform duration-200 md:static md:translate-x-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ${
-                    isOpen ? "translate-x-0" : "-translate-x-full"
-                }`}
+                ref={panelRef}
+                role={drawerOpen ? "dialog" : undefined}
+                aria-modal={drawerOpen ? true : undefined}
+                aria-hidden={!isDesktop && !isOpen ? "true" : undefined}
+                inert={!isDesktop && !isOpen ? true : undefined}
+                className={`fixed inset-y-0 left-0 z-50 flex h-full w-[380px] max-w-[85vw] flex-col border-r border-noir-border bg-noir-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 lg:static lg:z-auto lg:w-[380px] lg:min-w-[340px] lg:max-w-[420px] lg:translate-x-0 ${
+                    isDesktop || isOpen ? "translate-x-0" : "-translate-x-full"
+                } ${!isDesktop && !isOpen ? "invisible" : ""}`}
                 aria-label={t("sidebar.aria")}
             >
-                <div className="flex items-center justify-between gap-2 px-4 pt-3 md:hidden">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
-                        {t("sidebar.title")}
-                    </span>
-                    {onClose && (
+                {!isDesktop && (
+                    <div className="flex items-center justify-between gap-2 px-4 pt-3">
+                        <span className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
+                            {t("sidebar.title")}
+                        </span>
                         <button
                             type="button"
-                            onClick={onClose}
+                            onClick={handleClose}
                             aria-label={t("sidebar.closeAria")}
-                            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -140,8 +161,8 @@ export default function Sidebar({
                                 />
                             </svg>
                         </button>
-                    )}
-                </div>
+                    </div>
+                )}
                 <div className="p-3.5 space-y-3 border-b border-noir-border">
                     {/* Busca de mensagens */}
                     <div className="relative">
@@ -168,7 +189,7 @@ export default function Sidebar({
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t("sidebar.searchPlaceholder")}
                             aria-label={t("sidebar.searchAria")}
-                            className="w-full bg-slate-100 text-slate-700 placeholder-slate-400 rounded-xl pl-9 pr-14 py-2 border border-slate-200 focus:outline-none focus:border-emerald-600/60 focus:ring-1 focus:ring-emerald-600 transition text-sm dark:bg-noir-surface-alt dark:text-noir-text-bright dark:placeholder-noir-text-muted/70 dark:border-noir-border"
+                            className="min-h-11 w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant rounded-xl border border-outline-variant py-2 pl-9 pr-14 focus:outline-none focus:border-primary transition text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         />
                         <span className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none gap-1.5">
                             {searchLoading && (
@@ -184,7 +205,7 @@ export default function Sidebar({
                         <button
                             onClick={() => setGroupModalOpen(true)}
                             title={t("sidebar.createGroup")}
-                            className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition dark:bg-noir-surface-alt dark:hover:bg-noir-border dark:text-noir-text-bright dark:border-noir-border/60"
+                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 hover:bg-slate-200 text-slate-700 border border-slate-200 transition dark:bg-noir-surface-alt dark:hover:bg-noir-border dark:text-noir-text-bright dark:border-noir-border/60"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -205,7 +226,7 @@ export default function Sidebar({
                         <button
                             onClick={() => setUserSearchOpen(true)}
                             title={t("sidebar.newConversation")}
-                            className="flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-700 border border-emerald-600/30 transition dark:text-emerald-400 dark:border-emerald-600/30"
+                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-emerald-600/10 px-3 py-1.5 hover:bg-emerald-600/20 text-emerald-700 border border-emerald-600/30 transition dark:text-emerald-400 dark:border-emerald-600/30"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -305,6 +326,6 @@ export default function Sidebar({
                     onCreateGroup={() => setGroupModalOpen(true)}
                 />
             </aside>
-        </>
+        </div>
     );
 }

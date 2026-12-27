@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
 import Avatar from "../ui/Avatar";
 import ConfirmDialog from "../ui/ConfirmDialog";
+import Modal from "../ui/Modal";
+import { focusRingClasses } from "../ui/buttonStyles";
 import type { Room, PublicUser } from "../../types";
 
 interface GroupInfoModalProps {
@@ -61,38 +62,28 @@ export default function GroupInfoModal({
         }
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === "Escape") {
-            e.stopPropagation();
-            onClose();
-        }
-    };
-
     return (
         <>
-            {createPortal(
-        <div
-            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-            onClick={onClose}
-            onKeyDown={handleKeyDown}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("group.infoAria")}
-        >
-            <div
-                className="relative w-full max-w-xl bg-[#111711] border border-emerald-500/25 rounded-2xl p-6 text-noir-text-bright flex flex-col gap-5 overflow-hidden max-h-[90vh] shadow-2xl shadow-black/90"
-                onClick={(e) => e.stopPropagation()}
+            <Modal
+                open={isOpen}
+                onClose={onClose}
+                label={t("group.infoAria")}
+                panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl shadow-black/40"
             >
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+                />
 
                 <header className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                             <svg
-                                className="w-5 h-5"
+                                className="h-5 w-5"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
+                                aria-hidden="true"
                             >
                                 <path
                                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
@@ -103,10 +94,10 @@ export default function GroupInfoModal({
                             </svg>
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-white tracking-tight">
+                            <h2 className="text-xl font-bold tracking-tight text-on-surface">
                                 {t("group.infoTitle")}
                             </h2>
-                            <p className="text-xs text-noir-text-muted mt-0.5">
+                            <p className="mt-0.5 text-xs text-on-surface-variant">
                                 {t("group.infoSubtitle")}
                             </p>
                         </div>
@@ -115,16 +106,17 @@ export default function GroupInfoModal({
                         type="button"
                         onClick={onClose}
                         title={t("group.closeWithEsc")}
-                        className="group flex items-center gap-1.5 p-1.5 rounded-lg text-noir-text-muted hover:text-white hover:bg-white/5 transition"
+                        className={`group flex items-center gap-1.5 rounded-lg p-1.5 text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                     >
-                        <kbd className="text-[10px] uppercase font-mono px-1.5 py-0.5 bg-black/40 border border-white/10 rounded text-noir-text-muted group-hover:text-noir-text-bright">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] uppercase text-on-surface-variant group-hover:text-on-surface">
                             esc
                         </kbd>
                         <svg
-                            className="w-4 h-4"
+                            className="h-4 w-4"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
+                            aria-hidden="true"
                         >
                             <path
                                 d="M6 18L18 6M6 6l12 12"
@@ -136,9 +128,9 @@ export default function GroupInfoModal({
                     </button>
                 </header>
 
-                <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
+                <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                     {error && (
-                        <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-3 py-2 rounded-xl text-xs">
+                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
                             {error}
                         </div>
                     )}
@@ -153,15 +145,15 @@ export default function GroupInfoModal({
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                                <h3 className="text-base font-bold text-white truncate">
+                                <h3 className="truncate text-base font-bold text-on-surface">
                                     {room.name}
                                 </h3>
                                 <span
-                                    className={`text-[10px] border px-1.5 py-0.2 rounded font-mono shrink-0 ${
+                                    className={`shrink-0 rounded border px-1.5 py-0.2 font-mono text-[10px] ${
                                         (room.visibility ?? "private") ===
                                         "public"
-                                            ? "bg-emerald-950/80 text-emerald-400 border-emerald-500/30"
-                                            : "bg-white/5 text-noir-text-muted border-white/10"
+                                            ? "border-primary/30 bg-primary/10 text-primary"
+                                            : "border-outline-variant bg-surface-container text-on-surface-variant"
                                     }`}
                                 >
                                     {(room.visibility ?? "private") ===
@@ -170,7 +162,7 @@ export default function GroupInfoModal({
                                         : t("group.privateBadge")}
                                 </span>
                             </div>
-                            <p className="text-xs text-noir-text-muted mt-0.5">
+                            <p className="mt-0.5 text-xs text-on-surface-variant">
                                 {t("group.memberCount", {
                                     count: participants.length,
                                 })}
@@ -179,18 +171,18 @@ export default function GroupInfoModal({
                     </div>
 
                     {room.description && (
-                        <p className="text-sm text-noir-text-bright/80 bg-[#090f09] border border-white/10 rounded-xl px-3.5 py-2.5">
+                        <p className="rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface">
                             {room.description}
                         </p>
                     )}
 
                     <div>
-                        <span className="block text-[11px] font-semibold tracking-wider text-noir-text-muted uppercase mb-1.5">
+                        <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                             {t("group.members", {
                                 count: participants.length,
                             })}
                         </span>
-                        <ul className="border border-white/10 rounded-xl bg-[#090f09]/80 divide-y divide-white/5 overflow-hidden max-h-56 overflow-y-auto custom-scrollbar">
+                        <ul className="custom-scrollbar max-h-56 divide-y divide-outline-variant/60 overflow-hidden overflow-y-auto rounded-xl border border-outline-variant bg-surface-container-low">
                             {participants.map((p) => (
                                 <li
                                     key={p._id}
@@ -202,10 +194,10 @@ export default function GroupInfoModal({
                                         size="sm"
                                     />
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-xs font-semibold text-white truncate">
+                                        <p className="truncate text-xs font-semibold text-on-surface">
                                             {p.name}
                                             {p._id === currentUserId && (
-                                                <span className="text-noir-text-muted font-normal">
+                                                <span className="font-normal text-on-surface-variant">
                                                     {" "}
                                                     {t("group.you")}
                                                 </span>
@@ -214,10 +206,10 @@ export default function GroupInfoModal({
                                         <p
                                             className={`text-[11px] ${
                                                 roleOf(p) === "member"
-                                                    ? "text-noir-text-muted"
+                                                    ? "text-on-surface-variant"
                                                     : roleOf(p) === "creator"
-                                                      ? "text-emerald-400"
-                                                      : "text-amber-400"
+                                                      ? "text-primary"
+                                                      : "text-amber-600 dark:text-amber-400"
                                             }`}
                                         >
                                             {t(`group.${roleOf(p)}`)}
@@ -233,13 +225,14 @@ export default function GroupInfoModal({
                                             aria-label={t("group.viewProfileOf", {
                                                 name: p.name,
                                             })}
-                                            className="flex-shrink-0 p-1.5 rounded-lg text-noir-text-muted hover:text-emerald-400 hover:bg-white/5 transition"
+                                            className={`shrink-0 rounded-lg p-1.5 text-on-surface-variant transition hover:bg-surface-container hover:text-primary ${focusRingClasses}`}
                                         >
                                             <svg
-                                                className="w-4 h-4"
+                                                className="h-4 w-4"
                                                 fill="none"
                                                 stroke="currentColor"
                                                 viewBox="0 0 24 24"
+                                                aria-hidden="true"
                                             >
                                                 <path
                                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
@@ -265,12 +258,12 @@ export default function GroupInfoModal({
                                     ? t("group.leaveBlockedPromote")
                                     : t("group.leaveGroup")
                             }
-                            className="w-full px-4 py-2.5 bg-red-600/10 hover:bg-red-600/20 border border-red-500/20 text-red-400 font-medium rounded-xl transition-colors text-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                            className={`w-full rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:text-red-400 ${focusRingClasses}`}
                         >
                             {t("group.leaveGroup")}
                         </button>
                         {creatorBlocked && (
-                            <p className="text-[11px] text-amber-400/90 mt-1.5 px-1">
+                            <p className="mt-1.5 px-1 text-[11px] text-amber-600 dark:text-amber-400">
                                 {participants.length <= 1
                                     ? t("group.soleMemberHint")
                                     : t("group.creatorPromoteHint")}
@@ -279,28 +272,25 @@ export default function GroupInfoModal({
                     </div>
                 </div>
 
-                <footer className="border-t border-white/10 pt-4 mt-2 flex items-center justify-between">
-                    <span className="text-xs text-noir-text-muted hidden sm:inline-block">
+                <footer className="mt-2 flex items-center justify-between border-t border-outline-variant pt-4">
+                    <span className="hidden text-xs text-on-surface-variant sm:inline-block">
                         {t("group.pressEscPrefix")}{" "}
-                        <kbd className="px-1 py-0.5 bg-black/40 border border-white/10 rounded font-mono text-[10px] text-noir-text-muted">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1 py-0.5 font-mono text-[10px] text-on-surface-variant">
                             esc
                         </kbd>{" "}
                         {t("group.pressEscSuffix")}
                     </span>
-                    <div className="flex items-center gap-2 ml-auto">
+                    <div className="ml-auto flex items-center gap-2">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 rounded-xl text-xs font-medium text-noir-text-muted hover:text-white hover:bg-white/5 transition"
+                            className={`rounded-xl px-4 py-2 text-xs font-medium text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                         >
                             {t("group.closeAction")}
                         </button>
                     </div>
                 </footer>
-            </div>
-        </div>,
-        document.body,
-    )}
+            </Modal>
             <ConfirmDialog
                 isOpen={confirmLeave}
                 title={t("group.leaveConfirmTitle")}

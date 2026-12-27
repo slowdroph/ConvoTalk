@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../hooks/useAuth";
+import { usePageTitle } from "../hooks/usePageTitle";
 import Avatar from "../components/ui/Avatar";
 import ProfileForm from "../components/Settings/ProfileForm";
 import PasswordForm from "../components/Settings/PasswordForm";
@@ -43,6 +44,7 @@ const TABS: TabDefinition[] = [
 export default function SettingsPage() {
     const navigate = useNavigate();
     const { t } = useTranslation("settings");
+    usePageTitle(t("title"));
     const { user } = useAuth();
     const [activeTab, setActiveTab] = useState<TabKey>("account");
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -139,7 +141,7 @@ export default function SettingsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-medium rounded-xl border transition cursor-pointer ${
+                className={`flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition ${
                     isActive
                         ? isDanger
                             ? "text-red-400 bg-red-950/20 border-red-500/30"
@@ -179,7 +181,7 @@ export default function SettingsPage() {
                 <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
                     <button
                         onClick={() => navigate("/chat")}
-                        className="inline-flex items-center gap-2 text-xs font-medium text-noir-text-muted hover:text-noir-text-bright px-2.5 py-1.5 rounded-lg hover:bg-noir-surface-alt/60 transition-colors cursor-pointer shrink-0"
+                        className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-xs font-medium text-noir-text-muted transition-colors hover:bg-noir-surface-alt/60 hover:text-noir-text-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         title={t("header.backTitle")}
                     >
                         <svg
@@ -258,7 +260,7 @@ export default function SettingsPage() {
                                 <button
                                     key={tab.id}
                                     onClick={() => setActiveTab(tab.id)}
-                                    className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors border ${
+                                    className={`inline-flex min-h-11 items-center rounded-xl border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                                         activeTab === tab.id
                                             ? tab.id === "danger"
                                                 ? "text-red-400 bg-red-950/30 border-red-500/40"
@@ -307,7 +309,7 @@ export default function SettingsPage() {
                 </aside>
 
                 {/* Painel Central das Configurações (Renderiza somente a aba ativa) */}
-                <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-noir-base space-y-6">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-noir-base space-y-6">
                     {/* Top Overview Bar */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-noir-border">
                         <div>
@@ -394,7 +396,7 @@ export default function SettingsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setShowDeleteModal(true)}
-                                        className="px-4 py-2.5 rounded-xl border border-red-800/80 bg-red-950/40 hover:bg-red-900/50 text-red-300 font-medium text-xs transition duration-150 hover:shadow-lg hover:shadow-red-950/50 cursor-pointer"
+                                        className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-red-800/80 bg-red-950/40 px-4 py-2.5 text-xs font-medium text-red-300 transition duration-150 hover:bg-red-900/50 hover:shadow-lg hover:shadow-red-950/50"
                                     >
                                         {t("dangerZone.deleteAccount")}
                                     </button>
@@ -402,7 +404,7 @@ export default function SettingsPage() {
                             </section>
                         )}
                     </div>
-                </main>
+                </div>
             </div>
 
             {/* Modal de confirmação de exclusão */}

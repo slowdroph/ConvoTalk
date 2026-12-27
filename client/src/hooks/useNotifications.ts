@@ -2,6 +2,7 @@ import { useEffect, useRef, useCallback } from "react";
 import { Socket } from "socket.io-client";
 import type { Message, MentionNotificationPayload } from "../types";
 import i18n from "../i18n";
+import { setNotificationBadge } from "../lib/pageTitle";
 import { playNotificationSound } from "../utils/sound";
 import { useToast } from "../contexts/ToastContext";
 import {
@@ -9,8 +10,6 @@ import {
     getSoundEnabled,
     getTitleBadgeEnabled,
 } from "../utils/notificationPrefs";
-
-const ORIGINAL_TITLE = "ConvoTalk";
 
 export function useNotifications(
     socket: Socket | null,
@@ -26,15 +25,7 @@ export function useNotifications(
     }, [activeRoomId]);
 
     const updateTitle = useCallback(() => {
-        if (!getTitleBadgeEnabled()) {
-            document.title = ORIGINAL_TITLE;
-            return;
-        }
-        if (unreadCount.current > 0) {
-            document.title = `(${unreadCount.current}) ${ORIGINAL_TITLE}`;
-        } else {
-            document.title = ORIGINAL_TITLE;
-        }
+        setNotificationBadge(unreadCount.current, getTitleBadgeEnabled());
     }, []);
 
     useEffect(() => {

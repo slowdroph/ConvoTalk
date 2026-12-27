@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, Link } from "react-router-dom";
-import { createPortal } from "react-dom";
 import { useSocket } from "../../hooks/useSocket";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
 import Avatar from "../ui/Avatar";
+import Modal from "../ui/Modal";
+import { focusRingClasses } from "../ui/buttonStyles";
 import type { Room } from "../../types";
 
 interface UserResult {
@@ -49,13 +50,8 @@ export default function UserSearchModal({
     const [selectedIndex, setSelectedIndex] = useState(0);
     const navigate = useNavigate();
     const { onlineUsers } = useSocket();
-    const inputRef = useRef<HTMLInputElement>(null);
     const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
     const listRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        if (isOpen) setTimeout(() => inputRef.current?.focus(), 50);
-    }, [isOpen]);
 
     const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
     if (prevIsOpen !== isOpen) {
@@ -178,11 +174,6 @@ export default function UserSearchModal({
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === "Escape") {
-            handleClose();
-            return;
-        }
-
         if (e.key === "ArrowDown") {
             e.preventDefault();
             setSelectedIndex((prev) =>
@@ -218,14 +209,14 @@ export default function UserSearchModal({
             <button
                 type="button"
                 onClick={() => selectTab(id)}
-                className={`px-2.5 py-1 rounded-lg text-xs transition flex items-center gap-1.5 ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs transition ${focusRingClasses} ${
                     active
-                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold"
-                        : "text-noir-text-muted hover:text-noir-text-bright hover:bg-noir-surface-alt font-medium"
+                        ? "bg-primary/15 text-primary border border-primary/30 font-semibold"
+                        : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-medium"
                 }`}
             >
                 {active && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                 )}
                 <span>
                     {label}
@@ -236,137 +227,133 @@ export default function UserSearchModal({
     };
 
     return (
-        <>
-            {createPortal(
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
-            onClick={handleClose}
+        <Modal
+            open={isOpen}
+            onClose={handleClose}
+            label={t("newConversation.dialogAria")}
+            layerClassName="bg-black/80"
+            panelClassName="w-full max-w-xl overflow-hidden rounded-2xl border border-primary/30 bg-surface-container-lowest text-on-surface shadow-2xl shadow-black/40 max-h-[80vh]"
             onKeyDown={handleKeyDown}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("newConversation.dialogAria")}
         >
-            <div
-                className="w-full max-w-xl bg-[#111714] border border-emerald-500/30 rounded-2xl shadow-2xl shadow-black/90 overflow-hidden flex flex-col max-h-[80vh]"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="p-4 pb-3 border-b border-noir-border/70 flex items-center gap-3 bg-noir-surface-alt/60">
-                    <span className="flex-shrink-0 text-emerald-400">
+            <div className="p-4 pb-3 border-b border-outline-variant flex items-center gap-3 bg-surface-container-low">
+                <span className="flex-shrink-0 text-primary">
+                    <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2.2}
+                        />
+                    </svg>
+                </span>
+                <input
+                    data-autofocus="true"
+                    name="search"
+                    id="newConversationSearch"
+                    value={query}
+                    onChange={(e) => {
+                        setQuery(e.target.value);
+                        setSelectedIndex(0);
+                        setError("");
+                    }}
+                    placeholder={t("newConversation.searchPlaceholder")}
+                    maxLength={50}
+                    autoComplete="off"
+                    aria-label={t("newConversation.searchAria")}
+                    aria-autocomplete="list"
+                    aria-controls="new-conversation-results"
+                    aria-activedescendant={
+                        items.length > 0
+                            ? `new-conversation-result-${selectedIndexSafe}`
+                            : undefined
+                    }
+                    className={`min-h-11 flex-1 bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none font-medium ${focusRingClasses}`}
+                />
+                {loading && (
+                    <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin shrink-0" />
+                )}
+                <div className="flex items-center gap-2">
+                    <kbd className="text-[10px] bg-surface-container border border-outline-variant px-2 py-0.5 rounded text-on-surface-variant font-mono font-medium shadow-sm">
+                        ESC
+                    </kbd>
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        aria-label={t("newConversation.close")}
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
+                    >
                         <svg
-                            className="w-5 h-5"
+                            className="w-4 h-4"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
+                            aria-hidden="true"
                         >
                             <path
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                d="M6 18L18 6M6 6l12 12"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
-                                strokeWidth={2.2}
+                                strokeWidth={2}
                             />
                         </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div className="px-4 py-2.5 flex items-center gap-2 border-b border-outline-variant bg-surface-container-low">
+                {tabButton("all", t("newConversation.all"), userCount + groupResults.length)}
+                {tabButton("users", t("newConversation.users"), userCount)}
+                {tabButton("groups", t("newConversation.groups"))}
+            </div>
+
+            {error && (
+                <div className="px-4 py-2 bg-red-500/10 border-b border-red-500/20">
+                    <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>
+                </div>
+            )}
+
+            <div
+                id="new-conversation-results"
+                ref={listRef}
+                role="listbox"
+                aria-label={t("newConversation.resultsAria")}
+                className="p-3 overflow-y-auto max-h-[360px] space-y-2 custom-scrollbar"
+            >
+                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant flex items-center justify-between">
+                    <span>
+                        {query.trim()
+                            ? t("newConversation.suggested")
+                            : t("newConversation.startHint")}
                     </span>
-                    <input
-                        ref={inputRef}
-                        name="search"
-                        id="newConversationSearch"
-                        value={query}
-                        onChange={(e) => {
-                            setQuery(e.target.value);
-                            setSelectedIndex(0);
-                            setError("");
-                        }}
-                        placeholder={t("newConversation.searchPlaceholder")}
-                        maxLength={50}
-                        autoComplete="off"
-                        aria-label={t("newConversation.searchAria")}
-                        aria-autocomplete="list"
-                        aria-controls="new-conversation-results"
-                        aria-activedescendant={
-                            items.length > 0
-                                ? `new-conversation-result-${selectedIndexSafe}`
-                                : undefined
-                        }
-                        className="flex-1 bg-transparent text-sm text-noir-text-bright placeholder-noir-text-muted/70 focus:outline-none font-medium"
-                    />
-                    {loading && (
-                        <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin shrink-0" />
-                    )}
-                    <div className="flex items-center gap-2">
-                        <kbd className="text-[10px] bg-noir-surface border border-noir-border px-2 py-0.5 rounded text-noir-text-muted font-mono font-medium shadow-sm">
-                            ESC
-                        </kbd>
-                        <button
-                            type="button"
-                            onClick={handleClose}
-                            aria-label={t("newConversation.close")}
-                            className="p-1 text-noir-text-muted hover:text-noir-text-bright hover:bg-noir-surface-alt rounded-lg transition"
-                        >
-                            <svg
-                                className="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    d="M6 18L18 6M6 6l12 12"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                />
-                            </svg>
-                        </button>
-                    </div>
+                    <span className="text-[10px] font-mono text-primary/80 lowercase">
+                        {t("newConversation.resultCount", {
+                            count: totalCount,
+                        })}
+                    </span>
                 </div>
 
-                <div className="px-4 py-2.5 flex items-center gap-2 border-b border-noir-border/50 bg-[#0d1310]">
-                    {tabButton("all", t("newConversation.all"), userCount + groupResults.length)}
-                    {tabButton("users", t("newConversation.users"), userCount)}
-                    {tabButton("groups", t("newConversation.groups"))}
-                </div>
-
-                {error && (
-                    <div className="px-4 py-2 bg-red-500/10 border-b border-noir-border/50">
-                        <p className="text-red-400 text-sm">{error}</p>
-                    </div>
+                {!query.trim() && items.length === 0 && (
+                    <p className="px-2 py-8 text-center text-on-surface-variant text-sm">
+                        {t("newConversation.typeHint")}
+                        {groupResults.length > 0
+                            ? t("newConversation.typeHintGroups")
+                            : t("newConversation.typeHintEnd")}
+                    </p>
                 )}
 
-                <div
-                    id="new-conversation-results"
-                    ref={listRef}
-                    role="listbox"
-                    aria-label={t("newConversation.resultsAria")}
-                    className="p-3 overflow-y-auto max-h-[360px] space-y-2 custom-scrollbar"
-                >
-                    <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-noir-text-muted flex items-center justify-between">
-                        <span>
-                            {query.trim()
-                                ? t("newConversation.suggested")
-                                : t("newConversation.startHint")}
-                        </span>
-                        <span className="text-[10px] font-mono text-emerald-400/80 lowercase">
-                            {t("newConversation.resultCount", {
-                                count: totalCount,
-                            })}
-                        </span>
-                    </div>
-
-                    {!query.trim() && items.length === 0 && (
-                        <p className="px-2 py-8 text-center text-noir-text-muted text-sm">
-                            {t("newConversation.typeHint")}
-                            {groupResults.length > 0
-                                ? t("newConversation.typeHintGroups")
-                                : t("newConversation.typeHintEnd")}
-                        </p>
-                    )}
-
-                    {showEmpty && (
-                        <p className="px-2 py-8 text-center text-noir-text-muted text-sm">
-                            {tab === "groups"
-                                ? t("newConversation.emptyGroup")
-                                : t("newConversation.emptyUser")}
-                        </p>
-                    )}
+                {showEmpty && (
+                    <p className="px-2 py-8 text-center text-on-surface-variant text-sm">
+                        {tab === "groups"
+                            ? t("newConversation.emptyGroup")
+                            : t("newConversation.emptyUser")}
+                    </p>
+                )}
 
                     {items.map((item, index) => {
                         const selected = index === selectedIndexSafe;
@@ -381,10 +368,10 @@ export default function UserSearchModal({
                                     aria-selected={selected}
                                     onClick={() => handleSelectGroup(room._id)}
                                     onMouseEnter={() => setSelectedIndex(index)}
-                                    className={`group flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition ${
+                                    className={`group flex min-h-11 items-center justify-between rounded-xl border p-2.5 cursor-pointer transition ${
                                         selected
-                                            ? "bg-emerald-500/10 border-emerald-500/20 border-l-2 border-l-emerald-500 shadow-sm"
-                                            : "border-transparent hover:bg-noir-surface-alt/70 hover:border-noir-border/60"
+                                            ? "bg-primary/10 border-primary/30 border-l-2 border-l-primary shadow-sm"
+                                            : "border-transparent hover:bg-surface-container hover:border-outline-variant"
                                     }`}
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
@@ -398,15 +385,15 @@ export default function UserSearchModal({
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-2">
                                                 <span
-                                                    className={`font-bold text-sm text-noir-text-bright ${selected ? "" : "group-hover:text-emerald-300"} transition`}
+                                                    className={`font-bold text-sm text-on-surface ${selected ? "" : "group-hover:text-primary"} transition`}
                                                 >
                                                     {room.name}
                                                 </span>
-                                                <span className="text-[10px] bg-noir-surface border border-noir-border/80 text-noir-text-muted font-mono px-1.5 py-0.2 rounded">
+                                                <span className="text-[10px] bg-surface-container border border-outline-variant text-on-surface-variant font-mono px-1.5 py-0.2 rounded">
                                                     {t("newConversation.groupBadge")}
                                                 </span>
                                             </div>
-                                            <p className="text-xs text-noir-text-muted truncate mt-0.5">
+                                            <p className="text-xs text-on-surface-variant truncate mt-0.5">
                                                 {t(
                                                     "newConversation.participantCount",
                                                     {
@@ -417,7 +404,7 @@ export default function UserSearchModal({
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="text-xs text-noir-text-muted group-hover:text-emerald-400 p-1.5 flex-shrink-0 hidden sm:inline text-[11px]">
+                                    <span className="text-xs text-on-surface-variant group-hover:text-primary p-1.5 flex-shrink-0 hidden sm:inline text-[11px]">
                                         {selected
                                             ? t("newConversation.openSelected")
                                             : t("newConversation.open")}
@@ -442,8 +429,8 @@ export default function UserSearchModal({
                                 onMouseEnter={() => setSelectedIndex(index)}
                                 className={`group flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition ${
                                     selected
-                                        ? "bg-emerald-500/10 border-emerald-500/20 border-l-2 border-l-emerald-500 shadow-sm"
-                                        : "border-transparent hover:bg-noir-surface-alt/70 hover:border-noir-border/60"
+                                        ? "bg-primary/10 border-primary/30 border-l-2 border-l-primary shadow-sm"
+                                        : "border-transparent hover:bg-surface-container hover:border-outline-variant"
                                 }`}
                             >
                                 <div className="flex items-center gap-3 min-w-0">
@@ -454,25 +441,25 @@ export default function UserSearchModal({
                                             size="md"
                                         />
                                         <span
-                                            className={`absolute bottom-0 right-0 w-2.5 h-2.5 border-2 border-[#111714] rounded-full ${
+                                            className={`absolute bottom-0 right-0 w-2.5 h-2.5 border-2 border-surface-container-lowest rounded-full ${
                                                 online
-                                                    ? "bg-emerald-500 animate-pulse"
-                                                    : "bg-zinc-500"
+                                                    ? "bg-primary animate-pulse"
+                                                    : "bg-outline"
                                             }`}
                                         />
                                     </div>
                                     <div className="min-w-0">
                                         <div className="flex items-center gap-2">
                                             <span
-                                                className={`font-bold text-sm text-noir-text-bright ${selected ? "" : "group-hover:text-emerald-300"} transition`}
+                                                className={`font-bold text-sm text-on-surface ${selected ? "" : "group-hover:text-primary"} transition`}
                                             >
                                                 {user.name}
                                             </span>
-                                            <span className="text-[10px] bg-noir-surface border border-noir-border/80 text-emerald-400 font-mono px-1.5 py-0.2 rounded">
+                                            <span className="text-[10px] bg-surface-container border border-outline-variant text-primary font-mono px-1.5 py-0.2 rounded">
                                                 #{user.publicId}
                                             </span>
                                         </div>
-                                        <p className="text-xs text-noir-text-muted truncate mt-0.5 font-mono">
+                                        <p className="text-xs text-on-surface-variant truncate mt-0.5 font-mono">
                                             #{user.publicId}
                                         </p>
                                     </div>
@@ -490,7 +477,7 @@ export default function UserSearchModal({
                                             "newConversation.viewProfileOf",
                                             { name: user.name },
                                         )}
-                                        className="flex items-center gap-1 p-1.5 rounded-lg text-noir-text-muted hover:text-emerald-400 hover:bg-noir-surface transition"
+                                        className={`inline-flex h-11 w-11 items-center justify-center gap-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition ${focusRingClasses}`}
                                     >
                                         <svg
                                             className="w-4 h-4"
@@ -510,16 +497,16 @@ export default function UserSearchModal({
                                         </span>
                                     </button>
                                     {busy ? (
-                                        <span className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                                        <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                                     ) : selected ? (
-                                        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 bg-emerald-600/20 border border-emerald-500/40 px-2 py-1 rounded-lg">
+                                        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-primary bg-primary/15 border border-primary/40 px-2 py-1 rounded-lg">
                                             <span className="font-mono text-xs">
                                                 ↵
                                             </span>{" "}
                                             {t("newConversation.chat")}
                                         </span>
                                     ) : (
-                                        <span className="text-xs text-noir-text-muted group-hover:text-emerald-400 p-1.5 rounded-lg hover:bg-noir-surface transition flex items-center gap-1">
+                                        <span className="text-xs text-on-surface-variant group-hover:text-primary p-1.5 rounded-lg hover:bg-surface-container transition flex items-center gap-1">
                                             <svg
                                                 className="w-4 h-4"
                                                 fill="none"
@@ -544,22 +531,22 @@ export default function UserSearchModal({
                     })}
                 </div>
 
-                <div className="px-4 py-3 bg-[#0d1310] border-t border-noir-border/70 flex flex-wrap items-center justify-between gap-2 text-xs text-noir-text-muted">
+                <div className="px-4 py-3 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
                     <div className="flex items-center gap-3 font-mono text-[11px]">
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1.5 py-0.5 rounded bg-noir-surface border border-noir-border text-noir-text-bright">
+                            <kbd className="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface">
                                 ↑↓
                             </kbd>{" "}
                             {t("newConversation.navHint")}
                         </span>
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1.5 py-0.5 rounded bg-noir-surface border border-noir-border text-noir-text-bright">
+                            <kbd className="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface">
                                 ↵
                             </kbd>{" "}
                             {t("newConversation.selectHint")}
                         </span>
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1.5 py-0.5 rounded bg-noir-surface border border-noir-border text-noir-text-bright">
+                            <kbd className="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface">
                                 esc
                             </kbd>{" "}
                             {t("newConversation.closeHint")}
@@ -569,7 +556,7 @@ export default function UserSearchModal({
                         <Link
                             to="/discover/groups"
                             onClick={handleClose}
-                            className="flex items-center gap-1.5 text-xs text-noir-text-muted hover:text-emerald-300 font-medium transition"
+                            className={`flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-primary font-medium transition ${focusRingClasses}`}
                         >
                             <svg
                                 className="w-3.5 h-3.5"
@@ -593,7 +580,7 @@ export default function UserSearchModal({
                                 handleClose();
                                 onCreateGroup?.();
                             }}
-                            className="flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-medium transition"
+                            className={`flex items-center gap-1.5 text-xs text-primary hover:text-primary-hover font-medium transition ${focusRingClasses}`}
                         >
                             <svg
                                 className="w-3.5 h-3.5"
@@ -611,11 +598,7 @@ export default function UserSearchModal({
                             <span>{t("newConversation.createGroup")}</span>
                         </button>
                     </div>
-                </div>
             </div>
-        </div>,
-        document.body,
-    )}
-        </>
+        </Modal>
     );
 }

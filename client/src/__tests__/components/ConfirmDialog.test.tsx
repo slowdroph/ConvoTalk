@@ -38,6 +38,17 @@ describe("ConfirmDialog", () => {
         );
     });
 
+    it("foca a ação segura por padrão em confirmação destrutiva", () => {
+        renderDialog();
+
+        expect(
+            screen.getByRole("button", { name: "Cancelar" }),
+        ).toHaveFocus();
+        expect(
+            screen.getByRole("button", { name: "Para todos" }),
+        ).not.toHaveFocus();
+    });
+
     it("aciona confirmar, ação extra e cancelar", () => {
         const { onConfirm, onCancel, onExtra } = renderDialog();
 

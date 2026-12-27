@@ -16,10 +16,10 @@ interface DateOfBirthInputProps {
 }
 
 const DEFAULT_CLASS =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright";
+    "min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface transition focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus-ring";
 
 const SEGMENT_CLASS =
-    "min-w-0 bg-transparent text-center outline-none placeholder:text-slate-400 dark:placeholder:text-noir-text-muted/70";
+    "min-w-0 bg-transparent text-center outline-none placeholder:text-on-surface-variant";
 
 function isoFromParts({ day, month, year }: DateParts): string {
     if (day.length !== 2 || month.length !== 2 || year.length !== 4) return "";
@@ -148,7 +148,7 @@ export default function DateOfBirthInput({
                 />
                 <span
                     aria-hidden="true"
-                    className="text-slate-400 dark:text-noir-text-muted"
+                    className="text-on-surface-variant"
                 >
                     /
                 </span>
@@ -172,7 +172,7 @@ export default function DateOfBirthInput({
                 />
                 <span
                     aria-hidden="true"
-                    className="text-slate-400 dark:text-noir-text-muted"
+                    className="text-on-surface-variant"
                 >
                     /
                 </span>

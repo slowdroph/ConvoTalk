@@ -66,11 +66,11 @@ function MessageAttachments({
                 att.mimetype.startsWith("audio/") ? (
                     <div
                         key={i}
-                        className="mt-1 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 dark:bg-noir-surface-alt dark:border-noir-border"
+                        className="mt-1 flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0"
+                            className="h-5 w-5 text-primary shrink-0"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -105,11 +105,11 @@ function MessageAttachments({
                         target="_blank"
                         rel="noopener noreferrer"
                         download={att.filename}
-                        className="mt-1 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-100 transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-card"
+                        className="mt-1 flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 hover:bg-surface-container transition-colors"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0"
+                            className="h-5 w-5 text-primary shrink-0"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -122,10 +122,10 @@ function MessageAttachments({
                             />
                         </svg>
                         <div className="min-w-0">
-                            <p className="text-sm text-slate-900 truncate max-w-48 dark:text-noir-text-bright">
+                            <p className="text-sm text-on-surface truncate max-w-48">
                                 {att.filename}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-noir-text-muted">
+                            <p className="text-xs text-on-surface-variant">
                                 {formatFileSize(att.size)}
                             </p>
                         </div>
@@ -139,12 +139,12 @@ function MessageAttachments({
 function ReplyPreview({ parent }: { parent: ParentMessage }) {
     const { t } = useTranslation("chat");
     return (
-        <div className="flex items-start gap-2 mb-1.5 px-2 py-1.5 bg-slate-100 border-l-2 border-emerald-500/60 rounded-r-md dark:bg-noir-card/80 dark:border-emerald-500/60">
+        <div className="flex items-start gap-2 mb-1.5 px-2 py-1.5 bg-surface-container border-l-2 border-primary/60 rounded-r-md">
             <div className="min-w-0">
-                <p className="text-xs font-semibold text-emerald-600 truncate dark:text-emerald-400">
+                <p className="text-xs font-semibold text-primary truncate">
                     {parent.sender?.name || t("message.replyFallback")}
                 </p>
-                <p className="text-xs text-slate-500 truncate dark:text-noir-text-muted">
+                <p className="text-xs text-on-surface-variant truncate">
                     {parent.content ||
                         (parent.attachments && parent.attachments.length > 0
                             ? t("message.attachment")
@@ -251,7 +251,7 @@ function MessageBubbleComponent({
     if (message.type === "system") {
         return (
             <div className="flex justify-center mb-3">
-                <p className="px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-500 text-center max-w-[80%] dark:bg-noir-surface/80 dark:border-noir-border dark:text-noir-text-muted">
+                <p className="px-3 py-1.5 bg-surface-container border border-outline-variant rounded-lg text-xs text-on-surface-variant text-center max-w-[80%]">
                     {message.content}
                 </p>
             </div>
@@ -306,7 +306,7 @@ function MessageBubbleComponent({
                     className={`max-w-[70%] px-3 py-2 rounded-lg ${
                         isOwn
                             ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
-                            : "bg-white text-slate-900 border border-slate-200/80 rounded-bl-none dark:bg-noir-card dark:border-noir-border dark:text-noir-text-bright"
+                            : "bg-surface-container-lowest text-on-surface border border-outline-variant rounded-bl-none"
                     }`}
                 >
                     {!isOwn && (
@@ -323,13 +323,13 @@ function MessageBubbleComponent({
                                     name={message.sender.name}
                                     size="xs"
                                 />
-                                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                <p className="text-xs font-semibold text-primary">
                                     {message.sender.name}
                                 </p>
                             </UserProfilePopover>
                         </div>
                     )}
-                    <p className="text-sm italic text-slate-400 dark:text-noir-text-muted">
+                    <p className="text-sm italic text-on-surface-variant">
                         {isOwn
                             ? t("message.deletedOwn")
                             : t("message.deletedOther", {
@@ -382,7 +382,7 @@ function MessageBubbleComponent({
                         className={`px-3 py-2 rounded-lg shadow-sm shadow-black/20 ${
                             isOwn
                                 ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
-                                : "bg-white text-slate-900 border border-slate-200/80 rounded-bl-none dark:bg-noir-card dark:border-noir-border dark:text-noir-text-bright"
+                                : "bg-surface-container-lowest text-on-surface border border-outline-variant rounded-bl-none"
                         } ${isPending ? "opacity-70" : ""}`}
                     >
                         {!isOwn && showHeader && (
@@ -399,7 +399,7 @@ function MessageBubbleComponent({
                                         name={message.sender.name}
                                         size="xs"
                                     />
-                                    <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                    <p className="text-xs font-semibold text-primary">
                                         {message.sender.name}
                                     </p>
                                 </UserProfilePopover>
@@ -420,11 +420,11 @@ function MessageBubbleComponent({
                                     }
                                     onKeyDown={handleEditKeyDown}
                                     maxLength={2000}
-                                    className="flex-1 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-slate-900 text-base focus:outline-none focus:border-emerald-500 dark:bg-noir-surface-alt dark:border-noir-border-light dark:text-noir-text-bright dark:focus:border-emerald-500"
+                                    className="min-h-11 flex-1 px-2 py-1 bg-surface-container-low border border-outline-variant rounded text-on-surface text-base focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 />
                                 <button
                                     onClick={handleSaveEdit}
-                                    className="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors"
+                                    className="rounded text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                     title={t("message.save")}
                                 >
                                     <svg
@@ -444,7 +444,7 @@ function MessageBubbleComponent({
                                 </button>
                                 <button
                                     onClick={handleCancelEdit}
-                                    className="text-slate-400 hover:text-slate-600 dark:text-noir-text-muted dark:hover:text-noir-text-bright transition-colors"
+                                    className="rounded text-on-surface-variant transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                     title={t("message.cancel")}
                                 >
                                     <svg
@@ -490,7 +490,7 @@ function MessageBubbleComponent({
                         )}
                         {showMetaRow && (
                             <div
-                                className={`flex items-center justify-end gap-1 text-[10px] mt-1 ${isOwn ? "text-emerald-700/70 dark:text-emerald-400/80" : "text-slate-400 dark:text-noir-text-muted"}`}
+                                className={`flex items-center justify-end gap-1 text-[10px] mt-1 ${isOwn ? "text-bubble-out-text/70" : "text-on-surface-variant"}`}
                             >
                                 {(showTime ||
                                     isPinned ||
@@ -537,7 +537,7 @@ function MessageBubbleComponent({
                                 )}
                                 {isFailed && (
                                     <span
-                                        className="flex items-center gap-1 font-semibold text-red-500 dark:text-red-400"
+                                        className="flex items-center gap-1 font-semibold text-red-600 dark:text-red-400"
                                         title={t("message.failedTitle")}
                                     >
                                         <svg
@@ -576,10 +576,10 @@ function MessageBubbleComponent({
                                                     emoji,
                                                 )
                                             }
-                                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs transition-colors animate-popIn ${
+                                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs transition-colors animate-popIn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                                                 hasReacted
-                                                    ? "bg-green-700/40 border border-green-500/50 text-green-300 dark:bg-emerald-600/20 dark:border-emerald-500/50 dark:text-emerald-400"
-                                                    : "bg-slate-100 border border-slate-200 text-slate-500 hover:border-slate-300 dark:bg-noir-card dark:border-noir-border dark:text-noir-text-muted dark:hover:border-noir-border-light"
+                                                    ? "border border-primary/50 bg-primary/15 text-primary"
+                                                    : "border border-outline-variant bg-surface-container text-on-surface-variant hover:border-outline"
                                             }`}
                                         >
                                             <span>{emoji}</span>

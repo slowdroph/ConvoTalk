@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import LocalizedLink from "../ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../ui/LanguageSelector";
-import { primaryActionClasses } from "../ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../ui/buttonStyles";
 
 const NAV_LINKS = [
     { to: "/features", labelKey: "nav.features" },
@@ -15,6 +18,8 @@ export default function SiteNavbar() {
     const { t } = useTranslation("home");
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const menuId = useId();
+    const triggerRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const update = () => setScrolled(window.scrollY > 40);
@@ -22,6 +27,18 @@ export default function SiteNavbar() {
         window.addEventListener("scroll", update, { passive: true });
         return () => window.removeEventListener("scroll", update);
     }, []);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            setMenuOpen(false);
+            triggerRef.current?.focus({ preventScroll: true });
+        };
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [menuOpen]);
 
     const handleNavClick = () => setMenuOpen(false);
 
@@ -36,7 +53,7 @@ export default function SiteNavbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <LocalizedLink
                     to="/"
-                    className="flex items-center gap-2 shrink-0 group"
+                    className={`flex items-center gap-2 shrink-0 group rounded-lg ${focusRingClasses}`}
                 >
                     <img
                         src="/logo-192.webp"
@@ -55,7 +72,7 @@ export default function SiteNavbar() {
                         <LocalizedLink
                             key={link.to}
                             to={link.to}
-                            className="whitespace-nowrap text-sm font-medium text-on-surface-variant hover:text-primary transition-colors"
+                            className={`whitespace-nowrap rounded-sm text-sm font-medium text-on-surface-variant transition-colors hover:text-primary ${focusRingClasses}`}
                         >
                             {t(link.labelKey)}
                         </LocalizedLink>
@@ -68,7 +85,7 @@ export default function SiteNavbar() {
                     </div>
                     <LocalizedLink
                         to="/login"
-                        className="hidden sm:inline-block whitespace-nowrap text-sm font-medium text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors"
+                        className={`hidden sm:inline-block whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-on-surface-variant transition-colors hover:text-on-surface ${focusRingClasses}`}
                     >
                         {t("nav.login")}
                     </LocalizedLink>
@@ -79,13 +96,15 @@ export default function SiteNavbar() {
                         {t("nav.register")}
                     </LocalizedLink>
                     <button
+                        ref={triggerRef}
                         type="button"
                         onClick={() => setMenuOpen((v) => !v)}
-                        className="lg:hidden shrink-0 p-2 -mr-2 text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+                        className={`-mr-2 shrink-0 cursor-pointer rounded-lg p-2 text-on-surface-variant transition-colors hover:text-primary lg:hidden ${focusRingClasses}`}
                         aria-label={
                             menuOpen ? t("nav.closeMenu") : t("nav.openMenu")
                         }
                         aria-expanded={menuOpen}
+                        aria-controls={menuId}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -115,14 +134,17 @@ export default function SiteNavbar() {
             </div>
 
             {menuOpen && (
-                <div className="lg:hidden border-t border-outline-variant/40 bg-background/95 backdrop-blur-xl">
+                <div
+                    id={menuId}
+                    className="border-t border-outline-variant/40 bg-background/95 backdrop-blur-xl lg:hidden"
+                >
                     <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
                         {NAV_LINKS.map((link) => (
                             <LocalizedLink
                                 key={link.to}
                                 to={link.to}
                                 onClick={handleNavClick}
-                                className="text-sm font-medium py-1 text-on-surface-variant hover:text-primary transition-colors"
+                                className={`rounded-sm py-1 text-sm font-medium text-on-surface-variant transition-colors hover:text-primary ${focusRingClasses}`}
                             >
                                 {t(link.labelKey)}
                             </LocalizedLink>
@@ -134,14 +156,14 @@ export default function SiteNavbar() {
                             <LocalizedLink
                                 to="/login"
                                 onClick={handleNavClick}
-                                className="whitespace-nowrap text-on-surface hover:text-primary text-sm font-medium transition-colors"
+                                className={`whitespace-nowrap rounded-sm text-sm font-medium text-on-surface transition-colors hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("nav.login")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/login?mode=register"
                                 onClick={handleNavClick}
-                                className={`whitespace-nowrap text-xs font-semibold px-3.5 py-2 rounded-lg ${primaryActionClasses}`}
+                                className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold ${primaryActionClasses}`}
                             >
                                 {t("nav.register")}
                             </LocalizedLink>

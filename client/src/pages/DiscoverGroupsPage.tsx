@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../contexts/ToastContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useRooms } from "../hooks/useRooms";
 import { getErrorMessage } from "../utils/errors";
 import DiscoverTabs from "../features/discover/components/DiscoverTabs";
@@ -19,6 +20,7 @@ import { countActiveGroupFilters } from "../features/groups/utils";
 
 export default function DiscoverGroupsPage() {
     const { t } = useTranslation("discover");
+    usePageTitle(t("title"));
     const navigate = useNavigate();
     const { showToast } = useToast();
     const { loadRooms } = useRooms();
@@ -69,7 +71,7 @@ export default function DiscoverGroupsPage() {
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
-            <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+            <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-col gap-1">
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
@@ -97,7 +99,7 @@ export default function DiscoverGroupsPage() {
                             type="button"
                             onClick={() => setFiltersOpen(true)}
                             aria-haspopup="dialog"
-                            className={`inline-flex min-h-10 items-center self-start rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 dark:border-noir-border dark:text-noir-text-bright lg:hidden ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center self-start rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 dark:border-noir-border dark:text-noir-text-bright lg:hidden ${FOCUS_RING}`}
                         >
                             {t("filters.open", { count: activeFilterCount })}
                         </button>
@@ -140,7 +142,7 @@ export default function DiscoverGroupsPage() {
                         </div>
                     </div>
                 </div>
-            </main>
+            </div>
 
             <GroupFiltersSheet
                 open={filtersOpen}

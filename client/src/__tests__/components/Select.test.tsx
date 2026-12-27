@@ -143,4 +143,24 @@ describe("Select", () => {
 
         expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     });
+
+    it("usa tokens semânticos no tom de autenticação", () => {
+        renderSelect({ tone: "auth" });
+
+        const trigger = screen.getByLabelText("País");
+        expect(trigger).toHaveClass(
+            "border-outline",
+            "bg-surface-container-lowest",
+            "focus-visible:outline-focus-ring",
+        );
+        expect(trigger.className).not.toMatch(
+            /bg-\[#|text-white|emerald-|zinc-/,
+        );
+
+        fireEvent.click(trigger);
+        expect(screen.getByRole("listbox")).toHaveClass(
+            "border-outline-variant",
+            "bg-surface-container-high",
+        );
+    });
 });

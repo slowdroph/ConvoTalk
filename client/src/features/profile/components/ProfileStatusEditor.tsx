@@ -40,13 +40,13 @@ function StatusForm({
                     maxLength={MAX_STATUS}
                     disabled={editor.saving}
                     placeholder={t("status.placeholder")}
-                    className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-60 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright dark:placeholder:text-noir-text-muted/70"
+                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container-low px-2.5 py-1.5 text-xs text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 <button
                     type="submit"
                     disabled={editor.saving}
                     aria-label={t("status.save")}
-                    className={`rounded-lg p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {editor.saving ? (
                         <span className="block h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -73,7 +73,7 @@ function StatusForm({
                     onClick={editor.cancel}
                     disabled={editor.saving}
                     aria-label={t("status.cancel")}
-                    className="rounded-lg border border-slate-200 p-1.5 text-slate-500 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant transition-colors hover:bg-surface-container disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"

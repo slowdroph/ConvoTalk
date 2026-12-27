@@ -69,7 +69,7 @@ export default function DiscoverSearchBar({
                     aria-label={t("search.aria")}
                     aria-describedby={showHint ? hintId : undefined}
                     maxLength={50}
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-9 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted"
+                    className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest py-2.5 pl-9 pr-12 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 {term.length > 0 && (
                     <button
@@ -77,7 +77,7 @@ export default function DiscoverSearchBar({
                         onClick={handleClear}
                         aria-label={t("search.clear")}
                         title={t("search.clear")}
-                        className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright ${FOCUS_RING}`}
+                        className={`absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright ${FOCUS_RING}`}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

@@ -7,23 +7,32 @@ const bubbleLines = [
 
 function ChatBubble({
     align = "left",
-    bg = "#1a211a",
+    tone = "muted",
     lines = bubbleLines,
 }: {
     align?: "left" | "right";
-    bg?: string;
+    tone?: "muted" | "subtle";
     lines?: { width: string; offset: number }[];
 }) {
     return (
         <div
-            className={`rounded-xl px-4 py-3 shadow-lg ${align === "right" ? "bg-green-600" : ""}`}
-            style={{ backgroundColor: align === "right" ? undefined : bg }}
+            className={`rounded-xl px-4 py-3 shadow-lg ${
+                align === "right"
+                    ? "bg-primary"
+                    : tone === "subtle"
+                      ? "bg-surface-container-high"
+                      : "bg-surface-container"
+            }`}
         >
             <div className="space-y-2">
                 {lines.map((line, i) => (
                     <div
                         key={i}
-                        className={`h-2 rounded-full ${align === "right" ? "bg-white/50" : "bg-zinc-600"}`}
+                        className={`h-2 rounded-full ${
+                            align === "right"
+                                ? "bg-on-primary/50"
+                                : "bg-outline-variant"
+                        }`}
                         style={{
                             width: line.width,
                             marginLeft:
@@ -38,13 +47,15 @@ function ChatBubble({
 
 function Avatar({
     className,
-    color = "#59e07b",
-    ring = "#0e150e",
+    tone = "primary",
 }: {
     className?: string;
-    color?: string;
-    ring?: string;
+    tone?: "primary" | "accent";
 }) {
+    const from =
+        tone === "accent"
+            ? "var(--color-accent-gradient-from)"
+            : "var(--color-primary-gradient-to)";
     return (
         <svg
             viewBox="0 0 24 24"
@@ -54,8 +65,11 @@ function Avatar({
         >
             <defs>
                 <linearGradient id="chatAvatarGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor={color} />
-                    <stop offset="100%" stopColor="#00a84b" />
+                    <stop offset="0%" stopColor={from} />
+                    <stop
+                        offset="100%"
+                        stopColor="var(--color-primary-active)"
+                    />
                 </linearGradient>
             </defs>
             <circle
@@ -63,13 +77,19 @@ function Avatar({
                 cy="12"
                 r="10"
                 fill="url(#chatAvatarGrad)"
-                stroke={ring}
+                stroke="var(--color-background)"
                 strokeWidth="2.5"
             />
-            <circle cx="12" cy="9.5" r="3" fill="#fff" fillOpacity="0.9" />
+            <circle
+                cx="12"
+                cy="9.5"
+                r="3"
+                fill="var(--color-on-primary)"
+                fillOpacity="0.9"
+            />
             <path
                 d="M4.5 18.5c1.5-3.2 4.2-4.7 7.5-4.7s6 1.5 7.5 4.7"
-                fill="#fff"
+                fill="var(--color-on-primary)"
                 fillOpacity="0.9"
             />
         </svg>
@@ -83,18 +103,18 @@ export default function ChatIllustration() {
             className="relative w-full max-w-md mx-auto select-none"
             aria-hidden="true"
         >
-            <div className="relative rounded-3xl border border-zinc-700/60 bg-zinc-900/70 backdrop-blur-sm shadow-2xl overflow-hidden">
-                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-zinc-700/60">
+            <div className="relative rounded-3xl border border-outline-variant/60 bg-surface-container-low/70 backdrop-blur-sm shadow-2xl overflow-hidden">
+                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-outline-variant/60">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                     <div className="ml-3 flex items-center gap-2">
                         <Avatar className="w-5 h-5" />
-                        <span className="text-xs text-zinc-400 font-medium">
+                        <span className="text-xs text-on-surface-variant font-medium">
                             {t("mockup.teamShort")}
                         </span>
-                        <span className="text-[10px] text-green-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                        <span className="text-[10px] text-primary flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                             {t("mockup.online")}
                         </span>
                     </div>
@@ -119,10 +139,10 @@ export default function ChatIllustration() {
                         <div className="flex items-end gap-2">
                             <Avatar
                                 className="w-7 h-7 shrink-0"
-                                color="#7aa2f7"
+                                tone="accent"
                             />
                             <ChatBubble
-                                bg="#252c24"
+                                tone="subtle"
                                 lines={[
                                     { width: "85%", offset: 0 },
                                     { width: "65%", offset: 10 },
@@ -133,17 +153,17 @@ export default function ChatIllustration() {
 
                     <div className="flex items-end gap-2">
                         <Avatar className="w-7 h-7 shrink-0" />
-                        <div className="flex items-center gap-1.5 rounded-xl px-4 py-3 bg-zinc-800 border border-zinc-700">
+                        <div className="flex items-center gap-1.5 rounded-xl px-4 py-3 bg-surface-container-high border border-outline-variant">
                             <span
-                                className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce"
+                                className="w-1.5 h-1.5 rounded-full bg-outline animate-bounce"
                                 style={{ animationDelay: "0ms" }}
                             />
                             <span
-                                className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce"
+                                className="w-1.5 h-1.5 rounded-full bg-outline animate-bounce"
                                 style={{ animationDelay: "120ms" }}
                             />
                             <span
-                                className="w-1.5 h-1.5 rounded-full bg-zinc-500 animate-bounce"
+                                className="w-1.5 h-1.5 rounded-full bg-outline animate-bounce"
                                 style={{ animationDelay: "240ms" }}
                             />
                         </div>
@@ -151,9 +171,9 @@ export default function ChatIllustration() {
                 </div>
             </div>
 
-            <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-green-500/20 rounded-full blur-2xl animate-glowPulse" />
+            <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-primary/20 rounded-full blur-2xl animate-glowPulse" />
             <div
-                className="absolute -top-4 -left-4 w-32 h-32 bg-green-600/10 rounded-full blur-3xl animate-glowPulse"
+                className="absolute -top-4 -left-4 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-glowPulse"
                 style={{ animationDelay: "1.5s" }}
             />
         </div>

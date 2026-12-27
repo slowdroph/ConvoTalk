@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import LocalizedLink from "./ui/LocalizedLink";
-import { primaryActionClasses } from "./ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "./ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 
 import LanguageSelector from "./ui/LanguageSelector";
@@ -18,11 +21,29 @@ export default function LegalLayout({
 }: LegalLayoutProps) {
     const { t } = useTranslation("legal");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const menuId = useId();
+    const triggerRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            setMobileMenuOpen(false);
+            triggerRef.current?.focus({ preventScroll: true });
+        };
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [mobileMenuOpen]);
+
     return (
         <div className="bg-background text-on-surface font-hanken antialiased flex flex-col min-h-dvh-fallback">
             <header className="fixed top-0 left-0 w-full z-50 bg-background">
                 <div className="flex justify-between items-center px-4 h-16 border-b border-surface-container-high">
-                    <LocalizedLink to="/" className="flex items-center gap-2">
+                    <LocalizedLink
+                        to="/"
+                        className={`flex items-center gap-2 rounded-lg ${focusRingClasses}`}
+                    >
                         <img
                             src="/logo-192.webp" width={192} height={163}
                             alt="ConvoTalk"
@@ -35,25 +56,25 @@ export default function LegalLayout({
                     <nav className="hidden md:flex items-center gap-8">
                         <LocalizedLink
                             to="/features"
-                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.features")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/how-it-works"
-                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.howItWorks")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/architecture"
-                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.architecture")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/security"
-                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.security")}
                         </LocalizedLink>
@@ -64,7 +85,7 @@ export default function LegalLayout({
                         </div>
                         <LocalizedLink
                             to="/login"
-                            className="hidden md:block text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 px-3 py-2"
+                            className={`hidden rounded-lg px-3 py-2 text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary md:block ${focusRingClasses}`}
                         >
                             {t("layout.login")}
                         </LocalizedLink>
@@ -75,15 +96,17 @@ export default function LegalLayout({
                             {t("layout.register")}
                         </LocalizedLink>
                         <button
+                            ref={triggerRef}
                             type="button"
                             onClick={() => setMobileMenuOpen((v) => !v)}
-                            className="md:hidden p-2 -mr-2 text-on-surface-variant hover:text-primary transition-colors"
+                            className={`-mr-2 rounded-lg p-2 text-on-surface-variant transition-colors hover:text-primary md:hidden ${focusRingClasses}`}
                             aria-label={
                                 mobileMenuOpen
                                     ? t("layout.closeMenu")
                                     : t("layout.openMenu")
                             }
                             aria-expanded={mobileMenuOpen}
+                            aria-controls={menuId}
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -112,33 +135,36 @@ export default function LegalLayout({
                     </div>
                 </div>
                 {mobileMenuOpen && (
-                    <div className="md:hidden border-b border-surface-container-high bg-background">
+                    <div
+                        id={menuId}
+                        className="border-b border-surface-container-high bg-background md:hidden"
+                    >
                         <nav className="px-4 py-4 flex flex-col gap-4">
                             <LocalizedLink
                                 to="/features"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.features")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/how-it-works"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.howItWorks")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/architecture"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.architecture")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/security"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.security")}
                             </LocalizedLink>
@@ -151,7 +177,7 @@ export default function LegalLayout({
                             <LocalizedLink
                                 to="/login"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200"
+                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.login")}
                             </LocalizedLink>

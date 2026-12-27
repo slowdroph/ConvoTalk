@@ -20,7 +20,7 @@ interface ProfileInterestsCardProps {
 }
 
 const chipClass = (selected: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
+    `inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
         selected
             ? "border-emerald-600/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/40 dark:text-emerald-300"
             : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
@@ -257,7 +257,7 @@ export default function ProfileInterestsCard({
                         <button
                             type="button"
                             onClick={() => editor.start("interests")}
-                            className="mt-2 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
+                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
                         >
                             {t("interestsCard.select")}
                         </button>

@@ -106,4 +106,117 @@ describe("DropdownMenu", () => {
 
         expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     });
+
+    it("opens with ArrowDown/ArrowUp and moves focus through menu items", () => {
+        render(
+            <DropdownMenu
+                trigger={({ onClick, ...props }) => (
+                    <button type="button" onClick={onClick} {...props}>
+                        Open menu
+                    </button>
+                )}
+            >
+                <button type="button" role="menuitem">
+                    First item
+                </button>
+                <button type="button" role="menuitem">
+                    Second item
+                </button>
+                <button type="button" role="menuitem" disabled>
+                    Disabled item
+                </button>
+                <button type="button" role="menuitem">
+                    Last item
+                </button>
+            </DropdownMenu>,
+        );
+
+        const trigger = screen.getByRole("button", { name: "Open menu" });
+
+        fireEvent.keyDown(trigger, { key: "ArrowDown" });
+        const first = screen.getByRole("menuitem", { name: "First item" });
+        const second = screen.getByRole("menuitem", { name: "Second item" });
+        const last = screen.getByRole("menuitem", { name: "Last item" });
+        expect(first).toHaveFocus();
+
+        fireEvent.keyDown(first, { key: "ArrowDown" });
+        expect(second).toHaveFocus();
+
+        fireEvent.keyDown(second, { key: "ArrowDown" });
+        expect(last).toHaveFocus();
+
+        fireEvent.keyDown(last, { key: "ArrowDown" });
+        expect(first).toHaveFocus();
+
+        fireEvent.keyDown(first, { key: "End" });
+        expect(last).toHaveFocus();
+
+        fireEvent.keyDown(last, { key: "Home" });
+        expect(first).toHaveFocus();
+
+        fireEvent.keyDown(first, { key: "ArrowUp" });
+        expect(last).toHaveFocus();
+    });
+
+    it("opens on ArrowUp focused on the last item and supports menuitemradio", () => {
+        render(
+            <DropdownMenu
+                trigger={({ onClick, ...props }) => (
+                    <button type="button" onClick={onClick} {...props}>
+                        Open languages
+                    </button>
+                )}
+            >
+                <button type="button" role="menuitemradio" aria-checked="true">
+                    English
+                </button>
+                <button type="button" role="menuitemradio" aria-checked="false">
+                    Português
+                </button>
+            </DropdownMenu>,
+        );
+
+        const trigger = screen.getByRole("button", {
+            name: "Open languages",
+        });
+        fireEvent.keyDown(trigger, { key: "ArrowUp" });
+
+        const items = screen.getAllByRole("menuitemradio");
+        expect(items[1]).toHaveFocus();
+    });
+
+    it("Escape and Tab close the menu and restore focus to the trigger", () => {
+        render(
+            <DropdownMenu
+                trigger={({ onClick, ...props }) => (
+                    <button type="button" onClick={onClick} {...props}>
+                        Open menu
+                    </button>
+                )}
+            >
+                <button type="button" role="menuitem">
+                    First item
+                </button>
+                <button type="button" role="menuitem">
+                    Second item
+                </button>
+            </DropdownMenu>,
+        );
+
+        const trigger = screen.getByRole("button", { name: "Open menu" });
+        fireEvent.click(trigger);
+        const first = screen.getByRole("menuitem", { name: "First item" });
+        expect(first).toHaveFocus();
+
+        fireEvent.keyDown(document, { key: "Escape" });
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        expect(trigger).toHaveFocus();
+
+        fireEvent.click(trigger);
+        fireEvent.keyDown(screen.getByRole("menuitem", { name: "First item" }), {
+            key: "Tab",
+        });
+        expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+        expect(trigger).toHaveFocus();
+    });
 });

@@ -119,7 +119,7 @@ export default function FeedSuggestedMembers({
                     <button
                         type="button"
                         onClick={() => void load()}
-                        className="mt-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                        className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                     >
                         {t("suggested.retry")}
                     </button>
@@ -147,7 +147,7 @@ export default function FeedSuggestedMembers({
                                     aria-label={t("suggested.openProfileOf", {
                                         name: member.name,
                                     })}
-                                    className="flex min-w-0 items-center gap-2.5 text-left"
+                                    className="flex min-h-11 min-w-0 items-center gap-2.5 text-left"
                                 >
                                     <span className="relative shrink-0">
                                         <Avatar
@@ -199,7 +199,7 @@ export default function FeedSuggestedMembers({
                                         name: member.name,
                                     })}
                                     title={t("suggested.chat")}
-                                    className="shrink-0 rounded-lg border border-emerald-700/30 bg-emerald-50 p-1.5 text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60"
+                                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-emerald-700/30 bg-emerald-50 text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60"
                                 >
                                     {startingId === member._id ? (
                                         <span className="block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />

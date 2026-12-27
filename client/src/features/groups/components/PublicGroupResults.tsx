@@ -115,7 +115,7 @@ export default function PublicGroupResults({
                     id="groups-sort"
                     ariaLabel={t("filters.sort")}
                     fullWidth={false}
-                    className="min-h-9"
+                    className="min-h-11"
                     value={sort}
                     onChange={(value) => onSortChange(value as GroupSort)}
                     options={SORT_OPTIONS.map((option) => ({
@@ -166,7 +166,7 @@ export default function PublicGroupResults({
                 <button
                     type="button"
                     onClick={onRetry}
-                    className={`mt-3 inline-flex min-h-10 items-center rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 ${FOCUS_RING}`}
+                    className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 ${FOCUS_RING}`}
                 >
                     {t("common:actions.retry")}
                 </button>
@@ -192,7 +192,7 @@ export default function PublicGroupResults({
                     <button
                         type="button"
                         onClick={onClearFilters}
-                        className={`mt-2 inline-flex min-h-9 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
+                        className={`mt-2 inline-flex min-h-11 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
                     >
                         {t("results.clearFilters")}
                     </button>
@@ -233,7 +233,7 @@ export default function PublicGroupResults({
                     <button
                         type="button"
                         onClick={onRetryMore}
-                        className={`mt-1 inline-flex min-h-9 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
+                        className={`mt-1 inline-flex min-h-11 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
                     >
                         {t("common:actions.retry")}
                     </button>
@@ -249,7 +249,7 @@ export default function PublicGroupResults({
                         onClick={onLoadMore}
                         disabled={loadingMore}
                         aria-busy={loadingMore}
-                        className={`inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                        className={`inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
                     >
                         {loadingMore
                             ? t("common:actions.loading")

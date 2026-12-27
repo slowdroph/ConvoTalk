@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import { primaryActionClasses } from "../../../components/ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
@@ -9,8 +12,7 @@ import { formatFullDate } from "../../../i18n/formatters";
 import { formatLastSeen } from "../../../utils/formatLastSeen";
 import type { FriendPayload } from "../../../types";
 
-const FOCUS_RING =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-noir-surface";
+const FOCUS_RING = focusRingClasses;
 
 interface FriendCardProps {
     friend: FriendPayload;
@@ -99,7 +101,7 @@ export default function FriendCard({
                     type="button"
                     onClick={() => onRemove(friend)}
                     disabled={busy}
-                    className={`relative z-10 inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-muted dark:hover:border-red-900/60 dark:hover:bg-red-950/30 dark:hover:text-red-400 ${FOCUS_RING}`}
+                    className={`relative z-10 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-muted dark:hover:border-red-900/60 dark:hover:bg-red-950/30 dark:hover:text-red-400 ${FOCUS_RING}`}
                 >
                     {t("card.remove")}
                 </button>
@@ -107,7 +109,7 @@ export default function FriendCard({
                     type="button"
                     onClick={() => onStartConversation(friend)}
                     disabled={busy}
-                    className={`relative z-10 inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`}
+                    className={`relative z-10 inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`}
                 >
                     <Icon name="message" className="text-sm" />
                     {t("card.message")}

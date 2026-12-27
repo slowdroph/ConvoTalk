@@ -731,7 +731,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         type="button"
                         onClick={onCancelReply}
                         disabled={uploading}
-                        className="text-slate-400 hover:text-slate-600 dark:text-noir-text-muted dark:hover:text-noir-text-bright transition-colors disabled:opacity-50 p-2 rounded-lg shrink-0"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-slate-600 disabled:opacity-50 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
                         title={t("input.cancelReply")}
                         aria-label={t("input.cancelReply")}
                     >
@@ -781,7 +781,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                                 type="button"
                                 onClick={() => removeFile(i)}
                                 disabled={uploading}
-                                className="text-slate-400 hover:text-slate-600 dark:text-noir-text-muted dark:hover:text-noir-text-bright transition-colors disabled:opacity-50"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-slate-600 disabled:opacity-50 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
                                 title={t("input.removeFile")}
                             >
                                 <svg
@@ -820,7 +820,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             <button
                                 type="button"
                                 onClick={() => setEmojiOpen((prev) => !prev)}
-                                className="p-2 text-slate-500 hover:text-yellow-600 hover:bg-slate-200 rounded-xl transition-colors dark:text-noir-text-muted dark:hover:text-emerald-400 dark:hover:bg-noir-card"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-200 hover:text-yellow-600 dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-emerald-400"
                             title={t("input.emoji")}
                             aria-label={t("input.openEmoji")}
                         >
@@ -877,7 +877,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             quotaBlocked ||
                             isRecordingAudio
                         }
-                        className="p-2 text-slate-500 hover:text-blue-600 hover:bg-slate-200 rounded-xl transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed dark:text-noir-text-muted dark:hover:text-emerald-400 dark:hover:bg-noir-card"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-emerald-400"
                         title={t("input.attachFile")}
                     >
                         <svg
@@ -968,7 +968,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                     }
                     disabled={uploading || isBlocked || isRecordingAudio}
                     maxLength={MAX_LENGTH + 100}
-                    className="flex-1 min-w-0 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-slate-300 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition resize-none overflow-y-hidden max-h-30 disabled:opacity-50 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-bright dark:placeholder-noir-text-muted/70 dark:focus:border-emerald-500/80 dark:focus:ring-emerald-500/80"
+                    className="min-h-11 flex-1 min-w-0 px-3 sm:px-5 py-2 sm:py-2.5 bg-surface-container-lowest border border-outline-variant rounded-2xl text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition resize-none overflow-y-hidden max-h-30 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 {isRecordingAudio ? (
                     <div className="flex items-center gap-2 shrink-0">
@@ -990,7 +990,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                                 onClick={cancel}
                                 aria-label={t("recorder.cancel")}
                                 title={t("recorder.cancel")}
-                                className="p-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-zinc-200 transition-colors"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-700 text-zinc-200 transition-colors hover:bg-zinc-600"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"

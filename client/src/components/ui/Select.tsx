@@ -31,7 +31,7 @@ interface SelectProps {
     disabled?: boolean;
     ariaLabel?: string;
     size?: "md" | "sm";
-    tone?: "default" | "onDark";
+    tone?: "default" | "onDark" | "auth";
     fullWidth?: boolean;
     className?: string;
 }
@@ -42,44 +42,50 @@ const SEARCH_THRESHOLD = 8;
 const CLOSE_ANIMATION_MS = 150;
 
 const sizeClasses: Record<NonNullable<SelectProps["size"]>, string> = {
-    md: "rounded-xl px-3 py-2 text-xs",
-    sm: "rounded-lg px-2 py-1 text-xs",
+    md: "min-h-11 rounded-xl px-3 py-2 text-xs",
+    sm: "min-h-11 rounded-lg px-2 py-1 text-xs",
 };
 
 const toneTriggerClasses: Record<NonNullable<SelectProps["tone"]>, string> = {
     default:
-        "border-slate-200 bg-white text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-60 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright",
+        "border-outline bg-surface-container-lowest text-on-surface focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60",
     onDark:
-        "border-white/10 bg-[#131c13]/90 text-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-60",
+        "border-outline bg-surface-container-lowest text-on-surface focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60",
+    auth:
+        "border-outline bg-surface-container-lowest text-on-surface focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60",
 };
 
 const tonePanelClasses: Record<NonNullable<SelectProps["tone"]>, string> = {
-    default:
-        "border-slate-200 bg-white text-slate-700 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright",
-    onDark: "border-white/10 bg-[#131c13] text-zinc-200",
+    default: "border-outline-variant bg-surface-container-high text-on-surface",
+    onDark: "border-outline-variant bg-surface-container-high text-on-surface",
+    auth: "border-outline-variant bg-surface-container-high text-on-surface",
 };
 
 const toneOptionHoverClasses: Record<
     NonNullable<SelectProps["tone"]>,
     string
 > = {
-    default: "hover:bg-slate-50 dark:hover:bg-noir-surface-alt",
-    onDark: "hover:bg-white/5",
+    default: "bg-surface-container-highest",
+    onDark: "bg-surface-container-highest",
+    auth: "bg-surface-container-highest",
 };
 
 const toneOptionSelectedClasses: Record<
     NonNullable<SelectProps["tone"]>,
     string
 > = {
-    default: "text-emerald-700 dark:text-emerald-400",
-    onDark: "text-emerald-400",
+    default: "text-primary",
+    onDark: "text-primary",
+    auth: "text-primary",
 };
 
 const toneSearchClasses: Record<NonNullable<SelectProps["tone"]>, string> = {
     default:
-        "border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright dark:placeholder:text-noir-text-muted/70",
+        "border-outline bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant focus:border-primary",
     onDark:
-        "border-white/10 bg-white/5 text-white placeholder:text-zinc-500 focus:border-emerald-500/60",
+        "border-outline bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant focus:border-primary",
+    auth:
+        "border-outline bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant focus:border-primary",
 };
 
 export default function Select({
@@ -379,18 +385,12 @@ export default function Select({
                                     onKeyDown={handleSearchKeyDown}
                                     placeholder={t("select.search")}
                                     aria-label={t("select.search")}
-                                    className={`w-full rounded-lg border px-2.5 py-1.5 text-xs outline-none transition-colors ${toneSearchClasses[tone]}`}
+                                    className={`min-h-11 w-full rounded-lg border px-2.5 py-1.5 text-xs outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${toneSearchClasses[tone]}`}
                                 />
                             </div>
                         )}
                         {visibleOptions.length === 0 ? (
-                            <p
-                                className={`px-2.5 py-2 text-xs ${
-                                    tone === "onDark"
-                                        ? "text-zinc-500"
-                                        : "text-slate-400 dark:text-noir-text-muted"
-                                }`}
-                            >
+                            <p className="px-2.5 py-2 text-xs text-on-surface-variant">
                                 {t("select.noResults")}
                             </p>
                         ) : (
@@ -407,7 +407,7 @@ export default function Select({
                                         onMouseMove={() =>
                                             setHighlighted(index)
                                         }
-                                        className={`flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs ${
+                                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs ${
                                             isHighlighted
                                                 ? toneOptionHoverClasses[tone]
                                                 : ""

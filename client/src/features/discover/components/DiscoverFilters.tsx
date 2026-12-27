@@ -33,7 +33,7 @@ const ACTIVITY_OPTIONS: Array<{
 ];
 
 const CITY_CLASS =
-    "w-full rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-60 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted";
+    "min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest py-2 pl-8 pr-3 text-xs text-on-surface outline-none placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 interface DiscoverFiltersProps {
     value: DiscoverFilterState;
@@ -101,7 +101,7 @@ export default function DiscoverFilters({
                         type="button"
                         onClick={onClear}
                         disabled={!hasFilters}
-                        className={`-mr-2 inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                        className={`-mr-2 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
                     >
                         {t("filters.clear")}
                     </button>
@@ -215,7 +215,7 @@ export default function DiscoverFilters({
                                             : option.value,
                                     })
                                 }
-                                className={`inline-flex min-h-8 items-center rounded-full border px-2.5 text-[11px] transition-colors ${FOCUS_RING} ${
+                                className={`inline-flex min-h-11 items-center rounded-full border px-2.5 text-[11px] transition-colors ${FOCUS_RING} ${
                                     active
                                         ? "border-emerald-600/40 bg-emerald-50 font-medium text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400"
                                         : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"

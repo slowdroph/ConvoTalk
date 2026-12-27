@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useSocket } from "../hooks/useSocket";
 import AppFooter from "../components/Navigation/AppFooter";
 import FeedComposer from "../features/feed/components/FeedComposer";
@@ -20,6 +21,7 @@ import type { Post } from "../types";
 
 export default function FeedPage() {
     const { t } = useTranslation("feed");
+    usePageTitle(t("page.title"));
     const navigate = useNavigate();
     const { user } = useAuth();
     const { connected } = useSocket();
@@ -108,7 +110,7 @@ export default function FeedPage() {
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
-            <main className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                 <div className="mx-auto grid w-full max-w-7xl grid-cols-12 items-start gap-6 px-4 py-6 pb-8 sm:px-6">
                     <aside className="sticky top-6 hidden flex-col gap-5 self-start lg:col-span-3 lg:flex">
                         {user && (
@@ -200,7 +202,7 @@ export default function FeedPage() {
                         <AppFooter />
                     </aside>
                 </div>
-            </main>
+            </div>
 
             <SharedPostDialog
                 postId={sharedPostId}

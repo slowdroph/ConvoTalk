@@ -110,7 +110,7 @@ export default function DeleteAccountModal({
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         maxLength={128}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 dark:border-white/10 dark:bg-white/5 dark:text-noir-text-bright dark:placeholder:text-noir-text-muted"
+                        className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-red-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     />
                 </div>
 

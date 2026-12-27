@@ -61,7 +61,7 @@ export default function DiscoverOptionPicker({
                 onClick={() => setExpanded((value) => !value)}
                 aria-expanded={expanded}
                 aria-controls={listId}
-                className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg text-left text-xs font-semibold text-slate-700 dark:text-noir-text-bright ${FOCUS_RING}`}
+                className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg text-left text-xs font-semibold text-slate-700 dark:text-noir-text-bright ${FOCUS_RING}`}
             >
                 <span>{label}</span>
                 <span className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function DiscoverOptionPicker({
                                 aria-label={t("activeFilters.remove", {
                                     label: option.label,
                                 })}
-                                className={`inline-flex min-h-7 items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 ${FOCUS_RING}`}
+                                className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-50 px-2.5 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 ${FOCUS_RING}`}
                             >
                                 {option.emoji && (
                                     <span aria-hidden="true">{option.emoji}</span>
@@ -156,7 +156,7 @@ export default function DiscoverOptionPicker({
                                                     }
                                                     aria-pressed={active}
                                                     disabled={disabled}
-                                                    className={`inline-flex min-h-8 items-center gap-1 rounded-full border px-2.5 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${
+                                                    className={`inline-flex min-h-11 items-center gap-1 rounded-full border px-2.5 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${
                                                         active
                                                             ? "border-emerald-600/40 bg-emerald-50 font-medium text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400"
                                                             : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"

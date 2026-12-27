@@ -12,7 +12,8 @@
         "logout": "Se déconnecter",
         "logoutTitle": "Se déconnecter de votre compte",
         "home": "Accueil",
-        "goToChat": "ConvoTalk — aller au chat"
+        "goToChat": "ConvoTalk — aller au chat",
+        "skipToContent": "Aller au contenu"
     },
     "actions": {
         "save": "Enregistrer",

@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
-import { primaryActionClasses } from "../../../components/ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import { countryName } from "../../../i18n/catalogs";
 import type { FriendRequest } from "../../../types";
 
-const FOCUS_RING =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-noir-surface";
+const FOCUS_RING = focusRingClasses;
 
 const SECONDARY =
-    "relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt";
+    "relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt";
 const PRIMARY =
-    `relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`;
+    `relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`;
 
 interface FriendRequestCardProps {
     request: FriendRequest;
@@ -96,7 +98,7 @@ export default function FriendRequestCard({
                     <>
                         <span
                             aria-hidden="true"
-                            className="relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-500 dark:border-noir-border dark:text-noir-text-muted"
+                            className="relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-500 dark:border-noir-border dark:text-noir-text-muted"
                         >
                             {t("request.pending")}
                         </span>

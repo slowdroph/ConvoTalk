@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import AuthLayout from "../components/Auth/AuthLayout";
+import {
+    authCardClasses,
+    authSecondaryActionClasses,
+} from "../components/Auth/authStyles";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
 import { primaryActionClasses } from "../components/ui/buttonStyles";
@@ -33,17 +38,17 @@ export default function ConfirmEmailChangePage() {
     };
 
     return (
-        <div className="min-h-dvh-fallback bg-zinc-950 flex items-center justify-center px-4">
-            <div className="w-full max-w-md">
-                <div className="bg-zinc-900 rounded-2xl p-8 shadow-xl border border-zinc-800 text-center space-y-4">
+        <AuthLayout>
+            <div className={`max-w-md text-center ${authCardClasses}`}>
+                <div className="space-y-4">
                     {status === "loading" && (
                         <>
                             <div
                                 role="status"
                                 aria-label={t("confirmEmailChange.loading")}
-                                className="w-16 h-16 border-2 border-green-500 border-t-transparent rounded-full animate-spin mx-auto"
+                                className="mx-auto h-16 w-16 animate-spin rounded-full border-2 border-primary border-t-transparent"
                             />
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("confirmEmailChange.loading")}
                             </h1>
                         </>
@@ -51,11 +56,11 @@ export default function ConfirmEmailChangePage() {
 
                     {status === "idle" && (
                         <>
-                            <div className="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mx-auto">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant">
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-zinc-400"
+                                    className="h-8 w-8"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -68,15 +73,16 @@ export default function ConfirmEmailChangePage() {
                                     />
                                 </svg>
                             </div>
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("confirmEmailChange.title")}
                             </h1>
-                            <p className="text-zinc-400 text-sm">
+                            <p className="text-sm text-on-surface-variant">
                                 {t("confirmEmailChange.instructions")}
                             </p>
                             <button
+                                type="button"
                                 onClick={handleConfirm}
-                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses} cursor-pointer`}
+                                className={`flex w-full cursor-pointer items-center justify-center rounded-lg py-3 text-sm font-medium transition-colors ${primaryActionClasses}`}
                             >
                                 {t("confirmEmailChange.confirm")}
                             </button>
@@ -85,7 +91,7 @@ export default function ConfirmEmailChangePage() {
 
                     {status === "success" && (
                         <>
-                            <div className="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-on-primary">
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
@@ -102,13 +108,15 @@ export default function ConfirmEmailChangePage() {
                                     />
                                 </svg>
                             </div>
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("confirmEmailChange.successTitle")}
                             </h1>
-                            <p className="text-zinc-400 text-sm">{message}</p>
+                            <p className="text-sm text-on-surface-variant">
+                                {message}
+                            </p>
                             <Link
                                 to="/login"
-                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses}`}
+                                className={`flex w-full items-center justify-center rounded-lg py-3 text-sm font-medium transition-colors ${primaryActionClasses}`}
                             >
                                 {t("confirmEmailChange.goToLogin")}
                             </Link>
@@ -117,11 +125,11 @@ export default function ConfirmEmailChangePage() {
 
                     {status === "error" && (
                         <>
-                            <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-on-accent">
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-primary"
+                                    className="h-8 w-8 text-on-accent"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -134,13 +142,15 @@ export default function ConfirmEmailChangePage() {
                                     />
                                 </svg>
                             </div>
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("confirmEmailChange.errorTitle")}
                             </h1>
-                            <p className="text-zinc-400 text-sm">{message}</p>
+                            <p className="text-sm text-on-surface-variant">
+                                {message}
+                            </p>
                             <Link
                                 to="/settings"
-                                className="block w-full py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-medium rounded-lg transition-colors text-sm"
+                                className={`rounded-lg py-3 text-sm ${authSecondaryActionClasses}`}
                             >
                                 {t("confirmEmailChange.backToSettings")}
                             </Link>
@@ -148,6 +158,6 @@ export default function ConfirmEmailChangePage() {
                     )}
                 </div>
             </div>
-        </div>
+        </AuthLayout>
     );
 }

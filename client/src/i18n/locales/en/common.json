@@ -12,7 +12,8 @@
         "logout": "Log out",
         "logoutTitle": "Log out of your account",
         "home": "Home",
-        "goToChat": "ConvoTalk — go to chat"
+        "goToChat": "ConvoTalk — go to chat",
+        "skipToContent": "Skip to content"
     },
     "actions": {
         "save": "Save",

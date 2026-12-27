@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CallPhase, CallType } from "../../hooks/useWebRTC";
 import Avatar from "../ui/Avatar";
+import Modal from "../ui/Modal";
+import { focusRingClasses } from "../ui/buttonStyles";
 
 function CallDuration({ startTime }: { startTime: number }) {
     const [elapsed, setElapsed] = useState(0);
@@ -18,7 +20,7 @@ function CallDuration({ startTime }: { startTime: number }) {
     const pad = (n: number) => n.toString().padStart(2, "0");
 
     return (
-        <span className="text-noir-text-muted text-sm">
+        <span className="text-on-surface-variant text-sm">
             {pad(minutes)}:{pad(seconds)}
         </span>
     );
@@ -56,26 +58,30 @@ function ControlButton({
     onClick,
     active,
     danger,
+    autoFocus,
     label,
     children,
 }: {
     onClick: () => void;
     active?: boolean;
     danger?: boolean;
+    autoFocus?: boolean;
     label: string;
     children: React.ReactNode;
 }) {
     return (
         <button
+            type="button"
             onClick={onClick}
             title={label}
             aria-label={label}
-            className={`w-14 h-14 rounded-full flex items-center justify-center transition-colors ${
+            data-autofocus={autoFocus ? "true" : undefined}
+            className={`flex h-14 w-14 items-center justify-center rounded-full transition-colors ${focusRingClasses} ${
                 danger
-                    ? "bg-red-600 hover:bg-red-700 text-white"
+                    ? "bg-red-600 text-white hover:bg-red-700"
                     : active
-                      ? "bg-noir-border-light hover:bg-noir-border text-noir-text-bright"
-                      : "bg-noir-surface-alt hover:bg-noir-card text-noir-text-bright"
+                      ? "bg-surface-container-highest text-on-surface hover:bg-surface-container-high"
+                      : "bg-surface-container text-on-surface hover:bg-surface-container-high"
             }`}
         >
             {children}
@@ -136,18 +142,53 @@ export default function CallModal({
     const isVideo = callType === "video";
     const hasRemote = Boolean(remoteStream);
     const isConnected = phase === "active" || phase === "connecting";
+    const phaseLabel =
+        phase === "incoming"
+            ? t(isVideo ? "call.incomingVideo" : "call.incomingAudio")
+            : phase === "outgoing"
+              ? isOtherOnline
+                  ? t("call.calling")
+                  : t("call.unavailable")
+              : phase === "connecting"
+                ? t("call.connecting")
+                : t("call.active");
+    const handleClose = () => {
+        if (phase === "incoming") {
+            onReject();
+        } else {
+            onEnd();
+        }
+    };
 
     return (
-        <div className="fixed inset-x-0 top-0 z-50 h-dvh-fallback bg-noir-base/95 flex flex-col">
+        <Modal
+            open
+            onClose={handleClose}
+            variant="fullscreen"
+            label={`${phaseLabel} - ${remoteName}`}
+            layerClassName="bg-surface/95"
+            panelClassName="text-on-surface"
+        >
             <audio ref={audioRef} autoPlay playsInline className="hidden" />
             {/* Video remote */}
             {isConnected && isVideo ? (
                 <div className="flex-1 min-h-0 relative bg-black overflow-hidden">
                     {hasRemote ? (
-                        <VideoView
-                            stream={remoteStream}
-                            className="w-full h-full object-contain"
-                        />
+                        <>
+                            <VideoView
+                                stream={remoteStream}
+                                className="w-full h-full object-contain"
+                            />
+                            <span
+                                role="status"
+                                aria-live="polite"
+                                className="sr-only"
+                            >
+                                {phase === "active"
+                                    ? t("call.active")
+                                    : t("call.connecting")}
+                            </span>
+                        </>
                     ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center gap-4">
                             <Avatar
@@ -155,15 +196,19 @@ export default function CallModal({
                                 name={remoteName}
                                 size="lg"
                             />
-                            <p className="text-noir-text-bright text-lg font-semibold">
+                            <p className="text-on-surface text-lg font-semibold">
                                 {remoteName}
                             </p>
-                            <p className="text-noir-text-muted text-sm">
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className="text-on-surface-variant text-sm"
+                            >
                                 {t("call.connecting")}
                             </p>
                         </div>
                     )}
-                    <div className="absolute bottom-4 right-4 w-28 h-20 sm:w-32 sm:h-24 rounded-lg overflow-hidden border-2 border-noir-border-light">
+                    <div className="absolute bottom-4 right-4 w-28 h-20 sm:w-32 sm:h-24 rounded-lg overflow-hidden border-2 border-outline">
                         {localStream && !cameraOff ? (
                             <VideoView
                                 stream={localStream}
@@ -171,7 +216,7 @@ export default function CallModal({
                                 className="w-full h-full object-cover scale-x-[-1]"
                             />
                         ) : (
-                            <div className="w-full h-full bg-noir-surface-alt flex items-center justify-center">
+                            <div className="w-full h-full bg-surface-container flex items-center justify-center">
                                 <Avatar
                                     src={localAvatar}
                                     name={localName ?? t("call.you")}
@@ -185,11 +230,15 @@ export default function CallModal({
                 <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6">
                     <Avatar src={remoteAvatar} name={remoteName} size="lg" />
                     <div className="text-center">
-                        <p className="text-noir-text-bright text-xl font-semibold">
+                        <p className="text-on-surface text-xl font-semibold">
                             {remoteName}
                         </p>
                         {phase === "incoming" && (
-                            <p className="text-noir-text-muted text-sm mt-1">
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className="text-on-surface-variant text-sm mt-1"
+                            >
                                 {t(
                                     isVideo
                                         ? "call.incomingVideo"
@@ -198,20 +247,30 @@ export default function CallModal({
                             </p>
                         )}
                         {phase === "outgoing" && (
-                            <p className="text-noir-text-muted text-sm mt-1">
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className="text-on-surface-variant text-sm mt-1"
+                            >
                                 {isOtherOnline
                                     ? t("call.calling")
                                     : t("call.unavailable")}
                             </p>
                         )}
                         {phase === "connecting" && (
-                            <p className="text-noir-text-muted text-sm mt-1">
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className="text-on-surface-variant text-sm mt-1"
+                            >
                                 {t("call.connecting")}
                             </p>
                         )}
                         {phase === "active" && (
-                            <p className="text-noir-text-muted text-sm mt-1">
-                                {t("call.active")}{" "}
+                            <p className="text-on-surface-variant text-sm mt-1">
+                                <span role="status" aria-live="polite">
+                                    {t("call.active")}
+                                </span>{" "}
                                 {callStartTime && (
                                     <CallDuration startTime={callStartTime} />
                                 )}
@@ -223,7 +282,7 @@ export default function CallModal({
                             {Array.from({ length: 18 }).map((_, i) => (
                                 <span
                                     key={i}
-                                    className="w-1 rounded-full bg-emerald-500 animate-pulse"
+                                    className="w-1 rounded-full bg-primary animate-pulse"
                                     style={{
                                         height: `${20 + ((i * 17) % 28)}px`,
                                         animationDelay: `${i * 60}ms`,
@@ -263,6 +322,7 @@ export default function CallModal({
                             onClick={onAccept}
                             label={t("call.accept")}
                             active
+                            autoFocus
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -380,7 +440,12 @@ export default function CallModal({
                                 )}
                             </>
                         )}
-                        <ControlButton onClick={onEnd} danger label={t("call.end")}>
+                        <ControlButton
+                            onClick={onEnd}
+                            danger
+                            autoFocus
+                            label={t("call.end")}
+                        >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 className="h-6 w-6 rotate-[135deg]"
@@ -399,6 +464,6 @@ export default function CallModal({
                     </>
                 )}
             </div>
-        </div>
+        </Modal>
     );
 }

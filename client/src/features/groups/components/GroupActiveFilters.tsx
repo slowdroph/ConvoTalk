@@ -60,7 +60,7 @@ export default function GroupActiveFilters({
                     aria-label={t("activeFilters.remove", {
                         label: chip.label,
                     })}
-                    className={`inline-flex min-h-8 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11px] text-slate-600 transition-colors hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:text-emerald-400 ${FOCUS_RING}`}
+                    className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11px] text-slate-600 transition-colors hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:text-emerald-400 ${FOCUS_RING}`}
                 >
                     {chip.label}
                     <span aria-hidden="true">×</span>

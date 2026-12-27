@@ -7,6 +7,7 @@ import CountryFlag from "./CountryFlag";
 import { countryName } from "../../i18n/catalogs";
 import { formatLastSeen } from "../../utils/formatLastSeen";
 import api from "../../services/api";
+import { focusRingClasses } from "./buttonStyles";
 
 interface UserProfilePopoverProps {
     children: ReactNode;
@@ -177,7 +178,7 @@ export default function UserProfilePopover({
                         <Link
                             to={`/profile/${userId}`}
                             onClick={() => setOpen(false)}
-                            className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-600 px-2.5 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-zinc-700/60 hover:text-emerald-200"
+                            className={`mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-600 px-2.5 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-zinc-700/60 hover:text-emerald-200 ${focusRingClasses}`}
                         >
                             {t("popover.viewFullProfile")}
                         </Link>

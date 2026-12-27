@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AiReplySuggestion } from "@shared/types";
 import type { AssistantLoading } from "../hooks/useAssistant";
 import { AI_ACTIONS, type AiActionId } from "../actions";
+import { focusRingClasses } from "../../../components/ui/buttonStyles";
 import ReplySuggestions from "./ReplySuggestions";
 
 interface AiComposerMenuProps {
@@ -22,7 +23,7 @@ function Spinner({ className = "" }: { className?: string }) {
     return (
         <span
             data-testid="ai-spinner"
-            className={`inline-block rounded-full border-2 border-emerald-500 border-t-transparent animate-spin ${className}`}
+            className={`inline-block rounded-full border-2 border-primary border-t-transparent animate-spin ${className}`}
             aria-hidden="true"
         />
     );
@@ -42,6 +43,65 @@ export default function AiComposerMenu({
     const [open, setOpen] = useState(false);
     const [view, setView] = useState<MenuView>("menu");
     const wrapRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const initialFocusRef = useRef<"first" | "last">("first");
+    const panelId = useId();
+
+    const getMenuItems = useCallback(
+        () =>
+            Array.from(
+                panelRef.current?.querySelectorAll<HTMLElement>(
+                    '[role="menuitem"]:not([disabled]):not([hidden])',
+                ) ?? [],
+            ).filter((item) => {
+                const panel = panelRef.current;
+                let node: HTMLElement | null = item;
+                while (node && node !== panel) {
+                    const style = window.getComputedStyle(node);
+                    if (
+                        node.hasAttribute("hidden") ||
+                        style.display === "none" ||
+                        style.visibility === "hidden"
+                    ) {
+                        return false;
+                    }
+                    node = node.parentElement;
+                }
+                return true;
+            }),
+        [],
+    );
+
+    const focusMenuItem = useCallback(
+        (index: number) => {
+            const items = getMenuItems();
+            if (items.length === 0) return;
+            const target = ((index % items.length) + items.length) % items.length;
+            items[target]?.focus({ preventScroll: true });
+        },
+        [getMenuItems],
+    );
+
+    useEffect(() => {
+        if (!open) return;
+        const panel = panelRef.current;
+        if (!panel) return;
+        if (view === "menu") {
+            const items = getMenuItems();
+            if (items.length === 0) return;
+            const target =
+                initialFocusRef.current === "last"
+                    ? items.length - 1
+                    : 0;
+            initialFocusRef.current = "first";
+            items[target]?.focus({ preventScroll: true });
+            return;
+        }
+        panel
+            .querySelector<HTMLElement>("button:not([disabled])")
+            ?.focus({ preventScroll: true });
+    }, [open, view, getMenuItems]);
 
     useEffect(() => {
         if (!open) return;
@@ -58,12 +118,14 @@ export default function AiComposerMenu({
 
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key !== "Escape") return;
+            e.preventDefault();
             e.stopPropagation();
             if (view === "suggest") {
                 setView("menu");
                 return;
             }
             setOpen(false);
+            triggerRef.current?.focus({ preventScroll: true });
         };
 
         document.addEventListener("pointerdown", handlePointerDown);
@@ -75,9 +137,19 @@ export default function AiComposerMenu({
         };
     }, [open, view]);
 
-    const close = () => {
+    const close = (restoreFocus = false) => {
         setOpen(false);
         setView("menu");
+        if (restoreFocus) {
+            triggerRef.current?.focus({ preventScroll: true });
+        }
+    };
+
+    const openMenu = (focus: "first" | "last" = "first") => {
+        initialFocusRef.current = focus;
+        setView("menu");
+        setOpen(true);
+        onClearError();
     };
 
     const toggle = () => {
@@ -85,9 +157,7 @@ export default function AiComposerMenu({
             close();
             return;
         }
-        setOpen(true);
-        setView("menu");
-        onClearError();
+        openMenu("first");
     };
 
     const runAction = (id: AiActionId) => {
@@ -111,41 +181,89 @@ export default function AiComposerMenu({
         close();
     };
 
+    const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (view !== "menu") return;
+        const items = getMenuItems();
+        const activeIndex = items.indexOf(
+            document.activeElement as HTMLElement,
+        );
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            focusMenuItem(activeIndex === -1 ? 0 : activeIndex + 1);
+        } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            focusMenuItem(
+                activeIndex === -1 ? items.length - 1 : activeIndex - 1,
+            );
+        } else if (event.key === "Home") {
+            event.preventDefault();
+            focusMenuItem(0);
+        } else if (event.key === "End") {
+            event.preventDefault();
+            focusMenuItem(-1);
+        } else if (event.key === "Tab") {
+            event.preventDefault();
+            close(true);
+        }
+    };
+
     return (
         <div ref={wrapRef} className="relative shrink-0">
             <button
+                ref={triggerRef}
                 type="button"
                 onClick={toggle}
+                onKeyDown={(event) => {
+                    if (event.key === "ArrowDown") {
+                        event.preventDefault();
+                        if (open) {
+                            focusMenuItem(0);
+                        } else {
+                            openMenu("first");
+                        }
+                    } else if (event.key === "ArrowUp") {
+                        event.preventDefault();
+                        if (open) {
+                            focusMenuItem(-1);
+                        } else {
+                            openMenu("last");
+                        }
+                    }
+                }}
                 disabled={disabled}
                 aria-haspopup="menu"
                 aria-expanded={open}
+                aria-controls={panelId}
                 aria-label={t("ai.menuLabel")}
                 title={t("ai.menuLabel")}
-                className={`p-2 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                className={`rounded-xl p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses} ${
                     open
-                        ? "text-emerald-600 bg-emerald-600/10 dark:text-emerald-400"
-                        : "text-slate-500 hover:text-emerald-600 hover:bg-slate-200 dark:text-noir-text-muted dark:hover:text-emerald-400 dark:hover:bg-noir-card"
+                        ? "bg-primary/10 text-primary"
+                        : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
                 }`}
             >
                 {loading ? (
                     <Spinner className="h-4 w-4 sm:h-5 sm:w-5" />
                 ) : (
-                    <span className="block text-base sm:text-lg leading-none">
-                        ✦
+                    <span className="block text-base leading-none sm:text-lg">
+                        ✨
                     </span>
                 )}
             </button>
 
             {open && (
                 <div
-                    className="absolute bottom-full mb-2 left-0 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-noir-surface-alt/95 backdrop-blur-md border border-noir-border shadow-2xl text-slate-900 dark:text-noir-text-bright"
+                    ref={panelRef}
+                    id={panelId}
+                    onKeyDown={handleMenuKeyDown}
+                    className="absolute bottom-full left-0 z-50 mb-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-outline-variant bg-surface-container-high/95 text-on-surface shadow-2xl backdrop-blur-md"
                     role={view === "menu" ? "menu" : "dialog"}
                     aria-label={t("ai.menuLabel")}
                 >
                     {view === "menu" ? (
                         <div className="p-1.5">
-                            <p className="flex items-center gap-2 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-noir-text-muted">
-                                <span className="text-emerald-500">✦</span>
+                            <p className="flex items-center gap-2 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                                <span className="text-primary">✨</span>
                                 {t("ai.menuTitle")}
                             </p>
                             <div className="space-y-0.5">
@@ -156,13 +274,14 @@ export default function AiComposerMenu({
                                         role="menuitem"
                                         onClick={() => runAction(action.id)}
                                         disabled={loading !== null}
-                                        className="group w-full flex items-start gap-2.5 px-3 py-2 rounded-xl text-left transition-colors hover:bg-emerald-600/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className={`group flex min-h-11 w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses}`}
                                     >
                                         <svg
-                                            className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-500 dark:text-noir-text-muted dark:group-hover:text-emerald-400"
+                                            className="mt-0.5 h-4 w-4 shrink-0 text-on-surface-variant transition-colors group-hover:text-primary"
                                             fill="none"
                                             stroke="currentColor"
                                             viewBox="0 0 24 24"
+                                            aria-hidden="true"
                                         >
                                             <path
                                                 strokeLinecap="round"
@@ -172,10 +291,10 @@ export default function AiComposerMenu({
                                             />
                                         </svg>
                                         <span className="min-w-0 flex-1">
-                                            <span className="block text-xs font-medium text-slate-800 dark:text-noir-text-bright">
+                                            <span className="block text-xs font-medium text-on-surface">
                                                 {t(action.labelKey)}
                                             </span>
-                                            <span className="block text-[11px] text-slate-500 dark:text-noir-text-muted">
+                                            <span className="block text-[11px] text-on-surface-variant">
                                                 {t(action.descriptionKey)}
                                             </span>
                                         </span>
@@ -188,14 +307,14 @@ export default function AiComposerMenu({
                         </div>
                     ) : (
                         <div>
-                            <div className="flex items-center gap-1 px-2 py-2 border-b border-noir-border">
+                            <div className="flex items-center gap-1 border-b border-outline-variant px-2 py-2">
                                 <button
                                     type="button"
                                     onClick={() => {
                                         setView("menu");
                                         onClearError();
                                     }}
-                                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition-colors dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-noir-text-bright"
+                                    className={`rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                                     aria-label={t("ai.backAria")}
                                     title={t("ai.back")}
                                 >
@@ -204,6 +323,7 @@ export default function AiComposerMenu({
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
+                                        aria-hidden="true"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -223,7 +343,7 @@ export default function AiComposerMenu({
                                         onSuggest(true);
                                     }}
                                     disabled={loading === "suggest"}
-                                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition-colors disabled:opacity-50 dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-noir-text-bright"
+                                    className={`rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface disabled:opacity-50 ${focusRingClasses}`}
                                     aria-label={t("ai.regenerateAria")}
                                     title={t("ai.regenerateTitle")}
                                 >
@@ -235,6 +355,7 @@ export default function AiComposerMenu({
                                             fill="none"
                                             stroke="currentColor"
                                             viewBox="0 0 24 24"
+                                            aria-hidden="true"
                                         >
                                             <path
                                                 strokeLinecap="round"
@@ -247,8 +368,8 @@ export default function AiComposerMenu({
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={close}
-                                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition-colors dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-noir-text-bright"
+                                    onClick={() => close(true)}
+                                    className={`rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                                     aria-label={t("ai.closeAria")}
                                     title={t("ai.closeTitle")}
                                 >
@@ -257,6 +378,7 @@ export default function AiComposerMenu({
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
+                                        aria-hidden="true"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -268,7 +390,7 @@ export default function AiComposerMenu({
                                 </button>
                             </div>
 
-                            <div className="max-h-[45vh] overflow-y-auto custom-scrollbar p-2">
+                            <div className="custom-scrollbar max-h-[45vh] overflow-y-auto p-2">
                                 {loading === "suggest" && (
                                     <div className="flex items-center justify-center py-8">
                                         <Spinner className="h-6 w-6" />
@@ -276,7 +398,7 @@ export default function AiComposerMenu({
                                 )}
 
                                 {loading !== "suggest" && error && (
-                                    <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-500">
+                                    <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
                                         {error}
                                     </div>
                                 )}
@@ -293,7 +415,7 @@ export default function AiComposerMenu({
                                 {loading !== "suggest" &&
                                     !error &&
                                     suggestions.length === 0 && (
-                                        <p className="py-6 text-center text-xs text-slate-500 dark:text-noir-text-muted">
+                                        <p className="py-6 text-center text-xs text-on-surface-variant">
                                             {t("ai.emptySuggestions")}
                                         </p>
                                     )}

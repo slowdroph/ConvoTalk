@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import NotificationSettings from "../../components/Settings/NotificationSettings";
+import i18n from "../../i18n";
 import * as pushService from "../../services/push";
 
 vi.mock("../../services/push", () => ({
@@ -143,5 +144,31 @@ describe("NotificationSettings", () => {
         expect(requestPermission).not.toHaveBeenCalled();
         expect(subscribeToPush).not.toHaveBeenCalled();
         expect(localStorage.getItem("notifications:browser")).toBe("true");
+    });
+
+    it("expõe nomes e descrições acessíveis para os switches", () => {
+        render(<NotificationSettings />);
+
+        const sound = screen.getByRole("switch", {
+            name: i18n.t("settings:notifications.soundTitle"),
+        });
+        expect(sound).toHaveClass("h-11", "w-11");
+        expect(sound).toHaveAccessibleDescription(
+            i18n.t("settings:notifications.soundDescription"),
+        );
+
+        const browser = screen.getByRole("switch", {
+            name: i18n.t("settings:notifications.browserTitle"),
+        });
+        expect(browser).toHaveAccessibleDescription(
+            i18n.t("settings:notifications.browserDescription"),
+        );
+
+        const badge = screen.getByRole("switch", {
+            name: i18n.t("settings:notifications.badgeTitle"),
+        });
+        expect(badge).toHaveAccessibleDescription(
+            i18n.t("settings:notifications.badgeDescription"),
+        );
     });
 });

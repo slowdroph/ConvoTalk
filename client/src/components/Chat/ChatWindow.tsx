@@ -681,7 +681,7 @@ export default function ChatWindow({
                         </button>
                     </div>
                 ) : (
-                    <div className="flex-1 flex flex-col min-h-0 md:flex-row">
+                    <div className="flex-1 flex flex-col min-h-0 lg:flex-row">
                         <div className="flex-1 flex flex-col min-h-0">
                             <MessageList
                                 messages={messages}

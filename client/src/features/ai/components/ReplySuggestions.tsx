@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { AiReplySuggestion } from "@shared/types";
+import { focusRingClasses } from "../../../components/ui/buttonStyles";
 
 interface ReplySuggestionsProps {
     suggestions: AiReplySuggestion[];
@@ -19,13 +20,13 @@ export default function ReplySuggestions({
                     key={`${index}-${suggestion.text.slice(0, 12)}`}
                     type="button"
                     onClick={() => onUse(suggestion.text)}
-                    className="w-full text-left rounded-xl border border-noir-border bg-noir-base/60 p-3 hover:border-emerald-500/60 hover:bg-emerald-600/10 transition-colors"
+                    className={`w-full rounded-xl border border-outline-variant bg-surface-container-low/60 p-3 text-left transition-colors hover:border-primary/60 hover:bg-primary/10 ${focusRingClasses}`}
                     title={t("ai.useSuggestion")}
                 >
-                    <span className="text-[10px] uppercase tracking-wide text-emerald-500">
+                    <span className="text-[10px] uppercase tracking-wide text-primary">
                         {t(`ai.tones.${suggestion.tone}`)}
                     </span>
-                    <p className="mt-1 text-sm text-slate-800 dark:text-noir-text-bright">
+                    <p className="mt-1 text-sm text-on-surface">
                         {suggestion.text}
                     </p>
                 </button>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { focusRingClasses } from "./buttonStyles";
 
 interface ImageLightboxProps {
     src: string;
@@ -64,7 +65,7 @@ export default function ImageLightbox({
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label={triggerLabel ?? t("imageLightbox.expand", { alt })}
-                className={className}
+                className={`${className ?? ""} ${focusRingClasses}`}
             >
                 {children ?? (
                     <img
@@ -90,7 +91,7 @@ export default function ImageLightbox({
                             type="button"
                             onClick={() => setOpen(false)}
                             aria-label={t("imageLightbox.close")}
-                            className="absolute right-4 top-4 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80"
+                            className={`absolute right-4 top-4 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80 ${focusRingClasses}`}
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

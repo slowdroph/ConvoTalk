@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { primaryActionClasses } from "../../../components/ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import type { FriendshipState, Post, PublicProfile } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
@@ -40,11 +43,9 @@ interface ProfileSidebarProps {
 
 const MAX_THUMBNAILS = 4;
 
-const menuItemClass =
-    "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 dark:text-noir-text-bright dark:hover:bg-noir-surface";
+const menuItemClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 dark:text-noir-text-bright dark:hover:bg-noir-surface ${focusRingClasses}`;
 
-const menuDangerClass =
-    "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20";
+const menuDangerClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20 ${focusRingClasses}`;
 
 export default function ProfileSidebar({
     profile,
@@ -176,7 +177,7 @@ export default function ProfileSidebar({
                         src={profilePhoto}
                         alt={t("sidebar.avatarAlt", { name: profile.name })}
                         triggerLabel={t("sidebar.expandPhoto")}
-                        className="absolute right-2 top-2 inline-flex items-center justify-center rounded-lg bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                        className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -199,7 +200,7 @@ export default function ProfileSidebar({
                 {isSelf && editor.canEdit && (
                     <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
                         <label
-                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-black/55 px-2.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/75 ${
+                            className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-black/55 px-2.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/75 ${
                                 photoUploading
                                     ? "cursor-wait opacity-70"
                                     : ""
@@ -251,7 +252,7 @@ export default function ProfileSidebar({
                                 disabled={photoUploading}
                                 aria-label={t("sidebar.removePhoto")}
                                 title={t("sidebar.removePhoto")}
-                                className="inline-flex items-center justify-center rounded-lg bg-black/55 p-1.5 text-white backdrop-blur-sm transition-colors hover:bg-black/75 disabled:opacity-60"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 disabled:opacity-60"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -357,7 +358,7 @@ export default function ProfileSidebar({
                         onClick={handleCopyId}
                         title={t("sidebar.copyIdTitle")}
                         aria-label={t("sidebar.copyId")}
-                        className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+                        className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2.5 font-mono text-[11px] text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
                     >
                         <span>#{profile.publicId}</span>
                         {copiedId ? (
@@ -427,7 +428,7 @@ export default function ProfileSidebar({
                         <button
                             type="button"
                             onClick={() => void handleShareProfile()}
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -454,7 +455,7 @@ export default function ProfileSidebar({
                             type="button"
                             onClick={onUnblock}
                             disabled={blocking}
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-600/30 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-red-600/30 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
                         >
                             {blocking ? (
                                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-600 border-t-transparent dark:border-red-400" />
@@ -482,7 +483,7 @@ export default function ProfileSidebar({
                             type="button"
                             onClick={onStartConversation}
                             disabled={starting}
-                            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
+                            className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                         >
                             {starting ? (
                                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -525,7 +526,7 @@ export default function ProfileSidebar({
                                 type="button"
                                 aria-label={t("sidebar.moreActionsAria")}
                                 title={t("sidebar.moreActions")}
-                                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+                                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400 ${focusRingClasses}`}
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"

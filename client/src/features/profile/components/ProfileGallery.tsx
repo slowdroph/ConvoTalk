@@ -66,7 +66,7 @@ export default function ProfileGallery({
                         <button
                             type="button"
                             onClick={onRetry}
-                            className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
+                            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-slate-100 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
                         >
                             {t("common:actions.retry")}
                         </button>

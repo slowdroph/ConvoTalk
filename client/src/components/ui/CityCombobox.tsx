@@ -14,7 +14,7 @@ interface CityComboboxProps {
 }
 
 const DEFAULT_INPUT_CLASS =
-    "w-full bg-noir-surface-alt border border-noir-border rounded-xl px-3.5 py-2.5 text-sm text-noir-text-bright placeholder-noir-text-muted focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition";
+    "min-h-11 min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export default function CityCombobox({
     id,
@@ -131,14 +131,14 @@ export default function CityCombobox({
                     id={listId}
                     role="listbox"
                     aria-label={t("cityCombobox.suggestions")}
-                    className="absolute z-50 mt-1 w-full max-h-56 overflow-y-auto rounded-xl border border-noir-border bg-noir-surface-alt shadow-2xl py-1 text-sm"
+                    className="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-outline-variant bg-surface-container-high py-1 text-sm shadow-2xl"
                 >
                     {loading && suggestions.length === 0 && (
                         <li
                             role="option"
                             aria-disabled="true"
                             aria-selected="false"
-                            className="px-3.5 py-2 text-noir-text-muted italic"
+                            className="px-3.5 py-2 italic text-on-surface-variant"
                         >
                             {t("cityCombobox.searching")}
                         </li>
@@ -154,10 +154,10 @@ export default function CityCombobox({
                                 select(name);
                             }}
                             onMouseEnter={() => setHighlight(index)}
-                            className={`px-3.5 py-2 cursor-pointer ${
+                            className={`cursor-pointer px-3.5 py-2 ${
                                 index === highlight
-                                    ? "bg-noir-card text-noir-text-bright"
-                                    : "text-noir-text"
+                                    ? "bg-surface-container-highest text-on-surface"
+                                    : "text-on-surface"
                             }`}
                         >
                             {name}

@@ -188,6 +188,18 @@ export async function actionContrast(locator: Locator): Promise<number> {
     );
 }
 
+export async function placeholderContrast(locator: Locator): Promise<number> {
+    const placeholderColor = await locator.evaluate(
+        (element) => getComputedStyle(element, "::placeholder").color,
+    );
+    const paint = await paintOf(locator);
+    const background = blend(
+        parseColor(paint.bgColor),
+        parseColor(paint.parentBg),
+    );
+    return contrast(parseColor(placeholderColor), background);
+}
+
 export async function textGradientContrast(locator: Locator): Promise<number> {
     const paint = await paintOf(locator);
     if (paint.bgImage === "none") {

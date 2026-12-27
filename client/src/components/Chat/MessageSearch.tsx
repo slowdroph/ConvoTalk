@@ -134,7 +134,7 @@ export default function MessageSearch({
                     placeholder={filter === "mentions" ? t("search.filterMentions") : t("search.placeholder")}
                     aria-label={t("search.ariaLabel")}
                     autoFocus
-                    className="w-full pl-9 pr-4 py-1.5 bg-noir-surface-alt border border-noir-border rounded-lg text-noir-text-bright text-base placeholder-noir-text-muted/70 focus:outline-none focus:border-emerald-500 transition-colors"
+                    className="w-full pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface text-base placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
             </div>
 

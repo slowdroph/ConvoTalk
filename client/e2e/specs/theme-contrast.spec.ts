@@ -3,6 +3,7 @@ import { login } from "../helpers";
 import {
     actionContrast,
     focusOutlineContrast,
+    placeholderContrast,
     textGradientContrast,
 } from "../contrast";
 
@@ -77,6 +78,80 @@ for (const theme of themes) {
                     `${theme} ${route} accent heading`,
                 ).toBeGreaterThanOrEqual(4.5);
             }
+        });
+
+        test("auth routes follow theme tokens and placeholder contrast", async ({
+            page,
+        }) => {
+            await useTheme(page, theme);
+
+            const tokenColor = (token: string) =>
+                page.evaluate((name) => {
+                    const probe = document.createElement("div");
+                    probe.style.backgroundColor = `var(${name})`;
+                    probe.style.color = `var(${name})`;
+                    document.body.appendChild(probe);
+                    const style = getComputedStyle(probe);
+                    const result = {
+                        background: style.backgroundColor,
+                        color: style.color,
+                    };
+                    probe.remove();
+                    return result;
+                }, token);
+
+            for (const route of [
+                "/login",
+                "/forgot-password",
+                "/reset-password",
+                "/verify-email",
+                "/confirm-email-change",
+            ]) {
+                await page.goto(route);
+                const shell = page.locator(".auth-shell");
+                await expect(shell).toBeVisible();
+                await expect(page.locator(".auth-dark")).toHaveCount(0);
+
+                const background = await tokenColor("--color-background");
+                const foreground = await tokenColor("--color-on-surface");
+                expect(
+                    await shell.evaluate(
+                        (element) => getComputedStyle(element).backgroundColor,
+                    ),
+                    `${theme} ${route} shell background`,
+                ).toBe(background.background);
+                expect(
+                    await shell.evaluate(
+                        (element) => getComputedStyle(element).color,
+                    ),
+                    `${theme} ${route} shell text`,
+                ).toBe(foreground.color);
+            }
+
+            await page.goto("/login");
+            const inputSurface = await tokenColor(
+                "--color-surface-container-lowest",
+            );
+            for (const id of ["email", "password"]) {
+                const input = page.locator(`#${id}`);
+                await expect(input).toBeVisible();
+                expect(
+                    await input.evaluate(
+                        (element) => getComputedStyle(element).backgroundColor,
+                    ),
+                    `${theme} ${id} input surface`,
+                ).toBe(inputSurface.background);
+                expect(
+                    await placeholderContrast(input),
+                    `${theme} ${id} placeholder contrast`,
+                ).toBeGreaterThanOrEqual(4.5);
+            }
+
+            await page.goto("/forgot-password");
+            expect(
+                await placeholderContrast(page.locator("#email")),
+                `${theme} forgot email placeholder contrast`,
+            ).toBeGreaterThanOrEqual(4.5);
         });
 
         test("auth submit, app CTA, and keyboard focus remain legible", async ({

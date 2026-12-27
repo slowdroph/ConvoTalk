@@ -225,9 +225,9 @@ export default function PreviewChat() {
             <div className="bg-surface-container-lowest/90 px-4 py-3 border-b border-outline-variant/60 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-                        <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                        <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        <div className="w-3 h-3 rounded-full bg-red-500" />
+                        <div className="w-3 h-3 rounded-full bg-amber-400" />
+                        <div className="w-3 h-3 rounded-full bg-emerald-500" />
                     </div>
                     <div className="h-4 w-px bg-outline-variant" />
                     <div className="flex items-center gap-2">
@@ -337,7 +337,7 @@ export default function PreviewChat() {
                             setNameDraft(name);
                             setEditingName(true);
                         }}
-                        className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-primary transition-colors"
+                        className="flex items-center gap-1.5 rounded text-xs text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <Avatar name={name} size="xs" />
                         {editingName ? (
@@ -357,7 +357,7 @@ export default function PreviewChat() {
                                         setEditingName(false);
                                     }
                                 }}
-                                className="w-32 px-2 py-0.5 bg-surface-container-high border border-outline-variant rounded text-on-surface text-xs focus:outline-none focus:border-primary"
+                                className="w-32 rounded border border-outline-variant bg-surface-container-high px-2 py-0.5 text-xs text-on-surface focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             />
                         ) : (
                             <>
@@ -395,13 +395,13 @@ export default function PreviewChat() {
                         }}
                         placeholder={t("preview.placeholder")}
                         maxLength={MAX_LENGTH + 100}
-                        className="flex-1 bg-surface-container-high/60 border border-outline-variant/30 rounded-full px-4 py-2 text-xs text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 transition-colors"
+                        className="flex-1 rounded-full border border-outline-variant/30 bg-surface-container-high/60 px-4 py-2 text-xs text-on-surface placeholder:text-on-surface-variant/50 transition-colors focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     />
                     <button
                         type="submit"
                         disabled={!input.trim() || isOverLimit || !connected}
                         aria-label={t("preview.send")}
-                        className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs shadow-lg shadow-primary/20 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 transition shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                        className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-xs text-on-primary shadow-lg shadow-primary/20 transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <Icon name="send" className="text-[16px]" />
                     </button>

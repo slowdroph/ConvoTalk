@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { useTranslation } from "react-i18next";
+import { focusRingClasses } from "../ui/buttonStyles";
 import {
     getSoundEnabled,
     setSoundEnabled,
@@ -28,13 +29,22 @@ function ToggleRow({
     disabled?: boolean;
     onChange: (value: boolean) => void;
 }) {
+    const labelId = useId();
+    const descriptionId = useId();
+
     return (
         <div className="flex items-center justify-between gap-4 py-3">
             <div className="pr-3">
-                <h3 className="text-xs font-semibold text-noir-text-bright">
+                <h3
+                    id={labelId}
+                    className="text-xs font-semibold text-on-surface"
+                >
                     {title}
                 </h3>
-                <p className="text-[11px] text-noir-text-muted mt-0.5 leading-relaxed">
+                <p
+                    id={descriptionId}
+                    className="mt-0.5 text-[11px] leading-relaxed text-on-surface-variant"
+                >
                     {description}
                 </p>
             </div>
@@ -42,19 +52,30 @@ function ToggleRow({
                 type="button"
                 role="switch"
                 aria-checked={checked}
+                aria-labelledby={labelId}
+                aria-describedby={descriptionId}
                 disabled={disabled}
                 onClick={() => !disabled && onChange(!checked)}
-                className={`relative inline-flex h-5 w-10 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
-                    disabled
-                        ? "opacity-50 cursor-not-allowed bg-noir-surface-alt"
-                        : "cursor-pointer " + (checked ? "bg-emerald-500" : "bg-noir-border-light")
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center ${focusRingClasses} ${
+                    disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
                 }`}
             >
                 <span
-                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${
-                        checked ? "translate-x-5" : "translate-x-0"
+                    aria-hidden="true"
+                    className={`relative inline-flex h-5 w-10 items-center rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
+                        disabled
+                            ? "bg-surface-container"
+                            : checked
+                              ? "bg-primary"
+                              : "bg-outline-variant"
                     }`}
-                />
+                >
+                    <span
+                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${
+                            checked ? "translate-x-5" : "translate-x-0"
+                        }`}
+                    />
+                </span>
             </button>
         </div>
     );
@@ -148,11 +169,11 @@ export default function NotificationSettings() {
 
     return (
         <div className="space-y-5">
-            <div className="border-b border-noir-border pb-4">
-                <h2 className="text-base font-semibold text-noir-text-bright">
+            <div className="border-b border-outline-variant pb-4">
+                <h2 className="text-base font-semibold text-on-surface">
                     {t("notifications.title")}
                 </h2>
-                <p className="text-xs text-noir-text-muted mt-0.5">
+                <p className="mt-0.5 text-xs text-on-surface-variant">
                     {t("notifications.description")}
                 </p>
             </div>

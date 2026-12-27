@@ -83,7 +83,7 @@ export default function FeedProfileCard({
                     onClick={handleCopyId}
                     title={t("profileCard.copyIdTitle")}
                     aria-label={t("profileCard.copyId")}
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2.5 font-mono text-xs text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
                 >
                     <span>#{user.publicId}</span>
                     <svg

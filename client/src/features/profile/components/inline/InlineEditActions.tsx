@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { primaryActionClasses } from "../../../../components/ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../../../../components/ui/buttonStyles";
 
 interface InlineEditActionsProps {
     saving: boolean;
@@ -31,14 +34,14 @@ export default function InlineEditActions({
                     type="button"
                     onClick={onCancel}
                     disabled={saving}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                    className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt ${focusRingClasses}`}
                 >
                     {t("inline.cancel")}
                 </button>
                 <button
                     type="submit"
                     disabled={saving}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {saving && (
                         <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />

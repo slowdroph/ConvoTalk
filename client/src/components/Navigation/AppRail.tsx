@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { useRooms } from "../../hooks/useRooms";
+import { focusRingClasses } from "../ui/buttonStyles";
 import {
     NAV_ITEMS,
     SETTINGS_ITEM,
@@ -19,7 +20,7 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
             to={item.to}
             title={t(item.labelKey)}
             aria-current={active ? "page" : undefined}
-            className={`relative flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors ${
+            className={`relative flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors ${focusRingClasses} ${
                 active
                     ? "bg-emerald-600/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
                     : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
@@ -73,7 +74,7 @@ export default function AppRail() {
                 to="/chat"
                 title="ConvoTalk"
                 aria-label={t("nav.goToChat")}
-                className="mb-3 rounded-xl p-1.5 transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+                className={`mb-3 rounded-xl p-1.5 transition-transform hover:scale-105 ${focusRingClasses}`}
             >
                 <img
                     src="/logo-192.webp" width={192} height={163}
@@ -99,7 +100,7 @@ export default function AppRail() {
                     onClick={() => void logout()}
                     title={t("nav.logoutTitle")}
                     aria-label={t("nav.logoutTitle")}
-                    className="flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                    className="flex min-h-11 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"

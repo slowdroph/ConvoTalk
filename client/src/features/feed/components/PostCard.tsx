@@ -158,7 +158,7 @@ export default function PostCard({
                                   })
                                 : t("post.authorUnavailable")
                         }
-                        className="relative shrink-0 rounded-full transition-opacity hover:opacity-90 disabled:cursor-default"
+                        className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-90 disabled:cursor-default"
                     >
                         <Avatar
                             src={post.author?.avatar}
@@ -182,7 +182,7 @@ export default function PostCard({
                                     post.author && onOpenAuthor(post.author)
                                 }
                                 disabled={!post.author}
-                                className="max-w-full truncate text-left text-sm font-bold text-slate-900 hover:underline disabled:cursor-default disabled:hover:no-underline dark:text-noir-text-bright"
+                                className="inline-flex min-h-11 max-w-full items-center truncate text-left text-sm font-bold text-slate-900 hover:underline disabled:cursor-default disabled:hover:no-underline dark:text-noir-text-bright"
                             >
                                 {post.author?.name ?? t("post.user")}
                             </button>
@@ -240,7 +240,7 @@ export default function PostCard({
                         onClick={() => setConfirmOpen(true)}
                         aria-label={t("post.delete")}
                         title={t("post.delete")}
-                        className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -296,7 +296,7 @@ export default function PostCard({
                             ? t("post.unlikeAria")
                             : t("post.likeAria")
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition-colors disabled:opacity-60 ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors disabled:opacity-60 ${
                         post.likedByMe
                             ? "text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/20"
                             : "hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-noir-surface-alt dark:hover:text-rose-400"
@@ -334,7 +334,7 @@ export default function PostCard({
                             ? t("post.hideCommentsAria")
                             : t("post.commentAria")
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition-colors ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors ${
                         commentsOpen
                             ? "text-emerald-700 dark:text-emerald-400"
                             : "hover:bg-slate-100 hover:text-emerald-700 dark:hover:bg-noir-surface-alt dark:hover:text-emerald-400"
@@ -378,7 +378,7 @@ export default function PostCard({
                             ? t("post.removeSaved")
                             : t("post.savePost")
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition-colors disabled:opacity-60 ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors disabled:opacity-60 ${
                         post.savedByMe
                             ? "text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/20"
                             : "hover:bg-slate-100 hover:text-amber-600 dark:hover:bg-noir-surface-alt dark:hover:text-amber-400"
@@ -409,7 +409,7 @@ export default function PostCard({
                     disabled={sharing}
                     aria-label={t("post.share")}
                     title={t("post.share")}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-60 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-60 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"

@@ -5,6 +5,7 @@ import Tooltip from "../ui/Tooltip";
 import { countryName } from "../../i18n/catalogs";
 import { formatLastSeen } from "../../utils/formatLastSeen";
 import { useBottomNav } from "../../hooks/useBottomNav";
+import { focusRingClasses } from "../ui/buttonStyles";
 import ChatHeaderActions from "./ChatHeaderActions";
 
 interface ChatHeaderProps {
@@ -72,7 +73,7 @@ export default function ChatHeader({
                     <Tooltip content={t("header.openConversationList")}>
                         <button
                             onClick={onOpenSidebar}
-                            className="p-2 rounded-lg transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt md:hidden shrink-0"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright lg:hidden"
                             aria-label={t("header.openConversationList")}
                         >
                             <svg
@@ -99,7 +100,7 @@ export default function ChatHeader({
                             ? onOpenUserInfo
                             : onOpenGroupInfo
                     }
-                    className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-lg px-1.5 py-1 transition-colors hover:bg-slate-100 dark:hover:bg-noir-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60"
+                    className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-slate-100 dark:hover:bg-noir-surface-alt ${focusRingClasses}`}
                     title={
                         roomType === "direct"
                             ? t("header.userInfo")
@@ -179,7 +180,7 @@ export default function ChatHeader({
                                 : t("header.hideNav")
                         }
                         aria-pressed={manualHidden}
-                        className="inline-flex lg:hidden p-2 rounded-lg transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright lg:hidden"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

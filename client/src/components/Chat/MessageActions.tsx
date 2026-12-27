@@ -41,15 +41,16 @@ export default function MessageActions({
     const { t } = useTranslation("chat");
     return (
         <div
-            aria-hidden="true"
-            className={`absolute top-1/2 -translate-y-1/2 flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg px-1.5 py-1 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity dark:bg-noir-card/90 dark:border-noir-border ${isOwn ? "right-full mr-1.5" : "left-full ml-1.5"}`}
+            className={`absolute top-1/2 -translate-y-1/2 flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg px-1.5 py-1 shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100 transition-opacity dark:bg-noir-card/90 dark:border-noir-border ${isOwn ? "right-full mr-1.5" : "left-full ml-1.5"}`}
         >
             {/* Emoji picker button */}
             <div className="relative flex items-center">
                 <Tooltip content={t("message.react")}>
                     <button
+                        type="button"
                         onClick={onTogglePicker}
-                        className="text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 transition-colors"
+                        aria-label={t("message.react")}
+                        className="rounded p-1 text-slate-500 transition-colors hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <SmileIcon />
                     </button>
@@ -66,11 +67,13 @@ export default function MessageActions({
                         {EMOJI_OPTIONS.map((emoji) => (
                             <button
                                 key={emoji}
+                                type="button"
                                 onClick={() => {
                                     onReact(emoji);
                                     onTogglePicker();
                                 }}
-                                className="text-lg hover:bg-slate-100 dark:hover:bg-noir-surface-alt rounded p-1 transition-colors"
+                                aria-label={emoji}
+                                className="rounded p-1 text-lg transition-colors hover:bg-slate-100 dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             >
                                 {emoji}
                             </button>
@@ -82,8 +85,10 @@ export default function MessageActions({
             {onReply && (
                 <Tooltip content={t("message.reply")}>
                     <button
+                        type="button"
                         onClick={onReply}
-                        className="text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 transition-colors"
+                        aria-label={t("message.reply")}
+                        className="rounded p-1 text-slate-500 transition-colors hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ReplyIcon />
                     </button>
@@ -93,8 +98,10 @@ export default function MessageActions({
             {onOpenThread && (
                 <Tooltip content={t("message.viewReplies")}>
                     <button
+                        type="button"
                         onClick={onOpenThread}
-                        className="text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 transition-colors"
+                        aria-label={t("message.viewReplies")}
+                        className="rounded p-1 text-slate-500 transition-colors hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ThreadIcon />
                     </button>
@@ -108,8 +115,10 @@ export default function MessageActions({
                     }
                 >
                     <button
+                        type="button"
                         onClick={onTogglePin}
-                        className={`transition-colors ${isPinned ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400"}`}
+                        aria-label={isPinned ? t("message.unpin") : t("message.pin")}
+                        className={`rounded p-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${isPinned ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400"}`}
                     >
                         <PinIcon filled={isPinned} />
                     </button>
@@ -120,16 +129,20 @@ export default function MessageActions({
                 <>
                     <Tooltip content={t("message.edit")}>
                         <button
+                            type="button"
                             onClick={onEdit}
-                            className="text-slate-500 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 transition-colors"
+                            aria-label={t("message.edit")}
+                            className="rounded p-1 text-slate-500 transition-colors hover:text-emerald-600 dark:text-noir-text-muted dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <EditIcon />
                         </button>
                     </Tooltip>
                     <Tooltip content={t("message.delete")}>
                         <button
+                            type="button"
                             onClick={onDelete}
-                            className="text-slate-500 hover:text-red-600 dark:text-noir-text-muted dark:hover:text-red-400 transition-colors"
+                            aria-label={t("message.delete")}
+                            className="rounded p-1 text-slate-500 transition-colors hover:text-red-600 dark:text-noir-text-muted dark:hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <TrashIcon />
                         </button>

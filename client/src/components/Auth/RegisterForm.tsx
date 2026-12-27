@@ -30,18 +30,17 @@ import CountryFlag from "../ui/CountryFlag";
 import LanguageFlag from "../ui/LanguageFlag";
 import GenderIcon from "../ui/GenderIcon";
 import AuthSubmitButton from "./AuthSubmitButton";
+import PasswordVisibilityToggle from "./PasswordVisibilityToggle";
 import RegisterProgress from "./RegisterProgress";
+import {
+    authAlertErrorClasses,
+    authFieldClasses,
+    authLabelClasses,
+    authLinkClasses,
+} from "./authStyles";
+import TextField from "../ui/TextField";
 
-const labelClass = "block text-xs font-semibold text-zinc-300";
-
-const fieldIconClass =
-    "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500";
-
-const inputClass =
-    "w-full rounded-xl bg-[#131c13]/90 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition duration-150";
-
-const iconInputClass =
-    "w-full rounded-xl bg-[#131c13]/90 border border-white/10 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none transition duration-150";
+const sharedFieldClass = `${authFieldClasses} px-3.5 py-2.5 text-sm`;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -232,10 +231,7 @@ export default function RegisterForm() {
             <RegisterProgress current={step + 1} total={STEPS.length} />
 
             {error && (
-                <div
-                    role="alert"
-                    className="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-2 rounded-xl text-sm"
-                >
+                <div role="alert" className={authAlertErrorClasses}>
                     {error}
                 </div>
             )}
@@ -243,7 +239,7 @@ export default function RegisterForm() {
             {info && (
                 <div
                     role="status"
-                    className="bg-emerald-500/10 border border-emerald-500/50 text-emerald-400 px-4 py-2 rounded-xl text-sm"
+                    className="rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary"
                 >
                     {info}
                 </div>
@@ -254,11 +250,11 @@ export default function RegisterForm() {
                     <h3
                         ref={headingRef}
                         tabIndex={-1}
-                        className="text-base font-semibold text-white outline-none"
+                        className="text-base font-semibold text-on-surface outline-none"
                     >
                         {t(STEPS[step].titleKey)}
                     </h3>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-on-surface-variant">
                         {t(STEPS[step].descriptionKey)}
                     </p>
                 </div>
@@ -266,180 +262,115 @@ export default function RegisterForm() {
                 <div className="mt-4 space-y-4">
                     {step === 0 && (
                         <>
-                            <div className="space-y-1.5">
-                                <label htmlFor="name" className={labelClass}>
-                                    {t("register.fields.name")}
-                                </label>
-                                <div className="relative rounded-lg shadow-sm">
-                                    <div className={fieldIconClass}>
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            className="h-4 w-4"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            strokeWidth={2}
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                                            />
-                                        </svg>
-                                    </div>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        id="name"
-                                        autoComplete="name"
-                                        placeholder={t("register.fields.namePlaceholder")}
-                                        aria-label={t("register.fields.name")}
-                                        value={name}
-                                        onChange={(e) => {
-                                            setName(e.target.value);
-                                            clearError();
-                                        }}
-                                        required
-                                        maxLength={50}
-                                        className={iconInputClass}
-                                    />
-                                </div>
-                            </div>
+                            <TextField
+                                type="text"
+                                name="name"
+                                id="name"
+                                label={t("register.fields.name")}
+                                autoComplete="name"
+                                placeholder={t("register.fields.namePlaceholder")}
+                                value={name}
+                                onChange={(e) => {
+                                    setName(e.target.value);
+                                    clearError();
+                                }}
+                                required
+                                maxLength={50}
+                                leadingIcon={
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true"
+                                        className="h-4 w-4"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={2}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                        />
+                                    </svg>
+                                }
+                            />
 
-                            <div className="space-y-1.5">
-                                <label
-                                    htmlFor="register-email"
-                                    className={labelClass}
-                                >
-                                    {t("register.fields.email")}
-                                </label>
-                                <div className="relative rounded-lg shadow-sm">
-                                    <div className={fieldIconClass}>
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            className="h-4 w-4"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            strokeWidth={2}
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                            />
-                                        </svg>
-                                    </div>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        id="register-email"
-                                        autoComplete="email"
-                                        placeholder={t("register.fields.emailPlaceholder")}
-                                        aria-label={t("register.fields.email")}
-                                        value={email}
-                                        onChange={(e) => {
-                                            setEmail(e.target.value);
-                                            clearError();
-                                        }}
-                                        required
-                                        maxLength={100}
-                                        className={iconInputClass}
-                                    />
-                                </div>
-                            </div>
+                            <TextField
+                                type="email"
+                                name="email"
+                                id="register-email"
+                                label={t("register.fields.email")}
+                                autoComplete="email"
+                                placeholder={t("register.fields.emailPlaceholder")}
+                                value={email}
+                                onChange={(e) => {
+                                    setEmail(e.target.value);
+                                    clearError();
+                                }}
+                                required
+                                maxLength={100}
+                                leadingIcon={
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true"
+                                        className="h-4 w-4"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={2}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                        />
+                                    </svg>
+                                }
+                            />
 
-                            <div className="space-y-1.5">
-                                <label
-                                    htmlFor="register-password"
-                                    className={labelClass}
-                                >
-                                    {t("register.fields.password")}
-                                </label>
-                                <div className="relative rounded-lg shadow-sm">
-                                    <div className={fieldIconClass}>
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            className="h-4 w-4"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            strokeWidth={2}
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                                            />
-                                        </svg>
-                                    </div>
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        name="password"
-                                        id="register-password"
-                                        autoComplete="new-password"
-                                        placeholder={t("register.fields.passwordPlaceholder")}
-                                        aria-label={t("register.fields.password")}
-                                        value={password}
-                                        onChange={(e) => {
-                                            setPassword(e.target.value);
-                                            clearError();
-                                        }}
-                                        required
-                                        minLength={8}
-                                        maxLength={128}
-                                        className={`${iconInputClass} pr-10`}
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() =>
+                            <TextField
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                id="register-password"
+                                label={t("register.fields.password")}
+                                autoComplete="new-password"
+                                placeholder={t("register.fields.passwordPlaceholder")}
+                                value={password}
+                                onChange={(e) => {
+                                    setPassword(e.target.value);
+                                    clearError();
+                                }}
+                                required
+                                minLength={8}
+                                maxLength={128}
+                                leadingIcon={
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true"
+                                        className="h-4 w-4"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        strokeWidth={2}
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                        />
+                                    </svg>
+                                }
+                                trailing={
+                                    <PasswordVisibilityToggle
+                                        visible={showPassword}
+                                        onToggle={() =>
                                             setShowPassword((prev) => !prev)
                                         }
-                                        aria-label={
-                                            showPassword
-                                                ? t("login.hidePassword")
-                                                : t("login.showPassword")
-                                        }
-                                        className={`absolute inset-y-0 right-0 flex items-center pr-3.5 transition-colors focus:outline-none ${
-                                            showPassword
-                                                ? "text-emerald-400"
-                                                : "text-zinc-500 hover:text-zinc-300"
-                                        }`}
-                                    >
-                                        {showPassword ? (
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                className="h-4 w-4"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke="currentColor"
-                                                strokeWidth={2}
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"
-                                                />
-                                            </svg>
-                                        ) : (
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                className="h-4 w-4"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke="currentColor"
-                                                strokeWidth={2}
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                                                />
-                                            </svg>
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
+                                        showLabel={t("login.showPassword")}
+                                        hideLabel={t("login.hidePassword")}
+                                    />
+                                }
+                            />
                         </>
                     )}
 
@@ -449,7 +380,7 @@ export default function RegisterForm() {
                                 <div className="space-y-1.5">
                                     <label
                                         htmlFor="register-gender"
-                                        className={labelClass}
+                                        className={authLabelClasses}
                                     >
                                         {t("register.fields.gender")}
                                     </label>
@@ -461,7 +392,7 @@ export default function RegisterForm() {
                                             setGender(value);
                                             clearError();
                                         }}
-                                        tone="onDark"
+                                        tone="auth"
                                         placeholder={t("register.fields.select")}
                                         options={[
                                             {
@@ -486,7 +417,7 @@ export default function RegisterForm() {
                                 <div className="space-y-1.5">
                                     <label
                                         htmlFor="register-birthdate-day"
-                                        className={labelClass}
+                                        className={authLabelClasses}
                                     >
                                         {t("register.fields.birthdate")}
                                     </label>
@@ -499,12 +430,12 @@ export default function RegisterForm() {
                                         }}
                                         disabled={loading}
                                         required
-                                        className={inputClass}
+                                        className={sharedFieldClass}
                                     />
                                 </div>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed text-zinc-500">
+                            <p className="text-[11px] leading-relaxed text-on-surface-variant">
                                 {t("register.hints.birthdatePrivacy")}
                             </p>
                         </>
@@ -516,7 +447,7 @@ export default function RegisterForm() {
                                 <div className="space-y-1.5">
                                     <label
                                         htmlFor="register-country"
-                                        className={labelClass}
+                                        className={authLabelClasses}
                                     >
                                         {t("register.fields.country")}
                                     </label>
@@ -528,7 +459,7 @@ export default function RegisterForm() {
                                             setCountry(value);
                                             clearError();
                                         }}
-                                        tone="onDark"
+                                        tone="auth"
                                         placeholder={t("register.fields.select")}
                                         options={[
                                             {
@@ -555,7 +486,7 @@ export default function RegisterForm() {
                                 <div className="space-y-1.5">
                                     <label
                                         htmlFor="register-city"
-                                        className={labelClass}
+                                        className={authLabelClasses}
                                     >
                                         {t("register.fields.city")}
                                     </label>
@@ -569,12 +500,12 @@ export default function RegisterForm() {
                                         country={country || undefined}
                                         maxLength={80}
                                         placeholder={t("register.fields.cityPlaceholder")}
-                                        className={inputClass}
+                                        className={sharedFieldClass}
                                     />
                                 </div>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed text-zinc-500">
+                            <p className="text-[11px] leading-relaxed text-on-surface-variant">
                                 {t("register.hints.location")}
                             </p>
                         </>
@@ -584,10 +515,10 @@ export default function RegisterForm() {
                         <>
                             <div className="space-y-1.5">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-zinc-300">
+                                    <span className="text-xs font-semibold text-on-surface">
                                         {t("register.fields.spokenLanguages")}
                                     </span>
-                                    <span className="text-[11px] text-zinc-500">
+                                    <span className="text-[11px] text-on-surface-variant">
                                         {languages.length}/{MAX_LANGUAGES}
                                     </span>
                                 </div>
@@ -597,13 +528,13 @@ export default function RegisterForm() {
                                     onChange={setLanguageQuery}
                                     placeholder={t("register.fields.languageSearchPlaceholder")}
                                     label={t("register.fields.languageSearchLabel")}
-                                    className="w-full rounded-lg border border-white/10 bg-[#131c13]/60 py-2 pl-8 pr-2.5 text-xs text-zinc-200 outline-none transition-colors placeholder:text-zinc-500 focus:border-emerald-500/50"
+                                    className="w-full rounded-lg border border-outline bg-surface-container-lowest py-2 pl-8 pr-2.5 text-xs text-on-surface outline-none transition-colors placeholder:text-on-surface-variant focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 />
 
                                 <div className="max-h-56 space-y-3 overflow-y-auto pr-1 custom-scrollbar">
                                     {languageGroups.map((group) => (
                                         <div key={group.region}>
-                                            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                                            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
                                                 {languageRegionLabel(group.region)}
                                             </p>
                                             <div className="flex flex-wrap gap-1.5">
@@ -624,10 +555,10 @@ export default function RegisterForm() {
                                                             aria-pressed={
                                                                 selected
                                                             }
-                                                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                                                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                                                                 selected
-                                                                    ? "border-emerald-500/40 bg-emerald-600/20 text-emerald-300"
-                                                                    : "border-white/10 bg-[#131c13]/60 text-zinc-400 hover:border-emerald-500/30 hover:text-emerald-300"
+                                                                    ? "border-primary/50 bg-primary/15 text-primary"
+                                                                    : "border-outline bg-surface-container text-on-surface-variant hover:border-primary/40 hover:text-primary"
                                                             }`}
                                                         >
                                                             <LanguageFlag
@@ -644,7 +575,7 @@ export default function RegisterForm() {
                                     ))}
 
                                     {languageGroups.length === 0 && (
-                                        <p className="rounded-lg border border-dashed border-white/10 p-2.5 text-center text-[11px] text-zinc-500">
+                                        <p className="rounded-lg border border-dashed border-outline p-2.5 text-center text-[11px] text-on-surface-variant">
                                             {t("register.fields.noLanguages", {
                                                 query: languageQuery,
                                             })}
@@ -654,7 +585,7 @@ export default function RegisterForm() {
 
                                 {languages.length > 0 && (
                                     <div className="space-y-1.5 pt-1">
-                                        <span className="text-[11px] text-zinc-500">
+                                        <span className="text-[11px] text-on-surface-variant">
                                             {t("register.fields.levelsTitle")}
                                         </span>
                                         {languages.map((code) => {
@@ -664,9 +595,9 @@ export default function RegisterForm() {
                                             return (
                                                 <div
                                                     key={code}
-                                                    className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#131c13]/60 px-2.5 py-1.5"
+                                                    className="flex items-center justify-between gap-2 rounded-lg border border-outline bg-surface-container px-2.5 py-1.5"
                                                 >
-                                                    <span className="text-[11px] text-zinc-300">
+                                                    <span className="text-[11px] text-on-surface">
                                                         <LanguageFlag
                                                             language={option.id}
                                                             fallbackEmoji={option.emoji}
@@ -676,7 +607,7 @@ export default function RegisterForm() {
                                                     </span>
                                                     <Select
                                                         size="sm"
-                                                        tone="onDark"
+                                                        tone="auth"
                                                         fullWidth={false}
                                                         ariaLabel={t("register.fields.levelOf", {
                                                             language: spokenLanguageLabel(option.id),
@@ -721,15 +652,15 @@ export default function RegisterForm() {
                                         setAcceptedTerms(e.target.checked);
                                         clearError();
                                     }}
-                                    className="mt-0.5 h-4 w-4 rounded border-white/10 bg-[#131c13] text-emerald-500 focus:ring-emerald-500/20 cursor-pointer"
+                                    className="mt-0.5 h-4 w-4 cursor-pointer rounded border-outline bg-surface-container-lowest accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                 />
-                                <span className="text-zinc-400 text-xs leading-relaxed">
+                                <span className="text-xs leading-relaxed text-on-surface-variant">
                                     {t("register.terms.prefix")}{" "}
                                     <a
                                         href="/terms"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                                        className={`${authLinkClasses} underline`}
                                     >
                                         {t("register.terms.termsLink")}
                                     </a>{" "}
@@ -738,7 +669,7 @@ export default function RegisterForm() {
                                         href="/privacy"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                                        className={`${authLinkClasses} underline`}
                                     >
                                         {t("register.terms.privacyLink")}
                                     </a>
@@ -756,7 +687,7 @@ export default function RegisterForm() {
                         type="button"
                         onClick={handleBack}
                         disabled={loading}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/3 px-3.5 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-outline bg-surface-container px-3.5 py-3 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

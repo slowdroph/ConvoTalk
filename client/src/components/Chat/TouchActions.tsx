@@ -51,8 +51,10 @@ export default function TouchActions({
         >
             <Tooltip content={t("message.react")}>
                 <button
+                    type="button"
                     onClick={onTogglePicker}
-                    className="p-2 rounded-md hover:bg-slate-100 text-slate-600 dark:hover:bg-noir-surface-alt dark:text-noir-text-muted transition-colors"
+                    aria-label={t("message.react")}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                     <SmileIcon />
                 </button>
@@ -60,8 +62,10 @@ export default function TouchActions({
             {onReply && (
                 <Tooltip content={t("message.reply")}>
                     <button
+                        type="button"
                         onClick={onReply}
-                        className="p-2 rounded-md hover:bg-slate-100 text-slate-600 dark:hover:bg-noir-surface-alt dark:text-noir-text-muted transition-colors"
+                        aria-label={t("message.reply")}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ReplyIcon />
                     </button>
@@ -70,8 +74,10 @@ export default function TouchActions({
             {onOpenThread && (
                 <Tooltip content={t("message.viewReplies")}>
                     <button
+                        type="button"
                         onClick={onOpenThread}
-                        className="p-2 rounded-md hover:bg-slate-100 text-slate-600 dark:hover:bg-noir-surface-alt dark:text-noir-text-muted transition-colors"
+                        aria-label={t("message.viewReplies")}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ThreadIcon />
                     </button>
@@ -84,8 +90,10 @@ export default function TouchActions({
                     }
                 >
                     <button
+                        type="button"
                         onClick={onTogglePin}
-                        className={`p-2 rounded-md hover:bg-slate-100 dark:hover:bg-noir-surface-alt transition-colors ${isPinned ? "text-emerald-600 dark:text-emerald-400" : "text-slate-600 dark:text-noir-text-muted"}`}
+                        aria-label={isPinned ? t("message.unpin") : t("message.pin")}
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring dark:hover:bg-noir-surface-alt ${isPinned ? "text-emerald-600 dark:text-emerald-400" : "text-slate-600 dark:text-noir-text-muted"}`}
                     >
                         <PinIcon filled={isPinned} />
                     </button>
@@ -95,16 +103,20 @@ export default function TouchActions({
                 <>
                     <Tooltip content={t("message.edit")}>
                         <button
+                            type="button"
                             onClick={onEdit}
-                            className="p-2 rounded-md hover:bg-slate-100 text-slate-600 dark:hover:bg-noir-surface-alt dark:text-noir-text-muted transition-colors"
+                            aria-label={t("message.edit")}
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <EditIcon />
                         </button>
                     </Tooltip>
                     <Tooltip content={t("message.delete")}>
                         <button
+                            type="button"
                             onClick={onDelete}
-                            className="p-2 rounded-md hover:bg-slate-100 text-slate-600 dark:hover:bg-noir-surface-alt dark:text-noir-text-muted transition-colors"
+                            aria-label={t("message.delete")}
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <TrashIcon />
                         </button>

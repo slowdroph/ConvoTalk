@@ -62,7 +62,7 @@ export default function FeedFilters({
                             type="button"
                             onClick={() => onChange(option.value)}
                             aria-pressed={active}
-                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                                 active
                                     ? "border-emerald-500/40 bg-emerald-600/15 text-emerald-700 dark:text-emerald-400"
                                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
@@ -89,7 +89,7 @@ export default function FeedFilters({
                         type="button"
                         onClick={() => onChange(option.value)}
                         aria-pressed={active}
-                        className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                        className={`flex min-h-11 w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
                             active
                                 ? "border-emerald-500/20 bg-emerald-600/15 text-emerald-700 dark:text-emerald-400"
                                 : "border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"

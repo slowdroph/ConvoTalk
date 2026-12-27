@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useRooms } from "../../hooks/useRooms";
 import { useBottomNav } from "../../hooks/useBottomNav";
+import { focusRingClasses } from "../ui/buttonStyles";
 import {
     MOBILE_NAV_ITEMS,
     isNavItemActive,
@@ -19,7 +20,7 @@ function BottomLink({ item, badge }: { item: NavItem; badge?: number }) {
         <Link
             to={item.to}
             aria-current={active ? "page" : undefined}
-            className={`relative flex flex-1 flex-col items-center justify-center gap-1 transition-colors ${
+            className={`relative flex flex-1 flex-col items-center justify-center gap-1 transition-colors ${focusRingClasses} ${
                 active
                     ? "text-emerald-700 dark:text-emerald-400"
                     : "text-slate-500 dark:text-noir-text-muted"

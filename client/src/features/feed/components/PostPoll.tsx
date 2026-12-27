@@ -34,7 +34,7 @@ export default function PostPoll({
                                 ? t("poll.removeVote", { option: option.text })
                                 : t("poll.vote", { option: option.text })
                         }
-                        className={`relative w-full overflow-hidden rounded-xl border text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70 ${
+                        className={`relative min-h-11 w-full overflow-hidden rounded-xl border text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70 ${
                             selected
                                 ? "border-emerald-500/50 dark:border-emerald-500/50"
                                 : "border-slate-200 hover:border-emerald-500/40 dark:border-noir-border dark:hover:border-emerald-800/50"

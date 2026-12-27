@@ -10,7 +10,7 @@ interface OptionSearchProps {
 }
 
 const DEFAULT_CLASS =
-    "w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright dark:placeholder:text-noir-text-muted/70";
+    "min-h-11 w-full rounded-lg border border-outline bg-surface-container-lowest py-1.5 pl-8 pr-2.5 text-xs text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export default function OptionSearch({
     value,
@@ -26,7 +26,7 @@ export default function OptionSearch({
         <div className="relative">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-noir-text-muted"
+                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-on-surface-variant"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

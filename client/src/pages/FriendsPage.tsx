@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { primaryActionClasses } from "../components/ui/buttonStyles";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../components/ui/buttonStyles";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useSocket } from "../hooks/useSocket";
 import { useFriendsContext } from "../hooks/useFriendsContext";
 import { useToast } from "../contexts/ToastContext";
@@ -24,14 +28,14 @@ import type { FriendPayload, FriendRequest } from "../types";
 
 type Tab = "incoming" | "outgoing" | "friends";
 
-const FOCUS_RING =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-noir-surface";
+const FOCUS_RING = focusRingClasses;
 
 const GRID_CLASS =
     "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 items-stretch";
 
 export default function FriendsPage() {
     const { t } = useTranslation("friends");
+    usePageTitle(t("title"));
     const navigate = useNavigate();
     const { socket, onlineUsers } = useSocket();
     const { showToast } = useToast();
@@ -200,7 +204,7 @@ export default function FriendsPage() {
                     <button
                         type="button"
                         onClick={() => void onRetry()}
-                        className={`mt-3 inline-flex min-h-10 items-center rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border ${FOCUS_RING}`}
+                        className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border ${FOCUS_RING}`}
                     >
                         {t("common:actions.retry")}
                     </button>
@@ -213,7 +217,7 @@ export default function FriendsPage() {
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-noir-base">
-            <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+            <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-col gap-1">
@@ -226,7 +230,7 @@ export default function FriendsPage() {
                         </div>
                         <Link
                             to="/discover"
-                            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
                         >
                             <Icon name="person_add" className="text-base" />
                             {t("header.findPeople")}
@@ -246,7 +250,7 @@ export default function FriendsPage() {
                                     role="tab"
                                     aria-selected={tab === item.key}
                                     onClick={() => setTab(item.key)}
-                                    className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
+                                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
                                         tab === item.key
                                             ? primaryActionClasses
                                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
@@ -285,7 +289,7 @@ export default function FriendsPage() {
                                     }
                                     placeholder={t("search.placeholder")}
                                     aria-label={t("search.label")}
-                                    className={`min-h-11 w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted ${FOCUS_RING}`}
+                                    className={`min-h-11 w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted ${FOCUS_RING}`}
                                 />
                             </label>
                             {renderState(
@@ -341,7 +345,7 @@ export default function FriendsPage() {
                                         type="button"
                                         onClick={friendsQuery.loadMore}
                                         disabled={friendsQuery.loadingMore}
-                                        className={`inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                                        className={`inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
                                     >
                                         {friendsQuery.loadingMore
                                             ? t("errors.loading")
@@ -423,14 +427,14 @@ export default function FriendsPage() {
                         </div>
                         <Link
                             to="/discover"
-                            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
                         >
                             {t("discover.cta")}
                             <Icon name="arrow_forward" className="text-base" />
                         </Link>
                     </aside>
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

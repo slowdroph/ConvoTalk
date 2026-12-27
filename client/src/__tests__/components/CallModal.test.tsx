@@ -75,9 +75,9 @@ describe("CallModal", () => {
             cameraOff: true,
             callStartTime: Date.now(),
         };
-        const { container } = render(<CallModal {...props} />);
+        render(<CallModal {...props} />);
 
-        expect(container.querySelectorAll("video")).toHaveLength(1);
+        expect(document.querySelectorAll("video")).toHaveLength(1);
         fireEvent.click(
             screen.getByRole("button", { name: "Ligar câmera" }),
         );
@@ -113,7 +113,7 @@ describe("CallModal", () => {
     });
 
     it("exibe placeholder de vídeo e áudio em conexão", () => {
-        const { container, rerender } = render(
+        const { rerender } = render(
             <CallModal
                 {...baseProps}
                 phase="connecting"
@@ -136,7 +136,7 @@ describe("CallModal", () => {
                 localStream={{} as MediaStream}
             />,
         );
-        expect(container.querySelectorAll("video")).toHaveLength(0);
+        expect(document.querySelectorAll("video")).toHaveLength(0);
         expect(
             screen.getByRole("button", { name: "Silenciar" }),
         ).toBeInTheDocument();

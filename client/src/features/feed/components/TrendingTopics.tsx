@@ -67,7 +67,7 @@ export default function TrendingTopics({
                             <button
                                 type="button"
                                 onClick={onRetry}
-                                className="mt-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                                className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
                             >
                                 {t("trending.retry")}
                             </button>
@@ -89,7 +89,7 @@ export default function TrendingTopics({
                         aria-label={t("trending.searchTag", {
                             tag: topic.tag,
                         })}
-                        className="w-full rounded-xl border border-slate-100 bg-slate-50 p-2 text-left transition-colors hover:border-emerald-500/30 hover:bg-emerald-50 dark:border-noir-border/50 dark:bg-noir-surface-alt/40 dark:hover:border-emerald-800/40 dark:hover:bg-emerald-950/20"
+                        className="min-h-11 w-full rounded-xl border border-slate-100 bg-slate-50 p-2 text-left transition-colors hover:border-emerald-500/30 hover:bg-emerald-50 dark:border-noir-border/50 dark:bg-noir-surface-alt/40 dark:hover:border-emerald-800/40 dark:hover:bg-emerald-950/20"
                     >
                         <p className="truncate text-xs font-semibold text-slate-900 dark:text-noir-text-bright">
                             {topic.tag}

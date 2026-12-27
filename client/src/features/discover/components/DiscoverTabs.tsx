@@ -18,7 +18,7 @@ export default function DiscoverTabs() {
                     to={tab.to}
                     end={tab.end}
                     className={({ isActive }) =>
-                        `inline-flex min-h-10 items-center rounded-xl border px-3.5 text-xs font-medium transition-colors ${FOCUS_RING} ${
+                        `inline-flex min-h-11 items-center rounded-xl border px-3.5 text-xs font-medium transition-colors ${FOCUS_RING} ${
                             isActive
                                 ? "border-emerald-600/30 bg-emerald-50 text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400"
                                 : "border-transparent text-slate-600 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"

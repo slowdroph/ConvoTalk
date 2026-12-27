@@ -122,6 +122,27 @@
     }
 }
 
+@layer base {
+    :where(
+        a,
+        button,
+        input,
+        select,
+        textarea,
+        summary,
+        [tabindex],
+        [role="button"],
+        [role="switch"],
+        [role="option"],
+        [role="menuitem"],
+        [role="menuitemradio"],
+        [role="menuitemcheckbox"]
+    ):focus-visible {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
+    }
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -562,21 +583,31 @@ html[data-theme="light"] .glass-card {
 .bounce-3 { animation: dot-bounce 1.2s infinite ease-in-out 0.4s;
 }
 
-.auth-dark {
-    --color-focus-ring: #f8fafc;
-    background-color: #080d08;
+.auth-shell {
+    background-color: var(--color-background);
     font-family: var(--font-hanken);
 }
 
-.auth-dark .auth-dot-matrix {
-    background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+.auth-shell .auth-dot-matrix {
+    background-image: radial-gradient(
+        color-mix(in srgb, var(--color-primary) 16%, transparent) 1px,
+        transparent 1px
+    );
     background-size: 28px 28px;
 }
 
-.auth-dark .auth-radial-glow {
-    background: radial-gradient(circle at 30% 40%, rgba(0, 168, 75, 0.14) 0%, rgba(14, 21, 14, 0) 65%);
+.auth-shell .auth-radial-glow {
+    background: radial-gradient(
+        circle at 30% 40%,
+        color-mix(in srgb, var(--color-primary) 12%, transparent) 0%,
+        transparent 65%
+    );
 }
 
-.auth-dark .auth-radial-glow-right {
-    background: radial-gradient(circle at 80% 60%, rgba(16, 185, 129, 0.08) 0%, rgba(14, 21, 14, 0) 55%);
+.auth-shell .auth-radial-glow-right {
+    background: radial-gradient(
+        circle at 80% 60%,
+        color-mix(in srgb, var(--color-primary) 8%, transparent) 0%,
+        transparent 55%
+    );
 }

@@ -1,6 +1,11 @@
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import AuthLayout from "../components/Auth/AuthLayout";
+import {
+    authCardClasses,
+    authSecondaryActionClasses,
+} from "../components/Auth/authStyles";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
 import { useAuth } from "../hooks/useAuth";
@@ -39,13 +44,17 @@ export default function VerifyEmailPage() {
     }, [token, t, refreshUser]);
 
     return (
-        <div className="min-h-dvh-fallback bg-zinc-950 flex items-center justify-center px-4">
-            <div className="w-full max-w-md">
-                <div className="bg-zinc-900 rounded-2xl p-8 shadow-xl border border-zinc-800 text-center space-y-4">
+        <AuthLayout>
+            <div className={`max-w-md text-center ${authCardClasses}`}>
+                <div className="space-y-4">
                     {status === "loading" && (
                         <>
-                            <div className="w-16 h-16 border-2 border-green-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                            <h1 className="text-white text-lg font-semibold">
+                            <div
+                                role="status"
+                                aria-label={t("verify.loading")}
+                                className="mx-auto h-16 w-16 animate-spin rounded-full border-2 border-primary border-t-transparent"
+                            />
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("verify.loading")}
                             </h1>
                         </>
@@ -53,9 +62,10 @@ export default function VerifyEmailPage() {
 
                     {status === "success" && (
                         <>
-                            <div className="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-on-primary">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true"
                                     className="h-8 w-8 text-on-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
@@ -69,13 +79,15 @@ export default function VerifyEmailPage() {
                                     />
                                 </svg>
                             </div>
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("verify.successTitle")}
                             </h1>
-                            <p className="text-zinc-400 text-sm">{message}</p>
+                            <p className="text-sm text-on-surface-variant">
+                                {message}
+                            </p>
                             <Link
                                 to={user ? "/chat" : "/login"}
-                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses}`}
+                                className={`flex w-full items-center justify-center rounded-lg py-3 text-sm font-medium transition-colors ${primaryActionClasses}`}
                             >
                                 {user
                                     ? t("verify.continueToApp")
@@ -86,10 +98,11 @@ export default function VerifyEmailPage() {
 
                     {status === "error" && (
                         <>
-                            <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-on-accent">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-primary"
+                                    aria-hidden="true"
+                                    className="h-8 w-8 text-on-accent"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -102,13 +115,15 @@ export default function VerifyEmailPage() {
                                     />
                                 </svg>
                             </div>
-                            <h1 className="text-white text-lg font-semibold">
+                            <h1 className="text-lg font-semibold text-on-surface">
                                 {t("verify.errorTitle")}
                             </h1>
-                            <p className="text-zinc-400 text-sm">{message}</p>
+                            <p className="text-sm text-on-surface-variant">
+                                {message}
+                            </p>
                             <Link
                                 to="/login"
-                                className="block w-full py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-medium rounded-lg transition-colors text-sm"
+                                className={`rounded-lg py-3 text-sm ${authSecondaryActionClasses}`}
                             >
                                 {t("verify.backToLogin")}
                             </Link>
@@ -116,6 +131,6 @@ export default function VerifyEmailPage() {
                     )}
                 </div>
             </div>
-        </div>
+        </AuthLayout>
     );
 }

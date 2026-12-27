@@ -127,7 +127,7 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
                     placeholder={t("sidebar.userSearchPlaceholder")}
                     maxLength={50}
                     autoComplete="off"
-                    className="flex-1 px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-base placeholder-zinc-500 focus:outline-none focus:border-green-500 transition-colors"
+                    className="flex-1 px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface text-base placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 <button
                     onClick={() => {

@@ -12,7 +12,9 @@ import { useAuth } from "../hooks/useAuth";
 import { useToast } from "../contexts/ToastContext";
 import { useRooms } from "../hooks/useRooms";
 import { useNotifications } from "../hooks/useNotifications";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
     IncomingCallProvider,
     useIncomingCall,
@@ -37,6 +39,7 @@ export default function ChatPage() {
 
 function ChatPageInner() {
     const { t } = useTranslation("chat");
+    const { t: tCommon } = useTranslation("common");
     const { roomId } = useParams();
     const navigate = useNavigate();
     const {
@@ -53,6 +56,7 @@ function ChatPageInner() {
         updateRoom,
     } = useRooms();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const isDesktop = useMediaQuery("(min-width: 1024px)");
     const [highlightMessageId, setHighlightMessageId] = useState<string | null>(
         null,
     );
@@ -159,6 +163,13 @@ function ChatPageInner() {
         return () => setActiveRoom(null);
     }, [setActiveRoom]);
 
+    useEffect(() => {
+        if (isDesktop && sidebarOpen) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setSidebarOpen(false);
+        }
+    }, [isDesktop, sidebarOpen]);
+
     const handleSelectRoom = (roomId: string, messageId?: string) => {
         setActiveRoom(roomId);
         markRoomRead(roomId);
@@ -263,6 +274,8 @@ function ChatPageInner() {
 
     const activeRoomData = rooms.find((r) => r._id === activeRoom);
 
+    usePageTitle(activeRoomData?.name ?? tCommon("nav.chat"));
+
     const callerParticipant =
         incomingCall && activeRoomData
             ? rooms
@@ -349,7 +362,7 @@ function ChatPageInner() {
                         />
                         <button
                             onClick={() => setSidebarOpen(true)}
-                            className="md:hidden self-center flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm rounded-lg transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-border dark:text-noir-text-bright"
+                            className="min-h-11 self-center inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border lg:hidden"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -372,7 +385,7 @@ function ChatPageInner() {
                     <div className="flex-1 flex items-center justify-center text-slate-500 dark:text-noir-text-muted">
                         <button
                             onClick={() => setSidebarOpen(true)}
-                            className="md:hidden flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm rounded-lg transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-border dark:text-noir-text-bright"
+                            className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border lg:hidden"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

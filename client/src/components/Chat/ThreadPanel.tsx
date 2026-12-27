@@ -163,7 +163,7 @@ export default function ThreadPanel({
     };
 
     return (
-        <div className="fixed inset-0 z-40 w-full md:relative md:w-80 md:z-auto flex flex-col border-t md:border-t-0 md:border-l border-noir-border bg-noir-surface md:max-h-full">
+        <div className="fixed inset-0 z-40 flex w-full flex-col border-t border-noir-border bg-noir-surface lg:relative lg:z-auto lg:max-h-full lg:w-80 lg:border-l lg:border-t-0">
             <div className="px-4 py-3 border-b border-noir-border flex items-center justify-between shrink-0 pt-[max(0.75rem,env(safe-area-inset-top))]">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
                     {t("thread.title")}

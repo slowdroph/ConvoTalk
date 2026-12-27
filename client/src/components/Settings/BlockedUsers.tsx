@@ -131,7 +131,7 @@ export default function BlockedUsers() {
                             </div>
                             <button
                                 onClick={() => handleUnblock(user._id)}
-                                className="px-3 py-1.5 rounded-lg bg-noir-surface-alt hover:bg-noir-card text-xs font-medium text-noir-text-bright border border-noir-border-light transition cursor-pointer shrink-0"
+                                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg border border-noir-border-light bg-noir-surface-alt px-3 py-1.5 text-xs font-medium text-noir-text-bright transition hover:bg-noir-card"
                             >
                                 {t("blocked.unblock")}
                             </button>
