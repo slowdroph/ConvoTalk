@@ -21,6 +21,7 @@ function readBlock(pattern: RegExp): Palette {
     return palette;
 }
 
+const themeBlock = css.match(/@theme\s*\{([\s\S]*?)\}/)?.[1] ?? "";
 const dark = readBlock(/@theme\s*\{([\s\S]*?)\}/);
 const lightOverrides = readBlock(
     /html\[data-theme="light"\]\s*\{([\s\S]*?)\}/,
@@ -108,6 +109,16 @@ const readPairs: Array<[string, string, string, number]> = [
     ["primary-gradient-hover-to", "on-primary", "hover gradient end", 4.5],
 ];
 
+const statusRoles = [
+    { name: "success", surface: "success-surface", border: "success-border" },
+    { name: "warning", surface: "warning-surface", border: "warning-border" },
+    { name: "error", surface: "error-surface", border: "error-border" },
+    { name: "danger", surface: "danger-soft", border: "danger-border" },
+] as const;
+
+const dangerStates = ["danger", "danger-hover", "danger-active"];
+const identitySlots = [1, 2, 3, 4, 5, 6, 7, 8];
+
 describe.each(["dark", "light"] as const)("%s theme tokens", (theme) => {
     it.each(readPairs)(
         "%s / %s meets %s:%s",
@@ -191,6 +202,146 @@ describe.each(["dark", "light"] as const)("%s theme tokens", (theme) => {
                 `${theme}: outgoing bubble sample ${sample}`,
             ).toBeGreaterThanOrEqual(4.5);
         }
+    });
+
+    it("keeps primary selected states and borders distinguishable", () => {
+        expectContrast(theme, "primary", "primary-soft", 4.5, "primary on soft");
+        expectContrast(theme, "on-surface", "primary-soft", 4.5, "text on soft primary");
+
+        for (const surface of ["primary-soft", ...surfaces]) {
+            expectContrast(
+                theme,
+                "primary-border",
+                surface,
+                3,
+                `primary border on ${surface}`,
+            );
+        }
+    });
+
+    it("keeps status roles legible on surfaces and their state surfaces", () => {
+        for (const { name, surface } of statusRoles) {
+            for (const baseSurface of surfaces) {
+                expectContrast(
+                    theme,
+                    name,
+                    baseSurface,
+                    4.5,
+                    `${name} on ${baseSurface}`,
+                );
+            }
+            expectContrast(theme, name, surface, 4.5, `${name} on ${surface}`);
+            expectContrast(theme, "on-surface", surface, 4.5, `text on ${surface}`);
+        }
+    });
+
+    it("keeps status borders distinguishable from surfaces", () => {
+        for (const { border, surface } of statusRoles) {
+            for (const baseSurface of [...surfaces, surface]) {
+                expectContrast(
+                    theme,
+                    border,
+                    baseSurface,
+                    3,
+                    `${border} on ${baseSurface}`,
+                );
+            }
+        }
+    });
+
+    it("keeps destructive action states legible", () => {
+        for (const state of dangerStates) {
+            expectContrast(theme, "on-danger", state, 4.5, `on-danger on ${state}`);
+        }
+    });
+
+    it("keeps presence roles distinguishable on every surface", () => {
+        for (const role of ["presence-online", "presence-offline"]) {
+            for (const surface of surfaces) {
+                expectContrast(theme, role, surface, 4.5, `${role} on ${surface}`);
+            }
+        }
+    });
+
+    it("keeps identity foreground pairs legible", () => {
+        for (const slot of identitySlots) {
+            expectContrast(
+                theme,
+                `on-identity-${slot}`,
+                `identity-${slot}`,
+                4.5,
+                `identity ${slot}`,
+            );
+        }
+    });
+});
+
+const themedFoundationRoles = [
+    "primary-soft",
+    "primary-border",
+    "success",
+    "success-surface",
+    "success-border",
+    "warning",
+    "warning-surface",
+    "warning-border",
+    "error",
+    "error-surface",
+    "error-border",
+    "danger",
+    "danger-hover",
+    "danger-active",
+    "on-danger",
+    "danger-soft",
+    "danger-border",
+    "presence-online",
+    "presence-offline",
+    ...identitySlots.flatMap((slot) => [
+        `identity-${slot}`,
+        `on-identity-${slot}`,
+    ]),
+];
+
+it("defines dark and light values for every foundation role", () => {
+    for (const name of themedFoundationRoles) {
+        expect(token("dark", name), `dark ${name}`).toMatch(/^#[0-9a-f]{6}$/);
+        expect(token("light", name), `light ${name}`).toMatch(/^#[0-9a-f]{6}$/);
+        expect(token("light", name), `${name} must be theme-specific`).not.toBe(
+            token("dark", name),
+        );
+    }
+});
+
+it("keeps error and danger semantically distinct", () => {
+    for (const theme of ["dark", "light"] as const) {
+        expect(token(theme, "error")).not.toBe(token(theme, "danger"));
+    }
+});
+
+describe("typography token aliases", () => {
+    it("maps the canonical sans alias to Hanken Grotesk", () => {
+        expect(themeBlock).toMatch(
+            /--font-sans:\s*"Hanken Grotesk",\s*sans-serif;/,
+        );
+        expect(themeBlock).toMatch(
+            /--font-hanken:\s*"Hanken Grotesk",\s*sans-serif;/,
+        );
+    });
+
+    it("keeps Geist as the dedicated compact-family alias", () => {
+        expect(themeBlock).toMatch(/--font-geist:\s*"Geist",\s*sans-serif;/);
+    });
+
+    it("does not duplicate font loading or replace the mono configuration", () => {
+        const hankenFaces = css.match(
+            /@font-face\s*\{[\s\S]*?font-family:\s*"Hanken Grotesk"/g,
+        );
+        const geistFaces = css.match(
+            /@font-face\s*\{[\s\S]*?font-family:\s*"Geist"/g,
+        );
+        expect(hankenFaces).toHaveLength(1);
+        expect(geistFaces).toHaveLength(1);
+        expect(themeBlock).not.toMatch(/--font-mono:/);
     });
 });
 
