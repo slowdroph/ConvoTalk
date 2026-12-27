@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
 import { useAuth } from "../hooks/useAuth";
+import { primaryActionClasses } from "../components/ui/buttonStyles";
 
 export default function VerifyEmailPage() {
     const { t } = useTranslation("auth");
@@ -52,10 +53,10 @@ export default function VerifyEmailPage() {
 
                     {status === "success" && (
                         <>
-                            <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto">
+                            <div className="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-accent"
+                                    className="h-8 w-8 text-on-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -74,7 +75,7 @@ export default function VerifyEmailPage() {
                             <p className="text-zinc-400 text-sm">{message}</p>
                             <Link
                                 to={user ? "/chat" : "/login"}
-                                className="block w-full py-3 bg-green-600 hover:bg-green-700 text-on-accent font-medium rounded-lg transition-colors text-sm"
+                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses}`}
                             >
                                 {user
                                     ? t("verify.continueToApp")
@@ -88,7 +89,7 @@ export default function VerifyEmailPage() {
                             <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-accent"
+                                    className="h-8 w-8 text-on-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"

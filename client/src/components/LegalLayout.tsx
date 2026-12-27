@@ -1,5 +1,6 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import LocalizedLink from "./ui/LocalizedLink";
+import { primaryActionClasses } from "./ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 
 import LanguageSelector from "./ui/LanguageSelector";
@@ -69,7 +70,7 @@ export default function LegalLayout({
                         </LocalizedLink>
                         <LocalizedLink
                             to="/login?mode=register"
-                            className="text-[13px] leading-4.5 tracking-[0.02em] font-medium bg-primary-container text-white rounded px-4 py-2 hover:opacity-90 transition-opacity"
+                            className={`text-[13px] leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                         >
                             {t("layout.register")}
                         </LocalizedLink>
@@ -157,7 +158,7 @@ export default function LegalLayout({
                             <LocalizedLink
                                 to="/login?mode=register"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-[13px] leading-4.5 tracking-[0.02em] font-medium bg-primary-container text-white rounded px-4 py-2 hover:opacity-90 transition-opacity"
+                                className={`text-[13px] leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                             >
                                 {t("layout.register")}
                             </LocalizedLink>

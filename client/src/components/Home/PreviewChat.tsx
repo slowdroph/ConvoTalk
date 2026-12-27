@@ -373,7 +373,7 @@ export default function PreviewChat() {
                             isOverLimit
                                 ? "text-error font-semibold"
                                 : isNearLimit
-                                  ? "text-primary-fixed"
+                                  ? "text-primary"
                                   : "text-on-surface-variant/70"
                         }`}
                     >

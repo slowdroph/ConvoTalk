@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { primaryActionClasses } from "./buttonStyles";
 
 export default function ChatMockup() {
     const { t } = useTranslation("common");
@@ -17,7 +18,7 @@ export default function ChatMockup() {
                 <div className="flex items-center gap-2 text-xs font-medium text-zinc-300">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <span>{t("mockup.team")}</span>
-                    <span className="text-zinc-600">•</span>
+                    <span className="text-zinc-600">â€¢</span>
                     <span className="text-emerald-400/90 font-semibold">{t("mockup.online")}</span>
                 </div>
             </div>
@@ -40,7 +41,7 @@ export default function ChatMockup() {
 
                 <div className="flex items-end justify-end gap-2 pt-1">
                     <div className="space-y-1 flex flex-col items-end">
-                        <div className="bg-[#00a84b] hover:bg-emerald-600 transition-colors text-white font-medium rounded-2xl rounded-br-sm px-4 py-2.5 max-w-xs shadow-lg shadow-emerald-950/40 text-left">
+                        <div className={`transition-colors font-medium rounded-2xl rounded-br-sm px-4 py-2.5 max-w-xs shadow-lg shadow-emerald-950/40 text-left ${primaryActionClasses}`}>
                             {t("mockup.message2")}
                         </div>
                         <div className="flex items-center gap-1 text-[10px] text-zinc-400">

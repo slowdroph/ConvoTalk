@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
@@ -106,7 +107,7 @@ export default function FriendCard({
                     type="button"
                     onClick={() => onStartConversation(friend)}
                     disabled={busy}
-                    className={`relative z-10 inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-600 bg-emerald-600 px-3 text-xs font-medium text-on-accent transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 ${FOCUS_RING}`}
+                    className={`relative z-10 inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`}
                 >
                     <Icon name="message" className="text-sm" />
                     {t("card.message")}

@@ -47,7 +47,7 @@ function BottomLink({ item, badge }: { item: NavItem; badge?: number }) {
                     />
                 </svg>
                 {badge ? (
-                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-emerald-600 px-1 text-center text-[10px] font-semibold leading-4 text-white">
+                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-on-primary">
                         {badge > 99 ? "99+" : badge}
                     </span>
                 ) : null}

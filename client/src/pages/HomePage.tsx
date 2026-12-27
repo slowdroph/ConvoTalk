@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import LocalizedLink from "../components/ui/LocalizedLink";
+import { primaryGradientActionClasses } from "../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { DEFAULT_LANGUAGE } from "@shared/i18n";
@@ -95,7 +96,7 @@ export default function HomePage() {
     };
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary-container selection:text-white">
+        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -129,7 +130,7 @@ export default function HomePage() {
                     <Reveal delay={100}>
                         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-on-surface max-w-4xl mx-auto leading-[1.15]">
                             {t("hero.title")} <br />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-primary-fixed to-primary-container">
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-accent-gradient-from via-accent-gradient-via to-accent-gradient-to">
                                 {t("hero.titleHighlight")}
                             </span>
                         </h1>
@@ -146,7 +147,7 @@ export default function HomePage() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                             <LocalizedLink
                                 to="/login?mode=register"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linear-to-r from-primary-container to-primary text-white px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition"
+                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition`}
                             >
                                 <span>{t("hero.start")}</span>
                                 <Icon name="arrow_forward" className="text-lg" />
@@ -194,7 +195,7 @@ export default function HomePage() {
                         <span>
                             {t("strip.search")}{" "}
                             <kbd className="px-1.5 py-0.5 bg-surface-container-high rounded text-[10px] border border-outline-variant">
-                                ⌘K
+                                âŒ˜K
                             </kbd>
                         </span>
                     </div>
@@ -220,7 +221,7 @@ export default function HomePage() {
                         />
                         <LocalizedLink
                             to="/features"
-                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
                         >
                             <span>{t("nav.learnMore")}</span>
                             <Icon name="arrow_forward" className="text-base" />
@@ -302,7 +303,7 @@ export default function HomePage() {
                                             {/* Contact: Caique */}
                                             <div className="flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high transition-colors cursor-pointer">
                                                 <div className="relative">
-                                                    <div className="w-8 h-8 rounded-full bg-emerald-900/60 text-primary flex items-center justify-center font-bold text-xs">
+                                                    <div className="w-8 h-8 rounded-full bg-emerald-900/60 text-primary-fixed flex items-center justify-center font-bold text-xs">
                                                         C
                                                     </div>
                                                     <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-primary border-2 border-surface-container-low" />
@@ -321,7 +322,7 @@ export default function HomePage() {
                                             {/* Contact: Teste (Active) */}
                                             <div className="flex items-center gap-2.5 p-2 rounded-lg bg-primary/15 border border-primary/30 transition-colors cursor-pointer">
                                                 <div className="relative">
-                                                    <div className="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">
+                                                    <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
                                                         T
                                                     </div>
                                                     <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-primary border-2 border-surface-container-low" />
@@ -330,7 +331,7 @@ export default function HomePage() {
                                                     <p className="text-xs font-bold text-primary truncate">
                                                         teste
                                                     </p>
-                                                    <p className="text-[10px] text-primary/80 truncate">
+                                                    <p className="text-[10px] text-primary truncate">
                                                         {t("chatMockup.typing")}
                                                     </p>
                                                 </div>
@@ -350,7 +351,7 @@ export default function HomePage() {
                                                         )}
                                                     </p>
                                                 </div>
-                                                <span className="w-4 h-4 rounded-full bg-primary text-on-primary-container text-[10px] font-bold flex items-center justify-center">
+                                                <span className="w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] font-bold flex items-center justify-center">
                                                     2
                                                 </span>
                                             </div>
@@ -368,7 +369,7 @@ export default function HomePage() {
                                         {/* Header */}
                                         <div className="p-3 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container/50">
                                             <div className="flex items-center gap-2">
-                                                <div className="w-7 h-7 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">
+                                                <div className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
                                                     T
                                                 </div>
                                                 <div>
@@ -415,8 +416,8 @@ export default function HomePage() {
                                                         <span>14:02</span>
                                                         {/* Reactions */}
                                                         <div className="flex items-center gap-1 bg-surface-container px-1.5 py-0.5 rounded-full border border-outline-variant">
-                                                            <span>👍</span>
-                                                            <span>🔥</span>
+                                                            <span>ðŸ‘</span>
+                                                            <span>ðŸ”¥</span>
                                                             <span className="text-[9px] text-primary font-bold">
                                                                 2
                                                             </span>
@@ -472,7 +473,7 @@ export default function HomePage() {
                                                     "chatMockup.draft",
                                                 )}
                                             />
-                                            <div className="bg-primary text-on-primary-container p-1.5 rounded-lg flex items-center justify-center">
+                                            <div className="bg-primary text-on-primary p-1.5 rounded-lg flex items-center justify-center">
                                                 <Icon name="send" className="text-[16px]" />
                                             </div>
                                         </div>
@@ -585,7 +586,7 @@ export default function HomePage() {
                                 <div className="relative bg-linear-to-b from-surface-container-low to-surface-container-lowest h-96 flex flex-col justify-between p-6">
                                     {/* Participant Video Simulated Center */}
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary-container to-primary flex items-center justify-center text-3xl font-bold text-white shadow-[0_0_40px_rgba(89,224,123,0.3)]">
+                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-[0_0_40px_rgba(89,224,123,0.3)]">
                                             P
                                         </div>
                                         {/* Audio wave animation */}
@@ -626,7 +627,7 @@ export default function HomePage() {
                                                 Paulo
                                             </span>
                                             <span className="text-outline-variant">
-                                                •
+                                                â€¢
                                             </span>
                                             <span className="text-primary font-mono">
                                                 1080p 60fps
@@ -726,7 +727,7 @@ export default function HomePage() {
                                     </span>
                                     <button
                                         type="button"
-                                        className="bg-primary text-on-primary-container text-xs font-semibold px-3 py-1.5 rounded-md flex items-center gap-1 cursor-pointer hover:bg-primary-fixed transition-colors"
+                                        className="bg-primary text-on-primary text-xs font-semibold px-3 py-1.5 rounded-md flex items-center gap-1 cursor-pointer hover:bg-primary-hover transition-colors"
                                     >
                                         <Icon name="person_add" className="text-[15px]" />
                                         <span>{t("groups.invite")}</span>
@@ -918,7 +919,7 @@ export default function HomePage() {
                                 </div>
                                 <button
                                     type="button"
-                                    className="p-2 rounded-lg bg-surface-container-high hover:bg-primary-container text-on-surface hover:text-white transition-colors cursor-pointer"
+                                    className="p-2 rounded-lg bg-surface-container-high hover:bg-primary text-on-surface hover:text-on-primary transition-colors cursor-pointer"
                                     title={t("files.download")}
                                 >
                                     <Icon name="download" className="text-[18px]" />
@@ -943,7 +944,7 @@ export default function HomePage() {
                                     <button
                                         type="button"
                                         aria-label={t("files.playAudio")}
-                                        className="w-9 h-9 rounded-full bg-primary text-on-primary-container flex items-center justify-center shrink-0 cursor-pointer"
+                                        className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 cursor-pointer"
                                     >
                                         <Icon name="play_arrow" filled className="text-[20px]" />
                                     </button>
@@ -1137,7 +1138,7 @@ export default function HomePage() {
                             />
                             <LocalizedLink
                                 to="/security"
-                                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
                             >
                                 <span>{t("nav.learnMore")}</span>
                                 <Icon name="arrow_forward" className="text-base" />
@@ -1242,7 +1243,7 @@ export default function HomePage() {
                         />
                         <LocalizedLink
                             to="/architecture"
-                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
                         >
                             <span>{t("nav.learnMore")}</span>
                             <Icon name="arrow_forward" className="text-base" />
@@ -1271,8 +1272,8 @@ export default function HomePage() {
 
                                 {/* Connector 1 */}
                                 <div className="flex flex-col items-center justify-center text-primary font-mono text-[11px] py-2 md:py-0 px-2">
-                                    <span className="hidden md:block">⇆</span>
-                                    <span className="md:hidden">⇅</span>
+                                    <span className="hidden md:block">â‡†</span>
+                                    <span className="md:hidden">â‡…</span>
                                     <span className="text-[10px] text-on-surface-variant font-sans text-center">
                                         {t("architecture.wss")}
                                     </span>
@@ -1294,8 +1295,8 @@ export default function HomePage() {
 
                                 {/* Connector 2 */}
                                 <div className="flex flex-col items-center justify-center text-primary font-mono text-[11px] py-2 md:py-0 px-2">
-                                    <span className="hidden md:block">⇆</span>
-                                    <span className="md:hidden">⇅</span>
+                                    <span className="hidden md:block">â‡†</span>
+                                    <span className="md:hidden">â‡…</span>
                                     <span className="text-[10px] text-on-surface-variant font-sans text-center">
                                         {t("architecture.connectionPool")}
                                     </span>
@@ -1366,7 +1367,7 @@ export default function HomePage() {
                         />
                         <LocalizedLink
                             to="/how-it-works"
-                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-fixed transition-colors"
+                            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
                         >
                             <span>{t("nav.learnMore")}</span>
                             <Icon name="arrow_forward" className="text-base" />
@@ -1510,7 +1511,7 @@ export default function HomePage() {
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                     <LocalizedLink
                                         to="/login?mode=register"
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linear-to-r from-primary-container to-primary text-white px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition"
+                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition`}
                                     >
                                         <span>{t("cta.start")}</span>
                                         <Icon name="arrow_forward" className="text-lg" />

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import AuthLayout from "../components/Auth/AuthLayout";
 import AuthSubmitButton from "../components/Auth/AuthSubmitButton";
 import LocalizedLink from "../components/ui/LocalizedLink";
+import { primaryActionClasses } from "../components/ui/buttonStyles";
 import SEO from "../components/SEO";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
@@ -202,7 +203,7 @@ export default function ForgotPasswordPage() {
 
                                         <LocalizedLink
                                             to="/login"
-                                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00a84b] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/60 transition-colors hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:outline-none"
+                                            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-lg shadow-emerald-950/60 transition-colors ${primaryActionClasses}`}
                                         >
                                             {t("forgot.backToLogin")}
                                             <svg

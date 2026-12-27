@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/errors";
+import { primaryActionClasses } from "../components/ui/buttonStyles";
 
 export default function ConfirmEmailChangePage() {
     const { t } = useTranslation("auth");
@@ -75,7 +76,7 @@ export default function ConfirmEmailChangePage() {
                             </p>
                             <button
                                 onClick={handleConfirm}
-                                className="block w-full py-3 bg-green-600 hover:bg-green-700 text-on-accent font-medium rounded-lg transition-colors text-sm cursor-pointer"
+                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses} cursor-pointer`}
                             >
                                 {t("confirmEmailChange.confirm")}
                             </button>
@@ -84,11 +85,11 @@ export default function ConfirmEmailChangePage() {
 
                     {status === "success" && (
                         <>
-                            <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto">
+                            <div className="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto">
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-accent"
+                                    className="h-8 w-8 text-on-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -107,7 +108,7 @@ export default function ConfirmEmailChangePage() {
                             <p className="text-zinc-400 text-sm">{message}</p>
                             <Link
                                 to="/login"
-                                className="block w-full py-3 bg-green-600 hover:bg-green-700 text-on-accent font-medium rounded-lg transition-colors text-sm"
+                                className={`block w-full py-3 font-medium rounded-lg transition-colors text-sm ${primaryActionClasses}`}
                             >
                                 {t("confirmEmailChange.goToLogin")}
                             </Link>
@@ -120,7 +121,7 @@ export default function ConfirmEmailChangePage() {
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-accent"
+                                    className="h-8 w-8 text-on-primary"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"

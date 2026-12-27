@@ -172,7 +172,7 @@ export default function SettingsPage() {
     };
 
     return (
-        <div className="h-full min-h-0 bg-noir-base text-noir-text-bright flex flex-col font-sans selection:bg-emerald-600 selection:text-white antialiased">
+        <div className="h-full min-h-0 bg-noir-base text-noir-text-bright flex flex-col font-sans selection:bg-primary selection:text-on-primary antialiased">
             {/* Cabeçalho de Navegação */}
             <header className="h-16 border-b border-noir-border bg-noir-surface/90 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between">
                 {/* Lado esquerdo: Link Voltar, Marca e Breadcrumbs */}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { primaryActionClasses } from "../ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import type { Message } from "../../types";
@@ -142,7 +143,7 @@ export default function MessageSearch({
                     onClick={() => handleFilterChange("all")}
                     className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
                         filter === "all"
-                            ? "bg-emerald-600 text-white"
+                            ? primaryActionClasses
                             : "text-slate-600 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
                     }`}
                 >
@@ -152,7 +153,7 @@ export default function MessageSearch({
                     onClick={() => handleFilterChange("mentions")}
                     className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
                         filter === "mentions"
-                            ? "bg-emerald-600 text-white"
+                            ? primaryActionClasses
                             : "text-slate-600 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
                     }`}
                 >

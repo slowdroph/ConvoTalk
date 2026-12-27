@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import type { FriendshipState, Post, PublicProfile } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
@@ -481,7 +482,7 @@ export default function ProfileSidebar({
                             type="button"
                             onClick={onStartConversation}
                             disabled={starting}
-                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                         >
                             {starting ? (
                                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -636,7 +637,7 @@ export default function ProfileSidebar({
                     <dd className="mt-1 text-xs font-semibold text-slate-900 dark:text-noir-text-bright">
                         {profile.createdAt
                             ? formatMemberSince(profile.createdAt)
-                            : "—"}
+                            : "â€”"}
                     </dd>
                 </div>
                 <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-2.5 text-center dark:border-noir-border/60 dark:bg-noir-surface-alt/60">
@@ -650,7 +651,7 @@ export default function ProfileSidebar({
                               ? formatLastSeen(profile.lastSeen, {
                                     short: true,
                                 })
-                              : "—"}
+                              : "â€”"}
                     </dd>
                 </div>
             </dl>

@@ -9,6 +9,7 @@ import Icon from "../components/ui/Icon";
 import Reveal from "../components/ui/Reveal";
 import BackToTop from "../components/Home/BackToTop";
 import LocalizedLink from "../components/ui/LocalizedLink";
+import { primaryGradientActionClasses } from "../components/ui/buttonStyles";
 
 const DIAGRAM = [
     { icon: "devices", label: "client", text: "clientText" },
@@ -59,7 +60,7 @@ export default function ArchitecturePage() {
     });
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary-container selection:text-white">
+        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -85,7 +86,7 @@ export default function ArchitecturePage() {
                     <Reveal delay={100}>
                         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-on-surface leading-[1.15]">
                             {t("hero.title")}{" "}
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-primary-fixed to-primary-container">
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-accent-gradient-from via-accent-gradient-via to-accent-gradient-to">
                                 {t("hero.titleHighlight")}
                             </span>
                         </h1>
@@ -125,9 +126,9 @@ export default function ArchitecturePage() {
                                         {index < DIAGRAM.length - 1 && (
                                             <div className="flex items-center justify-center text-primary font-mono text-[11px] py-1 lg:py-0 px-1">
                                                 <span className="hidden lg:block">
-                                                    →
+                                                    â†’
                                                 </span>
-                                                <span className="lg:hidden">↓</span>
+                                                <span className="lg:hidden">â†“</span>
                                             </div>
                                         )}
                                     </div>
@@ -204,7 +205,7 @@ export default function ArchitecturePage() {
                                 </p>
                                 <LocalizedLink
                                     to="/login?mode=register"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linear-to-r from-primary-container to-primary text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:-translate-y-0.5 transition"
+                                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:-translate-y-0.5 transition`}
                                 >
                                     <span>{t("cta.start")}</span>
                                     <Icon name="arrow_forward" className="text-lg" />

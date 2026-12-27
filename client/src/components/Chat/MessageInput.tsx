@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { primaryActionClasses } from "../ui/buttonStyles";
 import { useSocket } from "../../hooks/useSocket";
 import { useAuth } from "../../hooks/useAuth";
 import { useBottomNav } from "../../hooks/useBottomNav";
@@ -405,7 +406,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
 
         if (socket && user) {
             // UI otimista: exibe a mensagem imediatamente com status "pending"
-            // e limpa o input sem esperar a confirmação do servidor.
+            // e limpa o input sem esperar a confirmaÃ§Ã£o do servidor.
             const mentionParticipants = participants.map((p) => ({
                 _id: p._id,
                 name: p.name,
@@ -1037,7 +1038,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         type="submit"
                         disabled={!canSubmit}
                         aria-label={t("input.send")}
-                        className="w-11 h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 disabled:opacity-30 disabled:hover:bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-glow-emerald transition"
+                        className={`w-11 h-11 rounded-2xl active:scale-95 disabled:opacity-30 flex items-center justify-center shrink-0 shadow-glow-emerald transition ${primaryActionClasses}`}
                     >
                         {uploading ? (
                             <div className="w-5 h-5 border-2 border-on-accent border-t-transparent rounded-full animate-spin" />

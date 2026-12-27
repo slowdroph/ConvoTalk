@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { GENDER_OPTIONS, MIN_AGE, MAX_AGE } from "@shared/profile";
 import type { PublicProfile } from "../../../types";
@@ -189,7 +190,7 @@ function DetailsForm({
                 <button
                     type="submit"
                     disabled={editor.saving}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {editor.saving && (
                         <span className="h-2.5 w-2.5 animate-spin rounded-full border-2 border-white border-t-transparent" />

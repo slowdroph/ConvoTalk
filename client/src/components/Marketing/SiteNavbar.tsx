@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import LocalizedLink from "../ui/LocalizedLink";
 import { useTranslation } from "react-i18next";
 import LanguageSelector from "../ui/LanguageSelector";
+import { primaryActionClasses } from "../ui/buttonStyles";
 
 const NAV_LINKS = [
     { to: "/features", labelKey: "nav.features" },
@@ -73,7 +74,7 @@ export default function SiteNavbar() {
                     </LocalizedLink>
                     <LocalizedLink
                         to="/login?mode=register"
-                        className="inline-flex items-center gap-1.5 whitespace-nowrap bg-primary-container text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary hover:text-on-primary-container transition shadow-[0_0_15px_rgba(0,168,75,0.25)] hover:shadow-[0_0_20px_rgba(89,224,123,0.4)]"
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg transition shadow-[0_0_15px_rgba(0,168,75,0.25)] hover:shadow-[0_0_20px_rgba(89,224,123,0.4)] ${primaryActionClasses}`}
                     >
                         {t("nav.register")}
                     </LocalizedLink>
@@ -140,7 +141,7 @@ export default function SiteNavbar() {
                             <LocalizedLink
                                 to="/login?mode=register"
                                 onClick={handleNavClick}
-                                className="whitespace-nowrap bg-primary-container text-white text-xs font-semibold px-3.5 py-2 rounded-lg"
+                                className={`whitespace-nowrap text-xs font-semibold px-3.5 py-2 rounded-lg ${primaryActionClasses}`}
                             >
                                 {t("nav.register")}
                             </LocalizedLink>

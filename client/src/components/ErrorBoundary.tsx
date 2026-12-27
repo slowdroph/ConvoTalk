@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from "react";
+import { primaryActionClasses } from "./ui/buttonStyles";
 import i18n from "../i18n";
 
 interface ErrorBoundaryProps {
@@ -51,7 +52,7 @@ export default class ErrorBoundary extends Component<
                     </p>
                     <button
                         onClick={() => window.location.reload()}
-                        className="px-6 py-3 bg-green-600 hover:bg-green-700 text-on-accent font-medium rounded-lg transition-colors"
+                        className={`px-6 py-3 font-medium rounded-lg transition-colors ${primaryActionClasses}`}
                     >
                         {i18n.t("common:errorBoundary.reload")}
                     </button>

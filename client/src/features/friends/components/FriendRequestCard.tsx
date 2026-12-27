@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
@@ -11,7 +12,7 @@ const FOCUS_RING =
 const SECONDARY =
     "relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt";
 const PRIMARY =
-    "relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl border border-emerald-600 bg-emerald-600 px-3 text-xs font-medium text-on-accent transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500";
+    `relative z-10 inline-flex min-h-10 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`;
 
 interface FriendRequestCardProps {
     request: FriendRequest;

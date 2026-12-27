@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { primaryActionClasses } from "../components/ui/buttonStyles";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -247,7 +248,7 @@ export default function FriendsPage() {
                                     onClick={() => setTab(item.key)}
                                     className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
                                         tab === item.key
-                                            ? "bg-emerald-600 text-on-accent"
+                                            ? primaryActionClasses
                                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
                                     }`}
                                 >
@@ -255,7 +256,7 @@ export default function FriendsPage() {
                                     <span
                                         className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
                                             tab === item.key
-                                                ? "bg-black/15 text-on-accent"
+                                                ? "bg-on-primary/15 text-on-primary"
                                                 : "bg-slate-100 text-slate-500 dark:bg-noir-surface-alt dark:text-noir-text-muted"
                                         }`}
                                     >

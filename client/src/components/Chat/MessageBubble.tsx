@@ -305,7 +305,7 @@ function MessageBubbleComponent({
                 <div
                     className={`max-w-[70%] px-3 py-2 rounded-lg ${
                         isOwn
-                            ? "bg-emerald-100 text-slate-900 rounded-br-none dark:bg-linear-to-br dark:from-emerald-950 dark:via-[#0a351a] dark:to-[#072b14] dark:border dark:border-emerald-600/40 dark:rounded-2xl dark:rounded-tr-sm dark:text-noir-text-bright dark:shadow-bubble-sent"
+                            ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
                             : "bg-white text-slate-900 border border-slate-200/80 rounded-bl-none dark:bg-noir-card dark:border-noir-border dark:text-noir-text-bright"
                     }`}
                 >
@@ -381,7 +381,7 @@ function MessageBubbleComponent({
                     <div
                         className={`px-3 py-2 rounded-lg shadow-sm shadow-black/20 ${
                             isOwn
-                                ? "bg-emerald-100 text-slate-900 rounded-br-none dark:bg-linear-to-br dark:from-emerald-950 dark:via-[#0a351a] dark:to-[#072b14] dark:border dark:border-emerald-600/40 dark:rounded-2xl dark:rounded-tr-sm dark:text-noir-text-bright dark:shadow-bubble-sent"
+                                ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
                                 : "bg-white text-slate-900 border border-slate-200/80 rounded-bl-none dark:bg-noir-card dark:border-noir-border dark:text-noir-text-bright"
                         } ${isPending ? "opacity-70" : ""}`}
                     >

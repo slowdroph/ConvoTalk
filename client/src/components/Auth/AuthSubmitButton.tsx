@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { primaryActionClasses } from "../ui/buttonStyles";
 
 interface AuthSubmitButtonProps
     extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
@@ -24,13 +25,13 @@ export default function AuthSubmitButton({
             aria-busy={loading}
             aria-disabled={isDisabled}
             {...props}
-            className={`w-full py-3 px-4 rounded-xl bg-[#00a84b] text-white font-semibold text-sm flex items-center justify-center gap-2 select-none touch-manipulation outline-none [-webkit-tap-highlight-color:transparent] shadow-lg shadow-emerald-950/60 transition-[background-color,box-shadow,transform,border-color] duration-150 hover:bg-emerald-500 hover:shadow-emerald-900/50 active:bg-[#009141] active:shadow-none active:brightness-95 motion-safe:active:scale-[0.98] disabled:opacity-50 disabled:hover:bg-[#00a84b] disabled:hover:shadow-lg disabled:hover:shadow-emerald-950/60 disabled:active:scale-100 disabled:active:brightness-100 disabled:cursor-not-allowed cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:ring-offset-0 focus-visible:border-emerald-300/60 ${className}`.trim()}
+            className={`w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 select-none touch-manipulation [-webkit-tap-highlight-color:transparent] shadow-lg shadow-emerald-950/60 transition-[background-color,box-shadow,transform,border-color] duration-150 hover:shadow-emerald-900/50 active:shadow-none motion-safe:active:scale-[0.98] disabled:opacity-50 disabled:shadow-none disabled:active:scale-100 disabled:cursor-not-allowed cursor-pointer ${primaryActionClasses} ${className}`.trim()}
         >
             {loading ? (
                 <>
                     <span
                         aria-hidden="true"
-                        className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin"
+                        className="h-4 w-4 rounded-full border-2 border-current/40 border-t-current animate-spin"
                     />
                     <span>{loadingLabel}</span>
                 </>

@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { primaryActionClasses } from "./buttonStyles";
 
 type ButtonVariant =
     | "primary"
@@ -13,10 +14,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const baseClasses =
-    "px-3 py-2 min-h-[44px] flex items-center justify-center font-medium rounded-lg transition enabled:active:scale-[0.97] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+    "px-3 py-2 min-h-[44px] flex items-center justify-center font-medium rounded-lg transition enabled:active:scale-[0.97] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 const variantClasses: Record<ButtonVariant, string> = {
-    primary: "bg-green-600 hover:bg-green-700 text-on-accent",
+    primary: primaryActionClasses,
     danger: "bg-red-600 hover:bg-red-700 text-on-accent",
     secondary: "bg-zinc-800 hover:bg-zinc-700 text-zinc-300",
     secondaryLight:

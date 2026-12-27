@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../../contexts/ToastContext";
 import { getErrorMessage } from "../../../utils/errors";
@@ -111,7 +112,7 @@ export default function PostComments({
                 <button
                     type="submit"
                     disabled={!content.trim() || submitting}
-                    className="min-h-[44px] shrink-0 rounded-xl bg-emerald-600 px-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={`min-h-[44px] shrink-0 rounded-xl px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {submitting ? "..." : t("comments.send")}
                 </button>

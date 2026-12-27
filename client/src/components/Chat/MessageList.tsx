@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { primaryActionClasses } from "../ui/buttonStyles";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTranslation } from "react-i18next";
 import MessageBubble from "./MessageBubble";
@@ -477,7 +478,7 @@ export default memo(function MessageList({
             {showNewBadge && (
                 <button
                     onClick={scrollToBottom}
-                    className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg dark:shadow-glow-emerald transition-colors z-10 animate-popIn"
+                    className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-sm font-medium px-4 py-2 rounded-full shadow-lg dark:shadow-glow-emerald transition-colors z-10 animate-popIn ${primaryActionClasses}`}
                 >
                     {newCount > 0
                         ? t("list.newMessagesCount", { count: newCount })

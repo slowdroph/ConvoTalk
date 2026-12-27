@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import type { FriendshipState } from "../../../types";
 import {
     acceptFriendRequest,
@@ -15,7 +16,7 @@ const FOCUS_RING =
 const BASE =
     "relative z-10 inline-flex min-h-10 items-center justify-center rounded-xl border px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 const PRIMARY = `${BASE} border-emerald-700/30 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`;
-const SOLID = `${BASE} border-emerald-600 bg-emerald-600 text-on-accent hover:bg-emerald-700 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 ${FOCUS_RING}`;
+const SOLID = `${BASE} ${primaryActionClasses}`;
 const SECONDARY = `${BASE} border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`;
 
 interface FriendshipActionProps {

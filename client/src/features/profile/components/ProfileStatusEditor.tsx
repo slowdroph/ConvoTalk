@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
 import InlineEditButton from "./inline/InlineEditButton";
@@ -45,7 +46,7 @@ function StatusForm({
                     type="submit"
                     disabled={editor.saving}
                     aria-label={t("status.save")}
-                    className="rounded-lg bg-emerald-600 p-1.5 text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className={`rounded-lg p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {editor.saving ? (
                         <span className="block h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />

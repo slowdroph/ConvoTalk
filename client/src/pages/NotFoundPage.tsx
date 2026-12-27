@@ -1,6 +1,7 @@
 
 import SEO from "../components/SEO";
 import LocalizedLink from "../components/ui/LocalizedLink";
+import { primaryActionClasses } from "../components/ui/buttonStyles";
 
 export default function NotFoundPage() {
     return (
@@ -18,7 +19,7 @@ export default function NotFoundPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <LocalizedLink
                     to="/"
-                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary-container transition-opacity hover:opacity-90"
+                    className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${primaryActionClasses}`}
                 >
                     Back to home
                 </LocalizedLink>

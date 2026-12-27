@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { primaryActionClasses } from "../ui/buttonStyles";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
@@ -698,7 +699,7 @@ export default function GroupSettings({
                             disabled={
                                 saving || (isCreator && name.trim().length < 2)
                             }
-                            className="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 shadow-lg shadow-emerald-950/60"
+                            className={`px-5 py-2.5 rounded-xl text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 shadow-lg shadow-emerald-950/60 ${primaryActionClasses}`}
                         >
                             {saving
                                 ? t("common:actions.saving")

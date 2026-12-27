@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { INTEREST_OPTIONS } from "@shared/interests";
@@ -444,7 +445,7 @@ export default function CreateGroupDialog({
                                                 </span>
                                             )}
                                             {interestLabel(id)}
-                                            <span aria-hidden="true">×</span>
+                                            <span aria-hidden="true">Ã—</span>
                                         </button>
                                     );
                                 })}
@@ -729,7 +730,7 @@ export default function CreateGroupDialog({
                             type="button"
                             onClick={handleCreate}
                             disabled={!canCreate}
-                            className="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 shadow-lg shadow-emerald-950/60 flex items-center gap-2"
+                            className={`px-5 py-2.5 rounded-xl text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 shadow-lg shadow-emerald-950/60 flex items-center gap-2 ${primaryActionClasses}`}
                         >
                             <svg
                                 className="w-3.5 h-3.5"

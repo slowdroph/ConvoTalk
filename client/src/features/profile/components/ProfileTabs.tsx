@@ -80,7 +80,7 @@ export default function ProfileTabs({
             {pill && (
                 <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1.5 bottom-1.5 rounded-xl bg-emerald-600 shadow-sm shadow-emerald-600/20 transition-[transform,width] duration-200 ease-out"
+                    className="pointer-events-none absolute top-1.5 bottom-1.5 rounded-xl bg-primary shadow-sm shadow-primary/20 transition-[transform,width] duration-200 ease-out"
                     style={{
                         width: pill.width,
                         transform: `translateX(${pill.left}px)`,
@@ -120,7 +120,7 @@ export default function ProfileTabs({
                         }}
                         className={`relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
                             selected
-                                ? "text-white"
+                                ? "text-on-primary"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
                         }`}
                     >
@@ -143,11 +143,11 @@ export default function ProfileTabs({
                         <span
                             className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
                                 selected
-                                    ? "bg-white/20 text-white"
+                                    ? "bg-on-primary/20 text-on-primary"
                                     : "bg-slate-100 text-slate-500 dark:bg-noir-surface-alt dark:text-noir-text-muted"
                             }`}
                         >
-                            {loading ? "—" : count}
+                            {loading ? "â€”" : count}
                         </span>
                     </button>
                 );

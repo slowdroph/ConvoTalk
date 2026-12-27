@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { primaryGradientActionClasses } from "../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { DEFAULT_LANGUAGE } from "@shared/i18n";
@@ -84,7 +85,7 @@ export default function FeaturesPage() {
     }, [t, language]);
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary-container selection:text-white">
+        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -110,7 +111,7 @@ export default function FeaturesPage() {
                     <Reveal delay={100}>
                         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-on-surface leading-[1.15]">
                             {t("hero.title")}{" "}
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-primary-fixed to-primary-container">
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-accent-gradient-from via-accent-gradient-via to-accent-gradient-to">
                                 {t("hero.titleHighlight")}
                             </span>
                         </h1>
@@ -124,7 +125,7 @@ export default function FeaturesPage() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                             <LocalizedLink
                                 to="/login?mode=register"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linear-to-r from-primary-container to-primary text-white px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition"
+                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition`}
                             >
                                 <span>{t("cta.start")}</span>
                                 <Icon name="arrow_forward" className="text-lg" />
@@ -207,7 +208,7 @@ export default function FeaturesPage() {
                                                         : "hover:bg-surface-container-high"
                                                 } transition-colors`}
                                             >
-                                                <div className="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-xs">
+                                                <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
                                                     {letter}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -294,7 +295,7 @@ export default function FeaturesPage() {
                             <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-primary/30 relative">
                                 <div className="relative bg-linear-to-b from-surface-container-low to-surface-container-lowest h-96 flex flex-col justify-between p-6">
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary-container to-primary flex items-center justify-center text-3xl font-bold text-white shadow-[0_0_40px_rgba(89,224,123,0.3)]">
+                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-[0_0_40px_rgba(89,224,123,0.3)]">
                                             P
                                         </div>
                                         <div className="flex items-center gap-1.5 mt-4">
@@ -375,7 +376,7 @@ export default function FeaturesPage() {
                                 </div>
                                 <button
                                     type="button"
-                                    className="p-2 rounded-lg bg-surface-container-high hover:bg-primary-container text-on-surface hover:text-white transition-colors"
+                                    className="p-2 rounded-lg bg-surface-container-high hover:bg-primary text-on-surface hover:text-on-primary transition-colors"
                                     title={t("showcase.filesType2")}
                                 >
                                     <Icon name="download" className="text-[18px]" />
@@ -392,7 +393,7 @@ export default function FeaturesPage() {
                                     <span className="font-mono">0:42</span>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-full bg-primary text-on-primary-container flex items-center justify-center shrink-0">
+                                    <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
                                         <Icon name="play_arrow" filled className="text-[20px]" />
                                     </div>
                                     <div className="flex-1 flex items-center gap-1 h-6">
@@ -532,7 +533,7 @@ export default function FeaturesPage() {
                                 </p>
                                 <LocalizedLink
                                     to="/login?mode=register"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-linear-to-r from-primary-container to-primary text-white px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition"
+                                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition`}
                                 >
                                     <span>{t("cta.start")}</span>
                                     <Icon name="arrow_forward" className="text-lg" />
