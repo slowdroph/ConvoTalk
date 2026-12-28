@@ -43,7 +43,6 @@ skills-lock.json
 test-results
 
 # Keep the design contract and approved Phase 2 plan trackable
-!.gitignore
 docs/*
 !docs/TOKEN-CONTRACT.md
 !docs/design/
