@@ -3,6 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "../../../contexts/ToastContext";
 import type { PostStats, User } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
+import PresenceDot from "../../../components/ui/PresenceDot";
+import {
+    cardInteractiveClasses,
+    cardPaddingClasses,
+    cardSurfaceClasses,
+} from "../../../components/ui/cardStyles";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import { countryName } from "../../../i18n/catalogs";
 
@@ -42,11 +48,11 @@ export default function FeedProfileCard({
     return (
         <section
             aria-label={t("profileCard.aria")}
-            className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 dark:border-noir-border dark:bg-noir-surface"
+            className={`${cardSurfaceClasses} ${cardInteractiveClasses} ${cardPaddingClasses} relative overflow-hidden text-center`}
         >
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-emerald-600/10 blur-2xl"
+                className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary-soft blur-2xl"
             />
 
             <div className="relative mb-3 inline-block">
@@ -54,19 +60,19 @@ export default function FeedProfileCard({
                     src={user.avatar}
                     name={user.name}
                     size="lg"
-                    className="ring-4 ring-slate-100 dark:ring-noir-surface-alt"
+                    className="ring-4 ring-outline-variant "
                 />
-                <span
-                    aria-label={
+                <PresenceDot
+                    online={online}
+                    size="lg"
+                    label={
                         online ? t("profileCard.online") : t("profileCard.offline")
                     }
-                    className={`absolute bottom-0 right-1 h-3.5 w-3.5 rounded-full border-2 border-white dark:border-noir-surface ${
-                        online ? "bg-emerald-500" : "bg-slate-400"
-                    }`}
+                    className="absolute bottom-0 right-1"
                 />
             </div>
 
-            <h2 className="flex items-center justify-center gap-1.5 text-base font-bold text-slate-900 dark:text-noir-text-bright">
+            <h2 className="flex items-center justify-center gap-1.5 text-base font-bold text-on-surface ">
                 <span className="truncate">{user.name}</span>
                 {user.country && (
                     <CountryFlag
@@ -83,7 +89,7 @@ export default function FeedProfileCard({
                     onClick={handleCopyId}
                     title={t("profileCard.copyIdTitle")}
                     aria-label={t("profileCard.copyId")}
-                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2.5 font-mono text-xs text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-outline-variant bg-surface-container-high px-2.5 font-mono text-xs text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary    "
                 >
                     <span>#{user.publicId}</span>
                     <svg
@@ -109,30 +115,30 @@ export default function FeedProfileCard({
                 </button>
             )}
 
-            <dl className="mt-5 grid w-full grid-cols-2 gap-2 border-t border-slate-200 pt-4 dark:border-noir-border">
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-2 dark:border-noir-border/60 dark:bg-noir-surface-alt/60">
-                    <dd className="font-mono text-lg font-bold text-slate-900 dark:text-noir-text-bright">
+            <dl className="mt-5 grid w-full grid-cols-2 gap-2 border-t border-outline-variant pt-4 ">
+                <div className="rounded-xl border border-outline-variant bg-surface-container-low p-2  ">
+                    <dd className="font-mono text-lg font-bold text-on-surface ">
                         {statsLoading ? "—" : (stats?.postCount ?? 0)}
                     </dd>
-                    <dt className="text-[11px] font-medium text-slate-500 dark:text-noir-text-muted">
+                    <dt className="text-xs font-medium text-on-surface-variant ">
                         {t("profileCard.posts")}
                     </dt>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-2 dark:border-noir-border/60 dark:bg-noir-surface-alt/60">
-                    <dd className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="rounded-xl border border-outline-variant bg-surface-container-low p-2  ">
+                    <dd className="font-mono text-lg font-bold text-primary ">
                         {statsLoading ? "—" : (stats?.totalLikes ?? 0)}
                     </dd>
-                    <dt className="text-[11px] font-medium text-slate-500 dark:text-noir-text-muted">
+                    <dt className="text-xs font-medium text-on-surface-variant ">
                         {t("profileCard.likes")}
                     </dt>
                 </div>
             </dl>
 
-            <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-400">
-                <span
-                    className={`h-2 w-2 rounded-full ${
-                        online ? "animate-pulse bg-emerald-500" : "bg-slate-400"
-                    }`}
+            <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-3 py-1.5 text-xs text-on-surface-variant   ">
+                <PresenceDot
+                    online={online}
+                    size="xs"
+                    className={online ? "animate-pulse" : ""}
                 />
                 {t("profileCard.status")}{" "}
                 {online

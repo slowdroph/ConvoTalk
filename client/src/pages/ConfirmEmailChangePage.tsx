@@ -125,11 +125,11 @@ export default function ConfirmEmailChangePage() {
 
                     {status === "error" && (
                         <>
-                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-on-accent">
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-danger text-on-danger">
                                 <svg
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-8 w-8 text-on-accent"
+                                    className="h-8 w-8 text-on-danger"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"

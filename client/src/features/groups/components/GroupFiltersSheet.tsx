@@ -85,7 +85,7 @@ export default function GroupFiltersSheet({
                 <button
                     type="button"
                     onClick={onClose}
-                    className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 ${FOCUS_RING}`}
+                    className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-primary-border bg-primary-soft px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary-soft ${FOCUS_RING}`}
                 >
                     {t("filters.showResults")}
                 </button>

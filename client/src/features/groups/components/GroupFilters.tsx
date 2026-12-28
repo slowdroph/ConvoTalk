@@ -1,3 +1,4 @@
+import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { INTEREST_OPTIONS } from "@shared/interests";
@@ -43,7 +44,7 @@ export default function GroupFilters({
 
     const containerClass =
         variant === "card"
-            ? "flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            ? `flex flex-col gap-5 ${cardSurfaceClasses} ${cardPaddingClasses}`
             : "flex flex-col gap-5";
 
     const interestOptions = INTEREST_OPTIONS.map((interest) => ({
@@ -57,14 +58,14 @@ export default function GroupFilters({
         <div className={containerClass}>
             {showHeader && (
                 <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-bold tracking-wide text-slate-900 dark:text-noir-text-bright">
+                    <h2 className="text-sm font-bold tracking-wide text-on-surface ">
                         {t("filters.title")}
                     </h2>
                     <button
                         type="button"
                         onClick={onClear}
                         disabled={!hasFilters}
-                        className={`-mr-2 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-400 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                        className={`-mr-2 inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-medium text-primary hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-50   ${FOCUS_RING}`}
                     >
                         {t("filters.clear")}
                     </button>
@@ -83,11 +84,11 @@ export default function GroupFilters({
 
             <div
                 id={`${idPrefix}-activity`}
-                className="border-t border-slate-200 pt-4 dark:border-noir-border"
+                className="border-t border-outline-variant pt-4 "
             >
                 <h3
                     id={activityLabelId}
-                    className="text-xs font-semibold text-slate-700 dark:text-noir-text-bright"
+                    className="text-xs font-semibold text-on-surface "
                 >
                     {t("filters.activity")}
                 </h3>
@@ -110,10 +111,10 @@ export default function GroupFilters({
                                             : option.value,
                                     })
                                 }
-                                className={`inline-flex min-h-11 items-center rounded-full border px-2.5 text-[11px] transition-colors ${FOCUS_RING} ${
+                                className={`inline-flex min-h-11 items-center rounded-full border px-2.5 text-xs transition-colors ${FOCUS_RING} ${
                                     active
-                                        ? "border-emerald-600/40 bg-emerald-50 font-medium text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400"
-                                        : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                                        ? "border-primary-border bg-primary-soft font-medium text-primary   "
+                                        : "border-outline-variant text-on-surface-variant hover:bg-surface-container-low   "
                                 }`}
                             >
                                 {t(option.labelKey)}

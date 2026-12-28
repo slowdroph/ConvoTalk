@@ -50,24 +50,24 @@ export default function CommentItem({
                         type="button"
                         onClick={() => author && onOpenAuthor(author)}
                         disabled={!author}
-                        className="max-w-full truncate text-left font-semibold text-slate-800 hover:underline disabled:cursor-default disabled:hover:no-underline dark:text-noir-text-bright"
+                        className="max-w-full truncate text-left font-semibold text-on-surface hover:underline disabled:cursor-default disabled:hover:no-underline "
                     >
                         {author?.name ?? t("comment.user")}
                     </button>
                     {author?.publicId && (
-                        <span className="truncate font-mono text-[10px] text-slate-400 dark:text-noir-text-muted">
+                        <span className="truncate font-mono text-xs text-on-surface-variant ">
                             #{author.publicId}
                         </span>
                     )}
                     <span
                         aria-hidden="true"
-                        className="text-slate-300 dark:text-noir-border-light"
+                        className="text-on-surface-variant "
                     >
                         •
                     </span>
                     <time
                         dateTime={comment.createdAt}
-                        className="shrink-0 text-[11px] text-slate-500 dark:text-noir-text-muted"
+                        className="shrink-0 text-xs text-on-surface-variant "
                     >
                         {pending
                             ? t("comment.sending")
@@ -82,7 +82,7 @@ export default function CommentItem({
                                 name: author?.name ?? t("comment.user"),
                             })}
                             title={t("comment.deleteTitle")}
-                            className="ml-auto shrink-0 rounded-md p-1 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                            className="ml-auto shrink-0 rounded-md p-1 text-on-surface-variant transition-colors hover:bg-danger-soft hover:text-danger   "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -102,7 +102,7 @@ export default function CommentItem({
                     )}
                 </div>
 
-                <p className="mt-0.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-noir-text-bright/90">
+                <p className="mt-0.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-on-surface ">
                     {comment.content}
                 </p>
             </div>

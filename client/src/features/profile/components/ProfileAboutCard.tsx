@@ -1,3 +1,4 @@
+import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
@@ -31,10 +32,10 @@ function BioEditor({
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-3">
             <div className="mb-1.5 flex items-center justify-end">
                 <span
-                    className={`text-[11px] ${
+                    className={`text-xs ${
                         draft.length >= MAX_BIO
-                            ? "text-red-500"
-                            : "text-slate-400 dark:text-noir-text-muted"
+                            ? "text-error"
+                            : "text-on-surface-variant "
                     }`}
                 >
                     {draft.length}/{MAX_BIO}
@@ -73,12 +74,12 @@ export default function ProfileAboutCard({
     return (
         <section
             aria-label={t("about.aria")}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            className={`${cardSurfaceClasses} ${cardPaddingClasses}`}
         >
             <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-noir-text-muted">
+                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ">
                         {t("about.badge")}
                     </span>
                 </div>
@@ -90,14 +91,14 @@ export default function ProfileAboutCard({
                 ) : null}
             </div>
 
-            <h2 className="mt-1 text-base font-bold text-slate-900 dark:text-noir-text-bright">
+            <h2 className="mt-1 text-base font-bold text-on-surface ">
                 {t("about.title")}
             </h2>
 
             {editing ? (
                 <BioEditor bio={bio} editor={editor} />
             ) : (
-                <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-noir-text-bright/90">
+                <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-on-surface ">
                     {bio.trim() ||
                         (isSelf
                             ? t("about.emptySelf")

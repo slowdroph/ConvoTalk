@@ -36,7 +36,7 @@ function Section({ icon, title, children, highlighted }: SectionProps) {
 function DataCard({ title, items }: { title: string; items: string[] }) {
     return (
         <div className="bg-surface-container-low p-5 rounded border border-outline-variant">
-            <h3 className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface mb-2">
+            <h3 className="text-[13px] leading-4.5 tracking-[0.02em] font-geist font-medium text-on-surface mb-2">
                 {title}
             </h3>
             <ul className="text-sm leading-5 text-on-surface-variant space-y-1 list-disc list-inside">

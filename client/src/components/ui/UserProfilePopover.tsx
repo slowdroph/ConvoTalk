@@ -129,20 +129,20 @@ export default function UserProfilePopover({
                     }}
                     onMouseLeave={closeAfterDelay}
                 >
-                    <div className="mt-1 ml-1 w-56 max-w-[calc(100vw-2rem)] bg-zinc-800 border border-zinc-700 rounded-xl shadow-2xl p-4">
+                    <div className="mt-1 ml-1 w-56 max-w-[calc(100vw-2rem)] bg-surface-container-high border border-outline-variant rounded-xl shadow-2xl p-4">
                         <div className="flex items-center gap-3 mb-3">
                             <Avatar src={avatar} name={name} size="md" />
                             <div className="min-w-0">
-                                <p className="text-white font-semibold text-sm truncate">
+                                <p className="text-on-surface font-semibold text-sm truncate">
                                     {name}
                                 </p>
                                 {publicId && (
-                                    <p className="text-zinc-500 text-xs truncate font-mono">
+                                    <p className="text-on-surface-variant text-xs truncate font-mono">
                                         #{publicId}
                                     </p>
                                 )}
                                 {countryName(country) && (
-                                    <p className="text-zinc-400 text-xs truncate flex items-center gap-1.5 mt-0.5">
+                                    <p className="text-on-surface-variant text-xs truncate flex items-center gap-1.5 mt-0.5">
                                         <CountryFlag
                                             country={country}
                                             name={countryName(country)}
@@ -158,8 +158,8 @@ export default function UserProfilePopover({
                             <p
                                 className={
                                     isOnline
-                                        ? "text-green-400"
-                                        : "text-zinc-500"
+                                        ? "text-primary"
+                                        : "text-on-surface-variant"
                                 }
                             >
                                 {isOnline
@@ -169,7 +169,7 @@ export default function UserProfilePopover({
                                       : t("popover.offline")}
                             </p>
                             {status && (
-                                <p className="text-zinc-400 truncate">
+                                <p className="text-on-surface-variant truncate">
                                     {status}
                                 </p>
                             )}
@@ -178,7 +178,7 @@ export default function UserProfilePopover({
                         <Link
                             to={`/profile/${userId}`}
                             onClick={() => setOpen(false)}
-                            className={`mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-600 px-2.5 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-zinc-700/60 hover:text-emerald-200 ${focusRingClasses}`}
+                            className={`mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-surface-container-high hover:text-primary ${focusRingClasses}`}
                         >
                             {t("popover.viewFullProfile")}
                         </Link>

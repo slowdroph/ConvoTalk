@@ -297,7 +297,7 @@ export default function ForgotPasswordPage() {
 
                                     <LocalizedLink
                                         to="/login"
-                                        className={`block text-center text-sm ${authLinkClasses}`}
+                                        className={`flex min-h-11 items-center justify-center text-sm ${authLinkClasses}`}
                                     >
                                         {t("forgot.backToLogin")}
                                     </LocalizedLink>

@@ -58,8 +58,8 @@ export default function ProfileAboutTab({
             />
 
             <div className="flex items-center gap-2 pt-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                <h2 className="text-lg font-bold text-slate-900 dark:text-noir-text-bright">
+                <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                <h2 className="text-lg font-bold text-on-surface ">
                     {t("wall.title")}
                 </h2>
             </div>

@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes } from "react";
-import { primaryActionClasses } from "./buttonStyles";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { focusRingClasses, primaryActionClasses } from "./buttonStyles";
 
 type ButtonVariant =
     | "primary"
@@ -8,36 +8,66 @@ type ButtonVariant =
     | "secondaryLight"
     | "ghost"
     | "outline";
+type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: ButtonVariant;
+    size?: ButtonSize;
+    loading?: boolean;
+    fullWidth?: boolean;
+    children?: ReactNode;
 }
 
-const baseClasses =
-    "px-3 py-2 min-h-[44px] flex items-center justify-center font-medium rounded-lg transition enabled:active:scale-[0.97] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const baseClasses = `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition enabled:active:scale-[0.97] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${focusRingClasses}`;
+
+const sizeClasses: Record<ButtonSize, string> = {
+    sm: "min-h-11 px-3 py-2 text-xs",
+    md: "min-h-11 px-4 py-2.5 text-sm",
+    lg: "min-h-12 px-5 py-3 text-base",
+    icon: "min-h-11 min-w-11 p-2.5 text-sm",
+};
 
 const variantClasses: Record<ButtonVariant, string> = {
     primary: primaryActionClasses,
-    danger: "bg-red-600 hover:bg-red-700 text-on-accent",
-    secondary: "bg-zinc-800 hover:bg-zinc-700 text-zinc-300",
+    danger:
+        "bg-danger text-on-danger hover:bg-danger-hover active:bg-danger-active disabled:hover:bg-danger disabled:active:bg-danger",
+    secondary:
+        "border border-outline-variant bg-surface-container-high text-on-surface hover:bg-surface-container-highest active:bg-surface-container-highest disabled:hover:bg-surface-container-high disabled:active:bg-surface-container-high",
     secondaryLight:
-        "bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 dark:bg-zinc-800 dark:border-transparent dark:hover:bg-zinc-700 dark:text-zinc-300",
-    ghost: "bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-white/5 dark:hover:text-noir-text-bright",
+        "border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low active:bg-surface-container-low disabled:hover:bg-surface-container-lowest",
+    ghost: "bg-transparent text-on-surface-variant hover:bg-primary-soft hover:text-primary active:bg-primary-soft disabled:hover:bg-transparent disabled:active:bg-transparent",
     outline:
-        "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-noir-text-bright dark:hover:bg-white/10",
+        "border border-outline bg-transparent text-on-surface hover:bg-primary-soft hover:text-primary active:bg-primary-soft disabled:hover:bg-transparent disabled:active:bg-transparent",
 };
 
 export default function Button({
     variant = "secondary",
+    size = "md",
+    loading = false,
+    fullWidth = false,
     className = "",
     type = "button",
+    disabled,
+    children,
     ...props
 }: ButtonProps) {
     return (
         <button
-            type={type}
-            className={`${baseClasses} ${variantClasses[variant]} ${className}`.trim()}
             {...props}
-        />
+            type={type}
+            disabled={disabled || loading}
+            aria-busy={loading || props["aria-busy"] || undefined}
+            className={`${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${
+                fullWidth ? "w-full" : ""
+            } ${className}`.trim()}
+        >
+            {loading && (
+                <span
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 rounded-full border-2 border-current/40 border-t-current animate-spin"
+                />
+            )}
+            {children}
+        </button>
     );
 }

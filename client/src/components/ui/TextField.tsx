@@ -1,5 +1,10 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
-import { authFieldClasses, authLabelClasses } from "../Auth/authStyles";
+import {
+    fieldBaseClasses,
+    fieldErrorClasses,
+    fieldHintClasses,
+    fieldLabelClasses,
+} from "./fieldStyles";
 
 interface TextFieldProps
     extends Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "className"> {
@@ -41,7 +46,7 @@ export default function TextField({
 
     return (
         <div className={`space-y-1.5 ${className}`.trim()}>
-            <label htmlFor={id} className={authLabelClasses}>
+            <label htmlFor={id} className={fieldLabelClasses}>
                 {label}
             </label>
             <div className="relative rounded-lg shadow-sm">
@@ -55,24 +60,19 @@ export default function TextField({
                     id={id}
                     ref={inputRef}
                     required={required}
+                    aria-invalid={error ? true : props["aria-invalid"]}
                     aria-describedby={describedBy || undefined}
-                    className={`${authFieldClasses} text-sm ${padding} ${inputClassName}`.trim()}
+                    className={`${fieldBaseClasses} ${padding} ${inputClassName}`.trim()}
                 />
                 {trailing}
             </div>
             {hint && !error && (
-                <p
-                    id={`${id}-hint`}
-                    className="text-[11px] leading-relaxed text-on-surface-variant"
-                >
+                <p id={`${id}-hint`} className={fieldHintClasses}>
                     {hint}
                 </p>
             )}
             {error && (
-                <p
-                    id={`${id}-error`}
-                    className="text-[11px] text-red-700 dark:text-red-400"
-                >
+                <p id={`${id}-error`} className={fieldErrorClasses}>
                     {error}
                 </p>
             )}

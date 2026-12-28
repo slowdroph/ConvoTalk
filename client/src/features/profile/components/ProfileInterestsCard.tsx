@@ -1,3 +1,4 @@
+import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -22,8 +23,8 @@ interface ProfileInterestsCardProps {
 const chipClass = (selected: boolean) =>
     `inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
         selected
-            ? "border-emerald-600/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/40 dark:text-emerald-300"
-            : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+            ? "border-primary-border bg-primary-soft text-primary   "
+            : "border-outline-variant bg-surface-container text-on-surface-variant hover:border-primary-border hover:text-primary    "
     }`;
 
 function InterestChip({
@@ -108,14 +109,14 @@ function InterestsEditor({
                         label={t("interestsCard.searchLabel")}
                     />
                 </div>
-                <span className="shrink-0 text-[11px] text-slate-400 dark:text-noir-text-muted">
+                <span className="shrink-0 text-xs text-on-surface-variant ">
                     {draft.length}/{MAX_INTERESTS}
                 </span>
             </div>
 
             {draft.length > 0 && (
                 <div className="mt-3">
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700/80 dark:text-emerald-400/80">
+                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-primary ">
                         {t("interestsCard.selected")}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -135,7 +136,7 @@ function InterestsEditor({
             <div className="mt-3 max-h-64 space-y-3 overflow-y-auto pr-1 custom-scrollbar">
                 {groups.map((group) => (
                     <div key={group.category}>
-                        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-noir-text-muted">
+                        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant ">
                             {interestCategoryLabel(group.category)}
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -153,7 +154,7 @@ function InterestsEditor({
                 ))}
 
                 {groups.length === 0 && (
-                    <p className="rounded-lg border border-dashed border-slate-300 p-3 text-center text-xs text-slate-500 dark:border-noir-border dark:text-noir-text-muted">
+                    <p className="rounded-lg border border-dashed border-outline-variant p-3 text-center text-xs text-on-surface-variant  ">
                         {t("interestsCard.emptySearch", { query })}
                     </p>
                 )}
@@ -185,13 +186,13 @@ export default function ProfileInterestsCard({
     return (
         <section
             aria-label={t("interestsCard.aria")}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            className={`${cardSurfaceClasses} ${cardPaddingClasses}`}
         >
             <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-emerald-600 dark:text-emerald-400"
+                        className="h-5 w-5 text-primary "
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -204,13 +205,13 @@ export default function ProfileInterestsCard({
                             d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
                         />
                     </svg>
-                    <h2 className="text-base font-bold text-slate-900 dark:text-noir-text-bright">
+                    <h2 className="text-base font-bold text-on-surface ">
                         {t("interestsCard.title")}
                     </h2>
                 </div>
                 <div className="flex items-center gap-2">
                     {!editing && (
-                        <span className="text-[11px] text-slate-400 dark:text-noir-text-muted">
+                        <span className="text-xs text-on-surface-variant ">
                             {t("interestsCard.count", {
                                 count: options.length,
                                 max: MAX_INTERESTS,
@@ -233,7 +234,7 @@ export default function ProfileInterestsCard({
                     {options.map((option) => (
                         <li
                             key={option.id}
-                            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 shadow-sm dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright"
+                            className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-1.5 text-sm text-on-surface shadow-sm   "
                         >
                             <span aria-hidden="true" className="text-base">
                                 {option.emoji}
@@ -245,8 +246,8 @@ export default function ProfileInterestsCard({
                     ))}
                 </ul>
             ) : (
-                <div className="mt-3 rounded-xl border border-dashed border-slate-300 p-4 text-center dark:border-noir-border">
-                    <p className="text-xs text-slate-500 dark:text-noir-text-muted">
+                <div className="mt-3 rounded-xl border border-dashed border-outline-variant p-4 text-center ">
+                    <p className="text-xs text-on-surface-variant ">
                         {isSelf
                             ? t("interestsCard.emptySelf", {
                                   max: MAX_INTERESTS,
@@ -257,7 +258,7 @@ export default function ProfileInterestsCard({
                         <button
                             type="button"
                             onClick={() => editor.start("interests")}
-                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
+                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline "
                         >
                             {t("interestsCard.select")}
                         </button>

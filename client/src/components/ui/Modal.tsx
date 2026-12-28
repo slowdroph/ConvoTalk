@@ -28,7 +28,7 @@ export default function Modal({
     describedBy,
     zClassName = "z-50",
     layerClassName = "",
-    overlayClassName = "bg-black/70 backdrop-blur-[2px]",
+    overlayClassName = "bg-overlay/70 backdrop-blur-[2px]",
     panelClassName = "",
     onKeyDown,
     children,
@@ -57,7 +57,7 @@ export default function Modal({
                 <div
                     aria-hidden="true"
                     onClick={onClose}
-                    className="absolute inset-0 bg-black/60"
+                    className="absolute inset-0 bg-overlay/60"
                 />
                 <div
                     {...dialogProps}

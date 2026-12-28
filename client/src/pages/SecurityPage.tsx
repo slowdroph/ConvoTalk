@@ -41,7 +41,7 @@ export default function SecurityPage() {
     });
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
+        <div className="min-h-dvh-fallback bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -54,10 +54,10 @@ export default function SecurityPage() {
             <SiteNavbar />
 
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-dots">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary-soft rounded-full blur-[140px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <Reveal>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-surface-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-border bg-background-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span className="text-on-surface-variant">
                                 {t("hero.badge")}
@@ -80,13 +80,13 @@ export default function SecurityPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
                 <div className="max-w-6xl mx-auto">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {PILLARS.map((pillar, index) => (
                             <Reveal key={pillar.title} delay={index * 60}>
                                 <div className="glass-card p-6 rounded-xl border border-outline-variant h-full flex items-start gap-4">
-                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary">
                                         <Icon name={pillar.icon} className="text-2xl" />
                                     </div>
                                     <div>
@@ -103,8 +103,8 @@ export default function SecurityPage() {
                     </div>
 
                     <Reveal delay={200}>
-                        <div className="mt-8 p-6 rounded-xl bg-surface-container-high/60 border border-outline-variant flex items-start gap-4">
-                            <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                        <div className="mt-8 p-6 rounded-xl bg-background-container-high/60 border border-outline-variant flex items-start gap-4">
+                            <div className="w-12 h-12 shrink-0 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary">
                                 <Icon name="info" className="text-2xl" />
                             </div>
                             <div>
@@ -120,11 +120,11 @@ export default function SecurityPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-surface-container-lowest border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-background-container-lowest border-t border-outline-variant/50">
                 <div className="max-w-3xl mx-auto relative text-center">
                     <Reveal>
-                        <div className="glass-card p-10 sm:p-14 rounded-3xl border border-primary/40 relative overflow-hidden shadow-[0_0_50px_rgba(0,168,75,0.15)]">
-                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
+                        <div className="glass-card p-10 sm:p-14 rounded-3xl border border-primary-border relative overflow-hidden shadow-glow-primary-soft">
+                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
                             <div className="relative z-10">
                                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface mb-4">
                                     {t("cta.title")}
@@ -135,14 +135,14 @@ export default function SecurityPage() {
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                     <LocalizedLink
                                         to="/login?mode=register"
-                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:-translate-y-0.5 transition`}
+                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:-translate-y-0.5 transition`}
                                     >
                                         <span>{t("cta.start")}</span>
                                         <Icon name="arrow_forward" className="text-lg" />
                                     </LocalizedLink>
                                     <LocalizedLink
                                         to="/privacy"
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-surface-container/60 hover:bg-surface-container-high text-on-surface px-8 py-3.5 rounded-xl font-semibold text-sm transition"
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-background-container/60 hover:bg-background-container-high text-on-surface px-8 py-3.5 rounded-xl font-semibold text-sm transition"
                                     >
                                         <Icon name="description" className="text-lg" />
                                         <span>{t("cta.privacy")}</span>

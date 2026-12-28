@@ -105,7 +105,7 @@ export default function MentionAutocomplete({
     return (
         <div
             ref={containerRef}
-            className="fixed z-50 bg-white dark:bg-noir-card border border-slate-200 dark:border-noir-border rounded-lg shadow-lg max-h-60 overflow-y-auto w-64"
+            className="fixed z-50 bg-surface-container  border border-outline-variant  rounded-lg shadow-lg max-h-60 overflow-y-auto w-64"
             style={{
                 left: position ? position.left + 4 : 0,
                 top: position ? position.top - 200 : 0,
@@ -123,14 +123,14 @@ export default function MentionAutocomplete({
                         aria-selected={i === safeIndex}
                         className={`px-3 py-2 flex items-center gap-2 cursor-pointer ${
                             i === safeIndex
-                                ? "bg-emerald-50 dark:bg-emerald-900/30"
-                                : "hover:bg-slate-50 dark:hover:bg-zinc-700/50"
+                                ? "bg-primary-soft "
+                                : "hover:bg-surface-container-low "
                         }`}
                         onClick={() => onSelect(user)}
                         onMouseEnter={() => setSelectedIndex(i)}
                     >
                         <div
-                            className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xs font-medium shrink-0"
+                            className="w-7 h-7 rounded-full bg-primary-soft  flex items-center justify-center text-primary  text-xs font-medium shrink-0"
                             style={{
                                 backgroundImage: user.avatar
                                     ? `url(${user.avatar})`
@@ -142,10 +142,10 @@ export default function MentionAutocomplete({
                             {!user.avatar && user.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                            <p className="text-sm font-medium text-on-surface  truncate">
                                 {user.name}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-noir-text-muted truncate font-mono">
+                            <p className="text-xs text-on-surface-variant  truncate font-mono">
                                 #{user.publicId}
                             </p>
                         </div>

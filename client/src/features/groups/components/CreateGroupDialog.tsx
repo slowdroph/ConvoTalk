@@ -201,14 +201,14 @@ export default function CreateGroupDialog({
                 aria-pressed={active}
                 className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${focusRingClasses} ${
                     active
-                        ? "border-primary/50 bg-primary/10 shadow-sm hover:border-primary"
+                        ? "border-primary-border bg-primary-soft shadow-sm hover:border-primary-border"
                         : "border-outline-variant bg-surface-container-low hover:border-outline"
                 }`}
             >
                 <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                         active
-                            ? "bg-primary/15 text-primary"
+                            ? "bg-primary-soft text-primary"
                             : "bg-surface-container text-on-surface-variant"
                     }`}
                 >
@@ -229,7 +229,7 @@ export default function CreateGroupDialog({
                             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                         )}
                     </span>
-                    <span className="block truncate text-[10px] leading-tight text-on-surface-variant">
+                    <span className="block truncate text-xs leading-tight text-on-surface-variant">
                         {hint}
                     </span>
                 </span>
@@ -242,7 +242,7 @@ export default function CreateGroupDialog({
             open={isOpen}
             onClose={onClose}
             label={t("createGroup.dialogAria")}
-            panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl shadow-black/40"
+            panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl "
         >
             <div
                 aria-hidden="true"
@@ -251,7 +251,7 @@ export default function CreateGroupDialog({
 
             <header className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-border bg-primary-soft text-primary">
                         <svg
                             className="h-5 w-5"
                             fill="none"
@@ -282,7 +282,7 @@ export default function CreateGroupDialog({
                     title={t("createGroup.closeTitle")}
                     className={`group inline-flex h-11 w-11 items-center justify-center gap-1.5 rounded-lg text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                 >
-                    <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] uppercase text-on-surface-variant group-hover:text-on-surface">
+                    <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-xs uppercase text-on-surface-variant group-hover:text-on-surface">
                         esc
                     </kbd>
                     <svg
@@ -304,7 +304,7 @@ export default function CreateGroupDialog({
 
             <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                 {error && (
-                    <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
+                    <div className="rounded-xl border border-error-border bg-error-surface px-3 py-2 text-xs text-error ">
                         {error}
                     </div>
                 )}
@@ -315,7 +315,7 @@ export default function CreateGroupDialog({
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             title={t("createGroup.photoTitle")}
-                            className={`group flex h-[60px] w-[60px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-full border border-dashed border-primary/40 bg-surface-container shadow-inner transition hover:border-primary ${focusRingClasses}`}
+                            className={`group flex h-[60px] w-[60px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-full border border-dashed border-primary-border bg-surface-container shadow-inner transition hover:border-primary-border ${focusRingClasses}`}
                         >
                             {photoPreview ? (
                                 <img
@@ -345,7 +345,7 @@ export default function CreateGroupDialog({
                                             strokeWidth={1.8}
                                         />
                                     </svg>
-                                    <span className="mt-0.5 text-[9px] font-medium tracking-tight text-primary/80">
+                                    <span className="mt-0.5 text-xs font-medium tracking-tight text-primary/80">
                                         {t("createGroup.photoLabel")}
                                     </span>
                                 </>
@@ -365,12 +365,12 @@ export default function CreateGroupDialog({
                         <div className="mb-1.5 flex items-center justify-between">
                             <label
                                 htmlFor="group-name"
-                                className="text-[11px] font-semibold uppercase tracking-wider text-on-surface"
+                                className="text-xs font-semibold uppercase tracking-wider text-on-surface"
                             >
                                 {t("createGroup.nameLabel")}{" "}
                                 <span className="text-primary">*</span>
                             </label>
-                            <span className="font-mono text-[10px] text-on-surface-variant">
+                            <span className="font-mono text-xs text-on-surface-variant">
                                 {name.length}/50
                             </span>
                         </div>
@@ -392,7 +392,7 @@ export default function CreateGroupDialog({
                 <div>
                     <label
                         htmlFor="group-desc"
-                        className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
                     >
                         {t("createGroup.descriptionLabel")}
                     </label>
@@ -410,14 +410,14 @@ export default function CreateGroupDialog({
 
                 <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-on-surface">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
                             {t("createGroup.interests")}
                         </span>
-                        <span className="font-mono text-[10px] text-on-surface-variant">
+                        <span className="font-mono text-xs text-on-surface-variant">
                             {interests.length}/{MAX_GROUP_FILTER_INTERESTS}
                         </span>
                     </div>
-                    <p className="text-[11px] text-on-surface-variant">
+                    <p className="text-xs text-on-surface-variant">
                         {t("createGroup.interestsHint")}
                     </p>
                     {interests.length > 0 && (
@@ -432,7 +432,7 @@ export default function CreateGroupDialog({
                                         type="button"
                                         onClick={() => toggleInterest(id)}
                                         aria-label={`${t("createGroup.remove")} ${interestLabel(id)}`}
-                                        className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2.5 text-[11px] font-medium text-primary transition hover:bg-primary/20 ${focusRingClasses}`}
+                                        className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-primary-border bg-primary-soft px-2.5 text-xs font-medium text-primary transition hover:bg-primary-soft ${focusRingClasses}`}
                                     >
                                         {option?.emoji && (
                                             <span aria-hidden="true">
@@ -483,7 +483,7 @@ export default function CreateGroupDialog({
                                     type="button"
                                     onClick={() => toggleInterest(option.id)}
                                     disabled={disabled}
-                                    className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-container px-2.5 text-[11px] text-on-surface-variant transition hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 ${focusRingClasses}`}
+                                    className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-container px-2.5 text-xs text-on-surface-variant transition hover:border-primary-border hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 ${focusRingClasses}`}
                                 >
                                     <span aria-hidden="true">
                                         {option.emoji}
@@ -493,7 +493,7 @@ export default function CreateGroupDialog({
                             );
                         })}
                         {availableInterests.length === 0 && (
-                            <p className="w-full py-1 text-center text-[11px] text-on-surface-variant">
+                            <p className="w-full py-1 text-center text-xs text-on-surface-variant">
                                 {t("discover:filters.noOptions")}
                             </p>
                         )}
@@ -502,10 +502,10 @@ export default function CreateGroupDialog({
 
                 <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-on-surface">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
                             {t("createGroup.addParticipants")}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-primary-border bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary">
                             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
                             {t("createGroup.selected", {
                                 count: selected.length,
@@ -536,7 +536,7 @@ export default function CreateGroupDialog({
                             placeholder={t("createGroup.searchPlaceholder")}
                             maxLength={50}
                             autoComplete="off"
-                            className={`min-h-11 w-full rounded-xl border border-primary/40 bg-surface-container-low py-2 pl-9 pr-4 text-xs text-on-surface transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none ${focusRingClasses}`}
+                            className={`min-h-11 w-full rounded-xl border border-primary-border bg-surface-container-low py-2 pl-9 pr-4 text-xs text-on-surface transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none ${focusRingClasses}`}
                         />
                     </div>
 
@@ -545,7 +545,7 @@ export default function CreateGroupDialog({
                             {selected.map((u) => (
                                 <span
                                     key={u._id}
-                                    className="flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 py-1 pl-1.5 pr-2.5 text-xs text-primary shadow-sm"
+                                    className="flex items-center gap-2 rounded-full border border-primary-border bg-primary-soft py-1 pl-1.5 pr-2.5 text-xs text-primary shadow-sm"
                                 >
                                     <Avatar
                                         src={u.avatar}
@@ -607,7 +607,7 @@ export default function CreateGroupDialog({
                                         role="checkbox"
                                         aria-checked={checked}
                                         tabIndex={0}
-                                        className={`flex min-h-11 cursor-pointer items-center justify-between px-3 py-2 transition hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring`}
+                                        className={`flex min-h-11 cursor-pointer items-center justify-between px-3 py-2 transition hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring`}
                                     >
                                         <div className="flex min-w-0 items-center gap-2.5">
                                             <Avatar
@@ -621,16 +621,16 @@ export default function CreateGroupDialog({
                                                         {u.name}
                                                     </span>
                                                     <span
-                                                        className={`shrink-0 rounded border px-1 font-mono text-[10px] ${
+                                                        className={`shrink-0 rounded border px-1 font-mono text-xs ${
                                                             checked
-                                                                ? "border-primary/30 bg-primary/10 text-primary"
+                                                                ? "border-primary-border bg-primary-soft text-primary"
                                                                 : "border-outline-variant bg-surface-container text-on-surface-variant"
                                                         }`}
                                                     >
                                                         #{u.publicId}
                                                     </span>
                                                 </div>
-                                                <p className="truncate font-mono text-[11px] text-on-surface-variant">
+                                                <p className="truncate font-mono text-xs text-on-surface-variant">
                                                     #{u.publicId}
                                                 </p>
                                             </div>
@@ -638,7 +638,7 @@ export default function CreateGroupDialog({
                                         <span
                                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
                                                 checked
-                                                    ? "border-primary bg-primary/20 text-primary"
+                                                    ? "border-primary bg-primary-soft text-primary"
                                                     : "border-outline-variant text-transparent"
                                             }`}
                                         >
@@ -673,7 +673,7 @@ export default function CreateGroupDialog({
                 </div>
 
                 <div>
-                    <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                    <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                         {t("createGroup.privacy")}
                     </span>
                     <div className="grid grid-cols-2 gap-2.5">

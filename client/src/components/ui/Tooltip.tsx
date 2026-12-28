@@ -234,7 +234,7 @@ export default function Tooltip({
                             left: position?.left ?? 0,
                             visibility: position ? "visible" : "hidden",
                         }}
-                        className={`pointer-events-none fixed z-[120] max-w-[min(18rem,calc(100vw-1rem))] rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium leading-snug text-slate-700 shadow-lg animate-[tooltip-in_120ms_ease-out] motion-reduce:animate-none dark:border-noir-border dark:bg-noir-card dark:text-noir-text-bright ${className}`.trim()}
+                        className={`pointer-events-none fixed z-[120] max-w-[min(18rem,calc(100vw-1rem))] rounded-lg border border-outline-variant bg-surface-container px-2.5 py-1.5 text-xs font-medium leading-snug text-on-surface shadow-lg animate-[tooltip-in_120ms_ease-out] motion-reduce:animate-none    ${className}`.trim()}
                     >
                         {content}
                     </div>,

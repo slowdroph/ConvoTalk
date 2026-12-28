@@ -225,13 +225,13 @@ export default function PreviewChat() {
             <div className="bg-surface-container-lowest/90 px-4 py-3 border-b border-outline-variant/60 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded-full bg-red-500" />
-                        <div className="w-3 h-3 rounded-full bg-amber-400" />
-                        <div className="w-3 h-3 rounded-full bg-emerald-500" />
+                        <div className="w-3 h-3 rounded-full bg-danger" />
+                        <div className="w-3 h-3 rounded-full bg-warning" />
+                        <div className="w-3 h-3 rounded-full bg-primary" />
                     </div>
                     <div className="h-4 w-px bg-outline-variant" />
                     <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded bg-primary/15 text-primary text-xs font-bold flex items-center justify-center">
+                        <span className="w-6 h-6 rounded bg-primary-soft text-primary text-xs font-bold flex items-center justify-center">
                             #
                         </span>
                         <span className="font-semibold text-xs sm:text-sm text-on-surface">
@@ -240,7 +240,7 @@ export default function PreviewChat() {
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary/10 text-primary border border-primary/20">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-primary-soft text-primary border border-primary-border">
                         <span
                             className={`w-1.5 h-1.5 rounded-full ${connected ? "bg-primary animate-ping" : "bg-error"}`}
                         />
@@ -256,14 +256,14 @@ export default function PreviewChat() {
             >
                 {/* Welcome Bot message */}
                 <div className="flex items-end gap-2 max-w-[85%] sm:max-w-[70%]">
-                    <div className="w-7 h-7 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary shrink-0 text-xs font-bold">
+                    <div className="w-7 h-7 rounded-full bg-primary-soft border border-primary-border flex items-center justify-center text-primary shrink-0 text-xs font-bold">
                         CT
                     </div>
                     <div className="bg-surface-container-high border border-outline-variant rounded-2xl rounded-bl-sm px-4 py-2.5 text-on-surface shadow-sm">
                         <p className="leading-relaxed">
                             {t("preview.welcome")}
                         </p>
-                        <div className="flex items-center justify-end mt-1 gap-1 text-[10px] text-on-surface-variant">
+                        <div className="flex items-center justify-end mt-1 gap-1 text-xs text-on-surface-variant">
                             <span>{t("preview.now")}</span>
                         </div>
                     </div>
@@ -285,18 +285,18 @@ export default function PreviewChat() {
                             <div
                                 className={`px-4 py-2.5 rounded-2xl ${
                                     mine
-                                        ? "bg-primary-container/25 border border-primary/40 rounded-br-sm text-on-surface backdrop-blur"
+                                        ? "bg-primary-soft border border-primary-border rounded-br-sm text-on-surface backdrop-blur"
                                         : "bg-surface-container-high border border-outline-variant rounded-bl-sm text-on-surface shadow-sm"
                                 }`}
                             >
                                 {!mine && (
-                                    <p className="text-[10px] font-bold text-primary mb-0.5">
+                                    <p className="text-xs font-bold text-primary mb-0.5">
                                         {msg.name}
                                     </p>
                                 )}
                                 <p className="leading-relaxed">{msg.content}</p>
                                 <div
-                                    className={`flex items-center gap-1.5 mt-1 text-[10px] ${
+                                    className={`flex items-center gap-1.5 mt-1 text-xs ${
                                         mine
                                             ? "justify-end text-primary"
                                             : "justify-end text-on-surface-variant"
@@ -313,7 +313,7 @@ export default function PreviewChat() {
                 })}
 
                 {typingName && (
-                    <div className="flex items-center gap-2 text-[11px] text-on-surface-variant italic pt-1">
+                    <div className="flex items-center gap-2 text-xs text-on-surface-variant italic pt-1">
                         <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant">
                             <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-1" />
                             <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-2" />
@@ -326,7 +326,7 @@ export default function PreviewChat() {
 
             <div className="p-3 bg-surface-container-lowest/80 border-t border-outline-variant/30">
                 {error && (
-                    <div className="bg-error/10 border border-error/50 text-on-surface px-3 py-1.5 rounded-lg text-xs mb-2">
+                    <div className="bg-error-surface border border-error/50 text-on-surface px-3 py-1.5 rounded-lg text-xs mb-2">
                         {error}
                     </div>
                 )}
@@ -369,7 +369,7 @@ export default function PreviewChat() {
                         )}
                     </button>
                     <span
-                        className={`text-[11px] ${
+                        className={`text-xs ${
                             isOverLimit
                                 ? "text-error font-semibold"
                                 : isNearLimit

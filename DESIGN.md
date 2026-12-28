@@ -6,7 +6,7 @@ ConvoTalk's visual identity is **Vibrant Noir Chat**: a sleek, focused, technica
 >
 > `DESIGN.md` is the authority for the visual identity, typography roles, layout principles, shape, elevation, component behaviour, and accessibility expectations. `docs/TOKEN-CONTRACT.md` is the technical reference for semantic token names, theme values, and token rules. `client/src/index.css` remains the executable source of literal token values.
 >
-> Phase 2 is migrating existing UI to this contract. Legacy palette utilities and older token names still exist in current components and are not precedent. `TOKEN-CONTRACT.md` documents the implemented roles and the legacy tokens still being removed.
+> Phase 2 has migrated the application UI to this contract. Raw palette utilities, legacy `noir-*` tokens, palette remaps, color literals, and `dark:` palette pairs are removed and blocked by static guards. `TOKEN-CONTRACT.md` records the implemented roles, the theme-invariant overlay exception, and the enforced rules.
 
 ## Identity and Principles
 
@@ -62,9 +62,9 @@ Color is organized by **semantic role**, not by palette name. Use the roles belo
 
 ### Semantic tokens vs. raw palette
 
-- Components use semantic tokens or shared recipes. Raw palette utilities (such as `emerald-*`, `green-*`, `slate-*`, `zinc-*`, `red-*`, `amber-*`, `yellow-*`, and legacy `noir-*`) are implementation values, not component API, and are being migrated out of application UI.
-- Do not add new components or features with raw palette utilities, hex values, inline colors, or `dark:` palette pairs. Existing legacy usage is migration debt, not an approved pattern.
-- `TOKEN-CONTRACT.md` lists the implemented roles and the legacy tokens still being removed. Existing legacy usage is migration debt; new work uses the implemented semantic roles.
+- Components use semantic tokens or shared recipes. Raw palette utilities, legacy `noir-*` tokens, palette remaps, hex/rgb literals, arbitrary color utilities, and `dark:` palette pairs are not component API and are rejected by static guards.
+- Do not add new components or features with color literals or raw palette utilities. Justified illustration/asset exceptions (such as the brand cursor SVG data URIs) live in the token/asset layer and are documented in `TOKEN-CONTRACT.md`.
+- `TOKEN-CONTRACT.md` lists the implemented semantic roles and the theme-invariant overlay exception.
 
 ## Typography
 
@@ -248,6 +248,6 @@ Accessibility is part of the design contract, not a separate checklist after vis
 - New or edited UI follows this document and `docs/TOKEN-CONTRACT.md`. If an existing component uses a conflicting legacy pattern, migrate that component as part of the change when practical rather than copying the legacy pattern.
 - Prefer existing semantic roles, recipes, and primitives. Add a new token only when a real, repeated design decision cannot be expressed by an existing role; follow the rules for introducing tokens in `TOKEN-CONTRACT.md`.
 - Do not introduce new visual language, dependencies, or component primitives as part of routine polish. Do not weaken measured accessibility guarantees for aesthetic preference.
-- The Phase 2 migration order and acceptance gates live in `docs/design/PHASE-2-PLAN.md`. This document defines the target; the plan defines how existing UI reaches it and which legacy compatibility layers are removed last.
+- `docs/design/PHASE-2-PLAN.md` remains the migration record and acceptance rationale; this document and `TOKEN-CONTRACT.md` define the current target.
 
 

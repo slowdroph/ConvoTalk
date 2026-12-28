@@ -95,7 +95,7 @@ export default function PostComments({
     return (
         <section
             aria-label={t("comments.aria")}
-            className="border-t border-slate-100 bg-slate-50/60 px-4 py-3 dark:border-noir-border/70 dark:bg-noir-surface-alt/20 sm:px-5"
+            className="border-t border-outline-variant bg-surface-container-low px-4 py-3   sm:px-5"
         >
             <form onSubmit={handleSubmit} className="flex items-start gap-2">
                 <textarea
@@ -120,19 +120,19 @@ export default function PostComments({
 
             {loading && comments.length === 0 && (
                 <div className="flex justify-center py-4">
-                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-primary-border border-t-transparent" />
                 </div>
             )}
 
             {!loading && error && comments.length === 0 && (
                 <div className="flex flex-col items-center gap-2 py-3 text-center">
-                    <p className="text-xs text-red-600 dark:text-red-400">
+                    <p className="text-xs text-error ">
                         {error}
                     </p>
                     <button
                         type="button"
                         onClick={() => void load()}
-                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary hover:underline  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {t("comments.retry")}
                     </button>
@@ -140,13 +140,13 @@ export default function PostComments({
             )}
 
             {!loading && !error && comments.length === 0 && (
-                <p className="py-3 text-center text-xs text-slate-500 dark:text-noir-text-muted">
+                <p className="py-3 text-center text-xs text-on-surface-variant ">
                     {t("comments.empty")}
                 </p>
             )}
 
             {comments.length > 0 && (
-                <ul className="mt-2 divide-y divide-slate-100 dark:divide-noir-border/50">
+                <ul className="mt-2 divide-y divide-outline-variant ">
                     {comments.map((comment) => (
                         <CommentItem
                             key={comment._id}
@@ -165,7 +165,7 @@ export default function PostComments({
                         type="button"
                         onClick={() => void loadMore()}
                         disabled={loadingMore}
-                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline disabled:opacity-60 dark:text-emerald-400"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary hover:underline disabled:opacity-60 "
                     >
                         {loadingMore
                             ? t("comments.loading")
@@ -176,13 +176,13 @@ export default function PostComments({
 
             {error && comments.length > 0 && (
                 <div className="flex items-center justify-center gap-2 pt-2">
-                    <p className="text-xs text-red-600 dark:text-red-400">
+                    <p className="text-xs text-error ">
                         {error}
                     </p>
                     <button
                         type="button"
                         onClick={retryLoadMore}
-                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary hover:underline  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         {t("comments.retry")}
                     </button>

@@ -27,7 +27,7 @@ export default function GroupPreviewDialog({
             <button
                 type="button"
                 onClick={onClose}
-                className={`inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                className={`inline-flex min-h-11 items-center justify-center rounded-xl border border-outline-variant px-4 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-low    ${FOCUS_RING}`}
             >
                 {t("groups.preview.close")}
             </button>
@@ -37,7 +37,7 @@ export default function GroupPreviewDialog({
                     onClick={() => onJoin(preview._id)}
                     disabled={joining}
                     aria-busy={joining}
-                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`}
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-primary-border bg-primary-soft px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-60     ${FOCUS_RING}`}
                 >
                     {joining && (
                         <span
@@ -68,7 +68,7 @@ export default function GroupPreviewDialog({
                 <div
                     role="status"
                     aria-live="polite"
-                    className="flex items-center justify-center gap-2 py-10 text-xs text-slate-500 dark:text-noir-text-muted"
+                    className="flex items-center justify-center gap-2 py-10 text-xs text-on-surface-variant "
                 >
                     <span
                         aria-hidden="true"
@@ -82,14 +82,14 @@ export default function GroupPreviewDialog({
                 <div className="py-8 text-center">
                     <p
                         role="alert"
-                        className="text-sm text-red-600 dark:text-red-400"
+                        className="text-sm text-error "
                     >
                         {error}
                     </p>
                     <button
                         type="button"
                         onClick={retry}
-                        className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                        className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-outline-variant px-4 text-xs font-medium text-on-surface hover:bg-surface-container-low    ${FOCUS_RING}`}
                     >
                         {t("common:actions.retry")}
                     </button>
@@ -105,12 +105,12 @@ export default function GroupPreviewDialog({
                             size="card"
                         />
                         <div className="min-w-0 space-y-1">
-                            <p className="text-sm font-medium text-slate-800 dark:text-noir-text-bright">
+                            <p className="text-sm font-medium text-on-surface ">
                                 {t("groups.card.participants", {
                                     count: preview.participantCount,
                                 })}
                             </p>
-                            <p className="text-xs text-emerald-700 dark:text-emerald-400">
+                            <p className="text-xs text-primary ">
                                 {t("groups.preview.online", {
                                     count: preview.onlineCount,
                                 })}
@@ -119,10 +119,10 @@ export default function GroupPreviewDialog({
                     </div>
 
                     <section className="space-y-1">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-noir-text-muted">
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant ">
                             {t("groups.preview.description")}
                         </h3>
-                        <p className="text-sm text-pretty text-slate-700 dark:text-noir-text-bright">
+                        <p className="text-sm text-pretty text-on-surface ">
                             {preview.description ||
                                 t("groups.preview.noDescription")}
                         </p>
@@ -130,14 +130,14 @@ export default function GroupPreviewDialog({
 
                     {preview.interests.length > 0 && (
                         <section className="space-y-1.5">
-                            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-noir-text-muted">
+                            <h3 className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant ">
                                 {t("groups.preview.interests")}
                             </h3>
                             <ul className="flex flex-wrap gap-1.5">
                                 {preview.interests.map((id) => (
                                     <li
                                         key={id}
-                                        className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-700 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright"
+                                        className="inline-flex items-center rounded-md border border-outline-variant bg-surface-container-low px-2.5 py-1 text-xs text-on-surface   "
                                     >
                                         {interestLabel(id)}
                                     </li>
@@ -148,17 +148,17 @@ export default function GroupPreviewDialog({
 
                     <section className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-noir-text-muted">
+                            <h3 className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant ">
                                 {t("groups.preview.members")}
                             </h3>
-                            <span className="font-mono text-[11px] text-slate-500 dark:text-noir-text-muted">
+                            <span className="font-geist text-xs text-on-surface-variant ">
                                 {t("groups.preview.membersCount", {
                                     count: preview.members.length,
                                 })}
                             </span>
                         </div>
                         {preview.members.length === 0 ? (
-                            <p className="text-xs text-slate-500 dark:text-noir-text-muted">
+                            <p className="text-xs text-on-surface-variant ">
                                 {t("groups.preview.noMembers")}
                             </p>
                         ) : (
@@ -166,7 +166,7 @@ export default function GroupPreviewDialog({
                                 {preview.members.map((member) => (
                                     <li
                                         key={member._id}
-                                        className="flex min-w-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 dark:border-noir-border dark:bg-noir-surface-alt/40"
+                                        className="flex min-w-0 items-center gap-2.5 rounded-xl border border-outline-variant bg-surface-container-low px-3 py-2  "
                                     >
                                         <Avatar
                                             src={member.avatar}
@@ -174,11 +174,11 @@ export default function GroupPreviewDialog({
                                             size="sm"
                                         />
                                         <div className="min-w-0">
-                                            <p className="truncate text-xs font-semibold text-slate-800 dark:text-noir-text-bright">
+                                            <p className="truncate text-xs font-semibold text-on-surface ">
                                                 {member.name}
                                             </p>
                                             {member.status && (
-                                                <p className="truncate text-[11px] text-slate-500 dark:text-noir-text-muted">
+                                                <p className="truncate text-xs text-on-surface-variant ">
                                                     {member.status}
                                                 </p>
                                             )}

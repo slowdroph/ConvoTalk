@@ -43,7 +43,7 @@ export default function MentionText({ content, participants, searchQuery }: Ment
         segments.push(
             <span
                 key={token.userId}
-                className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-medium text-sm cursor-pointer hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition-colors"
+                className="inline-flex items-center px-1.5 py-0.5 rounded bg-primary-soft  text-primary  font-medium text-sm cursor-pointer hover:bg-primary-soft  transition-colors"
                 title={`@${token.name}`}
             >
                 @{token.name}
@@ -77,7 +77,7 @@ function HighlightedText({ text, query }: { text: string; query: string }) {
         <span>
             {parts.map((part, i) =>
                 regex.test(part) ? (
-                    <mark key={i} className="bg-yellow-200 dark:bg-yellow-800 text-slate-900 dark:text-yellow-100 rounded px-[1px]">
+                    <mark key={i} className="bg-warning-surface  text-on-surface  rounded px-[1px]">
                         {part}
                     </mark>
                 ) : (

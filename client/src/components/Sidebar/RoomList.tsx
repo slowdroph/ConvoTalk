@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useSocket } from "../../hooks/useSocket";
 import type { Room } from "../../types";
 import Avatar from "../ui/Avatar";
+import PresenceDot from "../ui/PresenceDot";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import Tooltip from "../ui/Tooltip";
 import { formatSidebarTime } from "../../utils/format";
@@ -62,10 +63,10 @@ export default function RoomList({
     return (
         <div className="flex-1 overflow-y-auto custom-scrollbar pb-4">
             {/* Header */}
-            <div className="px-4 py-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider dark:text-noir-text-muted">
+            <div className="px-4 py-1.5 flex items-center justify-between text-xs font-semibold text-on-surface-variant uppercase tracking-wider ">
                 <span>{t("sidebar.recent")}</span>
                 {activeCount > 0 && (
-                    <span className="text-[10px] normal-case text-slate-400 dark:text-noir-text-muted/60">
+                    <span className="text-xs normal-case text-on-surface-variant ">
                         {t("sidebar.active", { count: activeCount })}
                     </span>
                 )}
@@ -87,13 +88,13 @@ export default function RoomList({
                             <div
                                 className={`relative group flex items-center gap-2.5 px-2.5 py-2.5 rounded-xl border transition-colors ${
                                     isActive
-                                        ? "bg-slate-100 border-slate-200 dark:bg-noir-surface-alt/90 dark:border-emerald-600/30"
-                                        : "border-transparent hover:bg-slate-50 hover:border-slate-100 dark:hover:bg-noir-surface-alt/60 dark:hover:border-noir-border/50"
+                                        ? "bg-surface-container-high border-outline-variant  "
+                                        : "border-transparent hover:bg-surface-container-low hover:border-outline-variant  "
                                 }`}
                             >
                                 {isActive && (
                                     <span
-                                        className="absolute left-0 top-3 bottom-3 w-1 bg-emerald-500 rounded-r-full"
+                                        className="absolute left-0 top-3 bottom-3 w-1 bg-primary rounded-r-full"
                                         aria-hidden="true"
                                     />
                                 )}
@@ -112,7 +113,11 @@ export default function RoomList({
                                         />
                                         {room.type === "direct" &&
                                             isDmOnline(room) && (
-                                                <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-noir-surface-alt" />
+                                                <PresenceDot
+                                                    online
+                                                    size="md"
+                                                    className="absolute -bottom-0.5 -right-0.5"
+                                                />
                                             )}
                                     </div>
 
@@ -123,18 +128,18 @@ export default function RoomList({
                                             <h2
                                                 className={`text-sm truncate ${
                                                     isActive
-                                                        ? "font-semibold dark:text-noir-text-bright"
-                                                        : "font-medium dark:text-noir-text-bright/90"
+                                                        ? "font-semibold "
+                                                        : "font-medium "
                                                 }`}
                                             >
                                                 {displayName}
                                             </h2>
                                             {lastTime && (
                                                 <time
-                                                    className={`text-[11px] shrink-0 ml-2 ${
+                                                    className={`text-xs shrink-0 ml-2 ${
                                                         hasUnread
-                                                            ? "text-emerald-600 font-medium dark:text-emerald-400"
-                                                            : "text-slate-400 dark:text-noir-text-muted"
+                                                            ? "text-presence-online font-medium"
+                                                        : "text-on-surface-variant"
                                                     }`}
                                                 >
                                                     {formatSidebarTime(
@@ -149,8 +154,8 @@ export default function RoomList({
                                             <p
                                                 className={`truncate ${
                                                     hasUnread
-                                                        ? "text-slate-700 dark:text-noir-text-bright/80"
-                                                        : "text-slate-500 dark:text-noir-text-muted"
+                                                        ? "text-on-surface "
+                                                        : "text-on-surface-variant "
                                                 }`}
                                             >
                                                 {room.lastMessagePreview ||
@@ -160,7 +165,7 @@ export default function RoomList({
                                                         : room.name)}
                                             </p>
                                             {hasUnread ? (
-                                                <span className="shrink-0 min-w-4 h-4 px-1 rounded-full bg-primary text-[10px] font-bold text-on-primary flex items-center justify-center ml-1 animate-popIn">
+                                                <span className="shrink-0 min-w-4 h-4 px-1 rounded-full bg-primary text-xs font-bold text-on-primary flex items-center justify-center ml-1 animate-popIn">
                                                     {mentions > 0
                                                         ? mentions
                                                         : unread}
@@ -178,7 +183,7 @@ export default function RoomList({
                                                 e.stopPropagation();
                                                 setDeleteTarget(room);
                                             }}
-                                            className="text-slate-400 hover:text-red-600 transition-colors p-1.5 opacity-0 group-hover:opacity-100 shrink-0 dark:text-noir-text-muted dark:hover:text-red-400 max-sm:opacity-60"
+                                            className="text-on-surface-variant hover:text-error transition-colors p-1.5 opacity-0 group-hover:opacity-100 shrink-0   max-sm:opacity-60"
                                             aria-label={t("sidebar.deleteChatWith", {
                                                 name: displayName,
                                             })}

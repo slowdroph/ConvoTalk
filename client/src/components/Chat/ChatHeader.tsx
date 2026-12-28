@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Avatar from "../ui/Avatar";
+import PresenceDot from "../ui/PresenceDot";
 import CountryFlag from "../ui/CountryFlag";
 import Tooltip from "../ui/Tooltip";
 import { countryName } from "../../i18n/catalogs";
@@ -67,13 +68,13 @@ export default function ChatHeader({
     const { manualHidden, toggleManual } = useBottomNav();
 
     return (
-        <div className="min-h-14 sm:min-h-16 px-2 sm:px-6 py-1.5 border-b border-noir-border bg-noir-surface/90 flex items-center justify-between gap-2">
-            <h2 className="text-slate-900 font-semibold flex items-center gap-2 min-w-0 flex-1 dark:text-noir-text-bright">
+        <div className="min-h-14 sm:min-h-16 px-2 sm:px-6 py-1.5 border-b border-outline-variant bg-surface-container/90 flex items-center justify-between gap-2">
+            <h2 className="text-on-surface font-semibold flex items-center gap-2 min-w-0 flex-1 ">
                 {onOpenSidebar && (
                     <Tooltip content={t("header.openConversationList")}>
                         <button
                             onClick={onOpenSidebar}
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright lg:hidden"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg p-2 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface    lg:hidden"
                             aria-label={t("header.openConversationList")}
                         >
                             <svg
@@ -100,7 +101,7 @@ export default function ChatHeader({
                             ? onOpenUserInfo
                             : onOpenGroupInfo
                     }
-                    className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-slate-100 dark:hover:bg-noir-surface-alt ${focusRingClasses}`}
+                    className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-surface-container-high  ${focusRingClasses}`}
                     title={
                         roomType === "direct"
                             ? t("header.userInfo")
@@ -125,18 +126,12 @@ export default function ChatHeader({
                         </span>
                         {roomType === "direct" ? (
                             <span className="flex items-center gap-1 text-xs font-normal">
-                                <span
-                                    className={`inline-block w-2 h-2 rounded-full shrink-0 ${
-                                        isOtherOnline
-                                            ? "bg-emerald-500"
-                                            : "dark:bg-noir-border"
-                                    }`}
-                                />
+                                <PresenceDot online={isOtherOnline} size="xs" />
                                 <span
                                     className={
                                         isOtherOnline
-                                            ? "text-emerald-400"
-                                            : "dark:text-noir-text-muted"
+                                            ? "text-presence-online"
+                                            : ""
                                     }
                                 >
                                     {isOtherOnline
@@ -145,7 +140,7 @@ export default function ChatHeader({
                                 </span>
                             </span>
                         ) : (
-                            <span className="text-xs font-normal dark:text-noir-text-muted">
+                            <span className="text-xs font-normal ">
                                 {onlineCount > 0
                                     ? t("header.onlineCount", {
                                           count: onlineCount,
@@ -156,7 +151,7 @@ export default function ChatHeader({
                             </span>
                         )}
                         {roomType === "direct" && otherStatus && (
-                            <span className="hidden sm:block text-xs font-normal dark:text-noir-text-muted truncate">
+                            <span className="hidden sm:block text-xs font-normal  truncate">
                                 {otherStatus}
                             </span>
                         )}
@@ -180,7 +175,7 @@ export default function ChatHeader({
                                 : t("header.hideNav")
                         }
                         aria-pressed={manualHidden}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright lg:hidden"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg p-2 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface    lg:hidden"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

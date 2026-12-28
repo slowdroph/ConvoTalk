@@ -7,6 +7,9 @@ import type {
     FriendshipState,
 } from "../../../types";
 import DiscoverUserCard from "./DiscoverUserCard";
+import Button from "../../../components/ui/Button";
+import EmptyState from "../../../components/ui/EmptyState";
+import ErrorState from "../../../components/ui/ErrorState";
 import Select from "../../../components/ui/Select";
 import { FOCUS_RING } from "../utils";
 
@@ -41,18 +44,18 @@ const GRID_CLASS = "grid grid-cols-1 gap-4 md:grid-cols-2";
 
 function CardSkeleton() {
     return (
-        <div className="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-noir-border dark:bg-noir-surface">
+        <div className="animate-pulse rounded-xl border border-outline-variant bg-surface-container p-5 ">
             <div className="flex items-start gap-3.5">
-                <div className="h-12 w-12 rounded-full bg-slate-200 dark:bg-noir-surface-alt" />
+                <div className="h-12 w-12 rounded-full bg-surface-container-highest " />
                 <div className="flex-1 space-y-2 pt-1">
-                    <div className="h-3 w-28 rounded bg-slate-200 dark:bg-noir-surface-alt" />
-                    <div className="h-2.5 w-20 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
-                    <div className="h-2.5 w-24 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
+                    <div className="h-3 w-28 rounded bg-surface-container-highest " />
+                    <div className="h-2.5 w-20 rounded bg-surface-container-high " />
+                    <div className="h-2.5 w-24 rounded bg-surface-container-high " />
                 </div>
             </div>
-            <div className="mt-4 h-2.5 w-full rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
-            <div className="mt-2 h-2.5 w-3/4 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
-            <div className="mt-4 h-9 w-full rounded-xl bg-slate-100 dark:bg-noir-surface-alt/70" />
+            <div className="mt-4 h-2.5 w-full rounded bg-surface-container-high " />
+            <div className="mt-2 h-2.5 w-3/4 rounded bg-surface-container-high " />
+            <div className="mt-4 h-9 w-full rounded-xl bg-surface-container-high " />
         </div>
     );
 }
@@ -105,7 +108,7 @@ export default function DiscoverResults({
 
     const header = (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+            <h2 className="text-base font-bold tracking-tight text-on-surface ">
                 {mode === "suggested"
                     ? t("results.titleSuggested")
                     : t("results.titleResults")}
@@ -113,7 +116,7 @@ export default function DiscoverResults({
             <div className="flex items-center gap-3">
                 <span
                     aria-live="polite"
-                    className="font-mono text-[11px] text-slate-500 dark:text-noir-text-muted"
+                    className="font-geist text-xs text-on-surface-variant "
                 >
                     {t("results.count", { count: users.length })}
                 </span>
@@ -165,45 +168,39 @@ export default function DiscoverResults({
 
     if (!loading && error && users.length === 0) {
         return (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-                    {error}
-                </p>
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 ${FOCUS_RING}`}
-                >
-                    {t("common:actions.retry")}
-                </button>
-            </div>
+            <ErrorState
+                message={error}
+                action={
+                    <Button variant="outline" size="sm" onClick={onRetry}>
+                        {t("common:actions.retry")}
+                    </Button>
+                }
+            />
         );
     }
 
     if (!loading && users.length === 0) {
         const suggested = mode === "suggested";
         return (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
-                    {suggested
+            <EmptyState
+                title={
+                    suggested
                         ? t("results.emptySuggestedTitle")
-                        : t("results.emptyTitle")}
-                </h2>
-                <p className="mt-1 text-xs text-slate-500 dark:text-noir-text-muted">
-                    {suggested
+                        : t("results.emptyTitle")
+                }
+                description={
+                    suggested
                         ? t("results.emptySuggestedDescription")
-                        : t("results.emptyDescription")}
-                </p>
-                {hasFilters && (
-                    <button
-                        type="button"
-                        onClick={onClearFilters}
-                        className={`mt-2 inline-flex min-h-11 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
-                    >
-                        {t("results.clearFilters")}
-                    </button>
-                )}
-            </div>
+                        : t("results.emptyDescription")
+                }
+                action={
+                    hasFilters ? (
+                        <Button variant="ghost" size="sm" onClick={onClearFilters}>
+                            {t("results.clearFilters")}
+                        </Button>
+                    ) : undefined
+                }
+            />
         );
     }
 
@@ -232,16 +229,12 @@ export default function DiscoverResults({
 
             {error && (
                 <div className="text-center">
-                    <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+                    <p role="alert" className="text-xs text-error">
                         {error}
                     </p>
-                    <button
-                        type="button"
-                        onClick={onRetryMore}
-                        className={`mt-1 inline-flex min-h-11 items-center px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
-                    >
+                    <Button variant="ghost" size="sm" onClick={onRetryMore}>
                         {t("common:actions.retry")}
-                    </button>
+                    </Button>
                 </div>
             )}
 
@@ -254,7 +247,7 @@ export default function DiscoverResults({
                         onClick={onLoadMore}
                         disabled={loadingMore}
                         aria-busy={loadingMore}
-                        className={`inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                        className={`inline-flex min-h-11 items-center rounded-xl border border-outline-variant px-4 text-xs font-medium text-on-surface hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60    ${FOCUS_RING}`}
                     >
                         {loadingMore
                             ? t("common:actions.loading")
@@ -264,7 +257,7 @@ export default function DiscoverResults({
             )}
 
             {!hasMore && !loadingMore && (
-                <p className="text-center text-[11px] text-slate-400 dark:text-noir-text-muted">
+                <p className="text-center text-xs text-on-surface-variant ">
                     {t("results.end")}
                 </p>
             )}

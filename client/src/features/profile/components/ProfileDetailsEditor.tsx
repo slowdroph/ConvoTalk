@@ -18,7 +18,7 @@ const fieldClass =
     "min-h-11 w-full rounded-lg border border-outline-variant bg-surface-container-low px-2.5 py-1.5 text-xs text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 const labelClass =
-    "mb-1 block text-[11px] font-medium text-slate-600 dark:text-noir-text-muted";
+    "mb-1 block text-xs font-medium text-on-surface-variant ";
 
 interface ProfileDetailsEditorProps {
     profile: PublicProfile;
@@ -77,7 +77,7 @@ function DetailsForm({
     return (
         <form
             onSubmit={(event) => void handleSubmit(event)}
-            className="mt-2 space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 dark:border-noir-border dark:bg-noir-surface-alt/40"
+            className="mt-2 space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-2.5  "
         >
             <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -172,7 +172,7 @@ function DetailsForm({
             {editor.error && (
                 <p
                     role="alert"
-                    className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-600 dark:text-red-400"
+                    className="rounded-lg border border-error-border bg-error-surface px-2.5 py-1.5 text-xs text-error "
                 >
                     {editor.error}
                 </p>
@@ -183,17 +183,17 @@ function DetailsForm({
                     type="button"
                     onClick={editor.cancel}
                     disabled={editor.saving}
-                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-3 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant px-3 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:opacity-50   "
                 >
                     {t("details.cancel")}
                 </button>
                 <button
                     type="submit"
                     disabled={editor.saving}
-                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {editor.saving && (
-                        <span className="h-2.5 w-2.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <span className="h-2.5 w-2.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     )}
                     {t("details.save")}
                 </button>
@@ -224,10 +224,10 @@ export default function ProfileDetailsEditor({
     return (
         <div className="space-y-1">
             {location && (
-                <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-noir-text-muted">
+                <p className="flex items-center gap-1.5 text-xs text-on-surface-variant ">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                        className="h-3.5 w-3.5 shrink-0 text-primary "
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -251,10 +251,10 @@ export default function ProfileDetailsEditor({
             )}
 
             {gender && (
-                <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-noir-text-muted">
+                <p className="flex items-center gap-1.5 text-xs text-on-surface-variant ">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-noir-text-muted"
+                        className="h-3.5 w-3.5 shrink-0 text-on-surface-variant "
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"

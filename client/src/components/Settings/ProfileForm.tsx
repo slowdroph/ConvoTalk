@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
-import { primaryActionClasses } from "../ui/buttonStyles";
+import Button from "../ui/Button";
+import { fieldBaseClasses, fieldLabelClasses } from "../ui/fieldStyles";
 
 export default function ProfileForm() {
     const { t } = useTranslation("settings");
@@ -65,14 +66,6 @@ export default function ProfileForm() {
 
     return (
         <div className="space-y-6">
-            <div className="border-b border-noir-border pb-4">
-                <h2 className="text-base font-semibold text-noir-text-bright">
-                    {t("profile.title")}
-                </h2>
-                <p className="text-xs text-noir-text-muted mt-0.5">
-                    {t("profile.description")}
-                </p>
-            </div>
 
             {user?.emailPending && user.pendingEmail && (
                 <div className="bg-warning-surface border border-warning-border text-warning px-4 py-3 rounded-xl text-xs flex items-start gap-2">
@@ -109,7 +102,7 @@ export default function ProfileForm() {
                 <div>
                     <label
                         htmlFor="input-nome"
-                        className="block text-xs font-medium text-noir-text-bright mb-1.5"
+                        className={`${fieldLabelClasses} mb-1.5`}
                     >
                         {t("profile.name")}
                     </label>
@@ -122,10 +115,10 @@ export default function ProfileForm() {
                         required
                         maxLength={50}
                         disabled={!canEditName}
-                        className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none transition disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className={fieldBaseClasses}
                     />
                     {!canEditName && (
-                        <p className="mt-1.5 text-[11px] text-noir-text-muted">
+                        <p className="mt-1.5 text-xs text-on-surface-variant">
                             {t("profile.nameLocked")}
                         </p>
                     )}
@@ -135,19 +128,19 @@ export default function ProfileForm() {
                     <div className="flex items-center justify-between mb-1.5">
                         <label
                             htmlFor="input-email"
-                            className="block text-xs font-medium text-noir-text-bright"
+                            className={fieldLabelClasses}
                         >
                             {t("profile.email")}
                         </label>
                         {user?.verified ? (
-                            <span className="text-[11px] text-success font-medium flex items-center gap-1">
+                            <span className="text-xs text-success font-medium flex items-center gap-1">
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
                                 {t("profile.verified")}
                             </span>
                         ) : (
-                            <span className="text-[11px] text-warning font-medium">
+                            <span className="text-xs text-warning font-medium">
                                 {t("profile.unverified")}
                             </span>
                         )}
@@ -160,15 +153,15 @@ export default function ProfileForm() {
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         maxLength={100}
-                        className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className={fieldBaseClasses}
                     />
                 </div>
 
                 {emailChanged && (
-                    <div className="p-3.5 rounded-xl border border-noir-border bg-noir-surface-alt space-y-2">
+                    <div className="p-3.5 rounded-xl border border-outline-variant bg-surface-container-high space-y-2">
                         <label
                             htmlFor="currentPassword"
-                            className="block text-xs font-medium text-noir-text-bright"
+                            className={fieldLabelClasses}
                         >
                             {t("profile.currentPassword")}
                         </label>
@@ -181,22 +174,18 @@ export default function ProfileForm() {
                             required
                             autoComplete="current-password"
                             placeholder={t("profile.currentPasswordPlaceholder")}
-                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className={fieldBaseClasses}
                         />
-                        <p className="text-[11px] text-noir-text-muted">
+                        <p className="text-xs text-on-surface-variant">
                             {t("profile.emailHint")}
                         </p>
                     </div>
                 )}
 
                 <div className="pt-1">
-                    <button
-                        type="submit"
-                        disabled={profileLoading}
-                        className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide shadow-md shadow-primary/20 transition hover:scale-[1.01] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${primaryActionClasses}`}
-                    >
+                    <Button type="submit" variant="primary" loading={profileLoading}>
                         {profileLoading ? t("profile.saving") : t("profile.save")}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </div>

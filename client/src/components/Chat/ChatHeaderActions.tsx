@@ -168,7 +168,7 @@ export default function ChatHeaderActions({
                                     <span>{t("header.voiceCall")}</span>
                                 </span>
                                 {callDisabled && (
-                                    <span className="text-[10px] text-on-surface-variant">
+                                    <span className="text-xs text-on-surface-variant">
                                         {t("actions.unavailable")}
                                     </span>
                                 )}
@@ -196,7 +196,7 @@ export default function ChatHeaderActions({
                                     <span>{t("header.videoCall")}</span>
                                 </span>
                                 {callDisabled && (
-                                    <span className="text-[10px] text-on-surface-variant">
+                                    <span className="text-xs text-on-surface-variant">
                                         {t("actions.unavailable")}
                                     </span>
                                 )}
@@ -256,7 +256,7 @@ export default function ChatHeaderActions({
                             <span>{t("actions.pinnedMessages")}</span>
                         </span>
                         {pinnedCount > 0 && (
-                            <span className="px-1.5 py-0.2 rounded-full bg-primary-soft border border-primary-border text-[10px] text-primary font-mono">
+                            <span className="px-1.5 py-0.2 rounded-full bg-primary-soft border border-primary-border text-xs text-primary font-mono">
                                 {pinnedCount}
                             </span>
                         )}

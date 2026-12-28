@@ -25,7 +25,7 @@ export default function AuthSubmitButton({
             aria-busy={loading}
             aria-disabled={isDisabled}
             {...props}
-            className={`w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 select-none touch-manipulation [-webkit-tap-highlight-color:transparent] shadow-lg shadow-primary/20 transition-[background-color,box-shadow,transform,border-color] duration-150 hover:shadow-primary/30 active:shadow-none motion-safe:active:scale-[0.98] disabled:opacity-50 disabled:shadow-none disabled:active:scale-100 disabled:cursor-not-allowed cursor-pointer ${primaryActionClasses} ${className}`.trim()}
+            className={`w-full min-h-11 py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 select-none touch-manipulation [-webkit-tap-highlight-color:transparent] shadow-lg shadow-primary/20 transition-[background-color,box-shadow,transform,border-color] duration-150 hover:shadow-primary/30 active:shadow-none motion-safe:active:scale-[0.98] disabled:opacity-50 disabled:shadow-none disabled:active:scale-100 disabled:cursor-not-allowed cursor-pointer ${primaryActionClasses} ${className}`.trim()}
         >
             {loading ? (
                 <>

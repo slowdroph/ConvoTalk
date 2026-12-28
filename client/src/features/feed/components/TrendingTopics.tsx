@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import type { TrendingTopic } from "../../../types";
 
 interface TrendingTopicsProps {
@@ -20,12 +21,12 @@ export default function TrendingTopics({
     return (
         <section
             aria-label={t("trending.aria")}
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-noir-border dark:bg-noir-surface sm:p-5"
+            className={`${cardSurfaceClasses} ${cardPaddingClasses} flex flex-col gap-4`}
         >
             <div className="flex items-center gap-2">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4 text-emerald-500"
+                    className="h-4 w-4 text-primary"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -38,7 +39,7 @@ export default function TrendingTopics({
                         d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
                     />
                 </svg>
-                <h2 className="text-sm font-bold tracking-wide text-slate-900 dark:text-noir-text-bright">
+                <h2 className="text-sm font-bold tracking-wide text-on-surface ">
                     {t("trending.title")}
                 </h2>
             </div>
@@ -49,25 +50,25 @@ export default function TrendingTopics({
                         {[0, 1, 2].map((index) => (
                             <div
                                 key={index}
-                                className="animate-pulse rounded-xl border border-slate-100 p-2 dark:border-noir-border/50"
+                                className="animate-pulse rounded-xl border border-outline-variant p-2 "
                             >
-                                <div className="h-3 w-24 rounded bg-slate-200 dark:bg-noir-surface-alt" />
-                                <div className="mt-2 h-2.5 w-32 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
+                                <div className="h-3 w-24 rounded bg-surface-container-highest " />
+                                <div className="mt-2 h-2.5 w-32 rounded bg-surface-container-high " />
                             </div>
                         ))}
                     </>
                 )}
 
                 {!loading && error && (
-                    <div className="rounded-xl border border-slate-200 p-3 text-center dark:border-noir-border">
-                        <p className="text-xs text-red-600 dark:text-red-400">
+                    <div className="rounded-xl border border-outline-variant p-3 text-center ">
+                        <p className="text-xs text-error ">
                             {error}
                         </p>
                         {onRetry && (
                             <button
                                 type="button"
                                 onClick={onRetry}
-                                className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                                className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary hover:underline "
                             >
                                 {t("trending.retry")}
                             </button>
@@ -76,7 +77,7 @@ export default function TrendingTopics({
                 )}
 
                 {!loading && !error && topics.length === 0 && (
-                    <p className="px-1 py-2 text-xs text-slate-500 dark:text-noir-text-muted">
+                    <p className="px-1 py-2 text-xs text-on-surface-variant ">
                         {t("trending.empty")}
                     </p>
                 )}
@@ -89,12 +90,12 @@ export default function TrendingTopics({
                         aria-label={t("trending.searchTag", {
                             tag: topic.tag,
                         })}
-                        className="min-h-11 w-full rounded-xl border border-slate-100 bg-slate-50 p-2 text-left transition-colors hover:border-emerald-500/30 hover:bg-emerald-50 dark:border-noir-border/50 dark:bg-noir-surface-alt/40 dark:hover:border-emerald-800/40 dark:hover:bg-emerald-950/20"
+                        className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-low p-2 text-left transition-colors hover:border-primary-border hover:bg-primary-soft    "
                     >
-                        <p className="truncate text-xs font-semibold text-slate-900 dark:text-noir-text-bright">
+                        <p className="truncate text-xs font-semibold text-on-surface ">
                             {topic.tag}
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-noir-text-muted">
+                        <p className="text-xs text-on-surface-variant ">
                             {t("trending.postCount", { count: topic.count })}
                         </p>
                     </button>

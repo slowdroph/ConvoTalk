@@ -25,7 +25,7 @@ export default function NotFoundPage() {
                 </LocalizedLink>
                 <LocalizedLink
                     to="/login"
-                    className="rounded-lg border border-outline-variant px-5 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:border-primary"
+                    className="rounded-lg border border-outline-variant px-5 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:border-primary-border"
                 >
                     Sign in
                 </LocalizedLink>

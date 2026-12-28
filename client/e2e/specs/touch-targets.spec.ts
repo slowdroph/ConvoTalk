@@ -73,6 +73,29 @@ async function findSmallTargets(page: Page): Promise<Offender[]> {
 test.describe("mobile touch targets", () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
+    test("audited auth routes keep interactive targets at least 44px", async ({
+        page,
+    }) => {
+        for (const route of [
+            "/login",
+            "/login?mode=register",
+            "/forgot-password",
+            "/reset-password",
+            "/verify-email",
+            "/confirm-email-change",
+        ]) {
+            await page.goto(route);
+            await page.locator("main").first().waitFor({ timeout: 10_000 });
+            await page.waitForTimeout(800);
+
+            const offenders = await findSmallTargets(page);
+            expect(
+                offenders,
+                `${route} has touch targets below 44px`,
+            ).toEqual([]);
+        }
+    });
+
     test("audited app routes keep interactive targets at least 44px", async ({
         page,
     }) => {

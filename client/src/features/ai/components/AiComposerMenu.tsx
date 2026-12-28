@@ -238,7 +238,7 @@ export default function AiComposerMenu({
                 title={t("ai.menuLabel")}
                 className={`rounded-xl p-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses} ${
                     open
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-primary-soft text-primary"
                         : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
                 }`}
             >
@@ -262,7 +262,7 @@ export default function AiComposerMenu({
                 >
                     {view === "menu" ? (
                         <div className="p-1.5">
-                            <p className="flex items-center gap-2 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                            <p className="flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                                 <span className="text-primary">✨</span>
                                 {t("ai.menuTitle")}
                             </p>
@@ -274,7 +274,7 @@ export default function AiComposerMenu({
                                         role="menuitem"
                                         onClick={() => runAction(action.id)}
                                         disabled={loading !== null}
-                                        className={`group flex min-h-11 w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses}`}
+                                        className={`group flex min-h-11 w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-50 ${focusRingClasses}`}
                                     >
                                         <svg
                                             className="mt-0.5 h-4 w-4 shrink-0 text-on-surface-variant transition-colors group-hover:text-primary"
@@ -294,7 +294,7 @@ export default function AiComposerMenu({
                                             <span className="block text-xs font-medium text-on-surface">
                                                 {t(action.labelKey)}
                                             </span>
-                                            <span className="block text-[11px] text-on-surface-variant">
+                                            <span className="block text-xs text-on-surface-variant">
                                                 {t(action.descriptionKey)}
                                             </span>
                                         </span>
@@ -398,7 +398,7 @@ export default function AiComposerMenu({
                                 )}
 
                                 {loading !== "suggest" && error && (
-                                    <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
+                                    <div className="rounded-lg border border-error-border bg-error-surface px-3 py-2 text-xs text-error ">
                                         {error}
                                     </div>
                                 )}

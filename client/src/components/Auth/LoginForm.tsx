@@ -116,7 +116,7 @@ export default function LoginForm() {
             <div className="flex items-center justify-end pt-1">
                 <LocalizedLink
                     to="/forgot-password"
-                    className={`text-xs ${authLinkClasses}`}
+                    className={`inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-xs ${authLinkClasses}`}
                 >
                     {t("login.forgotPassword")}
                 </LocalizedLink>

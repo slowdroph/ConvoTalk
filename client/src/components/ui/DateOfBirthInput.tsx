@@ -124,7 +124,7 @@ export default function DateOfBirthInput({
         <div>
             <div
                 className={`flex items-center gap-1 ${className} ${
-                    error ? "ring-1 ring-red-500/60" : ""
+                    error ? "ring-1 ring-error-border" : ""
                 } ${disabled ? "opacity-60" : ""}`}
             >
                 <input
@@ -200,7 +200,7 @@ export default function DateOfBirthInput({
                 <p
                     id={errorId}
                     role="alert"
-                    className="mt-1 text-[11px] text-red-600 dark:text-red-400"
+                    className="mt-1 text-xs text-error "
                 >
                     {error}
                 </p>

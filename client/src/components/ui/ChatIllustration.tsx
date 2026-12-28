@@ -105,15 +105,15 @@ export default function ChatIllustration() {
         >
             <div className="relative rounded-3xl border border-outline-variant/60 bg-surface-container-low/70 backdrop-blur-sm shadow-2xl overflow-hidden">
                 <div className="flex items-center gap-1.5 px-4 py-3 border-b border-outline-variant/60">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-error-surface" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-warning-surface" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-primary-soft" />
                     <div className="ml-3 flex items-center gap-2">
                         <Avatar className="w-5 h-5" />
                         <span className="text-xs text-on-surface-variant font-medium">
                             {t("mockup.teamShort")}
                         </span>
-                        <span className="text-[10px] text-primary flex items-center gap-1">
+                        <span className="text-xs text-primary flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                             {t("mockup.online")}
                         </span>
@@ -171,9 +171,9 @@ export default function ChatIllustration() {
                 </div>
             </div>
 
-            <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-primary/20 rounded-full blur-2xl animate-glowPulse" />
+            <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-primary-soft rounded-full blur-2xl animate-glowPulse" />
             <div
-                className="absolute -top-4 -left-4 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-glowPulse"
+                className="absolute -top-4 -left-4 w-32 h-32 bg-primary-soft rounded-full blur-3xl animate-glowPulse"
                 style={{ animationDelay: "1.5s" }}
             />
         </div>

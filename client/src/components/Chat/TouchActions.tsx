@@ -47,14 +47,14 @@ export default function TouchActions({
                 transform: "translateX(-50%)",
                 zIndex: 50,
             }}
-            className="flex flex-wrap justify-center gap-1 max-w-[calc(100vw-1rem)] bg-white border border-slate-200 rounded-lg p-1.5 shadow-lg dark:bg-noir-card dark:border-noir-border pointer-events-auto"
+            className="flex flex-wrap justify-center gap-1 max-w-[calc(100vw-1rem)] bg-surface-container border border-outline-variant rounded-lg p-1.5 shadow-lg   pointer-events-auto"
         >
             <Tooltip content={t("message.react")}>
                 <button
                     type="button"
                     onClick={onTogglePicker}
                     aria-label={t("message.react")}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 >
                     <SmileIcon />
                 </button>
@@ -65,7 +65,7 @@ export default function TouchActions({
                         type="button"
                         onClick={onReply}
                         aria-label={t("message.reply")}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ReplyIcon />
                     </button>
@@ -77,7 +77,7 @@ export default function TouchActions({
                         type="button"
                         onClick={onOpenThread}
                         aria-label={t("message.viewReplies")}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     >
                         <ThreadIcon />
                     </button>
@@ -93,7 +93,7 @@ export default function TouchActions({
                         type="button"
                         onClick={onTogglePin}
                         aria-label={isPinned ? t("message.unpin") : t("message.pin")}
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring dark:hover:bg-noir-surface-alt ${isPinned ? "text-emerald-600 dark:text-emerald-400" : "text-slate-600 dark:text-noir-text-muted"}`}
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring  ${isPinned ? "text-primary " : "text-on-surface-variant "}`}
                     >
                         <PinIcon filled={isPinned} />
                     </button>
@@ -106,7 +106,7 @@ export default function TouchActions({
                             type="button"
                             onClick={onEdit}
                             aria-label={t("message.edit")}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <EditIcon />
                         </button>
@@ -116,7 +116,7 @@ export default function TouchActions({
                             type="button"
                             onClick={onDelete}
                             aria-label={t("message.delete")}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         >
                             <TrashIcon />
                         </button>

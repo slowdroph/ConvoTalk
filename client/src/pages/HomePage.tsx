@@ -96,7 +96,7 @@ export default function HomePage() {
     };
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
+        <div className="min-h-dvh-fallback bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -112,13 +112,13 @@ export default function HomePage() {
             {/* 2. HERO */}
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-dots">
                 {/* Radial emerald glows */}
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
-                <div className="absolute -top-24 right-10 w-96 h-96 bg-primary-container/10 rounded-full blur-[100px] pointer-events-none" />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary-soft rounded-full blur-[140px] pointer-events-none" />
+                <div className="absolute -top-24 right-10 w-96 h-96 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
 
                 <div className="max-w-5xl mx-auto text-center relative z-10">
                     {/* Version pill */}
                     <Reveal>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-surface-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-border bg-background-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span className="text-on-surface-variant">
                                 {t("hero.badge")}
@@ -147,14 +147,14 @@ export default function HomePage() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                             <LocalizedLink
                                 to="/login?mode=register"
-                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition`}
+                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-glow-primary hover:shadow-glow-primary-hover hover:-translate-y-0.5 transition`}
                             >
                                 <span>{t("hero.start")}</span>
                                 <Icon name="arrow_forward" className="text-lg" />
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/login"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-surface-container/60 hover:bg-surface-container-high text-on-surface px-7 py-3.5 rounded-lg font-semibold text-sm transition"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-background-container/60 hover:bg-background-container-high text-on-surface px-7 py-3.5 rounded-lg font-semibold text-sm transition"
                             >
                                 <span>{t("hero.login")}</span>
                             </LocalizedLink>
@@ -172,34 +172,34 @@ export default function HomePage() {
             </section>
 
             {/* 3. PRODUCT CAPABILITY STRIP */}
-            <section className="border-y border-outline-variant/60 bg-surface-container-lowest/90 py-4 px-4 overflow-x-auto relative">
+            <section className="border-y border-outline-variant/60 bg-background-container-lowest/90 py-4 px-4 overflow-x-auto relative">
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 min-w-max text-xs font-medium text-on-surface-variant">
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="bolt" />
                         <span>{t("strip.realtime")}</span>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="groups" />
                         <span>{t("strip.groups")}</span>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="videocam" />
                         <span>{t("strip.calls")}</span>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="attach_file" />
                         <span>{t("strip.files")}</span>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="search" />
                         <span>
                             {t("strip.search")}{" "}
-                            <kbd className="px-1.5 py-0.5 bg-surface-container-high rounded text-[10px] border border-outline-variant">
+                            <kbd className="px-1.5 py-0.5 bg-background-container-high rounded text-xs border border-outline-variant">
                                 âŒ˜K
                             </kbd>
                         </span>
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 hover:border-primary/40 transition-colors">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-container border border-outline-variant/60 hover:border-primary-border transition-colors">
                         <IconBadge name="smartphone" />
                         <span>{t("strip.pwa")}</span>
                     </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
 
             {/* 4. FEATURE OVERVIEW */}
             <section
-                className="py-24 px-4 sm:px-6 lg:px-8 bg-surface"
+                className="py-24 px-4 sm:px-6 lg:px-8 bg-background"
                 id="recursos"
             >
                 <div className="max-w-7xl mx-auto">
@@ -287,7 +287,7 @@ export default function HomePage() {
             </section>
 
             {/* 5. REAL-TIME MESSAGING SECTION (Visual Left + Text Right) */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest/80 border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest/80 border-t border-outline-variant/50">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     {/* Left: Rich Chat UI Mockup */}
                     <div className="lg:col-span-7 order-2 lg:order-1">
@@ -295,15 +295,15 @@ export default function HomePage() {
                             <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-outline-variant">
                                 <div className="grid grid-cols-12 min-h-115">
                                     {/* Sidebar preview */}
-                                    <div className="col-span-4 bg-surface-container-low border-r border-outline-variant/60 p-3 hidden sm:flex flex-col justify-between">
+                                    <div className="col-span-4 bg-background-container-low border-r border-outline-variant/60 p-3 hidden sm:flex flex-col justify-between">
                                         <div className="space-y-2">
-                                            <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-outline">
+                                            <div className="px-2 py-1 text-xs font-bold uppercase tracking-wider text-outline">
                                                 {t("chatMockup.conversations")}
                                             </div>
                                             {/* Contact: Caique */}
-                                            <div className="flex items-center gap-2.5 p-2 rounded-lg bg-surface-container-high/40 hover:bg-surface-container-high transition-colors cursor-pointer">
+                                            <div className="flex items-center gap-2.5 p-2 rounded-lg bg-background-container-high/40 hover:bg-background-container-high transition-colors cursor-pointer">
                                                 <div className="relative">
-                                                    <div className="w-8 h-8 rounded-full bg-emerald-900/60 text-primary-fixed flex items-center justify-center font-bold text-xs">
+                                                    <div className="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center font-bold text-xs">
                                                         C
                                                     </div>
                                                     <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-primary border-2 border-surface-container-low" />
@@ -312,7 +312,7 @@ export default function HomePage() {
                                                     <p className="text-xs font-semibold text-on-surface truncate">
                                                         caique
                                                     </p>
-                                                    <p className="text-[10px] text-on-surface-variant truncate">
+                                                    <p className="text-xs text-on-surface-variant truncate">
                                                         {t(
                                                             "chatMockup.contact1Message",
                                                         )}
@@ -320,7 +320,7 @@ export default function HomePage() {
                                                 </div>
                                             </div>
                                             {/* Contact: Teste (Active) */}
-                                            <div className="flex items-center gap-2.5 p-2 rounded-lg bg-primary/15 border border-primary/30 transition-colors cursor-pointer">
+                                            <div className="flex items-center gap-2.5 p-2 rounded-lg bg-primary-soft border border-primary-border transition-colors cursor-pointer">
                                                 <div className="relative">
                                                     <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
                                                         T
@@ -331,43 +331,43 @@ export default function HomePage() {
                                                     <p className="text-xs font-bold text-primary truncate">
                                                         teste
                                                     </p>
-                                                    <p className="text-[10px] text-primary truncate">
+                                                    <p className="text-xs text-primary truncate">
                                                         {t("chatMockup.typing")}
                                                     </p>
                                                 </div>
                                             </div>
                                             {/* Contact: Dev Team Convo */}
-                                            <div className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
-                                                <div className="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-bold text-xs">
+                                            <div className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-background-container-high transition-colors cursor-pointer">
+                                                <div className="w-8 h-8 rounded-full bg-background-container-highest text-on-surface flex items-center justify-center font-bold text-xs">
                                                     #
                                                 </div>
                                                 <div className="flex-1 min-w-0">
                                                     <p className="text-xs font-semibold text-on-surface truncate">
                                                         Dev Team Convo
                                                     </p>
-                                                    <p className="text-[10px] text-on-surface-variant truncate">
+                                                    <p className="text-xs text-on-surface-variant truncate">
                                                         {t(
                                                             "chatMockup.contact3Message",
                                                         )}
                                                     </p>
                                                 </div>
-                                                <span className="w-4 h-4 rounded-full bg-primary text-on-primary text-[10px] font-bold flex items-center justify-center">
+                                                <span className="w-4 h-4 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">
                                                     2
                                                 </span>
                                             </div>
                                         </div>
                                         <div className="pt-2 border-t border-outline-variant/40 flex items-center gap-2 px-1">
                                             <span className="w-2 h-2 rounded-full bg-primary" />
-                                            <span className="text-[11px] text-on-surface-variant">
+                                            <span className="text-xs text-on-surface-variant">
                                                 ConvoTalk
                                             </span>
                                         </div>
                                     </div>
 
                                     {/* Active Chat Pane */}
-                                    <div className="col-span-12 sm:col-span-8 flex flex-col justify-between bg-surface-container-lowest">
+                                    <div className="col-span-12 sm:col-span-8 flex flex-col justify-between bg-background-container-lowest">
                                         {/* Header */}
-                                        <div className="p-3 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container/50">
+                                        <div className="p-3 border-b border-outline-variant/50 flex items-center justify-between bg-background-container/50">
                                             <div className="flex items-center gap-2">
                                                 <div className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
                                                     T
@@ -376,14 +376,14 @@ export default function HomePage() {
                                                     <h4 className="text-xs font-bold text-on-surface">
                                                         teste
                                                     </h4>
-                                                    <p className="text-[10px] text-primary flex items-center gap-1">
+                                                    <p className="text-xs text-primary flex items-center gap-1">
                                                         <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                                                         {t("chatMockup.online")}
                                                     </p>
                                                 </div>
                                             </div>
                                             {/* Pinned message badge */}
-                                            <div className="flex items-center gap-1 text-[11px] text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded border border-outline-variant">
+                                            <div className="flex items-center gap-1 text-xs text-on-surface-variant bg-background-container-high px-2 py-0.5 rounded border border-outline-variant">
                                                 <Icon
                                                     name="push_pin"
                                                     className="text-[13px] text-primary"
@@ -398,8 +398,8 @@ export default function HomePage() {
                                         <div className="p-4 space-y-3.5 text-xs">
                                             {/* Inbound message with reply */}
                                             <div className="flex flex-col items-start gap-1">
-                                                <div className="bg-surface-container-high border border-outline-variant rounded-xl rounded-tl-sm p-3 max-w-[85%]">
-                                                    <div className="text-[10px] text-primary font-medium mb-1 flex items-center gap-1">
+                                                <div className="bg-background-container-high border border-outline-variant rounded-xl rounded-tl-sm p-3 max-w-[85%]">
+                                                    <div className="text-xs text-primary font-medium mb-1 flex items-center gap-1">
                                                         <Icon name="lock" className="text-[12px]" />
                                                         <span>
                                                             {t(
@@ -412,13 +412,13 @@ export default function HomePage() {
                                                             "chatMockup.message1",
                                                         )}
                                                     </p>
-                                                    <div className="flex items-center justify-between mt-2 pt-1 border-t border-outline-variant/30 text-[10px] text-on-surface-variant">
+                                                    <div className="flex items-center justify-between mt-2 pt-1 border-t border-outline-variant/30 text-xs text-on-surface-variant">
                                                         <span>14:02</span>
                                                         {/* Reactions */}
-                                                        <div className="flex items-center gap-1 bg-surface-container px-1.5 py-0.5 rounded-full border border-outline-variant">
+                                                        <div className="flex items-center gap-1 bg-background-container px-1.5 py-0.5 rounded-full border border-outline-variant">
                                                             <span>ðŸ‘</span>
                                                             <span>ðŸ”¥</span>
-                                                            <span className="text-[9px] text-primary font-bold">
+                                                            <span className="text-xs text-primary font-bold">
                                                                 2
                                                             </span>
                                                         </div>
@@ -428,13 +428,13 @@ export default function HomePage() {
 
                                             {/* Outbound message */}
                                             <div className="flex flex-col items-end gap-1">
-                                                <div className="bg-primary-container/25 border border-primary/40 rounded-xl rounded-tr-sm p-3 max-w-[85%] text-on-surface">
+                                                <div className="bg-primary-soft border border-primary-border rounded-xl rounded-tr-sm p-3 max-w-[85%] text-on-surface">
                                                     <p>
                                                         {t(
                                                             "chatMockup.message2",
                                                         )}
                                                     </p>
-                                                    <div className="flex items-center justify-end gap-1.5 mt-1 text-[10px] text-primary">
+                                                    <div className="flex items-center justify-end gap-1.5 mt-1 text-xs text-primary">
                                                         <span>14:03</span>
                                                         <span className="font-bold">
                                                             {t(
@@ -446,8 +446,8 @@ export default function HomePage() {
                                             </div>
 
                                             {/* Typing Indicator */}
-                                            <div className="flex items-center gap-2 text-[11px] text-on-surface-variant italic pt-2">
-                                                <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant">
+                                            <div className="flex items-center gap-2 text-xs text-on-surface-variant italic pt-2">
+                                                <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-background-container-high border border-outline-variant">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-1" />
                                                     <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-2" />
                                                     <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-3" />
@@ -461,9 +461,9 @@ export default function HomePage() {
                                         </div>
 
                                         {/* Input footer */}
-                                        <div className="p-3 border-t border-outline-variant/50 bg-surface-container/60 flex items-center gap-2">
+                                        <div className="p-3 border-t border-outline-variant/50 bg-background-container/60 flex items-center gap-2">
                                             <input
-                                                className="flex-1 rounded-lg border border-outline-variant bg-surface-container-high px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                                                className="flex-1 rounded-lg border border-outline-variant bg-background-container-high px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                                                 placeholder={t(
                                                     "chatMockup.inputPlaceholder",
                                                 )}
@@ -520,7 +520,7 @@ export default function HomePage() {
             </section>
 
             {/* 6. AUDIO & VIDEO CALLS (Text Left + Visual Right) */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     {/* Left: Text */}
                     <div className="lg:col-span-5 space-y-6">
@@ -535,7 +535,7 @@ export default function HomePage() {
 
                         <div className="space-y-4 pt-2">
                             <Reveal delay={100}>
-                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-background-container-low border border-outline-variant/60">
                                     <IconBadge name="mic" size="lg" />
                                     <div>
                                         <h4 className="text-sm font-bold text-on-surface">
@@ -549,7 +549,7 @@ export default function HomePage() {
                             </Reveal>
 
                             <Reveal delay={200}>
-                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-background-container-low border border-outline-variant/60">
                                     <IconBadge name="videocam" size="lg" />
                                     <div>
                                         <h4 className="text-sm font-bold text-on-surface">
@@ -563,7 +563,7 @@ export default function HomePage() {
                             </Reveal>
 
                             <Reveal delay={300}>
-                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                                <div className="flex items-start gap-3.5 p-3 rounded-lg bg-background-container-low border border-outline-variant/60">
                                     <IconBadge name="settings" size="lg" />
                                     <div>
                                         <h4 className="text-sm font-bold text-on-surface">
@@ -581,12 +581,12 @@ export default function HomePage() {
                     {/* Right: High-Fidelity Video Call Mockup */}
                     <div className="lg:col-span-7">
                         <Reveal>
-                            <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-primary/30 relative">
+                            <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-primary-border relative">
                                 {/* Main video area */}
                                 <div className="relative bg-linear-to-b from-surface-container-low to-surface-container-lowest h-96 flex flex-col justify-between p-6">
                                     {/* Participant Video Simulated Center */}
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-[0_0_40px_rgba(89,224,123,0.3)]">
+                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-glow-primary-icon-lg">
                                             P
                                         </div>
                                         {/* Audio wave animation */}
@@ -621,7 +621,7 @@ export default function HomePage() {
 
                                     {/* Top meta bar */}
                                     <div className="relative z-10 flex items-center justify-between">
-                                        <div className="flex items-center gap-2 bg-surface-container-lowest/80 backdrop-blur px-3 py-1.5 rounded-lg border border-outline-variant/60 text-xs">
+                                        <div className="flex items-center gap-2 bg-background-container-lowest/80 backdrop-blur px-3 py-1.5 rounded-lg border border-outline-variant/60 text-xs">
                                             <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
                                             <span className="font-bold text-on-surface">
                                                 Paulo
@@ -633,41 +633,41 @@ export default function HomePage() {
                                                 1080p 60fps
                                             </span>
                                         </div>
-                                        <div className="text-xs font-mono text-on-surface-variant bg-surface-container-lowest/80 px-2.5 py-1 rounded-md border border-outline-variant/60">
+                                        <div className="text-xs font-mono text-on-surface-variant bg-background-container-lowest/80 px-2.5 py-1 rounded-md border border-outline-variant/60">
                                             09:42
                                         </div>
                                     </div>
 
                                     {/* Picture in Picture self view */}
-                                    <div className="absolute top-6 right-6 z-20 w-32 h-24 rounded-xl bg-surface-container-high border-2 border-primary/50 overflow-hidden shadow-lg flex flex-col items-center justify-center">
-                                        <div className="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                                    <div className="absolute top-6 right-6 z-20 w-32 h-24 rounded-xl bg-background-container-high border-2 border-primary-border overflow-hidden shadow-lg flex flex-col items-center justify-center">
+                                        <div className="w-8 h-8 rounded-full bg-primary-soft text-primary flex items-center justify-center font-bold text-xs">
                                             VC
                                         </div>
-                                        <span className="text-[10px] text-on-surface font-medium mt-1">
+                                        <span className="text-xs text-on-surface font-medium mt-1">
                                             {t("calls.self")}
                                         </span>
                                     </div>
 
                                     {/* Floating Call Control Bar */}
-                                    <div className="relative z-20 self-center bg-surface-container/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-outline-variant flex items-center gap-4 shadow-xl">
+                                    <div className="relative z-20 self-center bg-background-container/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-outline-variant flex items-center gap-4 shadow-xl">
                                         <button
                                             type="button"
                                             aria-label={t("calls.mic")}
-                                            className="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
+                                            className="w-10 h-10 rounded-full bg-background-container-high hover:bg-background-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
                                         >
                                             <Icon name="mic" className="text-[20px]" />
                                         </button>
                                         <button
                                             type="button"
                                             aria-label={t("calls.camera")}
-                                            className="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
+                                            className="w-10 h-10 rounded-full bg-background-container-high hover:bg-background-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
                                         >
                                             <Icon name="videocam" className="text-[20px]" />
                                         </button>
                                         <button
                                             type="button"
                                             aria-label={t("calls.shareScreen")}
-                                            className="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
+                                            className="w-10 h-10 rounded-full bg-background-container-high hover:bg-background-bright flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"
                                         >
                                             <Icon name="screen_share" className="text-[20px]" />
                                         </button>
@@ -675,7 +675,7 @@ export default function HomePage() {
                                         <button
                                             type="button"
                                             aria-label={t("calls.hangUp")}
-                                            className="w-10 h-10 rounded-full bg-error-container hover:bg-red-700 flex items-center justify-center text-white transition-colors shadow-[0_0_15px_rgba(255,100,100,0.3)] cursor-pointer"
+                                            className="w-10 h-10 rounded-full bg-danger hover:bg-danger-hover flex items-center justify-center text-on-danger transition-colors cursor-pointer"
                                         >
                                             <Icon name="call_end" className="text-[20px]" />
                                         </button>
@@ -688,7 +688,7 @@ export default function HomePage() {
             </section>
 
             {/* 7. GROUPS & COMMUNITY (Large Centered Visual) */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest border-t border-outline-variant/50">
                 <div className="max-w-6xl mx-auto text-center">
                     <Reveal>
                         <SectionHeader
@@ -702,9 +702,9 @@ export default function HomePage() {
                     <Reveal delay={100}>
                         <div className="mt-12 glass-card rounded-2xl border border-outline-variant overflow-hidden text-left shadow-2xl">
                             {/* Group Header */}
-                            <div className="p-4 bg-surface-container-low border-b border-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
+                            <div className="p-4 bg-background-container-low border-b border-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-base">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary font-bold text-base">
                                         #
                                     </div>
                                     <div>
@@ -712,7 +712,7 @@ export default function HomePage() {
                                             <h3 className="font-bold text-base text-on-surface">
                                                 Dev Team Convo
                                             </h3>
-                                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-primary/20 text-primary border border-primary/30">
+                                            <span className="px-2 py-0.5 rounded text-xs font-semibold bg-primary-soft text-primary border border-primary-border">
                                                 {t("groups.publicChannel")}
                                             </span>
                                         </div>
@@ -722,7 +722,7 @@ export default function HomePage() {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                                    <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                         {t("groups.rules")}
                                     </span>
                                     <button
@@ -736,7 +736,7 @@ export default function HomePage() {
                             </div>
 
                             {/* Pinned Announcement Banner */}
-                            <div className="bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex items-center gap-2 text-xs text-on-surface">
+                            <div className="bg-primary-soft border-b border-primary-border px-4 py-2.5 flex items-center gap-2 text-xs text-on-surface">
                                 <Icon name="campaign" className="text-primary text-[16px]" />
                                 <span className="font-semibold text-primary">
                                     {t("groups.pinnedAnnouncement")}
@@ -749,9 +749,9 @@ export default function HomePage() {
                             {/* Group Content Viewport */}
                             <div className="grid grid-cols-1 md:grid-cols-12 min-h-65">
                                 {/* Active Chat / Discussion */}
-                                <div className="md:col-span-8 p-6 space-y-4 bg-surface-container-lowest">
+                                <div className="md:col-span-8 p-6 space-y-4 bg-background-container-lowest">
                                     <div className="flex items-start gap-3">
-                                        <div className="w-8 h-8 rounded-full bg-primary/30 text-primary font-bold flex items-center justify-center text-xs shrink-0">
+                                        <div className="w-8 h-8 rounded-full bg-primary-soft text-primary font-bold flex items-center justify-center text-xs shrink-0">
                                             L
                                         </div>
                                         <div>
@@ -759,10 +759,10 @@ export default function HomePage() {
                                                 <span className="text-xs font-bold text-on-surface">
                                                     Lucas (Lead)
                                                 </span>
-                                                <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.2 rounded font-mono">
+                                                <span className="text-xs bg-primary-soft text-primary px-1.5 py-0.2 rounded font-mono">
                                                     {t("groups.admin")}
                                                 </span>
-                                                <span className="text-[10px] text-on-surface-variant">
+                                                <span className="text-xs text-on-surface-variant">
                                                     11:20
                                                 </span>
                                             </div>
@@ -773,7 +773,7 @@ export default function HomePage() {
                                     </div>
 
                                     <div className="flex items-start gap-3">
-                                        <div className="w-8 h-8 rounded-full bg-secondary-container text-white font-bold flex items-center justify-center text-xs shrink-0">
+                                        <div className="w-8 h-8 rounded-full bg-background-container-highest text-on-surface font-bold flex items-center justify-center text-xs shrink-0">
                                             M
                                         </div>
                                         <div>
@@ -781,10 +781,10 @@ export default function HomePage() {
                                                 <span className="text-xs font-bold text-on-surface">
                                                     Marina
                                                 </span>
-                                                <span className="text-[10px] bg-outline-variant text-on-surface-variant px-1.5 py-0.2 rounded font-mono">
+                                                <span className="text-xs bg-outline-variant text-on-surface-variant px-1.5 py-0.2 rounded font-mono">
                                                     {t("groups.member")}
                                                 </span>
-                                                <span className="text-[10px] text-on-surface-variant">
+                                                <span className="text-xs text-on-surface-variant">
                                                     11:22
                                                 </span>
                                             </div>
@@ -796,8 +796,8 @@ export default function HomePage() {
                                 </div>
 
                                 {/* Right Side Panel: Participants */}
-                                <div className="md:col-span-4 bg-surface-container-low/60 border-l border-outline-variant/60 p-4 space-y-3">
-                                    <div className="text-[11px] font-bold uppercase tracking-wider text-outline">
+                                <div className="md:col-span-4 bg-background-container-low/60 border-l border-outline-variant/60 p-4 space-y-3">
+                                    <div className="text-xs font-bold uppercase tracking-wider text-outline">
                                         {t("groups.participants")}
                                     </div>
                                     <div className="flex items-center justify-between text-xs py-1">
@@ -807,7 +807,7 @@ export default function HomePage() {
                                                 Lucas (Lead)
                                             </span>
                                         </div>
-                                        <span className="text-[10px] text-primary">
+                                        <span className="text-xs text-primary">
                                             {t("groups.admin")}
                                         </span>
                                     </div>
@@ -818,7 +818,7 @@ export default function HomePage() {
                                                 Marina Costa
                                             </span>
                                         </div>
-                                        <span className="text-[10px] text-on-surface-variant">
+                                        <span className="text-xs text-on-surface-variant">
                                             {t("groups.moderator")}
                                         </span>
                                     </div>
@@ -829,7 +829,7 @@ export default function HomePage() {
                                                 Caique Dev
                                             </span>
                                         </div>
-                                        <span className="text-[10px] text-on-surface-variant">
+                                        <span className="text-xs text-on-surface-variant">
                                             {t("groups.member")}
                                         </span>
                                     </div>
@@ -840,7 +840,7 @@ export default function HomePage() {
                                                 Rodrigo Alves
                                             </span>
                                         </div>
-                                        <span className="text-[10px] text-outline">
+                                        <span className="text-xs text-outline">
                                             {t("groups.away")}
                                         </span>
                                     </div>
@@ -853,7 +853,7 @@ export default function HomePage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 text-left">
                         <Reveal delay={100}>
                             <div className="glass-card p-5 rounded-xl h-full">
-                                <div className="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold mb-3">
+                                <div className="w-8 h-8 rounded bg-primary-soft text-primary flex items-center justify-center font-bold mb-3">
                                     <Icon name="admin_panel_settings" className="text-lg" />
                                 </div>
                                 <h4 className="text-base font-bold text-on-surface mb-1">
@@ -867,7 +867,7 @@ export default function HomePage() {
 
                         <Reveal delay={200}>
                             <div className="glass-card p-5 rounded-xl h-full">
-                                <div className="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold mb-3">
+                                <div className="w-8 h-8 rounded bg-primary-soft text-primary flex items-center justify-center font-bold mb-3">
                                     <Icon name="notifications" className="text-lg" />
                                 </div>
                                 <h4 className="text-base font-bold text-on-surface mb-1">
@@ -881,7 +881,7 @@ export default function HomePage() {
 
                         <Reveal delay={300}>
                             <div className="glass-card p-5 rounded-xl h-full">
-                                <div className="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold mb-3">
+                                <div className="w-8 h-8 rounded bg-primary-soft text-primary flex items-center justify-center font-bold mb-3">
                                     <Icon name="badge" className="text-lg" />
                                 </div>
                                 <h4 className="text-base font-bold text-on-surface mb-1">
@@ -897,29 +897,29 @@ export default function HomePage() {
             </section>
 
             {/* 8. FILE SHARING & ORGANIZATION (Visual Left + Text Right) */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     {/* Left: Files Mockup */}
                     <div className="lg:col-span-6 space-y-4">
                         <Reveal>
                             {/* PDF Document Card */}
-                            <div className="glass-card p-4 rounded-xl border border-outline-variant hover:border-primary/40 transition-colors flex items-center justify-between">
+                            <div className="glass-card p-4 rounded-xl border border-outline-variant hover:border-primary-border transition-colors flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-lg bg-error-container/30 border border-error/40 flex items-center justify-center text-error">
+                                    <div className="w-10 h-10 rounded-lg bg-error-surface border border-error-border flex items-center justify-center text-error">
                                         <Icon name="picture_as_pdf" className="text-xl" />
                                     </div>
                                     <div>
                                         <p className="text-xs sm:text-sm font-bold text-on-surface">
                                             relatorio_arquitetura_v2.pdf
                                         </p>
-                                        <p className="text-[11px] text-on-surface-variant">
+                                        <p className="text-xs text-on-surface-variant">
                                             {t("files.pdfSentBy")}
                                         </p>
                                     </div>
                                 </div>
                                 <button
                                     type="button"
-                                    className="p-2 rounded-lg bg-surface-container-high hover:bg-primary text-on-surface hover:text-on-primary transition-colors cursor-pointer"
+                                    className="p-2 rounded-lg bg-background-container-high hover:bg-primary text-on-surface hover:text-on-primary transition-colors cursor-pointer"
                                     title={t("files.download")}
                                 >
                                     <Icon name="download" className="text-[18px]" />
@@ -955,8 +955,8 @@ export default function HomePage() {
                                         <div className="h-6 w-1 bg-primary rounded-full" />
                                         <div className="h-4 w-1 bg-primary rounded-full" />
                                         <div className="h-2 w-1 bg-primary rounded-full" />
-                                        <div className="h-5 w-1 bg-primary-container rounded-full" />
-                                        <div className="h-7 w-1 bg-primary-container rounded-full" />
+                                        <div className="h-5 w-1 bg-primary rounded-full" />
+                                        <div className="h-7 w-1 bg-primary rounded-full" />
                                         <div className="h-3 w-1 bg-outline rounded-full" />
                                         <div className="h-5 w-1 bg-outline rounded-full" />
                                         <div className="h-2 w-1 bg-outline rounded-full" />
@@ -972,13 +972,13 @@ export default function HomePage() {
                         <Reveal delay={200}>
                             {/* Code snippet block */}
                             <div className="glass-card rounded-xl border border-outline-variant overflow-hidden">
-                                <div className="bg-surface-container-low px-4 py-2 border-b border-outline-variant/60 flex items-center justify-between text-[11px] font-mono text-on-surface-variant">
+                                <div className="bg-background-container-low px-4 py-2 border-b border-outline-variant/60 flex items-center justify-between text-xs font-mono text-on-surface-variant">
                                     <span>socket.handler.ts</span>
                                     <span className="text-primary font-bold">
                                         TypeScript
                                     </span>
                                 </div>
-                                <pre className="p-4 text-xs font-mono text-on-surface bg-surface-container-lowest/80 overflow-x-auto leading-relaxed">
+                                <pre className="p-4 text-xs font-mono text-on-surface bg-background-container-lowest/80 overflow-x-auto leading-relaxed">
                                     <code>{`socket.on('message:send', async (payload) => {
   const validated = MessageSchema.parse(payload);
   await messageService.dispatch(validated);
@@ -1029,7 +1029,7 @@ export default function HomePage() {
 
                         {/* Special feature callout box */}
                         <Reveal delay={300}>
-                            <div className="p-4 rounded-xl bg-surface-container-high/60 border border-primary/30 flex items-start gap-3">
+                            <div className="p-4 rounded-xl bg-background-container-high/60 border border-primary-border flex items-start gap-3">
                                 <IconBadge name="folder_open" size="xl" />
                                 <div className="text-xs sm:text-sm">
                                     <span className="font-bold text-primary">
@@ -1046,7 +1046,7 @@ export default function HomePage() {
             </section>
 
             {/* 9. OFFLINE / PWA */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest border-t border-outline-variant/50">
                 <div className="max-w-7xl mx-auto text-center">
                     <Reveal>
                         <SectionHeader
@@ -1059,9 +1059,9 @@ export default function HomePage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 text-left">
                         {/* Card 1 */}
                         <Reveal delay={100}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition flex flex-col justify-between h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition flex flex-col justify-between h-full">
                                 <div>
-                                    <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                    <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                         <Icon name="install_desktop" className="text-2xl" />
                                     </div>
                                     <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1080,9 +1080,9 @@ export default function HomePage() {
 
                         {/* Card 2 */}
                         <Reveal delay={200}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition flex flex-col justify-between h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition flex flex-col justify-between h-full">
                                 <div>
-                                    <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                    <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                         <Icon name="database" className="text-2xl" />
                                     </div>
                                     <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1101,9 +1101,9 @@ export default function HomePage() {
 
                         {/* Card 3 */}
                         <Reveal delay={300}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition flex flex-col justify-between h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition flex flex-col justify-between h-full">
                                 <div>
-                                    <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                    <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                         <Icon name="sync" className="text-2xl" />
                                     </div>
                                     <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1125,7 +1125,7 @@ export default function HomePage() {
 
             {/* 10. SECURITY */}
             <section
-                className="py-24 px-4 sm:px-6 lg:px-8 bg-surface"
+                className="py-24 px-4 sm:px-6 lg:px-8 bg-background"
                 id="seguranca"
             >
                 <div className="max-w-7xl mx-auto">
@@ -1150,9 +1150,9 @@ export default function HomePage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                         {/* Sec Card 1 */}
                         <Reveal delay={100}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition-colors h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition-colors h-full">
                                 <div className="flex items-center gap-3 mb-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xl">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary text-xl">
                                         <IconBadge name="lock" />
                                     </div>
                                     <h3 className="text-base sm:text-lg font-bold text-on-surface">
@@ -1167,9 +1167,9 @@ export default function HomePage() {
 
                         {/* Sec Card 2 */}
                         <Reveal delay={200}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition-colors h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition-colors h-full">
                                 <div className="flex items-center gap-3 mb-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xl">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary text-xl">
                                         <IconBadge name="shield" />
                                     </div>
                                     <h3 className="text-base sm:text-lg font-bold text-on-surface">
@@ -1184,9 +1184,9 @@ export default function HomePage() {
 
                         {/* Sec Card 3 */}
                         <Reveal delay={300}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition-colors h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition-colors h-full">
                                 <div className="flex items-center gap-3 mb-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xl">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary text-xl">
                                         <IconBadge name="check" />
                                     </div>
                                     <h3 className="text-base sm:text-lg font-bold text-on-surface">
@@ -1201,9 +1201,9 @@ export default function HomePage() {
 
                         {/* Sec Card 4 */}
                         <Reveal delay={400}>
-                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary/40 transition-colors h-full">
+                            <div className="glass-card p-6 rounded-xl border border-outline-variant hover:border-primary-border transition-colors h-full">
                                 <div className="flex items-center gap-3 mb-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xl">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary text-xl">
                                         <IconBadge name="language" />
                                     </div>
                                     <h3 className="text-base sm:text-lg font-bold text-on-surface">
@@ -1220,7 +1220,7 @@ export default function HomePage() {
                     {/* Bottom Pill */}
                     <Reveal delay={500}>
                         <div className="mt-10 text-center">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-xs text-on-surface font-medium">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background-container-high border border-outline-variant text-xs text-on-surface font-medium">
                                 <IconBadge name="verified" />
                                 <span>{t("security.filesNote")}</span>
                             </div>
@@ -1231,7 +1231,7 @@ export default function HomePage() {
 
             {/* 11. TECHNOLOGY / ARCHITECTURE */}
             <section
-                className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border-t border-outline-variant/50"
+                className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest border-t border-outline-variant/50"
                 id="arquitetura"
             >
                 <div className="max-w-6xl mx-auto text-center">
@@ -1255,7 +1255,7 @@ export default function HomePage() {
                         <div className="mt-14 max-w-4xl mx-auto glass-card p-8 rounded-2xl border border-outline-variant relative">
                             <div className="flex flex-col md:flex-row items-center justify-between gap-4 relative">
                                 {/* Node 1: Client */}
-                                <div className="flex-1 w-full p-5 rounded-xl bg-surface-container border border-outline-variant text-left hover:border-primary/40 transition-colors">
+                                <div className="flex-1 w-full p-5 rounded-xl bg-background-container border border-outline-variant text-left hover:border-primary-border transition-colors">
                                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
                                         <Icon name="devices" className="text-[18px]" />
                                         <span>
@@ -1271,16 +1271,16 @@ export default function HomePage() {
                                 </div>
 
                                 {/* Connector 1 */}
-                                <div className="flex flex-col items-center justify-center text-primary font-mono text-[11px] py-2 md:py-0 px-2">
+                                <div className="flex flex-col items-center justify-center text-primary font-mono text-xs py-2 md:py-0 px-2">
                                     <span className="hidden md:block">â‡†</span>
                                     <span className="md:hidden">â‡…</span>
-                                    <span className="text-[10px] text-on-surface-variant font-sans text-center">
+                                    <span className="text-xs text-on-surface-variant text-center">
                                         {t("architecture.wss")}
                                     </span>
                                 </div>
 
                                 {/* Node 2: Gateway & API */}
-                                <div className="flex-1 w-full p-5 rounded-xl bg-surface-container border border-outline-variant text-left hover:border-primary/40 transition-colors">
+                                <div className="flex-1 w-full p-5 rounded-xl bg-background-container border border-outline-variant text-left hover:border-primary-border transition-colors">
                                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
                                         <Icon name="dns" className="text-[18px]" />
                                         <span>{t("architecture.gateway")}</span>
@@ -1294,16 +1294,16 @@ export default function HomePage() {
                                 </div>
 
                                 {/* Connector 2 */}
-                                <div className="flex flex-col items-center justify-center text-primary font-mono text-[11px] py-2 md:py-0 px-2">
+                                <div className="flex flex-col items-center justify-center text-primary font-mono text-xs py-2 md:py-0 px-2">
                                     <span className="hidden md:block">â‡†</span>
                                     <span className="md:hidden">â‡…</span>
-                                    <span className="text-[10px] text-on-surface-variant font-sans text-center">
+                                    <span className="text-xs text-on-surface-variant text-center">
                                         {t("architecture.connectionPool")}
                                     </span>
                                 </div>
 
                                 {/* Node 3: Database & Storage */}
-                                <div className="flex-1 w-full p-5 rounded-xl bg-surface-container border border-outline-variant text-left hover:border-primary/40 transition-colors">
+                                <div className="flex-1 w-full p-5 rounded-xl bg-background-container border border-outline-variant text-left hover:border-primary-border transition-colors">
                                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-2">
                                         <Icon name="database" className="text-[18px]" />
                                         <span>
@@ -1324,28 +1324,28 @@ export default function HomePage() {
                     {/* Tech Badges */}
                     <Reveal delay={200}>
                         <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 React 19
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 TypeScript
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 Node.js
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 Express
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 MongoDB
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container/20 border border-primary/40 text-primary font-mono">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-soft border border-primary-border text-primary font-mono">
                                 Socket.IO
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-container/20 border border-primary/40 text-primary font-mono">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary-soft border border-primary-border text-primary font-mono">
                                 WebRTC
                             </span>
-                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-high border border-outline-variant text-on-surface">
+                            <span className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-background-container-high border border-outline-variant text-on-surface">
                                 Tailwind CSS
                             </span>
                         </div>
@@ -1355,7 +1355,7 @@ export default function HomePage() {
 
             {/* 12. HOW IT WORKS (Timeline) */}
             <section
-                className="py-24 px-4 sm:px-6 lg:px-8 bg-surface"
+                className="py-24 px-4 sm:px-6 lg:px-8 bg-background"
                 id="como-funciona"
             >
                 <div className="max-w-7xl mx-auto text-center">
@@ -1377,12 +1377,12 @@ export default function HomePage() {
                     {/* Timeline with connecting glowing line */}
                     <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 relative">
                         {/* Desktop Line */}
-                        <div className="hidden md:block absolute top-8 left-[18%] right-[18%] h-0.5 bg-linear-to-r from-primary-container via-primary to-primary-container z-0 opacity-40" />
+                        <div className="hidden md:block absolute top-8 left-[18%] right-[18%] h-0.5 bg-linear-to-r from-primary-gradient-from via-primary to-primary-gradient-to z-0 opacity-40" />
 
                         {/* Step 01 */}
                         <Reveal delay={100}>
                             <div className="flex flex-col items-center text-center relative z-10">
-                                <div className="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-[0_0_20px_rgba(89,224,123,0.3)]">
+                                <div className="w-16 h-16 rounded-full bg-background-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-glow-primary-icon">
                                     01
                                 </div>
                                 <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1397,7 +1397,7 @@ export default function HomePage() {
                         {/* Step 02 */}
                         <Reveal delay={200}>
                             <div className="flex flex-col items-center text-center relative z-10">
-                                <div className="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-[0_0_20px_rgba(89,224,123,0.3)]">
+                                <div className="w-16 h-16 rounded-full bg-background-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-glow-primary-icon">
                                     02
                                 </div>
                                 <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1412,7 +1412,7 @@ export default function HomePage() {
                         {/* Step 03 */}
                         <Reveal delay={300}>
                             <div className="flex flex-col items-center text-center relative z-10">
-                                <div className="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-[0_0_20px_rgba(89,224,123,0.3)]">
+                                <div className="w-16 h-16 rounded-full bg-background-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-glow-primary-icon">
                                     03
                                 </div>
                                 <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -1430,7 +1430,7 @@ export default function HomePage() {
             {/* 13. FAQ (Interactive Accordion) */}
             <section
                 id="perguntas-frequentes"
-                className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border-t border-outline-variant/50"
+                className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest border-t border-outline-variant/50"
             >
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-16">
@@ -1493,13 +1493,13 @@ export default function HomePage() {
             </section>
 
             {/* 14. FINAL CTA */}
-            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-background">
                 <div className="max-w-5xl mx-auto relative">
                     <Reveal>
-                        <div className="glass-card p-10 sm:p-16 rounded-3xl border border-primary/40 relative overflow-hidden text-center shadow-[0_0_50px_rgba(0,168,75,0.15)]">
+                        <div className="glass-card p-10 sm:p-16 rounded-3xl border border-primary-border relative overflow-hidden text-center shadow-glow-primary-soft">
                             {/* Glow decoration */}
-                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
-                            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-primary-container/20 rounded-full blur-[100px] pointer-events-none" />
+                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
+                            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
 
                             <div className="relative z-10">
                                 <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-on-surface mb-6">
@@ -1511,7 +1511,7 @@ export default function HomePage() {
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                     <LocalizedLink
                                         to="/login?mode=register"
-                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition`}
+                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:shadow-glow-primary-lg-hover hover:-translate-y-0.5 transition`}
                                     >
                                         <span>{t("cta.start")}</span>
                                         <Icon name="arrow_forward" className="text-lg" />

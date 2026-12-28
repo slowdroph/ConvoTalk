@@ -44,7 +44,7 @@ export default function GroupSearchBar({
             <div className="relative">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-noir-text-muted"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-on-surface-variant "
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -72,7 +72,7 @@ export default function GroupSearchBar({
                         onClick={handleClear}
                         aria-label={t("groups.search.clear")}
                         title={t("groups.search.clear")}
-                        className={`absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright ${FOCUS_RING}`}
+                        className={`absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface-variant   ${FOCUS_RING}`}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

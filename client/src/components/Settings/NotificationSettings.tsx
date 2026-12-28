@@ -43,7 +43,7 @@ function ToggleRow({
                 </h3>
                 <p
                     id={descriptionId}
-                    className="mt-0.5 text-[11px] leading-relaxed text-on-surface-variant"
+                    className="mt-0.5 text-xs leading-relaxed text-on-surface-variant"
                 >
                     {description}
                 </p>
@@ -71,9 +71,11 @@ function ToggleRow({
                     }`}
                 >
                     <span
-                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ease-in-out ${
-                            checked ? "translate-x-5" : "translate-x-0"
-                        }`}
+                        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full shadow transition duration-200 ease-in-out ${
+                                checked
+                                    ? "translate-x-5 bg-on-primary"
+                                    : "translate-x-0 bg-on-surface"
+                            }`}
                     />
                 </span>
             </button>
@@ -169,14 +171,6 @@ export default function NotificationSettings() {
 
     return (
         <div className="space-y-5">
-            <div className="border-b border-outline-variant pb-4">
-                <h2 className="text-base font-semibold text-on-surface">
-                    {t("notifications.title")}
-                </h2>
-                <p className="mt-0.5 text-xs text-on-surface-variant">
-                    {t("notifications.description")}
-                </p>
-            </div>
 
             {permissionStatus === "denied" && (
                 <div className="p-3.5 bg-warning-surface border border-warning-border rounded-xl text-xs text-warning flex items-start gap-2.5">
@@ -189,7 +183,7 @@ export default function NotificationSettings() {
                 </div>
             )}
 
-            <div className="space-y-4 divide-y divide-noir-border/60">
+            <div className="space-y-4 divide-y divide-outline-variant/60">
                 <ToggleRow
                     title={t("notifications.soundTitle")}
                     description={t("notifications.soundDescription")}

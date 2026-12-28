@@ -6,13 +6,18 @@ import {
 import { useTranslation } from "react-i18next";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
+import {
+    cardInteractiveClasses,
+    cardPaddingClasses,
+    cardSurfaceClasses,
+} from "../../../components/ui/cardStyles";
 import { countryName } from "../../../i18n/catalogs";
 import type { FriendRequest } from "../../../types";
 
 const FOCUS_RING = focusRingClasses;
 
 const SECONDARY =
-    "relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt";
+    "relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-outline-variant px-3 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60   ";
 const PRIMARY =
     `relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses}`;
 
@@ -38,11 +43,13 @@ export default function FriendRequestCard({
         .join(", ");
 
     return (
-        <article className="group relative flex h-full flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:border-emerald-500/40 focus-within:border-emerald-500/40 dark:border-noir-border dark:bg-noir-surface">
+        <article
+            className={`${cardSurfaceClasses} ${cardInteractiveClasses} ${cardPaddingClasses} group relative flex h-full flex-col justify-between gap-4`}
+        >
             <Link
                 to={`/profile/${user._id}`}
                 aria-label={t("card.openProfile", { name: user.name })}
-                className={`absolute inset-0 z-0 rounded-2xl ${FOCUS_RING}`}
+                className={`absolute inset-0 z-0 rounded-xl ${FOCUS_RING}`}
             />
 
             <header className="flex items-start gap-3.5">
@@ -50,7 +57,7 @@ export default function FriendRequestCard({
 
                 <div className="flex min-w-0 flex-col gap-0.5">
                     <div className="flex min-w-0 items-center gap-2">
-                        <h3 className="truncate text-base font-semibold text-slate-900 group-hover:underline dark:text-noir-text-bright">
+                        <h3 className="truncate text-base font-semibold text-on-surface group-hover:underline ">
                             {user.name}
                         </h3>
                         {user.country && (
@@ -62,11 +69,11 @@ export default function FriendRequestCard({
                         )}
                     </div>
                     {location && (
-                        <span className="truncate text-xs text-slate-600 dark:text-noir-text-muted">
+                        <span className="truncate text-xs text-on-surface-variant ">
                             {location}
                         </span>
                     )}
-                    <span className="text-[11px] text-slate-500 dark:text-noir-text-muted">
+                    <span className="text-xs text-on-surface-variant ">
                         {direction === "incoming"
                             ? t("request.incomingLabel")
                             : t("request.outgoingLabel")}
@@ -74,7 +81,7 @@ export default function FriendRequestCard({
                 </div>
             </header>
 
-            <footer className="mt-auto flex items-center gap-2.5 border-t border-slate-200 pt-3 dark:border-noir-border">
+            <footer className="mt-auto flex items-center gap-2.5 border-t border-outline-variant pt-3 ">
                 {direction === "incoming" ? (
                     <>
                         <button
@@ -98,7 +105,7 @@ export default function FriendRequestCard({
                     <>
                         <span
                             aria-hidden="true"
-                            className="relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-500 dark:border-noir-border dark:text-noir-text-muted"
+                            className="relative z-10 inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-outline-variant px-3 text-xs font-medium text-on-surface-variant  "
                         >
                             {t("request.pending")}
                         </span>

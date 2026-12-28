@@ -675,11 +675,11 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
             onDragOver={(e) => e.preventDefault()}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className="relative px-3 sm:px-4 pt-2 sm:pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-noir-border bg-noir-surface shrink-0"
+            className="relative px-3 sm:px-4 pt-2 sm:pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-outline-variant bg-surface-container shrink-0"
         >
             {dragging && (
-                <div className="absolute inset-0 z-20 bg-emerald-500/10 border-2 border-dashed border-emerald-500 rounded-xl flex items-center justify-center pointer-events-none dark:bg-emerald-600/10 dark:border-emerald-500">
-                    <div className="flex flex-col items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                <div className="absolute inset-0 z-20 bg-primary-soft border-2 border-dashed border-primary-border rounded-xl flex items-center justify-center pointer-events-none  ">
+                    <div className="flex flex-col items-center gap-2 text-primary ">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             className="h-10 w-10"
@@ -704,22 +704,22 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                 </div>
             )}
             {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-1.5 rounded-lg text-xs mb-2 dark:bg-red-500/10 dark:border-red-500/50 dark:text-red-400">
+                <div className="bg-error-surface border border-error-border text-error px-3 py-1.5 rounded-lg text-xs mb-2   ">
                     {error}
                 </div>
             )}
 
             {replyingTo && (
-                <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 mb-2 dark:bg-noir-surface-alt dark:border-noir-border">
+                <div className="flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 mb-2  ">
                     <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        <p className="text-xs font-semibold text-primary ">
                             {t("input.replyingTo", {
                                 name:
                                     replyingTo.sender?.name ||
                                     t("input.messageFallback"),
                             })}
                         </p>
-                        <p className="text-xs text-slate-500 truncate dark:text-noir-text-muted">
+                        <p className="text-xs text-on-surface-variant truncate ">
                             {replyingTo.content ||
                                 (replyingTo.attachments &&
                                 replyingTo.attachments.length > 0
@@ -731,7 +731,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         type="button"
                         onClick={onCancelReply}
                         disabled={uploading}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-slate-600 disabled:opacity-50 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:text-on-surface-variant disabled:opacity-50  "
                         title={t("input.cancelReply")}
                         aria-label={t("input.cancelReply")}
                     >
@@ -758,11 +758,11 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                     {files.map((file, i) => (
                         <span
                             key={`${file.name}-${i}`}
-                            className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg pl-2 pr-1.5 py-1 max-w-48 dark:bg-noir-surface-alt dark:border-noir-border"
+                            className="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant rounded-lg pl-2 pr-1.5 py-1 max-w-48  "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+                                className="h-4 w-4 text-primary  shrink-0"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -774,14 +774,14 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                                     d="M15.172 7.586a2 2 0 102.828 2.828l-6.364 6.364a2 2 0 11-2.828-2.828l6.364-6.364a4 4 0 015.657 5.657l-6.364 6.364a4 4 0 01-5.657-5.657l.707-.707"
                                 />
                             </svg>
-                            <span className="text-xs text-slate-900 truncate dark:text-noir-text-bright">
+                            <span className="text-xs text-on-surface truncate ">
                                 {file.name}
                             </span>
                             <button
                                 type="button"
                                 onClick={() => removeFile(i)}
                                 disabled={uploading}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-slate-600 disabled:opacity-50 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:text-on-surface-variant disabled:opacity-50  "
                                 title={t("input.removeFile")}
                             >
                                 <svg
@@ -814,13 +814,13 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         actionsOpen ? "flex" : "hidden"
                     } sm:flex items-center gap-2 mb-2 sm:mb-3`}
                 >
-                    <div className="flex items-center bg-slate-100 border border-slate-200 rounded-2xl p-1 dark:bg-noir-surface-alt dark:border-noir-border">
+                    <div className="flex items-center bg-surface-container-high border border-outline-variant rounded-2xl p-1  ">
                         {toolbarStart}
                         <div className="relative shrink-0">
                             <button
                                 type="button"
                                 onClick={() => setEmojiOpen((prev) => !prev)}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-200 hover:text-yellow-600 dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-emerald-400"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-warning   "
                             title={t("input.emoji")}
                             aria-label={t("input.openEmoji")}
                         >
@@ -877,7 +877,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                             quotaBlocked ||
                             isRecordingAudio
                         }
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-200 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-noir-text-muted dark:hover:bg-noir-card dark:hover:text-emerald-400"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-primary disabled:cursor-not-allowed disabled:opacity-50   "
                         title={t("input.attachFile")}
                     >
                         <svg
@@ -901,8 +901,8 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         <span
                             className={`text-xs ${
                                 isOverLimit
-                                    ? "text-red-600 font-semibold dark:text-red-400"
-                                    : "text-yellow-500 dark:text-yellow-400"
+                                    ? "text-error font-semibold "
+                                    : "text-warning "
                             }`}
                         >
                             {charCount}/{MAX_LENGTH}
@@ -922,8 +922,8 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         title={t("input.actions")}
                         className={`sm:hidden h-11 w-11 shrink-0 rounded-2xl border flex items-center justify-center transition-colors ${
                             actionsOpen
-                                ? "bg-emerald-600/15 border-emerald-600/40 text-emerald-600 dark:border-emerald-500/40 dark:text-emerald-400"
-                                : "bg-slate-100 border-slate-200 text-slate-500 hover:text-slate-900 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-muted dark:hover:text-noir-text-bright"
+                                ? "bg-primary-soft border-primary-border text-primary  "
+                                : "bg-surface-container-high border-outline-variant text-on-surface-variant hover:text-on-surface    "
                         }`}
                     >
                         <svg
@@ -972,16 +972,16 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                 />
                 {isRecordingAudio ? (
                     <div className="flex items-center gap-2 shrink-0">
-                        <div className="flex items-center gap-2 h-11 pl-3 pr-1.5 rounded-2xl bg-zinc-800/60 border border-zinc-700">
+                        <div className="flex items-center gap-2 h-11 pl-3 pr-1.5 rounded-2xl bg-surface-container-high border border-outline-variant">
                             <span
-                                className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0"
+                                className="w-2.5 h-2.5 rounded-full bg-danger animate-pulse shrink-0"
                                 aria-hidden
                             />
-                            <span className="text-sm text-white tabular-nums font-medium">
+                            <span className="text-sm text-on-surface tabular-nums font-medium">
                                 {formatDuration(elapsed)}
                             </span>
                             {recorderError && (
-                                <span className="text-xs text-red-400 max-w-32 truncate">
+                                <span className="text-xs text-error max-w-32 truncate">
                                     {recorderError}
                                 </span>
                             )}
@@ -990,7 +990,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                                 onClick={cancel}
                                 aria-label={t("recorder.cancel")}
                                 title={t("recorder.cancel")}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-700 text-zinc-200 transition-colors hover:bg-zinc-600"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-surface-container-high text-on-surface transition-colors hover:bg-surface-container-high"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -1016,7 +1016,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         disabled={micDisabled}
                         aria-label={t("input.recordVoice")}
                         title={t("input.recordVoice")}
-                        className="w-11 h-11 shrink-0 rounded-2xl border flex items-center justify-center transition-colors touch-action-none disabled:opacity-30 disabled:cursor-not-allowed bg-slate-100 border-slate-200 text-slate-500 hover:text-red-600 hover:bg-slate-200 dark:bg-noir-surface-alt dark:border-noir-border dark:text-noir-text-muted dark:hover:text-red-400 dark:hover:bg-noir-card"
+                        className="w-11 h-11 shrink-0 rounded-2xl border flex items-center justify-center transition-colors touch-action-none disabled:opacity-30 disabled:cursor-not-allowed bg-surface-container-high border-outline-variant text-on-surface-variant hover:text-error hover:bg-surface-container-highest     "
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -1041,7 +1041,7 @@ const MessageInput = forwardRef<MessageInputHandle, MessageInputProps>(
                         className={`w-11 h-11 rounded-2xl active:scale-95 disabled:opacity-30 flex items-center justify-center shrink-0 shadow-glow-emerald transition ${primaryActionClasses}`}
                     >
                         {uploading ? (
-                            <div className="w-5 h-5 border-2 border-on-accent border-t-transparent rounded-full animate-spin" />
+                            <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                         ) : (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

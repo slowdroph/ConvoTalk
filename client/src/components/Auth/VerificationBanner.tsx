@@ -93,11 +93,11 @@ export default function VerificationBanner() {
         <div
             role="region"
             aria-label={t("banner.title")}
-            className="flex flex-col gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-amber-800 dark:text-amber-200 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2 border-b border-warning-border bg-warning-surface px-4 py-2.5 text-warning  sm:flex-row sm:items-center sm:justify-between"
         >
             <div className="min-w-0 space-y-0.5">
                 <p className="text-xs font-semibold">{t("banner.title")}</p>
-                <p className="text-[11px] leading-snug text-amber-700/90 dark:text-amber-200/80">
+                <p className="text-xs leading-snug text-warning ">
                     {exhausted
                         ? t("banner.limitReached")
                         : t("banner.description", {
@@ -105,7 +105,7 @@ export default function VerificationBanner() {
                           })}
                 </p>
                 {quota && (
-                    <p className="text-[11px] font-medium">
+                    <p className="text-xs font-medium">
                         {t("banner.remaining", {
                             remaining: quota.remaining,
                             limit: quota.limit,
@@ -119,7 +119,7 @@ export default function VerificationBanner() {
                     type="button"
                     onClick={() => void handleResend()}
                     disabled={resending || cooldown}
-                    className="rounded-lg border border-amber-600/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-warning-border bg-warning-surface px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-warning-surface/25 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {resending ? t("banner.resending") : t("banner.resend")}
                 </button>
@@ -127,7 +127,7 @@ export default function VerificationBanner() {
                     type="button"
                     onClick={() => void handleCheck()}
                     disabled={checking}
-                    className="rounded-lg border border-amber-600/40 bg-transparent px-2.5 py-1.5 text-[11px] font-semibold transition-colors hover:bg-amber-500/15 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-warning-border bg-transparent px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-warning-surface/15 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {checking
                         ? t("banner.checking")
@@ -135,7 +135,7 @@ export default function VerificationBanner() {
                 </button>
                 <Link
                     to="/settings"
-                    className="text-[11px] font-medium underline underline-offset-2 hover:text-amber-900 dark:hover:text-amber-100"
+                    className="text-xs font-medium underline underline-offset-2 hover:text-warning "
                 >
                     {t("banner.fixEmail")}
                 </Link>

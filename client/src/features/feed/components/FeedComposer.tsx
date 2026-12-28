@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../hooks/useAuth";
@@ -208,8 +209,8 @@ export default function FeedComposer({
             onSubmit={handleSubmit}
             className={
                 isCompact
-                    ? "flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-noir-border dark:bg-noir-surface sm:p-4"
-                    : "flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-noir-border dark:bg-noir-surface sm:p-5"
+                    ? `${cardSurfaceClasses} flex flex-col gap-3 p-3 sm:p-4`
+                    : `${cardSurfaceClasses} flex flex-col gap-4 p-4 sm:p-5`
             }
         >
             <div className="flex gap-3">
@@ -217,7 +218,7 @@ export default function FeedComposer({
                     src={user?.avatar}
                     name={user?.name ?? "?"}
                     size="md"
-                    className="shrink-0 ring-2 ring-emerald-500/20"
+                    className="shrink-0 ring-2 ring-primary-border"
                 />
                 <div className="min-w-0 flex-1">
                     <textarea
@@ -236,7 +237,7 @@ export default function FeedComposer({
                     />
 
                     {image && (
-                        <div className="relative mt-2 overflow-hidden rounded-xl border border-slate-200 dark:border-noir-border">
+                        <div className="relative mt-2 overflow-hidden rounded-xl border border-outline-variant ">
                             <img
                                 src={image.url}
                                 alt={t("composer.previewAlt")}
@@ -246,7 +247,7 @@ export default function FeedComposer({
                                 type="button"
                                 onClick={clearImage}
                                 aria-label={t("composer.removeImage")}
-                                className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+                                className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-overlay/60 text-on-overlay transition-colors hover:bg-overlay/80"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -269,12 +270,12 @@ export default function FeedComposer({
             </div>
 
             {pollOptions && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-noir-border dark:bg-noir-surface-alt/40">
+                <div className="rounded-xl border border-outline-variant bg-surface-container-low p-3  ">
                     <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-slate-700 dark:text-noir-text-bright">
+                        <p className="text-xs font-semibold text-on-surface ">
                             {t("composer.pollTitle")}
                         </p>
-                        <span className="text-[11px] text-slate-500 dark:text-noir-text-muted">
+                        <span className="text-xs text-on-surface-variant ">
                             {t("composer.pollOptionsHint")}
                         </span>
                     </div>
@@ -314,7 +315,7 @@ export default function FeedComposer({
                                         number: index + 1,
                                     })}
                                     title={t("composer.removeOption")}
-                                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-danger-soft hover:text-danger disabled:cursor-not-allowed disabled:opacity-40  "
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -341,7 +342,7 @@ export default function FeedComposer({
                             type="button"
                             onClick={addPollOption}
                             disabled={submitting}
-                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 hover:underline disabled:opacity-50 dark:text-emerald-400"
+                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary hover:underline disabled:opacity-50 "
                         >
                             {t("composer.addOption")}
                         </button>
@@ -350,7 +351,7 @@ export default function FeedComposer({
                     {pollError && (
                         <p
                             role="alert"
-                            className="mt-2 text-xs text-red-600 dark:text-red-400"
+                            className="mt-2 text-xs text-error "
                         >
                             {pollError}
                         </p>
@@ -361,8 +362,8 @@ export default function FeedComposer({
             <div
                 className={
                     isCompact
-                        ? "flex items-center justify-between gap-2 border-t border-slate-100 pt-2 dark:border-noir-border/70"
-                        : "flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-noir-border/70"
+                        ? "flex items-center justify-between gap-2 border-t border-outline-variant pt-2 "
+                        : "flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant pt-3 "
                 }
             >
                 <div className="flex flex-wrap items-center gap-1 sm:gap-2">
@@ -385,8 +386,8 @@ export default function FeedComposer({
                         aria-label={t("composer.addImage")}
                         className={
                             isCompact
-                                ? "inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-emerald-400"
-                                : "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-400 dark:hover:bg-emerald-900/40"
+                                ? "inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary disabled:cursor-not-allowed disabled:opacity-40   "
+                                : "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary-border bg-primary-soft px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-50    "
                         }
                     >
                         <svg
@@ -425,13 +426,13 @@ export default function FeedComposer({
                             isCompact
                                 ? `inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                                       pollOptions
-                                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400"
-                                          : "text-slate-500 hover:bg-slate-100 hover:text-emerald-600 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-emerald-400"
+                                          ? "bg-primary-soft text-primary  "
+                                          : "text-on-surface-variant hover:bg-surface-container-high hover:text-primary   "
                                   }`
                                 : `inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                                       pollOptions
-                                          ? "border-emerald-700/30 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-400 dark:hover:bg-emerald-900/40"
-                                          : "border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                                          ? "border-primary-border bg-primary-soft text-primary hover:bg-primary-soft    "
+                                          : "border-outline-variant text-on-surface-variant hover:bg-surface-container-high   "
                                   }`
                         }
                     >
@@ -456,8 +457,8 @@ export default function FeedComposer({
                         <span
                             className={`text-xs ${
                                 content.length >= MAX_CONTENT
-                                    ? "text-red-500"
-                                    : "text-slate-400 dark:text-noir-text-muted"
+                                    ? "text-error"
+                                    : "text-on-surface-variant "
                             }`}
                         >
                             {content.length}/{MAX_CONTENT}
@@ -471,7 +472,7 @@ export default function FeedComposer({
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {submitting ? (
-                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     ) : (
                         <svg
                                 xmlns="http://www.w3.org/2000/svg"

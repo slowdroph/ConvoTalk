@@ -553,7 +553,7 @@ export default function ChatWindow({
             (admins ?? []).some((a) => a._id === user?._id));
 
     return (
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-noir-base h-full">
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-background h-full">
             <ChatHeader
                 roomType={roomType}
                 canManageGroup={canManageGroup}
@@ -672,10 +672,10 @@ export default function ChatWindow({
             <div className="flex-1 flex flex-col min-h-0">
                 {messagesError && !messagesLoading ? (
                     <div className="flex-1 flex flex-col items-center justify-center gap-3">
-                        <p className="text-red-400 text-sm">{messagesError}</p>
+                        <p className="text-error text-sm">{messagesError}</p>
                         <button
                             onClick={() => void loadMessages()}
-                            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm rounded-lg transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-card dark:text-noir-text-bright"
+                            className="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant text-on-surface text-sm rounded-lg transition-colors    "
                         >
                             {t("window.retry")}
                         </button>

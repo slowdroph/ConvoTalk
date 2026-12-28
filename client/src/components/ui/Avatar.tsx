@@ -1,5 +1,5 @@
 const SIZE_CLASSES = {
-    xs: "w-5 h-5 text-[10px]",
+    xs: "w-5 h-5 text-xs",
     sm: "w-8 h-8 text-sm",
     md: "w-10 h-10 text-base",
     card: "w-12 h-12 text-lg",
@@ -7,14 +7,14 @@ const SIZE_CLASSES = {
 } as const;
 
 const COLORS = [
-    "bg-green-600",
-    "bg-blue-600",
-    "bg-purple-600",
-    "bg-pink-600",
-    "bg-orange-600",
-    "bg-teal-600",
-    "bg-indigo-600",
-    "bg-rose-600",
+    "bg-identity-1 text-on-identity-1",
+    "bg-identity-2 text-on-identity-2",
+    "bg-identity-3 text-on-identity-3",
+    "bg-identity-4 text-on-identity-4",
+    "bg-identity-5 text-on-identity-5",
+    "bg-identity-6 text-on-identity-6",
+    "bg-identity-7 text-on-identity-7",
+    "bg-identity-8 text-on-identity-8",
 ];
 
 function getColor(name: string): string {
@@ -53,7 +53,7 @@ export default function Avatar({
 
     return (
         <div
-            className={`${sizeClass} ${getColor(name)} rounded-full flex items-center justify-center text-on-accent font-bold shrink-0 ${className}`}
+            className={`${sizeClass} ${getColor(name)} rounded-full flex items-center justify-center font-bold shrink-0 ${className}`}
         >
             {initial}
         </div>

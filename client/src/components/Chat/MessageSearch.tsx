@@ -109,11 +109,11 @@ export default function MessageSearch({
     };
 
     return (
-        <div className="border-b border-noir-border bg-noir-surface/90 backdrop-blur px-4 py-2 flex flex-wrap items-center gap-2">
+        <div className="border-b border-outline-variant bg-surface-container/90 backdrop-blur px-4 py-2 flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-50 max-w-md">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4 text-slate-500 dark:text-noir-text-muted absolute left-3 top-1/2 -translate-y-1/2"
+                    className="h-4 w-4 text-on-surface-variant  absolute left-3 top-1/2 -translate-y-1/2"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -138,13 +138,13 @@ export default function MessageSearch({
                 />
             </div>
 
-            <div className="flex items-center gap-1 bg-noir-surface-alt border border-noir-border rounded-lg p-0.5">
+            <div className="flex items-center gap-1 bg-surface-container-high border border-outline-variant rounded-lg p-0.5">
                 <button
                     onClick={() => handleFilterChange("all")}
                     className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
                         filter === "all"
                             ? primaryActionClasses
-                            : "text-slate-600 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
+                            : "text-on-surface-variant hover:text-on-surface  "
                     }`}
                 >
                     {t("search.all")}
@@ -154,7 +154,7 @@ export default function MessageSearch({
                     className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
                         filter === "mentions"
                             ? primaryActionClasses
-                            : "text-slate-600 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright"
+                            : "text-on-surface-variant hover:text-on-surface  "
                     }`}
                 >
                     {t("search.mentions")}
@@ -162,9 +162,9 @@ export default function MessageSearch({
             </div>
 
             {loading ? (
-                <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-primary-border border-t-transparent rounded-full animate-spin" />
             ) : query.trim() || filter === "mentions" ? (
-                <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-noir-text-muted">
+                <div className="flex items-center gap-2 text-sm text-on-surface-variant ">
                     <span>
                         {results.length === 0
                             ? t("search.noResults")
@@ -173,7 +173,7 @@ export default function MessageSearch({
                     <button
                         onClick={handlePrev}
                         disabled={current <= 0 || results.length === 0}
-                        className="text-slate-500 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright disabled:opacity-30 transition-colors"
+                        className="text-on-surface-variant hover:text-on-surface   disabled:opacity-30 transition-colors"
                         title={t("search.prev")}
                     >
                         <svg
@@ -197,7 +197,7 @@ export default function MessageSearch({
                             current >= results.length - 1 ||
                             results.length === 0
                         }
-                        className="text-slate-500 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright disabled:opacity-30 transition-colors"
+                        className="text-on-surface-variant hover:text-on-surface   disabled:opacity-30 transition-colors"
                         title={t("search.next")}
                     >
                         <svg
@@ -220,7 +220,7 @@ export default function MessageSearch({
 
             <button
                 onClick={onClose}
-                className="text-slate-500 hover:text-slate-900 dark:text-noir-text-muted dark:hover:text-noir-text-bright transition-colors"
+                className="text-on-surface-variant hover:text-on-surface   transition-colors"
                 title={t("search.close")}
             >
                 <svg

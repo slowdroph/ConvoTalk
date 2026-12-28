@@ -50,8 +50,8 @@ export default function MessageReadDetails({
             open
             onClose={onClose}
             label={t("readDetails.title")}
-            overlayClassName="bg-black/50"
-            panelClassName="max-h-[80vh] w-full max-w-md overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest text-on-surface shadow-2xl shadow-black/40"
+            overlayClassName="bg-overlay/50"
+            panelClassName="max-h-[80vh] w-full max-w-md overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest text-on-surface shadow-2xl "
         >
             <div className="flex items-center justify-between border-b border-outline-variant p-4">
                 <h3 className="text-lg font-semibold text-on-surface">
@@ -100,7 +100,7 @@ export default function MessageReadDetails({
                         </div>
                     ) : error ? (
                         <div className="text-center py-4">
-                            <p className="text-red-600 dark:text-red-400">
+                            <p className="text-error ">
                                 {error}
                             </p>
                         </div>

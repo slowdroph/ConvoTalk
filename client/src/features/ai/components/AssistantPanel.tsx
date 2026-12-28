@@ -14,7 +14,7 @@ interface AssistantPanelProps {
 function Spinner() {
     return (
         <div className="flex items-center justify-center py-8">
-            <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-primary-border border-t-transparent rounded-full animate-spin" />
         </div>
     );
 }
@@ -29,17 +29,17 @@ export default function AssistantPanel({
     const { t } = useTranslation("chat");
 
     return (
-        <div className="fixed inset-0 z-40 flex w-full flex-col border-t border-noir-border bg-noir-surface lg:relative lg:z-auto lg:max-h-full lg:w-80 lg:border-l lg:border-t-0">
-            <div className="px-4 py-3 border-b border-noir-border flex items-center justify-between shrink-0 pt-[max(0.75rem,env(safe-area-inset-top))]">
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright flex items-center gap-2">
-                    <span className="text-emerald-500">✦</span>
+        <div className="fixed inset-0 z-40 flex w-full flex-col border-t border-outline-variant bg-surface-container lg:relative lg:z-auto lg:max-h-full lg:w-80 lg:border-l lg:border-t-0">
+            <div className="px-4 py-3 border-b border-outline-variant flex items-center justify-between shrink-0 pt-[max(0.75rem,env(safe-area-inset-top))]">
+                <h3 className="text-sm font-semibold text-on-surface  flex items-center gap-2">
+                    <span className="text-primary">✦</span>
                     {t("ai.panelTitle")}
                 </h3>
                 <div className="flex items-center gap-1">
                     <button
                         onClick={onRefresh}
                         disabled={loading === "summarize"}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors disabled:opacity-50 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt"
+                        className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors disabled:opacity-50   "
                         title={t("ai.refreshTitle")}
                         aria-label={t("ai.refreshTitle")}
                     >
@@ -60,7 +60,7 @@ export default function AssistantPanel({
                     </button>
                     <button
                         onClick={onClose}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt"
+                        className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors   "
                         title={t("ai.closeTitle")}
                         aria-label={t("ai.closeAria")}
                     >
@@ -86,7 +86,7 @@ export default function AssistantPanel({
                 {loading === "summarize" && <Spinner />}
 
                 {loading !== "summarize" && error && (
-                    <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-500">
+                    <div className="rounded-lg border border-error-border bg-error-surface px-3 py-2 text-xs text-error">
                         {error}
                     </div>
                 )}
@@ -96,7 +96,7 @@ export default function AssistantPanel({
                 )}
 
                 {loading !== "summarize" && !error && !summary && (
-                    <p className="text-xs text-slate-500 dark:text-noir-text-muted py-6 text-center">
+                    <p className="text-xs text-on-surface-variant  py-6 text-center">
                         {t("ai.emptySummary")}
                     </p>
                 )}

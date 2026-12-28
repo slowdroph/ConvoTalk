@@ -26,7 +26,7 @@ export default function AuthLayout({ children, headerExtra }: AuthLayoutProps) {
                 <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3">
                     <LocalizedLink
                         to="/"
-                        className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring"
+                        className="flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring"
                     >
                         <img
                             src="/logo-192.webp"
@@ -61,13 +61,13 @@ export default function AuthLayout({ children, headerExtra }: AuthLayoutProps) {
                     <p>{t("common:footer.rights", { year: 2026 })}</p>
                     <div className="flex items-center gap-6">
                         <LocalizedLink
-                            className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-1 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             to="/privacy"
                         >
                             {t("common:footer.privacy")}
                         </LocalizedLink>
                         <LocalizedLink
-                            className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-1 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                             to="/terms"
                         >
                             {t("common:footer.terms")}

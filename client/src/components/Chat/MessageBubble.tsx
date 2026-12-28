@@ -139,7 +139,7 @@ function MessageAttachments({
 function ReplyPreview({ parent }: { parent: ParentMessage }) {
     const { t } = useTranslation("chat");
     return (
-        <div className="flex items-start gap-2 mb-1.5 px-2 py-1.5 bg-surface-container border-l-2 border-primary/60 rounded-r-md">
+        <div className="flex items-start gap-2 mb-1.5 px-2 py-1.5 bg-surface-container border-l-2 border-primary-border rounded-r-md">
             <div className="min-w-0">
                 <p className="text-xs font-semibold text-primary truncate">
                     {parent.sender?.name || t("message.replyFallback")}
@@ -303,9 +303,9 @@ function MessageBubbleComponent({
                 className={`flex ${isOwn ? "justify-end" : "justify-start"} mb-3`}
             >
                 <div
-                    className={`max-w-[70%] px-3 py-2 rounded-lg ${
+                    className={`max-w-[70%] px-3 py-2 rounded-xl ${
                         isOwn
-                            ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
+                            ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text   "
                             : "bg-surface-container-lowest text-on-surface border border-outline-variant rounded-bl-none"
                     }`}
                 >
@@ -360,7 +360,7 @@ function MessageBubbleComponent({
             >
                 <div
                     className={`relative max-w-[85%] sm:max-w-[70%] ${
-                        highlighted ? "ring-2 ring-yellow-500 rounded-xl" : ""
+                        highlighted ? "ring-2 ring-warning-border rounded-xl" : ""
                     }`}
                     ref={bubbleRef}
                     style={{
@@ -374,14 +374,14 @@ function MessageBubbleComponent({
                     }}
                 >
                     {highlighted && (
-                        <span className="absolute -top-2 -left-2 bg-yellow-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded-full z-10">
+                        <span className="absolute -top-2 -left-2 bg-warning text-background text-xs font-bold px-1.5 py-0.5 rounded-full z-10">
                             #
                         </span>
                     )}
                     <div
-                        className={`px-3 py-2 rounded-lg shadow-sm shadow-black/20 ${
+                        className={`px-3 py-2 rounded-xl shadow-sm  ${
                             isOwn
-                                ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text dark:rounded-2xl dark:rounded-tr-sm dark:shadow-bubble-sent"
+                                ? "bg-linear-to-br from-bubble-out-from via-bubble-out-via to-bubble-out-to border border-bubble-out-border rounded-br-none text-bubble-out-text   "
                                 : "bg-surface-container-lowest text-on-surface border border-outline-variant rounded-bl-none"
                         } ${isPending ? "opacity-70" : ""}`}
                     >
@@ -490,7 +490,7 @@ function MessageBubbleComponent({
                         )}
                         {showMetaRow && (
                             <div
-                                className={`flex items-center justify-end gap-1 text-[10px] mt-1 ${isOwn ? "text-bubble-out-text/70" : "text-on-surface-variant"}`}
+                                className={`flex items-center justify-end gap-1 text-xs mt-1 ${isOwn ? "text-bubble-out-text/70" : "text-on-surface-variant"}`}
                             >
                                 {(showTime ||
                                     isPinned ||
@@ -537,7 +537,7 @@ function MessageBubbleComponent({
                                 )}
                                 {isFailed && (
                                     <span
-                                        className="flex items-center gap-1 font-semibold text-red-600 dark:text-red-400"
+                                        className="flex items-center gap-1 font-semibold text-error "
                                         title={t("message.failedTitle")}
                                     >
                                         <svg
@@ -578,7 +578,7 @@ function MessageBubbleComponent({
                                             }
                                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs transition-colors animate-popIn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                                                 hasReacted
-                                                    ? "border border-primary/50 bg-primary/15 text-primary"
+                                                    ? "border border-primary-border bg-primary-soft text-primary"
                                                     : "border border-outline-variant bg-surface-container text-on-surface-variant hover:border-outline"
                                             }`}
                                         >

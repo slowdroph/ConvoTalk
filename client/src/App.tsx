@@ -51,10 +51,10 @@ const SecurityPage = lazy(() => import("./pages/SecurityPage"));
 function LoadingScreen() {
     const { t } = useTranslation("common");
     return (
-        <div className="h-dvh-fallback bg-zinc-950 flex items-center justify-center">
+        <div className="h-dvh-fallback bg-surface-container-high flex items-center justify-center">
             <div className="flex flex-col items-center gap-3">
-                <div className="w-10 h-10 border-2 border-green-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-zinc-500 text-sm">{t("actions.loading")}</p>
+                <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                <p className="text-on-surface-variant text-sm">{t("actions.loading")}</p>
             </div>
         </div>
     );

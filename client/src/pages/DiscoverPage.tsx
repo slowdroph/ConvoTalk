@@ -72,14 +72,14 @@ export default function DiscoverPage() {
     };
 
     return (
-        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+        <div className="flex h-full min-h-0 flex-col bg-background">
             <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-col gap-1">
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                        <h1 className="text-2xl font-bold tracking-tight text-on-surface ">
                             {t("title")}
                         </h1>
-                        <p className="mt-0.5 text-sm text-slate-500 dark:text-noir-text-muted">
+                        <p className="mt-0.5 text-sm text-on-surface-variant ">
                             {t("subtitle")}
                         </p>
                         <div className="mt-2">
@@ -101,7 +101,7 @@ export default function DiscoverPage() {
                             type="button"
                             onClick={() => setFiltersOpen(true)}
                             aria-haspopup="dialog"
-                            className={`inline-flex min-h-11 items-center self-start rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 dark:border-noir-border dark:text-noir-text-bright lg:hidden ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center self-start rounded-xl border border-outline-variant px-3 text-xs font-medium text-on-surface   lg:hidden ${FOCUS_RING}`}
                         >
                             {t("filters.open", { count: activeFilterCount })}
                         </button>

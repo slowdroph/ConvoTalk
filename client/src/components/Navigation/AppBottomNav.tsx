@@ -22,13 +22,13 @@ function BottomLink({ item, badge }: { item: NavItem; badge?: number }) {
             aria-current={active ? "page" : undefined}
             className={`relative flex flex-1 flex-col items-center justify-center gap-1 transition-colors ${focusRingClasses} ${
                 active
-                    ? "text-emerald-700 dark:text-emerald-400"
-                    : "text-slate-500 dark:text-noir-text-muted"
+                    ? "text-primary "
+                    : "text-on-surface-variant "
             }`}
         >
             <span
                 aria-hidden="true"
-                className={`absolute top-0 h-0.5 w-8 rounded-full bg-emerald-600 transition-opacity duration-200 dark:bg-emerald-400 ${
+                className={`absolute top-0 h-0.5 w-8 rounded-full bg-primary transition-opacity duration-200  ${
                     active ? "opacity-100" : "opacity-0"
                 }`}
             />
@@ -48,12 +48,12 @@ function BottomLink({ item, badge }: { item: NavItem; badge?: number }) {
                     />
                 </svg>
                 {badge ? (
-                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-on-primary">
+                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-xs font-semibold leading-4 text-on-primary">
                         {badge > 99 ? "99+" : badge}
                     </span>
                 ) : null}
             </span>
-            <span className="text-[10px] font-medium leading-none">
+            <span className="text-xs font-medium leading-none">
                 {t(item.shortLabelKey ?? item.labelKey)}
             </span>
         </Link>
@@ -70,7 +70,7 @@ export default function AppBottomNav() {
             aria-label={t("nav.main")}
             data-bottom-nav
             inert={hidden}
-            className={`fixed inset-x-0 bottom-0 z-40 flex ${HEIGHT_CLASS} items-stretch border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-transform duration-200 ease-out lg:hidden dark:border-noir-border dark:bg-noir-surface/95 ${
+            className={`fixed inset-x-0 bottom-0 z-40 flex ${HEIGHT_CLASS} items-stretch border-t border-outline-variant bg-surface-container/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-transform duration-200 ease-out lg:hidden   ${
                 hidden
                     ? "pointer-events-none translate-y-full"
                     : "translate-y-0"

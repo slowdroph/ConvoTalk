@@ -4,16 +4,16 @@
 
 `client/src/index.css` is the executable source of literal values. This document records the contract those values must satisfy. Token names and values must stay in sync with the CSS and with the tests that enforce them.
 
-> **Implementation status:** This contract reflects the Phase 2.1 foundation. Roles marked **Implemented** exist in `client/src/index.css` and are covered by the token contrast tests described in Section 8. Existing components still contain legacy palette utilities and older tokens until the area migrations in the Phase 2 plan; those legacy uses are migration debt and must not be copied into new work.
+> **Implementation status:** Phase 2 migration is complete. Semantic roles are implemented in `client/src/index.css` and covered by the token/guard tests described in Section 8. Raw palette utilities, legacy `noir-*` tokens, palette-name remaps, and removed Material-derived roles are absent from application source and CSS; static guards prevent regressions.
 
 ## 1. Token Layers and Naming
 
 ### 1.1 Semantic roles versus raw palette values
 
 - A **semantic token** represents a design decision: `primary`, `on-primary`, `surface-container`, `success-surface`, `presence-online`, or `bubble-out-text`. Its name describes purpose and expected use, not a visual hue. Components consume semantic tokens or shared recipes built from them.
-- A **raw palette value** is a lookup resource such as `emerald-500`, `slate-100`, `zinc-800`, or `red-600`. Raw palette values may appear only inside token/theme definitions, approved identity/illustration definitions, or migration code that is being removed. They are not the API of a component.
-- **Legacy `noir-*` tokens** are a second neutral ramp from an earlier implementation. They are not part of this contract, must not be added to, and are removed after Phase 2 migrations complete.
-- Palette-name remapping in `html[data-theme="light"]` (for example turning `zinc-800` into white) is a compatibility mechanism, not a token contract. New components must not depend on it.
+- A **raw palette value** is a lookup resource such as `emerald-500`, `slate-100`, `zinc-800`, or `red-600`. Raw palette utility names are not component API and are blocked by static guards; token definitions use direct literal values in the theme layer.
+- **Legacy `noir-*` tokens** were a second neutral ramp from an earlier implementation. They are removed and must not be reintroduced.
+- Palette-name remapping in `html[data-theme="light"]` (for example turning `zinc-800` into white) was a migration compatibility layer. It is removed; semantic tokens switch themes directly.
 - The Tailwind utility name generated from a token follows the CSS namespace: a `--color-<role>` token is consumed through utilities such as `bg-<role>`, `text-<role>`, `border-<role>`, `outline-<role>`, `from-<role>`, `to-<role>`, `fill-<role>`, or `stroke-<role>`. Do not introduce a second naming system for the same role.
 
 ### 1.2 Naming conventions
@@ -38,7 +38,7 @@
 - `@theme` contains the canonical **dark** values. `html[data-theme="light"]` overrides the same variables with **light** values.
 - Do not use `@theme inline` for theme-dependent roles. Components must not branch on theme by hardcoding raw palette pairs; the semantic role must switch automatically.
 - Every role used by a component must have both dark and light behavior, unless this contract explicitly documents a theme-invariant identity or illustration exception. An unoverridden dark-only role is not automatically valid in light mode just because it compiles.
-- Theme-specific utility pairs such as `text-slate-900 dark:text-noir-text-bright` are legacy migration patterns. New semantic work uses a single role whose dark/light values are defined in the theme layer.
+- Theme-specific utility pairs such as `text-slate-900 dark:text-noir-text-bright` are not allowed. Components use a single semantic role whose dark/light values are defined in the theme layer; `dark:` palette utilities are blocked by guards.
 - The light palette is a complete palette, not an inverted filter. Light-mode `primary` is a deep green for text and actions, not the bright dark-mode swatch. Light-mode surfaces use the light ramp and stronger border separation.
 
 ## 2. Current Implemented Roles
@@ -87,7 +87,7 @@ Primary rules:
 
 - `on-primary` is the only approved foreground on `primary`. Never place white or `on-accent` on a bright green primary fill.
 - `primary` is not the success role and is not the presence role. Do not use it for success banners or online dots.
-- `primary-container` and `primary-fixed*` are legacy Material-derived decorative roles. They are not valid text or CTA foreground sources, must not be used in new components, and are scheduled for cleanup after migration.
+- `primary-container` and `primary-fixed*` were legacy Material-derived decorative roles. They are removed and must not be reintroduced.
 - Marketing/CTA gradients must use the tokenized gradient stops and tokenized hover stops; do not invent unverified intermediate colors. Every stop and midpoint must meet the contrast requirement for its text.
 
 ### 2.3 Focus and outgoing-message roles
@@ -161,7 +161,19 @@ The eight identity slots preserve the variety required by generated avatar fallb
 
 Identity tokens are for generated avatar backgrounds and their foreground partner only. They are not status, presence, or primary-action colors; do not use them for meaningful state or use them without the paired foreground.
 
-### 3.5 Roles explicitly not in the contract
+### 3.5 Overlay, scrim, and effect roles
+
+| Token | Dark | Light | Responsibility |
+|---|---|---|---|
+| `overlay` | `#000000` | `#000000` | Theme-invariant backdrop/scrim base used with opacity modifiers (for example `bg-overlay/60`) for modal, sheet, image, and menu backdrops. |
+| `on-overlay` | `#ffffff` | `#ffffff` | Theme-invariant foreground for labels/controls placed on an overlay scrim or media overlay. |
+
+- `overlay` and `on-overlay` are the documented theme-invariant exception: scrims and media-overlay controls must keep the same readable treatment in both themes.
+- Brand cursor SVG data URIs in `index.css` are a documented asset-color exception; they are the only literal SVG colors allowed outside the theme/light-theme declaration blocks.
+- Marketing glow shadows use `--shadow-glow-primary-*` effect tokens defined with `color-mix()` against `--color-primary` so they adapt to the active theme. Components consume them as `shadow-glow-primary-*` utilities.
+- Glass/pattern surfaces and custom scrollbars use semantic variables and `color-mix()`; they have no separate light-mode literal overrides.
+
+### 3.6 Roles explicitly not in the contract
 
 - **`info`:** no dedicated information-state pattern currently needs an `info` token. Do not add one merely to complete a palette. Use existing neutral/primary/status roles where a concrete pattern exists; introduce `info` later only with a real consumer and the normal token-review process.
 - **`presence-away` / `presence-busy`:** no current product state requires these. Do not add presence states until the product actually exposes them.
@@ -169,7 +181,7 @@ Identity tokens are for generated avatar backgrounds and their foreground partne
 - **Delivery/read-receipt roles:** no separate delivery-state token family exists in the current contract. Use existing approved foreground/primary/status roles for pending, failed, read, or deleted indicators; add a dedicated family later only if those roles cannot express a concrete repeated pattern, following the normal token-review process.
 - **Chart/data-visualization roles:** no chart system exists in the current scope. Define those with a real chart implementation, not in this foundation phase.
 
-### 3.6 Status, presence, and identity responsibilities
+### 3.7 Status, presence, and identity responsibilities
 
 | Family | Communicates | Typical use | Do not use it for |
 |---|---|---|---|
@@ -186,24 +198,25 @@ Identity tokens are for generated avatar backgrounds and their foreground partne
 - **Connection states:** presence roles cover user availability/reachability and any approved connection indicator. For the current app-level connection banner, the transient reconnecting state is cautionary (warning family) and the offline state is failure feedback (error family) unless a dedicated connection-state presence role is approved later. Do not add speculative presence states just to cover every network condition.
 - **Identity semantics:** identity slots are for variety, not status. Do not use `danger`, `success`, or `presence-*` as avatar identity colors, and do not flatten the generated palette into the primary green.
 
-## 4. Legacy Tokens and Raw Palette Rules
+## 4. Removed Legacy Layers and Raw Palette Rules
 
-The following are **not** part of the target contract and must not be used for new or edited components:
+The following legacy layers are removed from `client/src/index.css` and application source, and are enforced by `client/src/__tests__/designSystemGuards.test.ts`:
 
-- **Legacy neutral ramp:** `noir-base`, `noir-surface`, `noir-surface-alt`, `noir-card`, `noir-border`, `noir-border-light`, `noir-text-muted`, `noir-text-bright` (including their light remaps). Migrate according to intent: surfaces to `background`/`surface-container-*`, text to `on-surface`/`on-surface-variant`, borders to `outline`/`outline-variant`.
-- **Raw Tailwind palette utilities:** `emerald-*`, `green-*`, `slate-*`, `zinc-*`, `red-*`, `rose-*`, `amber-*`, `yellow-*`, `orange-*`, and other hue utilities in component markup. They are values for token definitions, not semantic component API.
-- **Palette-name light overrides:** the block in `index.css` that redefines `zinc-*`, `slate-*`, `green-*`, `emerald-*`, `red-*`, `yellow-*` under `html[data-theme="light"]`. This is a migration compatibility layer to remove after consumers are migrated; it is not a public theming contract.
-- **Legacy Material-derived roles:** `secondary*`, `tertiary*`, `primary-container`, `primary-fixed*`, `on-primary-fixed*`, `inverse-primary`, `inverse-surface`, `inverse-on-surface`, `surface-dim`, `surface-variant`, `on-background`, and `error-container`/`on-error`/`on-error-container` unless/until explicitly remapped by the error-family migration. They may remain in the CSS temporarily because existing code still references them; do not introduce new uses or treat them as approved semantic roles.
-- **Legacy `on-accent`:** reserved only for existing non-primary solid-fill compatibility (currently legacy danger/avatar usage). It must never be used on `primary`. New destructive actions use `on-danger`; new identity fallbacks use `on-identity-*`.
-- **Literal colors in components:** no hex values, `rgb()/rgba()`/`hsl()` literals, arbitrary color utilities, or inline color styles in application TSX. Decorative glows/patterns must use semantic tokens, approved effect tokens, or token-layer `color-mix()` definitions.
+- **Legacy neutral ramp:** `noir-*` tokens and their light remaps are removed.
+- **Raw Tailwind palette utilities and remaps:** `emerald-*`, `green-*`, `slate-*`, `zinc-*`, `red-*`, `rose-*`, `amber-*`, `yellow-*`, `orange-*`, and other raw palette utilities are absent from components; palette-name light overrides are removed from `html[data-theme="light"]`.
+- **Legacy Material-derived roles:** `secondary*`, `tertiary*`, `primary-container`, `primary-fixed*`, `on-primary-fixed*`, `inverse-*`, `surface-dim`, `surface-variant`, `on-background`, `error-container`/`on-error*`, and `on-accent` are removed.
+- **Raw `text-white` / `bg-white` / `bg-black` utilities and arbitrary color/shadow syntax:** replaced by semantic roles, `overlay`/`on-overlay`, and effect tokens.
+- **Literal colors in components:** no hex values, `rgb()/rgba()/hsl()`, arbitrary color utilities, or inline color styles in application TSX. CSS colors live in the `@theme` and `html[data-theme="light"]` declaration blocks (or the documented cursor data-URI exception).
+- **Functional text floor:** arbitrary 9/10/11 px utility classes are blocked; functional text is at least 12 px.
 
+`primaryPairs.test.ts` also retains narrow checks for retired dangerous pairs as an extra safety net.
 ### 4.1 Component usage rules
 
 1. Use semantic tokens or shared recipes (`buttonStyles`, field styles, card/state recipes, overlay primitives) for all new or migrated UI.
 2. Do not write `dark:` raw palette pairs to implement theming. A semantic token already resolves per theme.
 3. Do not use opacity modifiers on semantic colors as a substitute for an approved soft/status role when text, state, or a meaningful boundary is involved. Opacity modifiers are acceptable for purely decorative effects that carry no contrast or state meaning.
 4. Do not use `outline-none`/`focus:outline-none` without an equivalent `focus-visible` replacement. The shared focus recipe is the default.
-5. Never add a raw color exception in a feature component. If an illustration or generated-content palette needs literal/palette values, define it in the token/asset layer with a documented exception and test its contrast.
+5. Never add a raw color exception in a feature component. If an illustration or generated-content palette needs literal/palette values, define it in the token/asset layer with a documented exception and test its contrast. The cursor SVG data URIs are the only current CSS asset exception.
 
 ## 5. Primary Action and Selected-State Conventions
 
@@ -288,19 +301,20 @@ A token is a shared design decision, not a shortcut for a one-off style. Introdu
 
 | Area | Status | Notes |
 |---|---|---|
-| Surface/foreground/border ramp | **Implemented** | `background`, `surface-container-*`, `surface-bright`, `on-surface`, `on-surface-variant`, `outline`, `outline-variant` are in `index.css`. `surface`/`surface-dim`/`surface-variant`/`on-background` are compatibility aliases/legacy duplicates, not preferred new roles. |
+| Surface/foreground/border ramp | **Implemented** | `background`, `surface-container-*`, `surface-bright`, `on-surface`, `on-surface-variant`, `outline`, `outline-variant` are in `index.css`. Legacy aliases (`surface`, `surface-dim`, `surface-variant`, `on-background`) are removed. |
 | Primary solid/gradient/focus | **Implemented** | `primary`, `on-primary`, hover/active, primary/accent gradients, and `focus-ring` are present and covered by existing token tests. |
 | `primary-soft`, `primary-border` | **Implemented (2.1)** | Dark/light values and contrast coverage added for selected/soft-primary states. |
 | Success | **Implemented (2.1)** | `success`, `success-surface`, and `success-border` exist with dark/light values and contrast tests. |
 | Warning | **Implemented (2.1)** | `warning`, `warning-surface`, and `warning-border` exist with dark/light values and contrast tests. |
-| Error | **Implemented (2.1)** | `error` now has light-mode value `#9f1239`; `error-surface` and `error-border` added. Legacy `error-container`/`on-error`/`on-error-container` remain legacy until their migration. |
+| Error | **Implemented** | `error` has light-mode value `#9f1239`; `error-surface` and `error-border` are implemented. Legacy `error-container`/`on-error`/`on-error-container` are removed. |
 | Danger | **Implemented (2.1)** | `danger`, hover/active states, `on-danger`, `danger-soft`, and `danger-border` exist and remain distinct from error. |
 | Presence | **Implemented (2.1)** | `presence-online` and `presence-offline` exist with dark/light values and contrast tests. |
 | Identity | **Implemented (2.1)** | Eight identity slots with paired `on-identity-*` foregrounds, dark/light values, and contrast tests. |
 | Outgoing bubbles | **Implemented** | `bubble-out-*` are tokenized; shape consistency between themes is a design/component fix, not a new value family. |
 | Fonts | **Implemented (2.1)** | `--font-hanken` and `--font-geist` remain the direct family aliases; `--font-sans` resolves to Hanken Grotesk and `font-mono` remains the Tailwind monospace stack. |
 | Shape/radius | **Documented in DESIGN.md** | No semantic radius tokens exist; use the agreed utility mapping and do not create a parallel system without a concrete need. |
-| Raw palette / `noir-*` / palette remaps | **Legacy; migrate out** | Not part of the contract. Keep temporarily for unmigrated components; remove after Phase 2 area migration and zero-consumer verification. |
+| Overlay and effect | **Implemented** | `overlay`, `on-overlay`, and `shadow-glow-primary-*` effect tokens; `overlay`/`on-overlay` are the documented theme-invariant exception. |
+| Raw palette / `noir-*` / palette remaps | **Removed and guarded** | Absent from `index.css` and application TSX; blocked by `designSystemGuards.test.ts`. |
 
 ### 8.2 Enforcement and tests
 
@@ -308,16 +322,16 @@ Current test and guard files relevant to this contract:
 
 - `client/src/__tests__/tokens.test.ts` reads `client/src/index.css` and checks the implemented surface text pairs, primary/action/gradient/focus/bubble pairs, soft-primary/selected pairs, status text/surface/border pairs, danger action states, presence roles, identity pairs, and the font aliases in both themes. Extend it whenever a new role, pair, or usage is added.
 - `client/src/__tests__/primaryPairs.test.ts` retires selected dangerous primary pairs. It is intentionally narrower than a full color guard and must be extended for real retired pairs as phases complete, without introducing brittle regex guesses about arbitrary class combinations.
-- `client/src/__tests__/hexColors.test.ts` currently blocks hex values in selected UI source roots. It does not yet cover `rgb()/rgba()/hsl()`, arbitrary color utilities, or raw palette names; Phase 2.2/2.9 extend guards only after the corresponding migration makes the baseline enforceable.
+- `client/src/__tests__/hexColors.test.ts` blocks hex literals in selected UI source roots. `client/src/__tests__/designSystemGuards.test.ts` blocks raw palette utilities, legacy semantic roles, `dark:` utilities, all color literals in application source, below-floor arbitrary text sizes, legacy/remapped CSS declarations, and CSS color literals outside token/theme blocks (with the documented cursor data-URI exception).
 - `client/src/__tests__/focusStyles.test.ts` and `client/src/__tests__/touchTargets.test.tsx` protect specific focus/target behaviors.
-- `client/e2e/specs/theme-contrast.spec.ts` and `client/e2e/specs/touch-targets.spec.ts` validate rendered contrast, focus, and touch targets on the covered states/routes. Their coverage expands with the Phase 2 plan; do not assume an uncovered state is compliant.
+- `client/e2e/specs/theme-contrast.spec.ts` and `client/e2e/specs/touch-targets.spec.ts` validate rendered contrast, focus, and touch targets across app and auth routes; touch targets cover `/login`, register mode, `/forgot-password`, `/reset-password`, `/verify-email`, and `/confirm-email-change` at 390 px.
 
 ### 8.3 Transitional rules after the foundation
 
-- **Phase 2.1 (complete)** implements the roles in Section 3 and the font alias, records their dark/light values here, and adds contrast coverage. It does not rewrite feature components.
-- **Phase 2.2** will migrate the known light-theme Settings/Chat failures to the new roles and expand guards, without waiting for the full area migration.
-- **Area waves** replace legacy palette usage by intent (primary, soft/selected, success, warning, error, danger, presence, identity, neutral surface/text/border) and must not merely rename prefixes.
-- **Removal of legacy layers** (`noir-*`, raw palette light remaps, unused Material roles) happens only after all consumers are migrated and the full test/browser validation passes. Until then, existing legacy classes are tolerated only as migration debt; new code must not add them.
+- **Phase 2.1-2.3 (complete)** implemented the semantic roles, fonts, and shared primitives (Button, field/TextField, card recipe, PresenceDot, EmptyState/ErrorState).
+- **Phase 2.2-2.8 (complete)** migrated Settings/Chat critical states and the Discover/Friends, Groups/Feed, Profile, Settings/Auth, and Chat area waves to semantic roles and shared recipes.
+- **Phase 2.9 (complete)** tokenized CSS literals, added overlay/effect tokens, removed legacy tokens/remaps/orphaned navbar, expanded static guards and auth touch-target E2E coverage, and synchronized this document and `DESIGN.md`.
+- New work must preserve the guards; do not reintroduce raw palette utilities, legacy roles, literal component colors, or below-floor functional text.
 - If an implemented role's value cannot satisfy contrast or visual quality in one theme after a change, stop and revise the role/value with design review rather than shipping a raw palette fallback in a component.
 
 

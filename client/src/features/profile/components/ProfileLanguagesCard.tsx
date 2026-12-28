@@ -33,8 +33,8 @@ interface ProfileLanguagesCardProps {
 const chipClass = (selected: boolean) =>
     `inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-60 ${
         selected
-            ? "border-emerald-600/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/40 dark:text-emerald-300"
-            : "border-slate-200 bg-white text-slate-600 hover:border-emerald-500/40 hover:text-emerald-700 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+            ? "border-primary-border bg-primary-soft text-primary   "
+            : "border-outline-variant bg-surface-container text-on-surface-variant hover:border-primary-border hover:text-primary    "
     }`;
 
 function LanguagesEditor({
@@ -107,14 +107,14 @@ function LanguagesEditor({
                         label={t("languagesCard.searchLabel")}
                     />
                 </div>
-                <span className="shrink-0 text-[11px] text-slate-400 dark:text-noir-text-muted">
+                <span className="shrink-0 text-xs text-on-surface-variant ">
                     {draft.length}/{MAX_LANGUAGES}
                 </span>
             </div>
 
             {draft.length > 0 && (
                 <div className="mt-3 space-y-1.5">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700/80 dark:text-emerald-400/80">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary ">
                         {t("languagesCard.selected")}
                     </p>
                     {draft.map((code) => {
@@ -123,9 +123,9 @@ function LanguagesEditor({
                         return (
                             <div
                                 key={code}
-                                className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-noir-border dark:bg-noir-surface-alt/60"
+                                className="flex items-center justify-between gap-2 rounded-lg border border-outline-variant bg-surface-container-low px-2.5 py-1.5  "
                             >
-                                <span className="min-w-0 truncate text-xs text-slate-700 dark:text-noir-text-bright">
+                                <span className="min-w-0 truncate text-xs text-on-surface ">
                                     <span aria-hidden="true">
                                         {option.emoji}
                                     </span>{" "}
@@ -169,7 +169,7 @@ function LanguagesEditor({
                                                 option.id,
                                             ),
                                         })}
-                                        className="inline-flex h-11 w-11 items-center justify-center rounded text-slate-400 transition-colors hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
+                                        className="inline-flex h-11 w-11 items-center justify-center rounded text-on-surface-variant transition-colors hover:text-error disabled:opacity-50 "
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -197,7 +197,7 @@ function LanguagesEditor({
             <div className="mt-3 max-h-64 space-y-3 overflow-y-auto pr-1 custom-scrollbar">
                 {groups.map((group) => (
                     <div key={group.region}>
-                        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-noir-text-muted">
+                        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant ">
                             {languageRegionLabel(group.region)}
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -221,7 +221,7 @@ function LanguagesEditor({
                 ))}
 
                 {groups.length === 0 && (
-                    <p className="rounded-lg border border-dashed border-slate-300 p-3 text-center text-xs text-slate-500 dark:border-noir-border dark:text-noir-text-muted">
+                    <p className="rounded-lg border border-dashed border-outline-variant p-3 text-center text-xs text-on-surface-variant  ">
                         {t("languagesCard.emptySearch", { query })}
                     </p>
                 )}
@@ -262,7 +262,7 @@ export default function ProfileLanguagesCard({
                 <div className="flex items-center gap-2">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                        className="h-4 w-4 text-primary "
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -275,13 +275,13 @@ export default function ProfileLanguagesCard({
                             d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
                         />
                     </svg>
-                    <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-noir-text-muted">
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-on-surface-variant ">
                         {t("languagesCard.title")}
                     </h2>
                 </div>
                 <div className="flex items-center gap-2">
                     {!editing && (
-                        <span className="text-[11px] text-slate-400 dark:text-noir-text-muted">
+                        <span className="text-xs text-on-surface-variant ">
                             {options.length}/{MAX_LANGUAGES}
                         </span>
                     )}
@@ -310,7 +310,7 @@ export default function ProfileLanguagesCard({
                         return (
                             <li
                                 key={option.id}
-                                className="text-sm text-slate-700 dark:text-noir-text-bright"
+                                className="text-sm text-on-surface "
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2.5">
@@ -324,7 +324,7 @@ export default function ProfileLanguagesCard({
                                             {spokenLanguageLabel(option.id)}
                                         </span>
                                     </div>
-                                    <span className="text-[11px] text-slate-400 dark:text-noir-text-muted">
+                                    <span className="text-xs text-on-surface-variant ">
                                         {level
                                             ? languageLevelLabel(level.id)
                                             : t("languagesCard.defaultLevel")}
@@ -347,8 +347,8 @@ export default function ProfileLanguagesCard({
                                             key={step}
                                             className={`h-1 flex-1 rounded-full ${
                                                 step <= value
-                                                    ? "bg-emerald-500"
-                                                    : "bg-slate-200 dark:bg-noir-border"
+                                                    ? "bg-primary"
+                                                    : "bg-surface-container-highest "
                                             }`}
                                         />
                                     ))}
@@ -358,8 +358,8 @@ export default function ProfileLanguagesCard({
                     })}
                 </ul>
             ) : (
-                <div className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-center dark:border-noir-border">
-                    <p className="text-xs text-slate-500 dark:text-noir-text-muted">
+                <div className="mt-3 rounded-xl border border-dashed border-outline-variant p-3 text-center ">
+                    <p className="text-xs text-on-surface-variant ">
                         {isSelf
                             ? t("languagesCard.emptySelf")
                             : t("languagesCard.emptyOther")}
@@ -368,7 +368,7 @@ export default function ProfileLanguagesCard({
                         <button
                             type="button"
                             onClick={() => editor.start("languages")}
-                            className="mt-1.5 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400"
+                            className="mt-1.5 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline "
                         >
                             {t("languagesCard.select")}
                         </button>

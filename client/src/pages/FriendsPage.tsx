@@ -13,6 +13,9 @@ import { useToast } from "../contexts/ToastContext";
 import { createDirectRoom } from "../services/rooms";
 import { getErrorMessage } from "../utils/errors";
 import Icon from "../components/ui/Icon";
+import Button from "../components/ui/Button";
+import EmptyState from "../components/ui/EmptyState";
+import ErrorState from "../components/ui/ErrorState";
 import {
     acceptFriendRequest,
     cancelFriendRequest,
@@ -181,13 +184,13 @@ export default function FriendsPage() {
                     {Array.from({ length: 3 }).map((_, index) => (
                         <div
                             key={index}
-                            className="animate-pulse rounded-2xl border border-slate-200 bg-white p-4 dark:border-noir-border dark:bg-noir-surface"
+                            className="animate-pulse rounded-xl border border-outline-variant bg-surface-container p-4"
                         >
                             <div className="flex items-start gap-3">
-                                <div className="h-12 w-12 rounded-full bg-slate-200 dark:bg-noir-surface-alt" />
+                                <div className="h-12 w-12 rounded-full bg-surface-container-highest " />
                                 <div className="flex-1 space-y-2 pt-1">
-                                    <div className="h-3 w-28 rounded bg-slate-200 dark:bg-noir-surface-alt" />
-                                    <div className="h-2.5 w-20 rounded bg-slate-100 dark:bg-noir-surface-alt/70" />
+                                    <div className="h-3 w-28 rounded bg-surface-container-highest " />
+                                    <div className="h-2.5 w-20 rounded bg-surface-container-high " />
                                 </div>
                             </div>
                         </div>
@@ -197,18 +200,18 @@ export default function FriendsPage() {
         }
         if (error && empty) {
             return (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                    <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-                        {error}
-                    </p>
-                    <button
-                        type="button"
-                        onClick={() => void onRetry()}
-                        className={`mt-3 inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border ${FOCUS_RING}`}
-                    >
-                        {t("common:actions.retry")}
-                    </button>
-                </div>
+                <ErrorState
+                    message={error}
+                    action={
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => void onRetry()}
+                        >
+                            {t("common:actions.retry")}
+                        </Button>
+                    }
+                />
             );
         }
         if (empty) return emptyNode;
@@ -216,21 +219,21 @@ export default function FriendsPage() {
     };
 
     return (
-        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+        <div className="flex h-full min-h-0 flex-col bg-background">
             <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
                 <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-col gap-1">
-                            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                            <h1 className="text-2xl font-bold tracking-tight text-on-surface ">
                                 {t("title")}
                             </h1>
-                            <p className="text-sm text-slate-500 dark:text-noir-text-muted">
+                            <p className="text-sm text-on-surface-variant ">
                                 {t("subtitle")}
                             </p>
                         </div>
                         <Link
                             to="/discover"
-                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container px-4 text-xs font-medium text-primary transition-colors hover:border-primary-border hover:bg-primary-soft      ${FOCUS_RING}`}
                         >
                             <Icon name="person_add" className="text-base" />
                             {t("header.findPeople")}
@@ -241,7 +244,7 @@ export default function FriendsPage() {
                         <div
                             role="tablist"
                             aria-label={t("tabs.label")}
-                            className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-noir-border dark:bg-noir-surface"
+                            className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-outline-variant bg-surface-container p-1.5  "
                         >
                             {tabs.map((item) => (
                                 <button
@@ -253,15 +256,15 @@ export default function FriendsPage() {
                                     className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
                                         tab === item.key
                                             ? primaryActionClasses
-                                            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                                            : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface   "
                                     }`}
                                 >
                                     {item.label}
                                     <span
-                                        className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                                        className={`rounded-full px-1.5 py-0.5 font-geist text-xs tabular-nums ${
                                             tab === item.key
                                                 ? "bg-on-primary/15 text-on-primary"
-                                                : "bg-slate-100 text-slate-500 dark:bg-noir-surface-alt dark:text-noir-text-muted"
+                                                : "bg-surface-container-high text-on-surface-variant  "
                                         }`}
                                     >
                                         {item.count}
@@ -279,7 +282,7 @@ export default function FriendsPage() {
                                 </span>
                                 <Icon
                                     name="search"
-                                    className="pointer-events-none absolute left-4 text-lg text-slate-400 dark:text-noir-text-muted"
+                                    className="pointer-events-none absolute left-4 text-lg text-on-surface-variant "
                                 />
                                 <input
                                     type="search"
@@ -289,7 +292,7 @@ export default function FriendsPage() {
                                     }
                                     placeholder={t("search.placeholder")}
                                     aria-label={t("search.label")}
-                                    className={`min-h-11 w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-bright dark:placeholder:text-noir-text-muted ${FOCUS_RING}`}
+                                    className={`min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container py-3 pl-11 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none     ${FOCUS_RING}`}
                                 />
                             </label>
                             {renderState(
@@ -297,11 +300,7 @@ export default function FriendsPage() {
                                 friendsQuery.error,
                                 friendsQuery.retry,
                                 friendsQuery.friends.length === 0,
-                                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                                    <p className="text-sm text-slate-500 dark:text-noir-text-muted">
-                                        {t("empty.friends")}
-                                    </p>
-                                </div>,
+                                <EmptyState title={t("empty.friends")} />,
                                 <ul className={GRID_CLASS}>
                                     {friendsQuery.friends.map((friend) => (
                                         <li key={friend.user._id}>
@@ -325,14 +324,14 @@ export default function FriendsPage() {
                                 <div className="flex flex-col items-center gap-2 py-2">
                                     <p
                                         role="alert"
-                                        className="text-xs text-red-600 dark:text-red-400"
+                                        className="text-xs text-error "
                                     >
                                         {friendsQuery.error}
                                     </p>
                                     <button
                                         type="button"
                                         onClick={friendsQuery.loadMore}
-                                        className={`text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400 ${FOCUS_RING}`}
+                                        className={`text-xs font-medium text-primary hover:underline  ${FOCUS_RING}`}
                                     >
                                         {t("common:actions.retry")}
                                     </button>
@@ -345,7 +344,7 @@ export default function FriendsPage() {
                                         type="button"
                                         onClick={friendsQuery.loadMore}
                                         disabled={friendsQuery.loadingMore}
-                                        className={`inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-noir-border dark:text-noir-text-bright dark:hover:bg-noir-surface-alt ${FOCUS_RING}`}
+                                        className={`inline-flex min-h-11 items-center rounded-xl border border-outline-variant px-4 text-xs font-medium text-on-surface hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60    ${FOCUS_RING}`}
                                     >
                                         {friendsQuery.loadingMore
                                             ? t("errors.loading")
@@ -362,11 +361,7 @@ export default function FriendsPage() {
                             incoming.error,
                             incoming.reload,
                             incoming.requests.length === 0,
-                            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                                <p className="text-sm text-slate-500 dark:text-noir-text-muted">
-                                    {t("empty.incoming")}
-                                </p>
-                            </div>,
+                            <EmptyState title={t("empty.incoming")} />,
                             <ul className={GRID_CLASS}>
                                 {incoming.requests.map((request) => (
                                     <li key={request.requestId}>
@@ -388,11 +383,7 @@ export default function FriendsPage() {
                             outgoing.error,
                             outgoing.reload,
                             outgoing.requests.length === 0,
-                            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                                <p className="text-sm text-slate-500 dark:text-noir-text-muted">
-                                    {t("empty.outgoing")}
-                                </p>
-                            </div>,
+                            <EmptyState title={t("empty.outgoing")} />,
                             <ul className={GRID_CLASS}>
                                 {outgoing.requests.map((request) => (
                                     <li key={request.requestId}>
@@ -410,24 +401,24 @@ export default function FriendsPage() {
 
                     <aside
                         aria-label={t("discover.aria")}
-                        className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-6 dark:border-noir-border-light dark:bg-noir-surface/60"
+                        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-outline-variant bg-surface-container-low p-6  "
                     >
                         <div className="flex items-center gap-4">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-emerald-700 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container text-primary   ">
                                 <Icon name="groups" className="text-xl" />
                             </div>
                             <div className="flex flex-col gap-0.5">
-                                <h2 className="text-base font-semibold text-slate-900 dark:text-noir-text-bright">
+                                <h2 className="text-base font-semibold text-on-surface ">
                                     {t("discover.title")}
                                 </h2>
-                                <p className="text-sm text-slate-500 dark:text-noir-text-muted">
+                                <p className="text-sm text-on-surface-variant ">
                                     {t("discover.description")}
                                 </p>
                             </div>
                         </div>
                         <Link
                             to="/discover"
-                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-medium text-emerald-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-noir-border dark:bg-noir-surface dark:text-emerald-400 dark:hover:border-emerald-800/60 dark:hover:bg-emerald-950/30 ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container px-4 text-xs font-medium text-primary transition-colors hover:border-primary-border hover:bg-primary-soft      ${FOCUS_RING}`}
                         >
                             {t("discover.cta")}
                             <Icon name="arrow_forward" className="text-base" />

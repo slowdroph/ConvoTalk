@@ -38,7 +38,7 @@ export default function LinkPreviewCard({ url }: LinkPreviewCardProps) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 flex flex-col overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700/80 transition-colors max-w-full sm:max-w-72"
+            className="mt-2 flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high hover:bg-surface-container-high transition-colors max-w-full sm:max-w-72"
         >
             {preview.image && (
                 <img
@@ -52,14 +52,14 @@ export default function LinkPreviewCard({ url }: LinkPreviewCardProps) {
                 />
             )}
             <div className="p-2 min-w-0">
-                <p className="text-xs text-zinc-400 truncate">
+                <p className="text-xs text-on-surface-variant truncate">
                     {new URL(preview.url).hostname}
                 </p>
-                <p className="text-sm text-white font-medium truncate">
+                <p className="text-sm text-on-surface font-medium truncate">
                     {preview.title}
                 </p>
                 {preview.description && (
-                    <p className="text-xs text-zinc-500 line-clamp-2">
+                    <p className="text-xs text-on-surface-variant line-clamp-2">
                         {preview.description}
                     </p>
                 )}

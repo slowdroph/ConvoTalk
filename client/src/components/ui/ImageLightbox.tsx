@@ -80,7 +80,7 @@ export default function ImageLightbox({
             {open &&
                 createPortal(
                     <div
-                        className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4"
+                        className="fixed inset-0 z-[70] flex items-center justify-center bg-overlay/90 p-4"
                         onClick={() => setOpen(false)}
                         role="dialog"
                         aria-modal="true"
@@ -91,7 +91,7 @@ export default function ImageLightbox({
                             type="button"
                             onClick={() => setOpen(false)}
                             aria-label={t("imageLightbox.close")}
-                            className={`absolute right-4 top-4 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80 ${focusRingClasses}`}
+                            className={`absolute right-4 top-4 rounded-full bg-overlay/60 p-2 text-on-overlay transition-colors hover:bg-overlay/80 ${focusRingClasses}`}
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

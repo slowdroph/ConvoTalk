@@ -13,7 +13,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
     return (
         <>
-            <span className="text-xs font-bold tracking-wider text-primary uppercase bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+            <span className="text-xs font-bold tracking-wider text-primary uppercase bg-primary-soft px-3 py-1 rounded-full border border-primary-border">
                 {badge}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-on-surface mt-4">

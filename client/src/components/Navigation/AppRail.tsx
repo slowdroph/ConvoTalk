@@ -22,13 +22,13 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
             aria-current={active ? "page" : undefined}
             className={`relative flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors ${focusRingClasses} ${
                 active
-                    ? "bg-emerald-600/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                    ? "bg-primary-soft text-primary  "
+                    : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface   "
             }`}
         >
             <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-emerald-600 transition-opacity duration-200 dark:bg-emerald-400 ${
+                className={`absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-opacity duration-200  ${
                     active ? "opacity-100" : "opacity-0"
                 }`}
             />
@@ -48,12 +48,12 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
                     />
                 </svg>
                 {badge ? (
-                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-semibold leading-4 text-on-primary">
+                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-xs font-semibold leading-4 text-on-primary">
                         {badge > 99 ? "99+" : badge}
                     </span>
                 ) : null}
             </span>
-            <span className="text-[10px] font-medium leading-none">
+            <span className="text-xs font-medium leading-none">
                 {t(item.shortLabelKey ?? item.labelKey)}
             </span>
         </Link>
@@ -68,7 +68,7 @@ export default function AppRail() {
     return (
         <nav
             aria-label={t("nav.main")}
-            className="hidden w-[76px] shrink-0 flex-col items-center border-r border-slate-200 bg-white py-3 lg:flex dark:border-noir-border dark:bg-noir-surface"
+            className="hidden w-[76px] shrink-0 flex-col items-center border-r border-outline-variant bg-surface-container py-3 lg:flex  "
         >
             <Link
                 to="/chat"
@@ -100,7 +100,7 @@ export default function AppRail() {
                     onClick={() => void logout()}
                     title={t("nav.logoutTitle")}
                     aria-label={t("nav.logoutTitle")}
-                    className="flex min-h-11 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                    className="flex min-h-11 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-on-surface-variant transition-colors hover:bg-error-surface hover:text-error   "
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -116,7 +116,7 @@ export default function AppRail() {
                             d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                         />
                     </svg>
-                    <span className="text-[10px] font-medium leading-none">
+                    <span className="text-xs font-medium leading-none">
                         {t("nav.logout")}
                     </span>
                 </button>

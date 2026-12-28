@@ -20,7 +20,7 @@ export default function InlineEditButton({
             onClick={onClick}
             aria-label={label}
             aria-expanded={expanded}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded px-1.5 text-xs font-medium text-emerald-700 transition-colors hover:underline dark:text-emerald-400 ${focusRingClasses}`}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded px-1.5 text-xs font-medium text-primary transition-colors hover:underline  ${focusRingClasses}`}
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"

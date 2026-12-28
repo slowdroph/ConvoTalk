@@ -17,7 +17,7 @@ function AppShell() {
 
     return (
         <div
-            className="flex h-dvh-fallback overflow-hidden bg-noir-base pt-[env(safe-area-inset-top)]"
+            className="flex h-dvh-fallback overflow-hidden bg-background pt-[env(safe-area-inset-top)]"
             style={
                 {
                     "--app-bottom-nav-h": hidden ? "0px" : NAV_HEIGHT,
@@ -26,12 +26,12 @@ function AppShell() {
         >
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:items-center focus:rounded-lg focus:bg-surface-container-lowest focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:inline-flex focus:items-center focus:rounded-lg focus:bg-surface-container-lowest focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
                 {t("nav.skipToContent")}
             </a>
             <AppRail />
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col pb-[var(--app-bottom-nav-h)] transition-[padding-bottom] duration-200 ease-out lg:pb-0">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col pb-(--app-bottom-nav-h) transition-[padding-bottom] duration-200 ease-out lg:pb-0">
                 <VerificationBanner />
                 <main
                     id="main-content"

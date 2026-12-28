@@ -7,12 +7,12 @@ export default function ChatMockup() {
     return (
         <div
             aria-hidden="true"
-            className="relative w-full max-w-lg select-none overflow-hidden rounded-2xl border border-outline-variant bg-surface-container/90 shadow-2xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:border-primary/40 lg:max-w-xl dark:shadow-black/60"
+            className="relative w-full max-w-lg select-none overflow-hidden rounded-2xl border border-outline-variant bg-surface-container/90 shadow-2xl  backdrop-blur-xl transition duration-300 hover:border-primary-border lg:max-w-xl "
         >
             <div className="flex items-center justify-between border-b border-outline-variant bg-surface-container-low px-4 py-3">
                 <div className="flex items-center gap-2">
-                    <span className="inline-block h-3 w-3 rounded-full bg-rose-500/80" />
-                    <span className="inline-block h-3 w-3 rounded-full bg-amber-500/80" />
+                    <span className="inline-block h-3 w-3 rounded-full bg-error-surface" />
+                    <span className="inline-block h-3 w-3 rounded-full bg-warning-surface" />
                     <span className="inline-block h-3 w-3 rounded-full bg-primary/80" />
                 </div>
                 <div className="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
@@ -27,7 +27,7 @@ export default function ChatMockup() {
 
             <div className="space-y-4 p-5 text-xs sm:text-sm">
                 <div className="flex items-start gap-3">
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-primary to-primary-hover text-xs font-bold text-on-primary ring-2 ring-primary/30">
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-primary to-primary-hover text-xs font-bold text-on-primary ring-2 ring-primary-border">
                         CQ
                     </div>
                     <div className="space-y-1">
@@ -35,7 +35,7 @@ export default function ChatMockup() {
                             <span className="text-xs font-semibold text-on-surface">
                                 Caique Santos
                             </span>
-                            <span className="text-[10px] text-on-surface-variant">
+                            <span className="text-xs text-on-surface-variant">
                                 14:32
                             </span>
                         </div>
@@ -52,7 +52,7 @@ export default function ChatMockup() {
                         >
                             {t("mockup.message2")}
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] text-on-surface-variant">
+                        <div className="flex items-center gap-1 text-xs text-on-surface-variant">
                             <span>14:33</span>
                             <svg
                                 className="h-3 w-3 text-primary"
@@ -82,13 +82,13 @@ export default function ChatMockup() {
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0.2s]" />
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0.4s]" />
                     </div>
-                    <span className="text-[11px] italic text-on-surface-variant">
+                    <span className="text-xs italic text-on-surface-variant">
                         {t("mockup.typing")}
                     </span>
                 </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-outline-variant bg-surface-container-low px-4 py-2.5 text-[11px] text-on-surface-variant">
+            <div className="flex items-center justify-between border-t border-outline-variant bg-surface-container-low px-4 py-2.5 text-xs text-on-surface-variant">
                 <span className="flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                     {t("mockup.connection")}

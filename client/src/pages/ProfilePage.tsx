@@ -190,8 +190,8 @@ export default function ProfilePage() {
 
     if (!profileUserId) {
         return (
-            <div className="flex h-full min-h-0 flex-col bg-noir-base">
-                <div className="flex flex-1 items-center justify-center p-6 text-sm text-slate-500 dark:text-noir-text-muted">
+            <div className="flex h-full min-h-0 flex-col bg-background">
+                <div className="flex flex-1 items-center justify-center p-6 text-sm text-on-surface-variant ">
                     {t("page.loading")}
                 </div>
             </div>
@@ -200,15 +200,15 @@ export default function ProfilePage() {
 
     if (loading && !profile) {
         return (
-            <div className="flex h-full min-h-0 flex-col bg-noir-base">
+            <div className="flex h-full min-h-0 flex-col bg-background">
                 <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                     <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-start gap-6 px-4 py-6 pb-8 sm:px-6">
                         <aside className="col-span-12 lg:col-span-4">
-                            <div className="h-80 animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface" />
+                            <div className="h-80 animate-pulse rounded-2xl bg-surface-container-highest " />
                         </aside>
                         <section className="col-span-12 space-y-4 lg:col-span-8">
-                            <div className="h-40 animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface" />
-                            <div className="h-48 animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface" />
+                            <div className="h-40 animate-pulse rounded-2xl bg-surface-container-highest " />
+                            <div className="h-48 animate-pulse rounded-2xl bg-surface-container-highest " />
                         </section>
                     </div>
                 </div>
@@ -218,9 +218,9 @@ export default function ProfilePage() {
 
     if (notFound || error || !profile) {
         return (
-            <div className="flex h-full min-h-0 flex-col bg-noir-base">
+            <div className="flex h-full min-h-0 flex-col bg-background">
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-                    <p className="text-sm font-medium text-slate-700 dark:text-noir-text-bright">
+                    <p className="text-sm font-medium text-on-surface ">
                         {notFound
                             ? t("page.notFound")
                             : (error ?? t("page.loadError"))}
@@ -230,14 +230,14 @@ export default function ProfilePage() {
                             <button
                                 type="button"
                                 onClick={reload}
-                                className="rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
+                                className="rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-highest    "
                             >
                                 {t("page.retry")}
                             </button>
                         )}
                         <Link
                             to="/feed"
-                            className="rounded-lg border border-emerald-700/30 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-400 dark:hover:bg-emerald-900/40"
+                            className="rounded-lg border border-primary-border bg-primary-soft px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary-soft    "
                         >
                             {t("page.backToFeed")}
                         </Link>
@@ -248,7 +248,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+        <div className="flex h-full min-h-0 flex-col bg-background">
             <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                 <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-start gap-6 px-4 py-6 pb-20 sm:px-6">
                     <aside className="col-span-12 self-start lg:sticky lg:top-6 lg:col-span-4">
@@ -294,11 +294,11 @@ export default function ProfilePage() {
                         className="col-span-12 flex flex-col gap-4 lg:col-span-8"
                     >
                         {contentHidden ? (
-                            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 px-6 py-10 text-center">
-                                <p className="text-sm font-semibold text-slate-800 dark:text-noir-text-bright">
+                            <div className="rounded-2xl border border-warning-border bg-warning-surface px-6 py-10 text-center">
+                                <p className="text-sm font-semibold text-on-surface ">
                                     {t("page.hiddenTitle")}
                                 </p>
-                                <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500 dark:text-noir-text-muted">
+                                <p className="mx-auto mt-1 max-w-sm text-xs text-on-surface-variant ">
                                     {t("page.hiddenMessage", {
                                         name: profile.name,
                                     })}
@@ -307,10 +307,10 @@ export default function ProfilePage() {
                                     type="button"
                                     onClick={() => void handleUnblock()}
                                     disabled={blocking}
-                                    className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl border border-red-600/30 bg-red-50 px-4 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
+                                    className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl border border-error-border bg-error-surface px-4 py-2 text-xs font-semibold text-error transition-colors hover:bg-error-surface disabled:cursor-not-allowed disabled:opacity-50    "
                                 >
                                     {blocking ? (
-                                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-red-600 border-t-transparent dark:border-red-400" />
+                                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-error-border border-t-transparent " />
                                     ) : null}
                                     {t("sidebar.unblock")}
                                 </button>

@@ -100,7 +100,7 @@ export default function LoginPage() {
                                                 onClick={() =>
                                                     setIsLogin(false)
                                                 }
-                                                className={`text-xs font-semibold ${authLinkClasses}`}
+                                                className={`inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-xs font-semibold ${authLinkClasses}`}
                                             >
                                                 {t("auth:login.registerLink")}
                                             </button>
@@ -111,7 +111,7 @@ export default function LoginPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => setIsLogin(true)}
-                                                className={`text-xs font-semibold ${authLinkClasses}`}
+                                                className={`inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-xs font-semibold ${authLinkClasses}`}
                                             >
                                                 {t("auth:register.loginLink")}
                                             </button>

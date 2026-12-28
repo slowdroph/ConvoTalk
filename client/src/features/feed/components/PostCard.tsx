@@ -6,6 +6,11 @@ import { formatTimeAgo } from "../../../utils/format";
 import { countryName } from "../../../i18n/catalogs";
 import type { Post } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
+import PresenceDot from "../../../components/ui/PresenceDot";
+import {
+    cardInteractiveClasses,
+    cardSurfaceClasses,
+} from "../../../components/ui/cardStyles";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import ImageLightbox from "../../../components/ui/ImageLightbox";
@@ -142,7 +147,9 @@ export default function PostCard({
     };
 
     return (
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 dark:border-noir-border dark:bg-noir-surface dark:hover:border-noir-border-light">
+        <article
+            className={`${cardSurfaceClasses} ${cardInteractiveClasses} overflow-hidden`}
+        >
             <header className="flex items-center justify-between gap-3 p-4 sm:p-5">
                 <div className="flex min-w-0 items-center gap-3">
                     <button
@@ -164,13 +171,12 @@ export default function PostCard({
                             src={post.author?.avatar}
                             name={post.author?.name ?? "?"}
                             size="md"
-                            className="ring-1 ring-slate-200 dark:ring-noir-border"
+                            className="ring-1 ring-outline-variant "
                         />
-                        <span
-                            aria-hidden="true"
-                            className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-noir-surface ${
-                                isOnline ? "bg-emerald-500" : "bg-slate-400"
-                            }`}
+                        <PresenceDot
+                            online={isOnline}
+                            size="sm"
+                            className="absolute bottom-0 right-0"
                         />
                     </button>
 
@@ -182,7 +188,7 @@ export default function PostCard({
                                     post.author && onOpenAuthor(post.author)
                                 }
                                 disabled={!post.author}
-                                className="inline-flex min-h-11 max-w-full items-center truncate text-left text-sm font-bold text-slate-900 hover:underline disabled:cursor-default disabled:hover:no-underline dark:text-noir-text-bright"
+                                className="inline-flex min-h-11 max-w-full items-center truncate text-left text-sm font-bold text-on-surface hover:underline disabled:cursor-default disabled:hover:no-underline "
                             >
                                 {post.author?.name ?? t("post.user")}
                             </button>
@@ -194,22 +200,22 @@ export default function PostCard({
                                 />
                             )}
                             {isWallAuthor && (
-                                <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+                                <span className="rounded-full bg-primary-soft px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-primary  ">
                                     {t("post.author")}
                                 </span>
                             )}
                         </div>
-                        <div className="flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-noir-text-muted">
+                        <div className="flex items-center gap-2 font-geist text-xs text-on-surface-variant ">
                             <time
                                 dateTime={post.createdAt}
-                                className="font-sans"
+                                
                             >
                                 {formatTimeAgo(post.createdAt)}
                             </time>
                             {post.author?.country && (
                                 <>
                                     <span aria-hidden="true">•</span>
-                                    <span className="truncate font-sans">
+                                    <span className="truncate">
                                         {countryName(post.author.country)}
                                     </span>
                                 </>
@@ -217,7 +223,7 @@ export default function PostCard({
                             {post.edited && (
                                 <>
                                     <span aria-hidden="true">•</span>
-                                    <span className="font-sans">
+                                    <span>
                                         {t("post.edited")}
                                     </span>
                                 </>
@@ -225,7 +231,7 @@ export default function PostCard({
                             {isWallPost && (
                                 <>
                                     <span aria-hidden="true">•</span>
-                                    <span className="font-sans text-emerald-600 dark:text-emerald-400">
+                                    <span className="text-primary ">
                                         {t("post.wroteOnWall")}
                                     </span>
                                 </>
@@ -240,7 +246,7 @@ export default function PostCard({
                         onClick={() => setConfirmOpen(true)}
                         aria-label={t("post.delete")}
                         title={t("post.delete")}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-noir-text-muted dark:hover:bg-red-950/20 dark:hover:text-red-400"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-danger-soft hover:text-danger   "
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -262,7 +268,7 @@ export default function PostCard({
 
             <div className="px-4 pb-3 sm:px-5">
                 {post.content && (
-                    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-noir-text-bright/90">
+                    <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-on-surface ">
                         {post.content}
                     </p>
                 )}
@@ -271,7 +277,7 @@ export default function PostCard({
                     <ImageLightbox
                         src={post.image.url}
                         alt={post.image.filename}
-                        className="mt-3 block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 transition-opacity hover:opacity-95 dark:border-noir-border dark:bg-noir-surface-alt"
+                        className="mt-3 block w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-high transition-opacity hover:opacity-95  "
                         imageClassName="max-h-[520px] w-full object-cover"
                     />
                 )}
@@ -285,7 +291,7 @@ export default function PostCard({
                 )}
             </div>
 
-            <footer className="flex items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-xs text-slate-500 dark:border-noir-border/70 dark:text-noir-text-muted sm:px-5">
+            <footer className="flex items-center justify-between gap-2 border-t border-outline-variant px-4 py-3 text-xs text-on-surface-variant   sm:px-5">
                 <button
                     type="button"
                     onClick={handleLike}
@@ -298,8 +304,8 @@ export default function PostCard({
                     }
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors disabled:opacity-60 ${
                         post.likedByMe
-                            ? "text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/20"
-                            : "hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-noir-surface-alt dark:hover:text-rose-400"
+                            ? "text-error hover:bg-error-surface  "
+                            : "hover:bg-surface-container-high hover:text-error  "
                     }`}
                 >
                     <svg
@@ -336,8 +342,8 @@ export default function PostCard({
                     }
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors ${
                         commentsOpen
-                            ? "text-emerald-700 dark:text-emerald-400"
-                            : "hover:bg-slate-100 hover:text-emerald-700 dark:hover:bg-noir-surface-alt dark:hover:text-emerald-400"
+                            ? "text-primary "
+                            : "hover:bg-surface-container-high hover:text-primary  "
                     }`}
                 >
                     <svg
@@ -380,8 +386,8 @@ export default function PostCard({
                     }
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors disabled:opacity-60 ${
                         post.savedByMe
-                            ? "text-amber-600 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/20"
-                            : "hover:bg-slate-100 hover:text-amber-600 dark:hover:bg-noir-surface-alt dark:hover:text-amber-400"
+                            ? "text-warning hover:bg-warning-surface  "
+                            : "hover:bg-surface-container-high hover:text-warning  "
                     }`}
                 >
                     <svg
@@ -409,7 +415,7 @@ export default function PostCard({
                     disabled={sharing}
                     aria-label={t("post.share")}
                     title={t("post.share")}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-60 dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-1 font-medium transition-colors hover:bg-surface-container-high hover:text-on-surface disabled:opacity-60  "
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"

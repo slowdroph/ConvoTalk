@@ -318,6 +318,13 @@ it("keeps error and danger semantically distinct", () => {
     }
 });
 
+it("keeps overlay tokens theme-invariant and legible", () => {
+    for (const theme of ["dark", "light"] as const) {
+        expect(token(theme, "overlay")).toBe("#000000");
+        expect(token(theme, "on-overlay")).toBe("#ffffff");
+    }
+});
+
 describe("typography token aliases", () => {
     it("maps the canonical sans alias to Hanken Grotesk", () => {
         expect(themeBlock).toMatch(

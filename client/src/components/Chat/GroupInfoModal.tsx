@@ -68,7 +68,7 @@ export default function GroupInfoModal({
                 open={isOpen}
                 onClose={onClose}
                 label={t("group.infoAria")}
-                panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl shadow-black/40"
+                panelClassName="w-full max-w-xl max-h-[90vh] gap-5 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 text-on-surface shadow-2xl "
             >
                 <div
                     aria-hidden="true"
@@ -77,7 +77,7 @@ export default function GroupInfoModal({
 
                 <header className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
-                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-border bg-primary-soft text-primary">
                             <svg
                                 className="h-5 w-5"
                                 fill="none"
@@ -108,7 +108,7 @@ export default function GroupInfoModal({
                         title={t("group.closeWithEsc")}
                         className={`group flex items-center gap-1.5 rounded-lg p-1.5 text-on-surface-variant transition hover:bg-surface-container hover:text-on-surface ${focusRingClasses}`}
                     >
-                        <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] uppercase text-on-surface-variant group-hover:text-on-surface">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-xs uppercase text-on-surface-variant group-hover:text-on-surface">
                             esc
                         </kbd>
                         <svg
@@ -130,7 +130,7 @@ export default function GroupInfoModal({
 
                 <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                     {error && (
-                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
+                        <div className="rounded-xl border border-error-border bg-error-surface px-3 py-2 text-xs text-error ">
                             {error}
                         </div>
                     )}
@@ -149,10 +149,10 @@ export default function GroupInfoModal({
                                     {room.name}
                                 </h3>
                                 <span
-                                    className={`shrink-0 rounded border px-1.5 py-0.2 font-mono text-[10px] ${
+                                    className={`shrink-0 rounded border px-1.5 py-0.2 font-mono text-xs ${
                                         (room.visibility ?? "private") ===
                                         "public"
-                                            ? "border-primary/30 bg-primary/10 text-primary"
+                                            ? "border-primary-border bg-primary-soft text-primary"
                                             : "border-outline-variant bg-surface-container text-on-surface-variant"
                                     }`}
                                 >
@@ -177,7 +177,7 @@ export default function GroupInfoModal({
                     )}
 
                     <div>
-                        <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                             {t("group.members", {
                                 count: participants.length,
                             })}
@@ -204,12 +204,12 @@ export default function GroupInfoModal({
                                             )}
                                         </p>
                                         <p
-                                            className={`text-[11px] ${
+                                            className={`text-xs ${
                                                 roleOf(p) === "member"
                                                     ? "text-on-surface-variant"
                                                     : roleOf(p) === "creator"
                                                       ? "text-primary"
-                                                      : "text-amber-600 dark:text-amber-400"
+                                                      : "text-warning "
                                             }`}
                                         >
                                             {t(`group.${roleOf(p)}`)}
@@ -258,12 +258,12 @@ export default function GroupInfoModal({
                                     ? t("group.leaveBlockedPromote")
                                     : t("group.leaveGroup")
                             }
-                            className={`w-full rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:text-red-400 ${focusRingClasses}`}
+                            className={`w-full rounded-xl border border-error-border bg-error-surface px-4 py-2.5 text-xs font-medium text-error transition-colors hover:bg-error-surface disabled:cursor-not-allowed disabled:opacity-50  ${focusRingClasses}`}
                         >
                             {t("group.leaveGroup")}
                         </button>
                         {creatorBlocked && (
-                            <p className="mt-1.5 px-1 text-[11px] text-amber-600 dark:text-amber-400">
+                            <p className="mt-1.5 px-1 text-xs text-warning ">
                                 {participants.length <= 1
                                     ? t("group.soleMemberHint")
                                     : t("group.creatorPromoteHint")}
@@ -275,7 +275,7 @@ export default function GroupInfoModal({
                 <footer className="mt-2 flex items-center justify-between border-t border-outline-variant pt-4">
                     <span className="hidden text-xs text-on-surface-variant sm:inline-block">
                         {t("group.pressEscPrefix")}{" "}
-                        <kbd className="rounded border border-outline-variant bg-surface-container px-1 py-0.5 font-mono text-[10px] text-on-surface-variant">
+                        <kbd className="rounded border border-outline-variant bg-surface-container px-1 py-0.5 font-mono text-xs text-on-surface-variant">
                             esc
                         </kbd>{" "}
                         {t("group.pressEscSuffix")}

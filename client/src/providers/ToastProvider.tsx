@@ -34,10 +34,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                         role="status"
                         className={`pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-lg shadow-lg border text-sm animate-slideInRight ${
                             toast.type === "error"
-                                ? "bg-red-900/90 border-red-700 text-red-50"
+                                ? "bg-error-surface border-error-border text-error"
                                 : toast.type === "success"
-                                  ? "bg-green-900/90 border-green-700 text-green-50"
-                                  : "bg-zinc-800/95 border-zinc-600 text-zinc-50"
+                                  ? "bg-success-surface border-success-border text-success"
+                                  : "bg-surface-container-high border-outline-variant text-on-surface"
                         }`}
                     >
                         <div className="flex-1 min-w-0">

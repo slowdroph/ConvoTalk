@@ -56,25 +56,25 @@ export default function LegalLayout({
                     <nav className="hidden md:flex items-center gap-8">
                         <LocalizedLink
                             to="/features"
-                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                            className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.features")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/how-it-works"
-                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                            className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.howItWorks")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/architecture"
-                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                            className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.architecture")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/security"
-                            className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                            className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                         >
                             {t("layout.security")}
                         </LocalizedLink>
@@ -85,13 +85,13 @@ export default function LegalLayout({
                         </div>
                         <LocalizedLink
                             to="/login"
-                            className={`hidden rounded-lg px-3 py-2 text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary md:block ${focusRingClasses}`}
+                            className={`hidden rounded-lg px-3 py-2 text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary md:block ${focusRingClasses}`}
                         >
                             {t("layout.login")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/login?mode=register"
-                            className={`text-[13px] leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
+                            className={`text-[13px] font-geist leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                         >
                             {t("layout.register")}
                         </LocalizedLink>
@@ -143,28 +143,28 @@ export default function LegalLayout({
                             <LocalizedLink
                                 to="/features"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                                className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.features")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/how-it-works"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                                className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.howItWorks")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/architecture"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                                className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.architecture")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/security"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                                className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.security")}
                             </LocalizedLink>
@@ -177,14 +177,14 @@ export default function LegalLayout({
                             <LocalizedLink
                                 to="/login"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`rounded-sm text-[13px] font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
+                                className={`rounded-sm text-[13px] font-geist font-medium leading-4.5 tracking-[0.02em] text-on-surface-variant transition-colors duration-200 hover:text-primary ${focusRingClasses}`}
                             >
                                 {t("layout.login")}
                             </LocalizedLink>
                             <LocalizedLink
                                 to="/login?mode=register"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`text-[13px] leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
+                                className={`text-[13px] font-geist leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                             >
                                 {t("layout.register")}
                             </LocalizedLink>
@@ -200,7 +200,7 @@ export default function LegalLayout({
                             {title}
                         </h1>
                         {lastUpdated && (
-                            <p className="text-[13px] leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant">
+                            <p className="text-[13px] font-geist leading-4.5 tracking-[0.02em] font-medium text-on-surface-variant">
                                 {t("layout.lastUpdated", { date: lastUpdated })}
                             </p>
                         )}
@@ -224,13 +224,13 @@ export default function LegalLayout({
                     <nav className="flex flex-wrap justify-center gap-6">
                         <LocalizedLink
                             to="/privacy"
-                            className="text-[11px] leading-4 tracking-wider text-primary font-bold hover:text-on-surface transition-colors"
+                            className="text-xs leading-4 tracking-wider text-primary font-bold hover:text-on-surface transition-colors"
                         >
                             {t("layout.privacy")}
                         </LocalizedLink>
                         <LocalizedLink
                             to="/terms"
-                            className="text-[11px] leading-4 tracking-wider font-semibold text-primary hover:text-on-surface transition-colors"
+                            className="text-xs leading-4 tracking-wider font-semibold text-primary hover:text-on-surface transition-colors"
                         >
                             {t("layout.terms")}
                         </LocalizedLink>

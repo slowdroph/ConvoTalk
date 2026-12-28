@@ -240,7 +240,7 @@ export default function ResetPasswordPage() {
 
                         <Link
                             to="/login"
-                            className={`block text-center text-sm ${authLinkClasses}`}
+                            className={`flex min-h-11 items-center justify-center text-sm ${authLinkClasses}`}
                         >
                             {t("reset.backToLogin")}
                         </Link>

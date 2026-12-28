@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
     });
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
+        <div className="min-h-dvh-fallback bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -71,10 +71,10 @@ export default function HowItWorksPage() {
             <SiteNavbar />
 
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-dots">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary-soft rounded-full blur-[140px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <Reveal>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-surface-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-border bg-background-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span className="text-on-surface-variant">
                                 {t("hero.badge")}
@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
                 <div className="max-w-3xl mx-auto">
                     <div className="text-center mb-16">
                         <Reveal>
@@ -109,12 +109,12 @@ export default function HowItWorksPage() {
                         </Reveal>
                     </div>
                     <div className="relative">
-                        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary-container via-primary to-primary-container opacity-40 hidden sm:block" />
+                        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary-gradient-from via-primary to-primary-gradient-to opacity-40 hidden sm:block" />
                         <div className="space-y-10">
                             {STEPS.map((step, index) => (
                                 <Reveal key={step} delay={index * 80}>
                                     <div className="relative flex items-start gap-6">
-                                        <div className="shrink-0 w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl z-10">
+                                        <div className="shrink-0 w-16 h-16 rounded-full bg-background-container-high border-2 border-primary flex items-center justify-center text-primary font-bold text-xl z-10">
                                             {String(index + 1).padStart(2, "0")}
                                         </div>
                                         <div className="pt-2">
@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface-container-lowest border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background-container-lowest border-t border-outline-variant/50">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-14">
                         <Reveal>
@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
                         {CONNECT.map((item, index) => (
                             <Reveal key={item.title} delay={index * 100}>
                                 <div className="glass-card p-6 rounded-xl border border-outline-variant h-full">
-                                    <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                    <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                         <Icon name={item.icon} className="text-2xl" />
                                     </div>
                                     <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-surface">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-14">
                         <Reveal>
@@ -179,7 +179,7 @@ export default function HowItWorksPage() {
                         {ACCOUNT.map((item, index) => (
                             <Reveal key={item.title} delay={index * 80}>
                                 <div className="glass-card p-5 rounded-xl border border-outline-variant h-full">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3">
+                                    <div className="w-10 h-10 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-3">
                                         <Icon name={item.icon} className="text-xl" />
                                     </div>
                                     <h3 className="text-base font-bold text-on-surface mb-1">
@@ -195,11 +195,11 @@ export default function HowItWorksPage() {
                 </div>
             </section>
 
-            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-surface-container-lowest border-t border-outline-variant/50">
+            <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-background-container-lowest border-t border-outline-variant/50">
                 <div className="max-w-3xl mx-auto relative text-center">
                     <Reveal>
-                        <div className="glass-card p-10 sm:p-14 rounded-3xl border border-primary/40 relative overflow-hidden shadow-[0_0_50px_rgba(0,168,75,0.15)]">
-                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
+                        <div className="glass-card p-10 sm:p-14 rounded-3xl border border-primary-border relative overflow-hidden shadow-glow-primary-soft">
+                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
                             <div className="relative z-10">
                                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface mb-4">
                                     {t("cta.title")}
@@ -210,14 +210,14 @@ export default function HowItWorksPage() {
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                     <LocalizedLink
                                         to="/login?mode=register"
-                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:-translate-y-0.5 transition`}
+                                        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:-translate-y-0.5 transition`}
                                     >
                                         <span>{t("cta.start")}</span>
                                         <Icon name="arrow_forward" className="text-lg" />
                                     </LocalizedLink>
                                     <LocalizedLink
                                         to="/features"
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-surface-container/60 hover:bg-surface-container-high text-on-surface px-8 py-3.5 rounded-xl font-semibold text-sm transition"
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-outline-variant bg-background-container/60 hover:bg-background-container-high text-on-surface px-8 py-3.5 rounded-xl font-semibold text-sm transition"
                                     >
                                         <IconBadge name="bolt" />
                                         <span>{t("steps.badge")}</span>

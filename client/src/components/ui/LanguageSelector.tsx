@@ -41,7 +41,7 @@ export default function LanguageSelector({
 
     const triggerClass =
         tone === "auth" || tone === "dark"
-            ? "inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur-md transition-colors hover:border-primary/40 hover:bg-surface-container-high/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60"
+            ? "inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur-md transition-colors hover:border-primary-border hover:bg-surface-container-high/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60"
             : tone === "header"
               ? "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60"
               : "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface transition-colors hover:border-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-60";
@@ -49,7 +49,7 @@ export default function LanguageSelector({
     const itemClass = (active: boolean) =>
         `flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring ${
             active
-                ? "bg-primary/15 text-primary ring-1 ring-inset ring-primary/25"
+                ? "bg-primary-soft text-primary ring-1 ring-inset ring-primary-border"
                 : "text-on-surface hover:bg-surface-container-high"
         }`;
 
@@ -168,7 +168,7 @@ export default function LanguageSelector({
                                 <span className="truncate font-medium">
                                     {option.nativeName}
                                 </span>
-                                <span className="truncate text-[11px] text-on-surface-variant">
+                                <span className="truncate text-xs text-on-surface-variant">
                                     {option.englishName}
                                 </span>
                             </span>

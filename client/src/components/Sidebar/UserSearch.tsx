@@ -90,7 +90,7 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
         return (
             <button
                 onClick={() => setOpen(true)}
-                className="w-full flex items-center justify-start gap-2 px-4 py-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors text-sm"
+                className="w-full flex items-center justify-start gap-2 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors text-sm"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -135,20 +135,20 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
                         setQuery("");
                         setResults([]);
                     }}
-                    className="text-zinc-400 hover:text-white transition-colors text-sm px-2"
+                    className="text-on-surface-variant hover:text-on-surface transition-colors text-sm px-2"
                 >
                     {t("common:actions.cancel")}
                 </button>
             </div>
 
             {error && (
-                <div className="bg-red-500/10 border border-red-500/50 text-red-400 px-3 py-1.5 rounded-lg text-xs mt-2">
+                <div className="bg-error-surface border border-error-border text-error px-3 py-1.5 rounded-lg text-xs mt-2">
                     {error}
                 </div>
             )}
 
             {loading && (
-                <p className="text-zinc-500 text-xs mt-2 px-1">{t("sidebar.searching")}</p>
+                <p className="text-on-surface-variant text-xs mt-2 px-1">{t("sidebar.searching")}</p>
             )}
 
             {results.length > 0 && (
@@ -159,7 +159,7 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
                                 onClick={() =>
                                     handleStartConversation(user._id)
                                 }
-                                className="w-full flex items-center gap-3 px-3 py-2 hover:bg-zinc-800 rounded-lg transition-colors"
+                                className="w-full flex items-center gap-3 px-3 py-2 hover:bg-surface-container-high rounded-lg transition-colors"
                             >
                                 <div className="relative shrink-0">
                                     <Avatar
@@ -168,14 +168,14 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
                                         size="sm"
                                     />
                                     {isOnline(user._id) && (
-                                        <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 rounded-full border-2 border-zinc-900" />
+                                        <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface-container bg-presence-online" />
                                     )}
                                 </div>
                                 <div className="text-left min-w-0">
-                                    <p className="text-sm text-white truncate">
+                                    <p className="text-sm text-on-surface truncate">
                                         {user.name}
                                     </p>
-                                    <p className="text-xs text-zinc-500 truncate font-mono">
+                                    <p className="text-xs text-on-surface-variant truncate font-mono">
                                         #{user.publicId}
                                     </p>
                                 </div>
@@ -186,7 +186,7 @@ export default function UserSearch({ onConversationCreated }: UserSearchProps) {
             )}
 
             {query.length > 0 && !loading && results.length === 0 && (
-                <p className="text-zinc-500 text-xs mt-2 px-1">
+                <p className="text-on-surface-variant text-xs mt-2 px-1">
                     {t("sidebar.noUsers")}
                 </p>
             )}

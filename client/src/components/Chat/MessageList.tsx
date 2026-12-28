@@ -242,10 +242,10 @@ export default memo(function MessageList({
                                 }`}
                             >
                                 {row.side === "start" && (
-                                    <div className="h-7 w-7 shrink-0 animate-pulse rounded-full bg-slate-200 dark:bg-noir-surface-alt" />
+                                    <div className="h-7 w-7 shrink-0 animate-pulse rounded-full bg-surface-container-highest " />
                                 )}
                                 <div
-                                    className={`${row.width} ${row.height} animate-pulse rounded-2xl bg-slate-200 dark:bg-noir-surface-alt ${
+                                    className={`${row.width} ${row.height} animate-pulse rounded-2xl bg-surface-container-highest  ${
                                         row.side === "end"
                                             ? "rounded-br-sm"
                                             : "rounded-bl-sm"
@@ -255,7 +255,7 @@ export default memo(function MessageList({
                         ))}
                     </div>
                 ) : messages.length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-slate-500 dark:text-noir-text-muted">
+                    <div className="flex items-center justify-center h-full text-on-surface-variant ">
                         <p>{t("list.empty")}</p>
                     </div>
                 ) : (
@@ -284,11 +284,11 @@ export default memo(function MessageList({
                                                 <button
                                                     onClick={handleLoadMore}
                                                     disabled={loadingMore}
-                                                    className="text-sm text-slate-500 hover:text-slate-700 disabled:text-slate-400 transition-colors dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:disabled:text-noir-text-muted/50"
+                                                    className="text-sm text-on-surface-variant hover:text-on-surface disabled:text-on-surface-variant transition-colors   "
                                                 >
                                                     {loadingMore ? (
                                                         <span className="flex items-center gap-2">
-                                                            <div className="w-4 h-4 border-2 dark:border-noir-text-muted border-t-transparent rounded-full animate-spin" />
+                                                            <div className="w-4 h-4 border-2  border-t-transparent rounded-full animate-spin" />
                                                             {t("list.loading")}
                                                         </span>
                                                     ) : (
@@ -311,9 +311,9 @@ export default memo(function MessageList({
                                                             />
                                                         ))}
                                                 </div>
-                                                <div className="flex items-center gap-1 px-3 py-2.5 bg-white border border-slate-200/80 rounded-full shadow-sm dark:bg-noir-card dark:border-noir-border dark:shadow-bubble-sent">
+                                                <div className="flex items-center gap-1 px-3 py-2.5 bg-surface-container border border-outline-variant rounded-full shadow-sm   ">
                                                     <span
-                                                        className="w-2 h-2 bg-slate-400 dark:bg-emerald-500/60 rounded-full"
+                                                        className="h-2 w-2 rounded-full bg-presence-online/60"
                                                         style={{
                                                             animation:
                                                                 "typingBounce 1.4s ease-in-out infinite",
@@ -322,7 +322,7 @@ export default memo(function MessageList({
                                                         }}
                                                     />
                                                     <span
-                                                        className="w-2 h-2 bg-slate-400 dark:bg-emerald-500/60 rounded-full"
+                                                        className="h-2 w-2 rounded-full bg-presence-online/60"
                                                         style={{
                                                             animation:
                                                                 "typingBounce 1.4s ease-in-out infinite",
@@ -331,7 +331,7 @@ export default memo(function MessageList({
                                                         }}
                                                     />
                                                     <span
-                                                        className="w-2 h-2 bg-slate-400 dark:bg-emerald-500/60 rounded-full"
+                                                        className="h-2 w-2 rounded-full bg-presence-online/60"
                                                         style={{
                                                             animation:
                                                                 "typingBounce 1.4s ease-in-out infinite",
@@ -340,7 +340,7 @@ export default memo(function MessageList({
                                                         }}
                                                     />
                                                 </div>
-                                                <span className="text-xs text-slate-500 dark:text-noir-text-muted">
+                                                <span className="text-xs text-on-surface-variant ">
                                                     {typingUsers.length === 1
                                                         ? t("list.typingOne", {
                                                               name: typingUsers[0]
@@ -390,11 +390,11 @@ export default memo(function MessageList({
                                                             aria-label={label}
                                                             className="my-2 flex items-center gap-3 py-1"
                                                         >
-                                                            <span className="h-px flex-1 bg-slate-200 dark:bg-noir-border" />
-                                                            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-500 dark:bg-noir-surface-alt dark:text-noir-text-muted">
+                                                            <span className="h-px flex-1 bg-surface-container-highest " />
+                                                            <span className="rounded-full bg-surface-container-high px-2.5 py-1 text-xs font-medium text-on-surface-variant  ">
                                                                 {label}
                                                             </span>
-                                                            <span className="h-px flex-1 bg-slate-200 dark:bg-noir-border" />
+                                                            <span className="h-px flex-1 bg-surface-container-highest " />
                                                         </div>
                                                     );
                                                 }
@@ -478,7 +478,7 @@ export default memo(function MessageList({
             {showNewBadge && (
                 <button
                     onClick={scrollToBottom}
-                    className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-sm font-medium px-4 py-2 rounded-full shadow-lg dark:shadow-glow-emerald transition-colors z-10 animate-popIn ${primaryActionClasses}`}
+                    className={`absolute bottom-4 left-1/2 -translate-x-1/2 text-sm font-medium px-4 py-2 rounded-full shadow-lg  transition-colors z-10 animate-popIn ${primaryActionClasses}`}
                 >
                     {newCount > 0
                         ? t("list.newMessagesCount", { count: newCount })

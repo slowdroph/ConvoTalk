@@ -85,7 +85,7 @@ export default function FeaturesPage() {
     }, [t, language]);
 
     return (
-        <div className="min-h-dvh-fallback bg-background text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary">
+        <div className="min-h-dvh-fallback bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
             <SEO
                 title={t("seo.title")}
                 description={t("seo.description")}
@@ -98,10 +98,10 @@ export default function FeaturesPage() {
             <SiteNavbar />
 
             <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-dots">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-137.5 bg-primary-soft rounded-full blur-[140px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <Reveal>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-surface-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-border bg-surface-container-high/60 backdrop-blur text-xs font-medium text-on-surface mb-8 shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span className="text-on-surface-variant">
                                 {t("hero.badge")}
@@ -125,7 +125,7 @@ export default function FeaturesPage() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                             <LocalizedLink
                                 to="/login?mode=register"
-                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-[0_0_25px_rgba(0,168,75,0.4)] hover:shadow-[0_0_35px_rgba(89,224,123,0.6)] hover:-translate-y-0.5 transition`}
+                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-glow-primary hover:shadow-glow-primary-hover hover:-translate-y-0.5 transition`}
                             >
                                 <span>{t("cta.start")}</span>
                                 <Icon name="arrow_forward" className="text-lg" />
@@ -196,7 +196,7 @@ export default function FeaturesPage() {
                             <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-outline-variant">
                                 <div className="grid grid-cols-12 min-h-115">
                                     <div className="col-span-4 bg-surface-container-low border-r border-outline-variant/60 p-3 hidden sm:flex flex-col gap-2">
-                                        <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-outline">
+                                        <div className="px-2 py-1 text-xs font-bold uppercase tracking-wider text-outline">
                                             ConvoTalk
                                         </div>
                                         {["A", "B", "C"].map((letter, i) => (
@@ -204,7 +204,7 @@ export default function FeaturesPage() {
                                                 key={letter}
                                                 className={`flex items-center gap-2.5 p-2 rounded-lg ${
                                                     i === 1
-                                                        ? "bg-primary/15 border border-primary/30"
+                                                        ? "bg-primary-soft border border-primary-border"
                                                         : "hover:bg-surface-container-high"
                                                 } transition-colors`}
                                             >
@@ -219,7 +219,7 @@ export default function FeaturesPage() {
                                                               ? "Bruno"
                                                               : "Equipe"}
                                                     </p>
-                                                    <p className="text-[10px] text-on-surface-variant truncate">
+                                                    <p className="text-xs text-on-surface-variant truncate">
                                                         {t(
                                                             "showcase.messagingList1",
                                                         )}
@@ -236,7 +236,7 @@ export default function FeaturesPage() {
                                                         "showcase.messagingList2",
                                                     )}
                                                 </p>
-                                                <div className="flex items-center justify-end mt-1 text-[10px] text-primary">
+                                                <div className="flex items-center justify-end mt-1 text-xs text-primary">
                                                     {t(
                                                         "showcase.messagingList3",
                                                     )}
@@ -244,7 +244,7 @@ export default function FeaturesPage() {
                                             </div>
                                         </div>
                                         <div className="flex flex-col items-end gap-1">
-                                            <div className="bg-primary-container/25 border border-primary/40 rounded-xl rounded-tr-sm p-3 max-w-[85%] text-on-surface">
+                                            <div className="bg-primary-soft border border-primary-border rounded-xl rounded-tr-sm p-3 max-w-[85%] text-on-surface">
                                                 <p>
                                                     {t(
                                                         "showcase.messagingList4",
@@ -252,7 +252,7 @@ export default function FeaturesPage() {
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-2 text-[11px] text-on-surface-variant italic">
+                                        <div className="flex items-center gap-2 text-xs text-on-surface-variant italic">
                                             <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-1" />
                                                 <span className="w-1.5 h-1.5 rounded-full bg-primary bounce-2" />
@@ -282,7 +282,7 @@ export default function FeaturesPage() {
                             />
                         </Reveal>
                         <Reveal delay={100}>
-                            <div className="p-4 rounded-xl bg-surface-container-high/60 border border-primary/30 flex items-start gap-3">
+                            <div className="p-4 rounded-xl bg-surface-container-high/60 border border-primary-border flex items-start gap-3">
                                 <IconBadge name="info" size="lg" />
                                 <p className="text-sm text-on-surface-variant leading-relaxed">
                                     {t("showcase.callsNote")}
@@ -292,10 +292,10 @@ export default function FeaturesPage() {
                     </div>
                     <div className="lg:col-span-7">
                         <Reveal>
-                            <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-primary/30 relative">
+                            <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-primary-border relative">
                                 <div className="relative bg-linear-to-b from-surface-container-low to-surface-container-lowest h-96 flex flex-col justify-between p-6">
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-[0_0_40px_rgba(89,224,123,0.3)]">
+                                        <div className="w-24 h-24 rounded-full bg-linear-to-tr from-primary to-primary-hover flex items-center justify-center text-3xl font-bold text-on-primary shadow-glow-primary-icon-lg">
                                             P
                                         </div>
                                         <div className="flex items-center gap-1.5 mt-4">
@@ -344,7 +344,7 @@ export default function FeaturesPage() {
                                         <button
                                             type="button"
                                             aria-label={t("grid.callsTitle")}
-                                            className="w-10 h-10 rounded-full bg-error-container hover:bg-red-700 flex items-center justify-center text-white transition-colors"
+                                            className="w-10 h-10 rounded-full bg-danger hover:bg-danger-hover flex items-center justify-center text-on-danger transition-colors"
                                         >
                                             <Icon name="call_end" className="text-[20px]" />
                                         </button>
@@ -362,14 +362,14 @@ export default function FeaturesPage() {
                         <Reveal>
                             <div className="glass-card p-4 rounded-xl border border-outline-variant flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-lg bg-error-container/30 border border-error/40 flex items-center justify-center text-error">
+                                    <div className="w-10 h-10 rounded-lg bg-error-surface border border-error-border flex items-center justify-center text-error">
                                         <Icon name="picture_as_pdf" className="text-xl" />
                                     </div>
                                     <div>
                                         <p className="text-xs sm:text-sm font-bold text-on-surface">
                                             relatorio.pdf
                                         </p>
-                                        <p className="text-[11px] text-on-surface-variant">
+                                        <p className="text-xs text-on-surface-variant">
                                             {t("showcase.filesType2")}
                                         </p>
                                     </div>
@@ -433,7 +433,7 @@ export default function FeaturesPage() {
                             ))}
                         </div>
                         <Reveal delay={300}>
-                            <div className="p-4 rounded-xl bg-surface-container-high/60 border border-primary/30 flex items-start gap-3">
+                            <div className="p-4 rounded-xl bg-surface-container-high/60 border border-primary-border flex items-start gap-3">
                                 <IconBadge name="description" size="xl" />
                                 <div className="text-xs sm:text-sm">
                                     <span className="font-bold text-primary">
@@ -462,7 +462,7 @@ export default function FeaturesPage() {
                         {GROUP_CARDS.map((card, idx) => (
                             <Reveal key={card.title} delay={idx * 100}>
                                 <div className="glass-card p-5 rounded-xl h-full">
-                                    <div className="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold mb-3">
+                                    <div className="w-8 h-8 rounded bg-primary-soft text-primary flex items-center justify-center font-bold mb-3">
                                         <Icon name={card.icon} className="text-lg" />
                                     </div>
                                     <h4 className="text-base font-bold text-on-surface mb-1">
@@ -490,7 +490,7 @@ export default function FeaturesPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14 text-left">
                         <Reveal delay={100}>
                             <div className="glass-card p-6 rounded-xl border border-outline-variant h-full">
-                                <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                     <Icon name="notifications" className="text-2xl" />
                                 </div>
                                 <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -503,7 +503,7 @@ export default function FeaturesPage() {
                         </Reveal>
                         <Reveal delay={200}>
                             <div className="glass-card p-6 rounded-xl border border-outline-variant h-full">
-                                <div className="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4">
+                                <div className="w-12 h-12 rounded-lg bg-primary-soft border border-primary-border flex items-center justify-center text-primary mb-4">
                                     <Icon name="push_pin" className="text-2xl" />
                                 </div>
                                 <h3 className="text-lg font-bold text-on-surface mb-2">
@@ -521,9 +521,9 @@ export default function FeaturesPage() {
             <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-surface">
                 <div className="max-w-5xl mx-auto relative">
                     <Reveal>
-                        <div className="glass-card p-10 sm:p-16 rounded-3xl border border-primary/40 relative overflow-hidden text-center shadow-[0_0_50px_rgba(0,168,75,0.15)]">
-                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
-                            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-primary-container/20 rounded-full blur-[100px] pointer-events-none" />
+                        <div className="glass-card p-10 sm:p-16 rounded-3xl border border-primary-border relative overflow-hidden text-center shadow-glow-primary-soft">
+                            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
+                            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-primary-soft rounded-full blur-[100px] pointer-events-none" />
                             <div className="relative z-10">
                                 <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-on-surface mb-6">
                                     {t("cta.title")}
@@ -533,7 +533,7 @@ export default function FeaturesPage() {
                                 </p>
                                 <LocalizedLink
                                     to="/login?mode=register"
-                                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-[0_0_30px_rgba(0,168,75,0.5)] hover:shadow-[0_0_40px_rgba(89,224,123,0.7)] hover:-translate-y-0.5 transition`}
+                                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:shadow-glow-primary-lg-hover hover:-translate-y-0.5 transition`}
                                 >
                                     <span>{t("cta.start")}</span>
                                     <Icon name="arrow_forward" className="text-lg" />

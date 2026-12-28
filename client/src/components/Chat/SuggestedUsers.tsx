@@ -8,6 +8,7 @@ import { createDirectRoom } from "../../services/rooms";
 import { getErrorMessage } from "../../utils/errors";
 import { countryName } from "../../i18n/catalogs";
 import Avatar from "../ui/Avatar";
+import PresenceDot from "../ui/PresenceDot";
 import CountryFlag from "../ui/CountryFlag";
 import {
     focusRingClasses,
@@ -53,18 +54,17 @@ function SuggestedUserCard({
         <li className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container border border-outline-variant hover:border-primary-border transition">
             <div className="relative">
                 <Avatar src={user.avatar} name={user.name} size="lg" />
-                <span
-                    aria-hidden="true"
-                    className={`absolute bottom-1 right-1 w-3.5 h-3.5 border-2 border-surface-container rounded-full ${
-                        online ? "bg-presence-online" : "bg-presence-offline"
-                    }`}
+                <PresenceDot
+                    online={online}
+                    size="lg"
+                    className="absolute bottom-1 right-1"
                 />
             </div>
             <div className="min-w-0 w-full text-center">
                 <p className="font-medium text-sm text-on-surface truncate">
                     {user.name}
                 </p>
-                <p className="text-[11px] text-on-surface-variant font-mono truncate mt-0.5">
+                <p className="text-xs text-on-surface-variant font-mono truncate mt-0.5">
                     #{user.publicId}
                 </p>
                 <p
@@ -253,7 +253,7 @@ export default function SuggestedUsers({
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                     {t("suggestions.title")}
                 </h4>
-                <span className="text-[10px] font-mono text-primary lowercase">
+                <span className="text-xs font-mono text-primary lowercase">
                     {t("suggestions.userCount", { count: users.length })}
                 </span>
             </div>

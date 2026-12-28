@@ -4,6 +4,9 @@ import type { Post } from "../../../types";
 import type { FeedFilter } from "../services/feedApi";
 import PostCard from "./PostCard";
 import PostSkeleton from "./PostSkeleton";
+import Button from "../../../components/ui/Button";
+import EmptyState from "../../../components/ui/EmptyState";
+import ErrorState from "../../../components/ui/ErrorState";
 
 const EMPTY_STATE_KEYS: Record<
     FeedFilter,
@@ -106,18 +109,14 @@ export default function FeedList({
 
     if (!loading && error && posts.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-noir-border dark:bg-noir-surface">
-                <p className="text-sm text-red-600 dark:text-red-400">
-                    {error}
-                </p>
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className="rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
-                >
-                    {t("list.retry")}
-                </button>
-            </div>
+            <ErrorState
+                message={error}
+                action={
+                    <Button variant="outline" size="sm" onClick={onRetry}>
+                        {t("list.retry")}
+                    </Button>
+                }
+            />
         );
     }
 
@@ -137,14 +136,10 @@ export default function FeedList({
                     description: t(EMPTY_STATE_KEYS[filter].descriptionKey),
                 };
         return (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-noir-border dark:bg-noir-surface">
-                <p className="text-sm font-medium text-slate-700 dark:text-noir-text-bright">
-                    {empty.title}
-                </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-noir-text-muted">
-                    {empty.description}
-                </p>
-            </div>
+            <EmptyState
+                title={empty.title}
+                description={empty.description}
+            />
         );
     }
 
@@ -169,19 +164,19 @@ export default function FeedList({
 
             {loadingMore && (
                 <div className="flex justify-center py-4">
-                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-primary-border border-t-transparent" />
                 </div>
             )}
 
             {error && posts.length > 0 && (
                 <div className="flex flex-col items-center gap-2 py-2">
-                    <p className="text-xs text-red-600 dark:text-red-400">
+                    <p className="text-xs text-error ">
                         {error}
                     </p>
                     <button
                         type="button"
                         onClick={onRetryMore}
-                        className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                        className="text-xs font-medium text-primary hover:underline "
                     >
                         {t("list.retry")}
                     </button>
@@ -189,7 +184,7 @@ export default function FeedList({
             )}
 
             {!hasMore && !loadingMore && posts.length > 0 && (
-                <p className="py-4 text-center text-xs text-slate-400 dark:text-noir-text-muted">
+                <p className="py-4 text-center text-xs text-on-surface-variant ">
                     {endLabel ?? t("list.end")}
                 </p>
             )}

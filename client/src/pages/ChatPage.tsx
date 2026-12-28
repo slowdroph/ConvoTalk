@@ -292,7 +292,7 @@ function ChatPageInner() {
             : null;
 
     return (
-        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+        <div className="flex h-full min-h-0 flex-col bg-background">
             <ConnectionBanner />
             <div className="flex flex-1 min-h-0 min-w-0">
                 <Sidebar
@@ -309,16 +309,16 @@ function ChatPageInner() {
                 />
                 {roomsLoading && rooms.length === 0 ? (
                     <div className="flex-1 flex items-center justify-center">
-                        <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin dark:border-green-500" />
+                        <div className="w-8 h-8 border-2 border-primary-border border-t-transparent rounded-full animate-spin " />
                     </div>
                 ) : roomsError && rooms.length === 0 ? (
                     <div className="flex-1 flex flex-col items-center justify-center gap-4">
-                        <p className="text-red-600 text-sm dark:text-red-400">
+                        <p className="text-error text-sm ">
                             {roomsError}
                         </p>
                         <button
                             onClick={loadRooms}
-                            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-sm rounded-lg transition-colors dark:bg-noir-surface-alt dark:border-noir-border dark:hover:bg-noir-border dark:text-noir-text-bright"
+                            className="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant text-on-surface text-sm rounded-lg transition-colors    "
                         >
                             {t("common:actions.retry")}
                         </button>
@@ -350,10 +350,10 @@ function ChatPageInner() {
                 ) : rooms.length === 0 ? (
                     <div className="flex-1 flex flex-col gap-5 p-6 pt-8 overflow-y-auto min-h-0">
                         <div className="text-center">
-                            <h3 className="text-slate-900 font-semibold dark:text-noir-text-bright">
+                            <h3 className="text-on-surface font-semibold ">
                                 {t("page.noRoomsTitle")}
                             </h3>
-                            <p className="text-slate-500 text-sm max-w-sm mx-auto mt-1 dark:text-noir-text-muted">
+                            <p className="text-on-surface-variant text-sm max-w-sm mx-auto mt-1 ">
                                 {t("page.noRoomsDescription")}
                             </p>
                         </div>
@@ -362,7 +362,7 @@ function ChatPageInner() {
                         />
                         <button
                             onClick={() => setSidebarOpen(true)}
-                            className="min-h-11 self-center inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border lg:hidden"
+                            className="min-h-11 self-center inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-highest     lg:hidden"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -382,10 +382,10 @@ function ChatPageInner() {
                         </button>
                     </div>
                 ) : (
-                    <div className="flex-1 flex items-center justify-center text-slate-500 dark:text-noir-text-muted">
+                    <div className="flex-1 flex items-center justify-center text-on-surface-variant ">
                         <button
                             onClick={() => setSidebarOpen(true)}
-                            className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-200 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border lg:hidden"
+                            className="min-h-11 inline-flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-highest     lg:hidden"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

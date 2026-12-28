@@ -65,15 +65,7 @@ export default function SessionManager() {
 
     return (
         <div className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-noir-border gap-2">
-                <div>
-                    <h2 className="text-base font-semibold text-noir-text-bright">
-                        {t("sessions.title")}
-                    </h2>
-                    <p className="text-xs text-noir-text-muted mt-0.5">
-                        {t("sessions.description")}
-                    </p>
-                </div>
+            <div className="flex justify-end pb-4 border-b border-outline-variant">
                 {otherSessions.length > 0 && (
                     <button
                         onClick={handleRemoveAll}
@@ -102,12 +94,12 @@ export default function SessionManager() {
                     {[1, 2, 3].map((i) => (
                         <div
                             key={i}
-                            className="animate-pulse flex items-center gap-4 p-4 rounded-xl border border-noir-border bg-noir-surface-alt/50"
+                            className="animate-pulse flex items-center gap-4 p-4 rounded-xl border border-outline-variant bg-surface-container-high/50"
                         >
-                            <div className="w-10 h-10 bg-noir-surface-alt rounded-xl" />
+                            <div className="w-10 h-10 bg-surface-container-high rounded-xl" />
                             <div className="flex-1 space-y-2">
-                                <div className="h-3.5 bg-noir-surface-alt rounded w-1/3" />
-                                <div className="h-2.5 bg-noir-surface-alt rounded w-1/2" />
+                                <div className="h-3.5 bg-surface-container-high rounded w-1/3" />
+                                <div className="h-2.5 bg-surface-container-high rounded w-1/2" />
                             </div>
                         </div>
                     ))}
@@ -120,7 +112,7 @@ export default function SessionManager() {
                             className={`p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${
                                 session.current
                                     ? "border-primary-border bg-primary-soft"
-                                    : "border-noir-border bg-noir-surface-alt/50 hover:border-noir-border-light"
+                                    : "border-outline-variant bg-surface-container-high/50 hover:border-outline-variant"
                             }`}
                         >
                             <div className="flex items-center gap-3.5 min-w-0">
@@ -128,7 +120,7 @@ export default function SessionManager() {
                                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                                         session.current
                                             ? "bg-primary-soft border border-primary-border text-primary"
-                                            : "bg-noir-surface-alt/80 border border-noir-border-light text-noir-text-muted"
+                                            : "bg-surface-container-high/80 border border-outline-variant text-on-surface-variant"
                                     }`}
                                 >
                                     <svg
@@ -148,19 +140,19 @@ export default function SessionManager() {
 
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-xs font-semibold text-noir-text-bright truncate">
+                                        <span className="text-xs font-semibold text-on-surface truncate">
                                             {session.deviceLabel || t("sessions.device")}
                                         </span>
                                         {session.current && (
-                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary-soft text-primary border border-primary-border">
+                                            <span className="px-1.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-primary-soft text-primary border border-primary-border">
                                                 {t("sessions.current")}
                                             </span>
                                         )}
                                     </div>
-                                    <div className="flex items-center gap-2 text-[11px] text-noir-text-muted font-mono mt-0.5">
+                                    <div className="flex items-center gap-2 text-xs text-on-surface-variant font-mono mt-0.5">
                                         <span>{session.ip || t("sessions.unknownIp")}</span>
                                         <span>•</span>
-                                        <span className={session.current ? "text-primary" : "text-noir-text-muted"}>
+                                        <span className={session.current ? "text-primary" : "text-on-surface-variant"}>
                                             {session.current ? t("sessions.now") : formatTimeAgo(session.lastActiveAt)}
                                         </span>
                                     </div>
@@ -168,7 +160,7 @@ export default function SessionManager() {
                             </div>
 
                             {session.current ? (
-                                <span className="hidden sm:inline-block text-xs text-noir-text-muted italic shrink-0">
+                                <span className="hidden sm:inline-block text-xs text-on-surface-variant italic shrink-0">
                                     {t("sessions.mainDevice")}
                                 </span>
                             ) : (
@@ -191,18 +183,18 @@ export default function SessionManager() {
                     ))}
 
                     {sessions.length === 0 && (
-                        <p className="text-center text-noir-text-muted py-6 text-xs">
+                        <p className="text-center text-on-surface-variant py-6 text-xs">
                             {t("sessions.empty")}
                         </p>
                     )}
                 </div>
             )}
 
-            <div className="border-t border-noir-border pt-4">
+            <div className="border-t border-outline-variant pt-4">
                 <button
                     type="button"
                     onClick={() => void logout()}
-                    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-xs font-semibold text-danger transition-colors hover:bg-danger hover:text-on-danger sm:w-auto"
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-xs font-semibold text-danger hover:bg-danger hover:text-on-danger sm:w-auto"
                 >
                     <svg
                         className="h-4 w-4"

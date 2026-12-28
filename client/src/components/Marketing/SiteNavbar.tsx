@@ -46,7 +46,7 @@ export default function SiteNavbar() {
         <nav
             className={`fixed top-0 left-0 w-full z-50 border-b transition duration-300 ${
                 scrolled
-                    ? "glass-card border-outline-variant/60 bg-background/90 shadow-lg shadow-black/30"
+                    ? "glass-card border-outline-variant/60 bg-background/90 shadow-lg "
                     : "glass-card border-outline-variant/40 bg-background/75"
             }`}
         >
@@ -91,7 +91,7 @@ export default function SiteNavbar() {
                     </LocalizedLink>
                     <LocalizedLink
                         to="/login?mode=register"
-                        className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg transition shadow-[0_0_15px_rgba(0,168,75,0.25)] hover:shadow-[0_0_20px_rgba(89,224,123,0.4)] ${primaryActionClasses}`}
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg transition shadow-glow-primary-sm hover:shadow-glow-primary-sm-hover ${primaryActionClasses}`}
                     >
                         {t("nav.register")}
                     </LocalizedLink>

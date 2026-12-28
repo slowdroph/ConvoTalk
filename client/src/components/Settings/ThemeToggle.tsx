@@ -12,14 +12,6 @@ export default function ThemeToggle() {
 
     return (
         <div className="space-y-6">
-            <div className="border-b border-outline-variant pb-4">
-                <h2 className="text-base font-semibold text-on-surface">
-                    {t("theme.title")}
-                </h2>
-                <p className="mt-0.5 text-xs text-on-surface-variant">
-                    {t("theme.description")}
-                </p>
-            </div>
 
             <div className="space-y-5">
                 <div className="flex items-center justify-between">
@@ -56,8 +48,10 @@ export default function ThemeToggle() {
                             }`}
                         >
                             <span
-                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                                    isDark ? "translate-x-5" : "translate-x-0"
+                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full shadow ring-0 transition duration-200 ease-in-out ${
+                                    isDark
+                                        ? "translate-x-5 bg-on-primary"
+                                        : "translate-x-0 bg-on-surface"
                                 }`}
                             />
                         </span>

@@ -148,7 +148,7 @@ export default function SettingsPage() {
                             : "text-primary bg-primary-soft border-primary-border"
                         : isDanger
                           ? "text-danger hover:bg-danger-soft border-transparent"
-                          : "text-noir-text-muted hover:text-noir-text-bright hover:bg-noir-surface-alt/60 border-transparent"
+                          : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 border-transparent"
                 }`}
             >
                 <span className="flex items-center gap-2.5 truncate">
@@ -174,14 +174,14 @@ export default function SettingsPage() {
     };
 
     return (
-        <div className="h-full min-h-0 bg-noir-base text-noir-text-bright flex flex-col font-sans selection:bg-primary selection:text-on-primary antialiased">
+        <div className="h-full min-h-0 bg-background text-on-surface flex flex-col selection:bg-primary selection:text-on-primary antialiased">
             {/* Cabeçalho de Navegação */}
-            <header className="h-16 border-b border-noir-border bg-noir-surface/90 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between">
+            <header className="h-16 border-b border-outline-variant bg-surface-container/90 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between">
                 {/* Lado esquerdo: Link Voltar, Marca e Breadcrumbs */}
                 <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
                     <button
                         onClick={() => navigate("/chat")}
-                        className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-xs font-medium text-noir-text-muted transition-colors hover:bg-noir-surface-alt/60 hover:text-noir-text-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high/60 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                         title={t("header.backTitle")}
                     >
                         <svg
@@ -202,15 +202,15 @@ export default function SettingsPage() {
                         </span>
                     </button>
 
-                    <div className="h-4 w-px bg-noir-border shrink-0" />
+                    <div className="h-4 w-px bg-outline-variant shrink-0" />
 
                     <div className="flex items-center gap-2.5 shrink-0 lg:hidden">
                         <img
                             src="/logo-192.webp" width={192} height={163}
                             alt="ConvoTalk Logo"
-                            className="w-8 h-8 rounded-xl object-contain shadow-md shadow-emerald-950/40"
+                            className="w-8 h-8 rounded-xl object-contain shadow-md "
                         />
-                        <span className="text-sm font-semibold tracking-wide text-noir-text-bright">
+                        <span className="text-sm font-semibold tracking-wide text-on-surface">
                             ConvoTalk
                         </span>
                     </div>
@@ -218,9 +218,9 @@ export default function SettingsPage() {
                     {/* Breadcrumbs */}
                     <nav
                         aria-label={t("header.breadcrumbAria")}
-                        className="hidden lg:flex items-center gap-2 text-xs text-noir-text-muted pl-4 border-l border-noir-border truncate"
+                        className="hidden lg:flex items-center gap-2 text-xs text-on-surface-variant pl-4 border-l border-outline-variant truncate"
                     >
-                        <span className="text-noir-text-muted">
+                        <span className="text-on-surface-variant">
                             {t("title")}
                         </span>
                         <span>/</span>
@@ -233,10 +233,10 @@ export default function SettingsPage() {
                 {/* Lado direito: Perfil do usuário logado */}
                 <div className="flex items-center gap-3 shrink-0">
                     <div className="hidden sm:flex flex-col text-right min-w-0">
-                        <span className="text-xs font-semibold text-noir-text-bright truncate">
+                        <span className="text-xs font-semibold text-on-surface truncate">
                             {user?.name}
                         </span>
-                        <span className="text-[11px] text-noir-text-muted font-mono truncate">
+                        <span className="text-xs text-on-surface-variant font-mono truncate">
                             {user?.email}
                         </span>
                     </div>
@@ -244,7 +244,7 @@ export default function SettingsPage() {
                         src={user?.avatar}
                         name={user?.name || "?"}
                         size="sm"
-                        className="w-9 h-9 rounded-full ring-2 ring-emerald-500/30 shadow"
+                        className="w-9 h-9 rounded-full ring-2 ring-primary-border shadow"
                     />
                 </div>
             </header>
@@ -252,7 +252,7 @@ export default function SettingsPage() {
             {/* Conteúdo Principal */}
             <div className="flex-1 max-w-370 w-full ml-0 mr-auto flex flex-col md:flex-row overflow-hidden">
                 {/* Barra Lateral de Abas */}
-                <aside className="w-full md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-noir-border bg-noir-surface-alt shrink-0 flex flex-col p-4 md:p-6 justify-between">
+                <aside className="w-full md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-outline-variant bg-surface-container-high shrink-0 flex flex-col p-4 md:p-6 justify-between">
                     <div className="space-y-6">
                         {/* Seletor Mobile Scrollable */}
                         <div className="md:hidden overflow-x-auto pb-1 flex gap-1.5 custom-scrollbar">
@@ -265,7 +265,7 @@ export default function SettingsPage() {
                                             ? tab.id === "danger"
                                                 ? "text-danger bg-danger-soft border-danger-border"
                                                 : "text-primary bg-primary-soft border-primary-border"
-                                            : "text-noir-text-muted bg-noir-surface/60 border-noir-border hover:text-noir-text-bright"
+                                            : "text-on-surface-variant bg-surface-container/60 border-outline-variant hover:text-on-surface"
                                     }`}
                                 >
                                     {t(`tabs.${tab.id}`)}
@@ -277,7 +277,7 @@ export default function SettingsPage() {
                         <div className="hidden md:block space-y-6">
                             {/* Conta & Perfil */}
                             <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-noir-text-muted px-3">
+                                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant px-3">
                                     {t("categories.account")}
                                 </span>
                                 <nav className="mt-2 space-y-1">
@@ -287,7 +287,7 @@ export default function SettingsPage() {
 
                             {/* Preferências */}
                             <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-noir-text-muted px-3">
+                                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant px-3">
                                     {t("categories.preferences")}
                                 </span>
                                 <nav className="mt-2 space-y-1">
@@ -297,7 +297,7 @@ export default function SettingsPage() {
 
                             {/* Avançado */}
                             <div>
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-noir-text-muted px-3">
+                                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant px-3">
                                     {t("categories.advanced")}
                                 </span>
                                 <nav className="mt-2 space-y-1">
@@ -309,14 +309,14 @@ export default function SettingsPage() {
                 </aside>
 
                 {/* Painel Central das Configurações (Renderiza somente a aba ativa) */}
-                <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-noir-base space-y-6">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-background space-y-6">
                     {/* Top Overview Bar */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-noir-border">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-noir-text-bright">
+                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-on-surface">
                                 {t(`tabs.${currentTab.id}`)}
                             </h1>
-                            <p className="text-xs sm:text-sm text-noir-text-muted mt-1">
+                            <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
                                 {t(`tabDescriptions.${currentTab.id}`)}
                             </p>
                         </div>
@@ -325,53 +325,53 @@ export default function SettingsPage() {
                     {/* Conteúdo Exclusivo da Aba Ativa */}
                     <div className="transition duration-150">
                         {activeTab === "account" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6">
                                 <ProfileForm />
                             </section>
                         )}
 
                         {activeTab === "security" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl space-y-6">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6 space-y-6">
                                 <PasswordForm />
                             </section>
                         )}
 
                         {activeTab === "sessions" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6">
                                 <SessionManager />
                             </section>
                         )}
 
                         {activeTab === "appearance" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl max-w-2xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6 max-w-2xl">
                                 <ThemeToggle />
                             </section>
                         )}
 
                         {activeTab === "language" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl max-w-2xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6 max-w-2xl">
                                 <LanguageSettings />
                             </section>
                         )}
 
                         {activeTab === "notifications" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl max-w-2xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6 max-w-2xl">
                                 <NotificationSettings />
                             </section>
                         )}
 
                         {activeTab === "blocked" && (
-                            <section className="bg-noir-card border border-noir-border rounded-2xl p-5 sm:p-6 shadow-xl">
+                            <section className="bg-surface-container border border-outline-variant rounded-xl p-5 sm:p-6">
                                 <BlockedUsers />
                             </section>
                         )}
 
                         {activeTab === "danger" && (
-                            <section className="bg-red-950/10 border border-red-900/40 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-                                <div className="border-b border-red-900/30 pb-4">
-                                    <h2 className="text-base font-semibold text-red-400 flex items-center gap-2">
+                            <section className="bg-danger-soft border border-danger-border rounded-xl p-5 sm:p-6 space-y-4">
+                                <div className="border-b border-danger-border pb-4">
+                                    <h2 className="text-base font-semibold text-danger flex items-center gap-2">
                                         <svg
-                                            className="w-5 h-5 text-red-400"
+                                            className="w-5 h-5 text-danger"
                                             fill="none"
                                             stroke="currentColor"
                                             viewBox="0 0 24 24"
@@ -385,18 +385,18 @@ export default function SettingsPage() {
                                         </svg>
                                         {t("dangerZone.title")}
                                     </h2>
-                                    <p className="text-xs text-noir-text-muted mt-1">
+                                    <p className="text-xs text-on-surface-variant mt-1">
                                         {t("dangerZone.description")}
                                     </p>
                                 </div>
-                                <p className="text-xs text-noir-text-bright leading-relaxed max-w-2xl">
+                                <p className="text-xs text-on-surface leading-relaxed max-w-2xl">
                                     {t("dangerZone.explanation")}
                                 </p>
                                 <div className="pt-2">
                                     <button
                                         type="button"
                                         onClick={() => setShowDeleteModal(true)}
-                                        className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-red-800/80 bg-red-950/40 px-4 py-2.5 text-xs font-medium text-red-300 transition duration-150 hover:bg-red-900/50 hover:shadow-lg hover:shadow-red-950/50"
+                                        className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-xs font-medium text-danger transition-shadow duration-150 hover:border-danger-border hover:bg-danger hover:text-on-danger"
                                     >
                                         {t("dangerZone.deleteAccount")}
                                     </button>

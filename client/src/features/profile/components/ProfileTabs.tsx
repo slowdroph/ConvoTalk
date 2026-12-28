@@ -1,3 +1,4 @@
+import { cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { focusRingClasses } from "../../../components/ui/buttonStyles";
@@ -76,7 +77,7 @@ export default function ProfileTabs({
         <div
             role="tablist"
             aria-label={t("tabs.aria")}
-            className="relative flex items-stretch gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm custom-scrollbar dark:border-noir-border dark:bg-noir-surface"
+            className={`relative flex items-stretch gap-1 overflow-x-auto custom-scrollbar ${cardSurfaceClasses} p-1.5`}
         >
             {pill && (
                 <span
@@ -122,7 +123,7 @@ export default function ProfileTabs({
                         className={`relative flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${focusRingClasses} ${
                             selected
                                 ? "text-on-primary"
-                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                                : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface   "
                         }`}
                     >
                         <svg
@@ -142,10 +143,10 @@ export default function ProfileTabs({
                         </svg>
                         <span>{t(tab.labelKey)}</span>
                         <span
-                            className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
+                            className={`rounded-full px-1.5 py-0.5 text-xs font-bold ${
                                 selected
                                     ? "bg-on-primary/20 text-on-primary"
-                                    : "bg-slate-100 text-slate-500 dark:bg-noir-surface-alt dark:text-noir-text-muted"
+                                    : "bg-surface-container-high text-on-surface-variant  "
                             }`}
                         >
                             {loading ? "â€”" : count}

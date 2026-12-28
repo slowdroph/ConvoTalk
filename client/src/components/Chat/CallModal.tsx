@@ -78,10 +78,10 @@ function ControlButton({
             data-autofocus={autoFocus ? "true" : undefined}
             className={`flex h-14 w-14 items-center justify-center rounded-full transition-colors ${focusRingClasses} ${
                 danger
-                    ? "bg-red-600 text-white hover:bg-red-700"
+                    ? "bg-danger text-on-danger hover:bg-danger-hover"
                     : active
-                      ? "bg-surface-container-highest text-on-surface hover:bg-surface-container-high"
-                      : "bg-surface-container text-on-surface hover:bg-surface-container-high"
+                      ? "bg-background-container-highest text-on-surface hover:bg-background-container-high"
+                      : "bg-background-container text-on-surface hover:bg-background-container-high"
             }`}
         >
             {children}
@@ -166,13 +166,13 @@ export default function CallModal({
             onClose={handleClose}
             variant="fullscreen"
             label={`${phaseLabel} - ${remoteName}`}
-            layerClassName="bg-surface/95"
+            layerClassName="bg-background/95"
             panelClassName="text-on-surface"
         >
             <audio ref={audioRef} autoPlay playsInline className="hidden" />
             {/* Video remote */}
             {isConnected && isVideo ? (
-                <div className="flex-1 min-h-0 relative bg-black overflow-hidden">
+                <div className="flex-1 min-h-0 relative bg-overlay overflow-hidden">
                     {hasRemote ? (
                         <>
                             <VideoView
@@ -216,7 +216,7 @@ export default function CallModal({
                                 className="w-full h-full object-cover scale-x-[-1]"
                             />
                         ) : (
-                            <div className="w-full h-full bg-surface-container flex items-center justify-center">
+                            <div className="w-full h-full bg-background-container flex items-center justify-center">
                                 <Avatar
                                     src={localAvatar}
                                     name={localName ?? t("call.you")}

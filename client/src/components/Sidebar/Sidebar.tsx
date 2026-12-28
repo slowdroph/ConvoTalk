@@ -119,7 +119,7 @@ export default function Sidebar({
         >
             {drawerOpen && (
                 <div
-                    className="absolute inset-0 bg-black/60"
+                    className="absolute inset-0 bg-overlay/60"
                     onClick={handleClose}
                     aria-hidden="true"
                 />
@@ -130,21 +130,21 @@ export default function Sidebar({
                 aria-modal={drawerOpen ? true : undefined}
                 aria-hidden={!isDesktop && !isOpen ? "true" : undefined}
                 inert={!isDesktop && !isOpen ? true : undefined}
-                className={`fixed inset-y-0 left-0 z-50 flex h-full w-[380px] max-w-[85vw] flex-col border-r border-noir-border bg-noir-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 lg:static lg:z-auto lg:w-[380px] lg:min-w-[340px] lg:max-w-[420px] lg:translate-x-0 ${
+                className={`fixed inset-y-0 left-0 z-50 flex h-full w-[380px] max-w-[85vw] flex-col border-r border-outline-variant bg-surface-container pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 lg:static lg:z-auto lg:w-[380px] lg:min-w-[340px] lg:max-w-[420px] lg:translate-x-0 ${
                     isDesktop || isOpen ? "translate-x-0" : "-translate-x-full"
                 } ${!isDesktop && !isOpen ? "invisible" : ""}`}
                 aria-label={t("sidebar.aria")}
             >
                 {!isDesktop && (
                     <div className="flex items-center justify-between gap-2 px-4 pt-3">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
+                        <span className="text-sm font-semibold text-on-surface ">
                             {t("sidebar.title")}
                         </span>
                         <button
                             type="button"
                             onClick={handleClose}
                             aria-label={t("sidebar.closeAria")}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface   "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -163,10 +163,10 @@ export default function Sidebar({
                         </button>
                     </div>
                 )}
-                <div className="p-3.5 space-y-3 border-b border-noir-border">
+                <div className="p-3.5 space-y-3 border-b border-outline-variant">
                     {/* Busca de mensagens */}
                     <div className="relative">
-                        <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-noir-text-muted">
+                        <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant ">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 className="w-4 h-4"
@@ -193,9 +193,9 @@ export default function Sidebar({
                         />
                         <span className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none gap-1.5">
                             {searchLoading && (
-                                <div className="w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                                <div className="w-3.5 h-3.5 border-2 border-primary-border border-t-transparent rounded-full animate-spin shrink-0" />
                             )}
-                            <kbd className="text-[10px] bg-slate-200 text-slate-500 border border-slate-300 px-1.5 py-0.5 rounded font-mono uppercase dark:bg-noir-border/60 dark:text-noir-text-muted dark:border-noir-border">
+                            <kbd className="text-xs bg-surface-container-highest text-on-surface-variant border border-outline-variant px-1.5 py-0.5 rounded font-mono uppercase   ">
                                 ⌘K
                             </kbd>
                         </span>
@@ -205,11 +205,11 @@ export default function Sidebar({
                         <button
                             onClick={() => setGroupModalOpen(true)}
                             title={t("sidebar.createGroup")}
-                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 hover:bg-slate-200 text-slate-700 border border-slate-200 transition dark:bg-noir-surface-alt dark:hover:bg-noir-border dark:text-noir-text-bright dark:border-noir-border/60"
+                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-surface-container-high px-3 py-1.5 hover:bg-surface-container-highest text-on-surface border border-outline-variant transition    "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400"
+                                className="w-3.5 h-3.5 text-primary "
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -226,7 +226,7 @@ export default function Sidebar({
                         <button
                             onClick={() => setUserSearchOpen(true)}
                             title={t("sidebar.newConversation")}
-                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-emerald-600/10 px-3 py-1.5 hover:bg-emerald-600/20 text-emerald-700 border border-emerald-600/30 transition dark:text-emerald-400 dark:border-emerald-600/30"
+                            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-primary-soft px-3 py-1.5 hover:bg-primary-soft text-primary border border-primary-border transition  "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -249,7 +249,7 @@ export default function Sidebar({
                 {searching ? (
                     <div className="flex-1 overflow-y-auto custom-scrollbar px-2 pb-4">
                         {!searchLoading && results.length === 0 && (
-                            <p className="px-3 py-8 text-center text-sm text-slate-500 dark:text-noir-text-muted">
+                            <p className="px-3 py-8 text-center text-sm text-on-surface-variant ">
                                 {t("sidebar.noSearchResults")}
                             </p>
                         )}
@@ -262,7 +262,7 @@ export default function Sidebar({
                                         result._id,
                                     )
                                 }
-                                className="w-full text-left px-3 py-3 border-b border-slate-200 hover:bg-slate-100 transition-colors flex items-start gap-3 dark:border-noir-border/50 dark:hover:bg-noir-surface-alt/60"
+                                className="w-full text-left px-3 py-3 border-b border-outline-variant hover:bg-surface-container-high transition-colors flex items-start gap-3  "
                             >
                                 <Avatar
                                     src={result.sender?.avatar}
@@ -271,15 +271,15 @@ export default function Sidebar({
                                 />
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold text-slate-900 truncate dark:text-noir-text-bright">
+                                        <span className="text-sm font-semibold text-on-surface truncate ">
                                             {result.sender?.name ??
                                                 t("sidebar.systemMessage")}
                                         </span>
-                                        <span className="text-xs text-slate-500 truncate shrink-0 dark:text-noir-text-muted">
+                                        <span className="text-xs text-on-surface-variant truncate shrink-0 ">
                                             {result.room.name}
                                         </span>
                                     </div>
-                                    <p className="text-sm text-slate-600 truncate dark:text-noir-text-muted">
+                                    <p className="text-sm text-on-surface-variant truncate ">
                                         {result.content}
                                     </p>
                                 </div>
@@ -298,10 +298,10 @@ export default function Sidebar({
                 )}
 
                 {/* Footer */}
-                <div className="p-3 border-t border-noir-border/70 flex items-center justify-between text-xs text-noir-text-muted bg-noir-surface">
+                <div className="p-3 border-t border-outline-variant/70 flex items-center justify-between text-xs text-on-surface-variant bg-surface-container">
                     <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[11px]">ConvoTalk</span>
+                        <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                        <span className="text-xs">ConvoTalk</span>
                     </div>
                 </div>
 

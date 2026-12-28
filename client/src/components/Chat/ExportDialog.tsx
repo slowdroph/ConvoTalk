@@ -99,7 +99,7 @@ export default function ExportDialog({
                         disabled={exporting}
                     >
                         {exporting && (
-                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                         )}
                         {exporting ? t("export.exporting") : t("export.export")}
                     </Button>
@@ -109,7 +109,7 @@ export default function ExportDialog({
             {error && (
                 <p
                     role="alert"
-                    className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-600 dark:text-red-400"
+                    className="rounded-xl border border-error-border bg-error-surface px-3.5 py-2 text-xs text-error "
                 >
                     {error}
                 </p>

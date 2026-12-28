@@ -72,7 +72,7 @@ export default function DeleteAccountModal({
                 {error && (
                     <div
                         role="alert"
-                        className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-600 dark:text-red-400"
+                        className="flex items-center gap-2 rounded-xl border border-error-border bg-error-surface px-3.5 py-2 text-xs text-error "
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -96,7 +96,7 @@ export default function DeleteAccountModal({
                 <div>
                     <label
                         htmlFor="delete-account-password"
-                        className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-noir-text-bright"
+                        className="mb-1.5 block text-xs font-medium text-on-surface "
                     >
                         {t("deleteAccount.password")}
                     </label>
@@ -110,7 +110,7 @@ export default function DeleteAccountModal({
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         maxLength={128}
-                        className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-red-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-low px-3.5 py-2.5 text-sm text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-error-border focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                     />
                 </div>
 

@@ -7,7 +7,7 @@ interface AuthTabsProps {
 }
 
 const tabButtonClasses =
-    "relative z-10 w-1/2 py-2 px-3 text-xs sm:text-sm rounded-lg [-webkit-tap-highlight-color:transparent] select-none touch-manipulation transition-[color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer";
+    "relative z-10 w-1/2 min-h-11 py-2 px-3 text-xs sm:text-sm rounded-lg [-webkit-tap-highlight-color:transparent] select-none touch-manipulation transition-[color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer";
 
 export default function AuthTabs({ isLogin, onChange }: AuthTabsProps) {
     const { t } = useTranslation("auth");

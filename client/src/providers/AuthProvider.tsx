@@ -350,11 +350,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 <div
                     role={syncError ? "alert" : "status"}
                     aria-live="polite"
-                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-noir-base px-6 text-center"
+                    className="fixed inset-0 z-200 flex flex-col items-center justify-center gap-4 bg-background px-6 text-center"
                 >
                     {syncError ? (
                         <>
-                            <p className="text-sm text-red-400">
+                            <p className="text-sm text-error">
                                 {syncError}
                             </p>
                             <button
@@ -364,15 +364,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                                         lastSyncChangeRef.current,
                                     );
                                 }}
-                                className="rounded-lg border border-noir-border bg-noir-surface-alt px-4 py-2 text-sm text-noir-text-bright hover:border-emerald-500"
+                                className="rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-sm text-on-surface hover:border-primary-border"
                             >
                                 {i18n.t("common:actions.retry")}
                             </button>
                         </>
                     ) : (
                         <>
-                            <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
-                            <p className="text-sm text-slate-500 dark:text-noir-text-muted">
+                            <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary-border border-t-transparent" />
+                            <p className="text-sm text-on-surface-variant ">
                                 {i18n.t("common:session.syncing")}
                             </p>
                         </>
@@ -389,7 +389,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 <div
                     role="status"
                     aria-live="polite"
-                    className="fixed left-1/2 top-4 z-[210] flex w-[min(92vw,28rem)] -translate-x-1/2 items-start gap-3 rounded-xl border border-emerald-600/40 bg-zinc-900 px-4 py-3 text-sm text-zinc-50 shadow-lg"
+                    className="fixed left-1/2 top-4 z-210 flex w-[min(92vw,28rem)] -translate-x-1/2 items-start gap-3 rounded-xl border border-primary-border bg-surface-container-high px-4 py-3 text-sm text-on-surface shadow-lg"
                 >
                     <span className="flex-1">{notice}</span>
                     <button

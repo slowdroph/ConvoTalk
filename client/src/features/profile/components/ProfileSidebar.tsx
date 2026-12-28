@@ -6,6 +6,10 @@ import {
 import { useTranslation } from "react-i18next";
 import type { FriendshipState, Post, PublicProfile } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
+import PresenceDot from "../../../components/ui/PresenceDot";
+import {
+    cardSurfaceClasses,
+} from "../../../components/ui/cardStyles";
 import ConfirmDialog from "../../../components/ui/ConfirmDialog";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import DropdownMenu from "../../../components/ui/DropdownMenu";
@@ -43,9 +47,9 @@ interface ProfileSidebarProps {
 
 const MAX_THUMBNAILS = 4;
 
-const menuItemClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 dark:text-noir-text-bright dark:hover:bg-noir-surface ${focusRingClasses}`;
+const menuItemClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-on-surface transition-colors hover:bg-surface-container-high   ${focusRingClasses}`;
 
-const menuDangerClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20 ${focusRingClasses}`;
+const menuDangerClass = `flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-danger transition-colors hover:bg-danger-soft hover:text-danger ${focusRingClasses}`;
 
 export default function ProfileSidebar({
     profile,
@@ -132,9 +136,9 @@ export default function ProfileSidebar({
     return (
         <section
             aria-label={t("sidebar.aria", { name: profile.name })}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            className={`${cardSurfaceClasses} overflow-hidden`}
         >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900 lg:aspect-[4/3]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-primary-gradient-from via-primary-gradient-to to-background lg:aspect-[4/3]">
                 {profilePhoto ? (
                     <img
                         src={profilePhoto}
@@ -146,28 +150,25 @@ export default function ProfileSidebar({
                         <Avatar
                             name={profile.name}
                             size="lg"
-                            className="ring-4 ring-white/20"
+                            className="ring-4 ring-on-overlay/20"
                         />
                     </div>
                 )}
 
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/45 via-transparent to-transparent"
                 />
 
                 <span
-                    className={`absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm ${
-                        online ? "" : "text-white/80"
+                    className={`absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-overlay/50 px-2 py-1 text-xs font-medium text-on-overlay backdrop-blur-sm ${
+                        online ? "" : "text-on-overlay/80"
                     }`}
                 >
-                    <span
-                        aria-hidden="true"
-                        className={`h-1.5 w-1.5 rounded-full ${
-                            online
-                                ? "animate-pulse bg-emerald-400"
-                                : "bg-slate-300"
-                        }`}
+                    <PresenceDot
+                        online={online}
+                        size="xs"
+                        className={online ? "animate-pulse" : ""}
                     />
                     {online ? t("sidebar.onlineNow") : t("sidebar.offline")}
                 </span>
@@ -177,7 +178,7 @@ export default function ProfileSidebar({
                         src={profilePhoto}
                         alt={t("sidebar.avatarAlt", { name: profile.name })}
                         triggerLabel={t("sidebar.expandPhoto")}
-                        className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                        className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-overlay/50 text-on-overlay backdrop-blur-sm transition-colors hover:bg-overlay/70"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -200,14 +201,14 @@ export default function ProfileSidebar({
                 {isSelf && editor.canEdit && (
                     <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
                         <label
-                            className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-black/55 px-2.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/75 ${
+                            className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-overlay/55 px-2.5 text-xs font-medium text-on-overlay backdrop-blur-sm transition-colors hover:bg-overlay/75 ${
                                 photoUploading
                                     ? "cursor-wait opacity-70"
                                     : ""
                             }`}
                         >
                             {photoUploading ? (
-                                <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                                <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
                             ) : (
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -252,7 +253,7 @@ export default function ProfileSidebar({
                                 disabled={photoUploading}
                                 aria-label={t("sidebar.removePhoto")}
                                 title={t("sidebar.removePhoto")}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 disabled:opacity-60"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-overlay/55 text-on-overlay backdrop-blur-sm transition-colors hover:bg-overlay/75 disabled:opacity-60"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -276,7 +277,7 @@ export default function ProfileSidebar({
             </div>
 
             {thumbnails.length > 0 && (
-                <div className="grid grid-cols-5 gap-1.5 border-b border-slate-200 bg-slate-50 p-2 dark:border-noir-border dark:bg-noir-surface-alt/50">
+                <div className="grid grid-cols-5 gap-1.5 border-b border-outline-variant bg-surface-container-low p-2  ">
                     {thumbnails.map((post) => (
                         <ImageLightbox
                             key={post._id}
@@ -286,7 +287,7 @@ export default function ProfileSidebar({
                                     ? post.content.slice(0, 60)
                                     : t("sidebar.thumbnailAlt")
                             }
-                            className="group relative block aspect-square overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-noir-border dark:bg-noir-surface-alt"
+                            className="group relative block aspect-square overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high  "
                             imageClassName="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                     ))}
@@ -298,7 +299,7 @@ export default function ProfileSidebar({
                             aria-label={t("sidebar.viewAllPhotos", {
                                 count: photos.length,
                             })}
-                            className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white text-sm font-bold text-slate-500 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:border-emerald-500/60 dark:hover:text-emerald-400"
+                            className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-outline-variant bg-surface-container text-sm font-bold text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary     "
                         >
                             +{remaining}
                         </button>
@@ -308,7 +309,7 @@ export default function ProfileSidebar({
                             onClick={onOpenGallery}
                             aria-label={t("sidebar.openGallery")}
                             title={t("sidebar.openGallery")}
-                            className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white text-slate-400 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:border-emerald-500/60 dark:hover:text-emerald-400"
+                            className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-outline-variant bg-surface-container text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary     "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -332,13 +333,13 @@ export default function ProfileSidebar({
 
             <div className="px-5 py-4">
                 <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="min-w-0 truncate text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                    <h1 className="min-w-0 truncate text-2xl font-bold tracking-tight text-on-surface ">
                         {profile.name}
                     </h1>
                     {profile.age != null && (
                         <span
                             title={t("sidebar.age", { count: profile.age })}
-                            className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
+                            className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary  "
                         >
                             {t("sidebar.age", { count: profile.age })}
                         </span>
@@ -358,13 +359,13 @@ export default function ProfileSidebar({
                         onClick={handleCopyId}
                         title={t("sidebar.copyIdTitle")}
                         aria-label={t("sidebar.copyId")}
-                        className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-2.5 font-mono text-[11px] text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400"
+                        className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-outline-variant bg-surface-container-high px-2.5 font-mono text-xs text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary    "
                     >
                         <span>#{profile.publicId}</span>
                         {copiedId ? (
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="h-3 w-3 text-emerald-500"
+                                className="h-3 w-3 text-primary"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -412,13 +413,13 @@ export default function ProfileSidebar({
                 </div>
 
                 {blockedByMe && !isSelf && (
-                    <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                    <p className="mt-3 rounded-lg border border-warning-border bg-warning-surface px-3 py-2 text-xs text-warning ">
                         {t("sidebar.blockedNotice")}
                     </p>
                 )}
 
                 {startError && (
-                    <p className="mt-3 text-xs text-red-600 dark:text-red-400">
+                    <p className="mt-3 text-xs text-error ">
                         {startError}
                     </p>
                 )}
@@ -428,7 +429,7 @@ export default function ProfileSidebar({
                         <button
                             type="button"
                             onClick={() => void handleShareProfile()}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-bright dark:hover:bg-noir-border"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high    "
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -455,10 +456,10 @@ export default function ProfileSidebar({
                             type="button"
                             onClick={onUnblock}
                             disabled={blocking}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-red-600/30 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-on-danger disabled:cursor-not-allowed disabled:opacity-50    "
                         >
                             {blocking ? (
-                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-600 border-t-transparent dark:border-red-400" />
+                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-error-border border-t-transparent " />
                             ) : (
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -486,7 +487,7 @@ export default function ProfileSidebar({
                             className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                         >
                             {starting ? (
-                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                             ) : (
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -526,7 +527,7 @@ export default function ProfileSidebar({
                                 type="button"
                                 aria-label={t("sidebar.moreActionsAria")}
                                 title={t("sidebar.moreActions")}
-                                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted dark:hover:text-emerald-400 ${focusRingClasses}`}
+                                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary     ${focusRingClasses}`}
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -621,7 +622,7 @@ export default function ProfileSidebar({
                 </div>
             </div>
 
-            <div className="border-t border-slate-200 dark:border-noir-border">
+            <div className="border-t border-outline-variant ">
                 <ProfileLanguagesCard
                     languages={profile.languages}
                     languageLevels={profile.languageLevels}
@@ -630,22 +631,22 @@ export default function ProfileSidebar({
                 />
             </div>
 
-            <dl className="grid grid-cols-2 gap-2 border-t border-slate-200 px-5 py-4 dark:border-noir-border">
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-2.5 text-center dark:border-noir-border/60 dark:bg-noir-surface-alt/60">
-                    <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-noir-text-muted">
+            <dl className="grid grid-cols-2 gap-2 border-t border-outline-variant px-5 py-4 ">
+                <div className="rounded-xl border border-outline-variant bg-surface-container-low p-2.5 text-center  ">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ">
                         {t("sidebar.memberSince")}
                     </dt>
-                    <dd className="mt-1 text-xs font-semibold text-slate-900 dark:text-noir-text-bright">
+                    <dd className="mt-1 text-xs font-semibold text-on-surface ">
                         {profile.createdAt
                             ? formatMemberSince(profile.createdAt)
                             : "â€”"}
                     </dd>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-2.5 text-center dark:border-noir-border/60 dark:bg-noir-surface-alt/60">
-                    <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-noir-text-muted">
+                <div className="rounded-xl border border-outline-variant bg-surface-container-low p-2.5 text-center  ">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant ">
                         {t("sidebar.lastSeenLabel")}
                     </dt>
-                    <dd className="mt-1 text-xs font-semibold text-slate-900 dark:text-noir-text-bright">
+                    <dd className="mt-1 text-xs font-semibold text-on-surface ">
                         {online
                             ? t("sidebar.now")
                             : profile.lastSeen

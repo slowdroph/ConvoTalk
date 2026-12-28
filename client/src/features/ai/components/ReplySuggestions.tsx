@@ -20,10 +20,10 @@ export default function ReplySuggestions({
                     key={`${index}-${suggestion.text.slice(0, 12)}`}
                     type="button"
                     onClick={() => onUse(suggestion.text)}
-                    className={`w-full rounded-xl border border-outline-variant bg-surface-container-low/60 p-3 text-left transition-colors hover:border-primary/60 hover:bg-primary/10 ${focusRingClasses}`}
+                    className={`w-full rounded-xl border border-outline-variant bg-surface-container-low/60 p-3 text-left transition-colors hover:border-primary-border hover:bg-primary-soft ${focusRingClasses}`}
                     title={t("ai.useSuggestion")}
                 >
-                    <span className="text-[10px] uppercase tracking-wide text-primary">
+                    <span className="text-xs uppercase tracking-wide text-primary">
                         {t(`ai.tones.${suggestion.tone}`)}
                     </span>
                     <p className="mt-1 text-sm text-on-surface">

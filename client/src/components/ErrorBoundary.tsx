@@ -27,11 +27,11 @@ export default class ErrorBoundary extends Component<
     render() {
         if (this.state.hasError) {
             return (
-                <div className="h-dvh-fallback bg-zinc-950 flex flex-col items-center justify-center gap-4 px-6 text-center">
-                    <div className="w-12 h-12 bg-green-600/20 rounded-full flex items-center justify-center">
+                <div className="h-dvh-fallback bg-surface-container-high flex flex-col items-center justify-center gap-4 px-6 text-center">
+                    <div className="w-12 h-12 bg-warning-surface rounded-full flex items-center justify-center">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="w-6 h-6 text-green-500"
+                            className="w-6 h-6 text-primary"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -44,10 +44,10 @@ export default class ErrorBoundary extends Component<
                             />
                         </svg>
                     </div>
-                    <h1 className="text-xl font-semibold text-white">
+                    <h1 className="text-xl font-semibold text-on-surface">
                         {i18n.t("common:errorBoundary.title")}
                     </h1>
-                    <p className="text-zinc-500 text-sm max-w-md">
+                    <p className="text-on-surface-variant text-sm max-w-md">
                         {i18n.t("common:errorBoundary.description")}
                     </p>
                     <button

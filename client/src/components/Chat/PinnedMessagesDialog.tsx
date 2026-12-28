@@ -73,14 +73,14 @@ export default function PinnedMessagesDialog({
             <div>
                     {loading ? (
                         <div className="flex items-center justify-center py-8">
-                            <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                            <div className="w-6 h-6 border-2 border-primary-border border-t-transparent rounded-full animate-spin" />
                         </div>
                     ) : error ? (
-                        <p className="text-sm text-red-400 text-center py-6">
+                        <p className="text-sm text-error text-center py-6">
                             {error}
                         </p>
                     ) : pinned.length === 0 ? (
-                        <p className="text-sm text-noir-text-muted text-center py-6">
+                        <p className="text-sm text-on-surface-variant text-center py-6">
                             {t("pinned.empty")}
                         </p>
                     ) : (
@@ -88,7 +88,7 @@ export default function PinnedMessagesDialog({
                             {pinned.map((entry) => (
                                 <li
                                     key={entry.pinnedAt + entry.message._id}
-                                    className="flex items-start gap-2 bg-noir-surface-alt/60 border border-noir-border rounded-xl p-3"
+                                    className="flex items-start gap-2 bg-surface-container-high/60 border border-outline-variant rounded-xl p-3"
                                 >
                                     <button
                                         onClick={() =>
@@ -97,7 +97,7 @@ export default function PinnedMessagesDialog({
                                         className="flex-1 min-w-0 text-left"
                                         title={t("pinned.openThread")}
                                     >
-                                        <p className="text-sm text-noir-text-bright line-clamp-2 wrap-break-word">
+                                        <p className="text-sm text-on-surface line-clamp-2 wrap-break-word">
                                             {entry.message.content ||
                                                 (entry.message.attachments &&
                                                 entry.message.attachments
@@ -105,7 +105,7 @@ export default function PinnedMessagesDialog({
                                                     ? t("pinned.attachment")
                                                     : "")}
                                         </p>
-                                        <p className="text-xs text-noir-text-muted mt-1">
+                                        <p className="text-xs text-on-surface-variant mt-1">
                                             {entry.message.sender?.name ||
                                                 t("pinned.unknownSender")}{" "}
                                             ·{" "}
@@ -119,7 +119,7 @@ export default function PinnedMessagesDialog({
                                         onClick={() =>
                                             onUnpin(entry.message._id)
                                         }
-                                        className="p-1.5 rounded-md text-noir-text-muted hover:text-red-400 transition-colors shrink-0"
+                                        className="p-1.5 rounded-md text-on-surface-variant hover:text-error transition-colors shrink-0"
                                         title={t("pinned.unpin")}
                                     >
                                         <svg

@@ -58,6 +58,8 @@ describe("TextField", () => {
 
         const input = screen.getByLabelText("Field");
         expect(input).toHaveClass(
+            "min-h-11",
+            "rounded-lg",
             "border-outline",
             "bg-surface-container-lowest",
             "text-on-surface",
@@ -66,6 +68,37 @@ describe("TextField", () => {
         );
         expect(input.className).not.toMatch(
             /bg-\[#|text-white|placeholder-(zinc|slate)|emerald-/,
+        );
+    });
+
+    it("uses semantic hint and error tokens with invalid state wiring", () => {
+        const { rerender } = render(
+            <TextField
+                id="field"
+                name="field"
+                label="Field"
+                hint="Use at least 8 characters."
+            />,
+        );
+        const input = screen.getByLabelText("Field");
+        expect(screen.getByText("Use at least 8 characters.")).toHaveClass(
+            "text-xs",
+            "text-on-surface-variant",
+        );
+        expect(input).not.toHaveAttribute("aria-invalid");
+
+        rerender(
+            <TextField
+                id="field"
+                name="field"
+                label="Field"
+                error="Required field."
+            />,
+        );
+        expect(input).toHaveAttribute("aria-invalid", "true");
+        expect(screen.getByText("Required field.")).toHaveClass(
+            "text-xs",
+            "text-error",
         );
     });
 });

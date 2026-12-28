@@ -49,7 +49,7 @@ function StatusForm({
                     className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {editor.saving ? (
-                        <span className="block h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <span className="block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     ) : (
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,7 @@ function StatusForm({
             {editor.error && (
                 <p
                     role="alert"
-                    className="mt-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-600 dark:text-red-400"
+                    className="mt-1.5 rounded-lg border border-error-border bg-error-surface px-2.5 py-1.5 text-xs text-error "
                 >
                     {editor.error}
                 </p>
@@ -118,12 +118,12 @@ export default function ProfileStatusEditor({
     if (!status && !isSelf) return null;
 
     return (
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-noir-text-muted">
+        <div className="flex items-center justify-between gap-2 text-xs text-on-surface-variant ">
             <span
                 className={`min-w-0 truncate ${
                     status
                         ? ""
-                        : "italic text-slate-400 dark:text-noir-text-muted/80"
+                        : "italic text-on-surface-variant "
                 }`}
             >
                 {status || t("status.empty")}

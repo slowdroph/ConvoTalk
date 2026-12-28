@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { cardSurfaceClasses } from "../../../components/ui/cardStyles";
 import type { FeedFilter } from "../services/feedApi";
 
 interface FilterOption {
@@ -64,8 +65,8 @@ export default function FeedFilters({
                             aria-pressed={active}
                             className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                                 active
-                                    ? "border-emerald-500/40 bg-emerald-600/15 text-emerald-700 dark:text-emerald-400"
-                                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-noir-border dark:bg-noir-surface dark:text-noir-text-muted dark:hover:bg-noir-surface-alt"
+                                    ? "border-primary-border bg-primary-soft text-primary "
+                                    : "border-outline-variant bg-surface-container text-on-surface-variant hover:bg-surface-container-high    "
                             }`}
                         >
                             {t(option.labelKey)}
@@ -79,7 +80,7 @@ export default function FeedFilters({
     return (
         <nav
             aria-label={t("filters.aria")}
-            className="space-y-1 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm dark:border-noir-border dark:bg-noir-surface"
+            className={`space-y-1 ${cardSurfaceClasses} p-2.5`}
         >
             {FILTERS.map((option) => {
                 const active = option.value === value;
@@ -91,8 +92,8 @@ export default function FeedFilters({
                         aria-pressed={active}
                         className={`flex min-h-11 w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
                             active
-                                ? "border-emerald-500/20 bg-emerald-600/15 text-emerald-700 dark:text-emerald-400"
-                                : "border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-noir-text-muted dark:hover:bg-noir-surface-alt dark:hover:text-noir-text-bright"
+                                ? "border-primary-border bg-primary-soft text-primary "
+                                : "border-transparent text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface   "
                         }`}
                     >
                         <svg

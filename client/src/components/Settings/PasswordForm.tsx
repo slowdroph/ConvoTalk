@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
-import { primaryActionClasses } from "../ui/buttonStyles";
+import Button from "../ui/Button";
+import { fieldBaseClasses, fieldLabelClasses } from "../ui/fieldStyles";
 
 export default function PasswordForm() {
     const { t } = useTranslation("settings");
@@ -48,14 +49,6 @@ export default function PasswordForm() {
 
     return (
         <div className="space-y-6">
-            <div className="border-b border-noir-border pb-4">
-                <h2 className="text-base font-semibold text-noir-text-bright">
-                    {t("password.title")}
-                </h2>
-                <p className="text-xs text-noir-text-muted mt-0.5">
-                    {t("password.description")}
-                </p>
-            </div>
 
             {success && (
                 <div role="alert" className="bg-success-surface border border-success-border text-success px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
@@ -79,7 +72,7 @@ export default function PasswordForm() {
                 <div>
                     <label
                         htmlFor="currentPassword"
-                        className="block text-xs font-medium text-noir-text-bright mb-1.5"
+                        className={`${fieldLabelClasses} mb-1.5`}
                     >
                         {t("password.current")}
                     </label>
@@ -93,7 +86,7 @@ export default function PasswordForm() {
                             onChange={(e) => setCurrentPassword(e.target.value)}
                             required
                             maxLength={128}
-                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className={`${fieldBaseClasses} pr-12`}
                         />
                         <button
                             type="button"
@@ -119,7 +112,7 @@ export default function PasswordForm() {
                 <div>
                     <label
                         htmlFor="newPassword"
-                        className="block text-xs font-medium text-noir-text-bright mb-1.5"
+                        className={`${fieldLabelClasses} mb-1.5`}
                     >
                         {t("password.new")}
                     </label>
@@ -134,7 +127,7 @@ export default function PasswordForm() {
                             required
                             minLength={8}
                             maxLength={128}
-                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className={`${fieldBaseClasses} pr-12`}
                         />
                         <button
                             type="button"
@@ -160,7 +153,7 @@ export default function PasswordForm() {
                 <div>
                     <label
                         htmlFor="confirmPassword"
-                        className="block text-xs font-medium text-noir-text-bright mb-1.5"
+                        className={`${fieldLabelClasses} mb-1.5`}
                     >
                         {t("password.confirm")}
                     </label>
@@ -175,7 +168,7 @@ export default function PasswordForm() {
                             required
                             minLength={8}
                             maxLength={128}
-                            className="min-h-11 w-full bg-surface-container-low border border-outline-variant rounded-xl px-3.5 py-2.5 pr-10 text-sm text-on-surface focus:border-primary focus:outline-none transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                            className={`${fieldBaseClasses} pr-12`}
                         />
                         <button
                             type="button"
@@ -199,13 +192,9 @@ export default function PasswordForm() {
                 </div>
 
                 <div className="pt-2">
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide shadow-md shadow-primary/20 transition hover:scale-[1.01] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${primaryActionClasses}`}
-                    >
+                    <Button type="submit" variant="primary" loading={loading}>
                         {loading ? t("password.submitting") : t("password.submit")}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </div>

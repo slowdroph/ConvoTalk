@@ -163,14 +163,14 @@ export default function ThreadPanel({
     };
 
     return (
-        <div className="fixed inset-0 z-40 flex w-full flex-col border-t border-noir-border bg-noir-surface lg:relative lg:z-auto lg:max-h-full lg:w-80 lg:border-l lg:border-t-0">
-            <div className="px-4 py-3 border-b border-noir-border flex items-center justify-between shrink-0 pt-[max(0.75rem,env(safe-area-inset-top))]">
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-noir-text-bright">
+        <div className="fixed inset-0 z-40 flex w-full flex-col border-t border-outline-variant bg-surface-container lg:relative lg:z-auto lg:max-h-full lg:w-80 lg:border-l lg:border-t-0">
+            <div className="px-4 py-3 border-b border-outline-variant flex items-center justify-between shrink-0 pt-[max(0.75rem,env(safe-area-inset-top))]">
+                <h3 className="text-sm font-semibold text-on-surface ">
                     {t("thread.title")}
                 </h3>
                 <button
                     onClick={onClose}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt"
+                    className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors   "
                     title={t("thread.close")}
                     aria-label={t("thread.close")}
                 >
@@ -195,7 +195,7 @@ export default function ThreadPanel({
                 ref={containerRef}
                 className="flex-1 overflow-y-auto custom-scrollbar px-3 py-3"
             >
-                <div className="mb-4 pb-3 border-b border-noir-border">
+                <div className="mb-4 pb-3 border-b border-outline-variant">
                     <MessageBubble
                         message={parent}
                         onDelete={onDeleteMessage}
@@ -212,14 +212,14 @@ export default function ThreadPanel({
 
                 {loading ? (
                     <div className="flex items-center justify-center py-6">
-                        <div className="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin dark:border-green-500" />
+                        <div className="w-5 h-5 border-2 border-primary-border border-t-transparent rounded-full animate-spin " />
                     </div>
                 ) : error ? (
-                    <p className="text-sm text-red-600 text-center py-6 dark:text-red-400">
+                    <p className="text-sm text-error text-center py-6 ">
                         {error}
                     </p>
                 ) : replies.length === 0 ? (
-                    <p className="text-sm text-slate-500 text-center py-6 dark:text-noir-text-muted">
+                    <p className="text-sm text-on-surface-variant text-center py-6 ">
                         {t("thread.empty")}
                     </p>
                 ) : (

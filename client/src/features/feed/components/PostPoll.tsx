@@ -36,16 +36,16 @@ export default function PostPoll({
                         }
                         className={`relative min-h-11 w-full overflow-hidden rounded-xl border text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70 ${
                             selected
-                                ? "border-emerald-500/50 dark:border-emerald-500/50"
-                                : "border-slate-200 hover:border-emerald-500/40 dark:border-noir-border dark:hover:border-emerald-800/50"
+                                ? "border-primary-border "
+                                : "border-outline-variant hover:border-primary-border  "
                         }`}
                     >
                         <span
                             aria-hidden="true"
                             className={`absolute inset-y-0 left-0 ${
                                 selected
-                                    ? "bg-emerald-500/20"
-                                    : "bg-slate-200/60 dark:bg-noir-surface-alt"
+                                    ? "bg-primary-soft"
+                                    : "bg-surface-container-highest "
                             }`}
                             style={{ width: `${percent}%` }}
                         />
@@ -54,7 +54,7 @@ export default function PostPoll({
                                 {selected && (
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
-                                        className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                                        className="h-4 w-4 shrink-0 text-primary "
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -68,11 +68,11 @@ export default function PostPoll({
                                         />
                                     </svg>
                                 )}
-                                <span className="truncate text-slate-800 dark:text-noir-text-bright">
+                                <span className="truncate text-on-surface ">
                                     {option.text}
                                 </span>
                             </span>
-                            <span className="shrink-0 text-xs font-semibold text-slate-600 dark:text-noir-text-muted">
+                            <span className="shrink-0 text-xs font-semibold text-on-surface-variant ">
                                 {percent}%
                             </span>
                         </span>
@@ -80,7 +80,7 @@ export default function PostPoll({
                 );
             })}
 
-            <p className="text-[11px] text-slate-500 dark:text-noir-text-muted">
+            <p className="text-xs text-on-surface-variant ">
                 {poll.totalVotes === 1
                     ? t("poll.voteCount_one", { count: poll.totalVotes })
                     : t("poll.voteCount_other", { count: poll.totalVotes })}

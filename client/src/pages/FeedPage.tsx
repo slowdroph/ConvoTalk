@@ -109,7 +109,7 @@ export default function FeedPage() {
     };
 
     return (
-        <div className="flex h-full min-h-0 flex-col bg-noir-base">
+        <div className="flex h-full min-h-0 flex-col bg-background">
             <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                 <div className="mx-auto grid w-full max-w-7xl grid-cols-12 items-start gap-6 px-4 py-6 pb-8 sm:px-6">
                     <aside className="sticky top-6 hidden flex-col gap-5 self-start lg:col-span-3 lg:flex">
@@ -132,10 +132,10 @@ export default function FeedPage() {
                         className="col-span-12 flex flex-col gap-4 lg:col-span-6 lg:gap-6"
                     >
                         <div className="flex flex-col">
-                            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-noir-text-bright">
+                            <h1 className="text-2xl font-bold tracking-tight text-on-surface ">
                                 {t("page.title")}
                             </h1>
-                            <p className="mt-0.5 text-sm text-slate-500 dark:text-noir-text-muted">
+                            <p className="mt-0.5 text-sm text-on-surface-variant ">
                                 {t("page.subtitle")}
                             </p>
                         </div>

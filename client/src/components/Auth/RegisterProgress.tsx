@@ -15,7 +15,7 @@ export default function RegisterProgress({
 
     return (
         <div className="space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-medium text-on-surface-variant">
+            <div className="flex items-center justify-between text-xs font-medium text-on-surface-variant">
                 <span>{t("register.progressLabel")}</span>
                 <span aria-live="polite">{stepLabel}</span>
             </div>

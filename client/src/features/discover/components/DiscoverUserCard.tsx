@@ -6,6 +6,12 @@ import { formatLastSeen } from "../../../utils/formatLastSeen";
 import Avatar from "../../../components/ui/Avatar";
 import CountryFlag from "../../../components/ui/CountryFlag";
 import Icon from "../../../components/ui/Icon";
+import PresenceDot from "../../../components/ui/PresenceDot";
+import {
+    cardInteractiveClasses,
+    cardPaddingClasses,
+    cardSurfaceClasses,
+} from "../../../components/ui/cardStyles";
 import { FOCUS_RING } from "../utils";
 import type { DiscoverUser, FriendshipState } from "../../../types";
 import FriendshipAction from "../../friends/components/FriendshipAction";
@@ -46,11 +52,13 @@ export default function DiscoverUserCard({
         : null;
 
     return (
-        <article className="group relative flex h-full flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 focus-within:border-emerald-500/40 dark:border-noir-border dark:bg-noir-surface">
+        <article
+            className={`${cardSurfaceClasses} ${cardInteractiveClasses} ${cardPaddingClasses} group relative flex h-full flex-col gap-4`}
+        >
             <Link
                 to={`/profile/${user._id}`}
                 aria-label={t("card.openProfile", { name: user.name })}
-                className={`absolute inset-0 z-0 rounded-2xl ${FOCUS_RING}`}
+                className={`absolute inset-0 z-0 rounded-xl ${FOCUS_RING}`}
             />
 
             <div className="flex flex-col gap-3.5">
@@ -58,17 +66,17 @@ export default function DiscoverUserCard({
                     <div className="relative shrink-0">
                         <Avatar src={user.avatar} name={user.name} size="card" />
                         {online && (
-                            <span
-                                role="status"
-                                aria-label={t("card.online")}
-                                className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-noir-surface"
+                            <PresenceDot
+                                online
+                                label={t("card.online")}
+                                className="absolute bottom-0 right-0"
                             />
                         )}
                     </div>
 
                     <div className="flex min-w-0 flex-col gap-0.5">
                         <div className="flex min-w-0 items-center gap-2">
-                            <h3 className="truncate text-base font-semibold text-slate-900 group-hover:underline dark:text-noir-text-bright">
+                            <h3 className="truncate text-base font-semibold text-on-surface group-hover:underline ">
                                 {user.name}
                             </h3>
                             {user.country && (
@@ -80,15 +88,15 @@ export default function DiscoverUserCard({
                             )}
                         </div>
                         {location && (
-                            <span className="truncate text-xs text-slate-600 dark:text-noir-text-muted">
+                            <span className="truncate text-xs text-on-surface-variant ">
                                 {location}
                             </span>
                         )}
                         <span
-                            className={`text-[11px] ${
+                            className={`text-xs ${
                                 online
-                                    ? "font-medium text-emerald-600 dark:text-emerald-400"
-                                    : "text-slate-500 dark:text-noir-text-muted"
+                                    ? "font-medium text-primary "
+                                    : "text-on-surface-variant "
                             }`}
                         >
                             {online ? t("card.online") : activityLabel}
@@ -97,7 +105,7 @@ export default function DiscoverUserCard({
                 </header>
 
                 {user.bio && (
-                    <p className="text-sm text-pretty text-slate-600 dark:text-noir-text-muted">
+                    <p className="text-sm text-pretty text-on-surface-variant ">
                         {user.bio}
                     </p>
                 )}
@@ -107,13 +115,13 @@ export default function DiscoverUserCard({
                         {interests.map((id) => (
                             <li
                                 key={id}
-                                className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-700 dark:border-noir-border dark:bg-noir-surface-alt/60 dark:text-noir-text-bright"
+                                className="inline-flex items-center rounded-md border border-outline-variant bg-surface-container-low px-2.5 py-1 text-xs text-on-surface   "
                             >
                                 {interestLabel(id)}
                             </li>
                         ))}
                         {extraInterests > 0 && (
-                            <li className="rounded-md border border-slate-200 bg-slate-100 px-2 py-1 text-[11px] text-slate-500 dark:border-noir-border dark:bg-noir-surface-alt dark:text-noir-text-muted">
+                            <li className="rounded-md border border-outline-variant bg-surface-container-high px-2 py-1 text-xs text-on-surface-variant   ">
                                 +{extraInterests}
                             </li>
                         )}
@@ -121,7 +129,7 @@ export default function DiscoverUserCard({
                 )}
 
                 {languages.length > 0 && (
-                    <span className="text-[11px] text-slate-500 dark:text-noir-text-muted">
+                    <span className="text-xs text-on-surface-variant ">
                         {t("card.speaks")}{" "}
                         <span>
                             {languages
@@ -133,7 +141,7 @@ export default function DiscoverUserCard({
                 )}
             </div>
 
-            <footer className="mt-auto flex flex-col gap-2 border-t border-slate-200 pt-3 dark:border-noir-border">
+            <footer className="mt-auto flex flex-col gap-2 border-t border-outline-variant pt-3 ">
                 <FriendshipAction
                     state={friendship}
                     userId={user._id}
@@ -145,7 +153,7 @@ export default function DiscoverUserCard({
                 <div className="grid grid-cols-2 gap-2">
                     <span
                         aria-hidden="true"
-                        className="flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors group-hover:bg-slate-50 dark:border-noir-border dark:text-noir-text-bright dark:group-hover:bg-noir-surface-alt"
+                        className="flex min-h-11 items-center justify-center rounded-xl border border-outline-variant px-3 text-xs font-medium text-on-surface transition-colors group-hover:bg-surface-container-low   "
                     >
                         {t("card.viewProfile")}
                     </span>
@@ -154,7 +162,7 @@ export default function DiscoverUserCard({
                         onClick={() => onStartConversation(user)}
                         disabled={busy}
                         aria-busy={starting}
-                        className={`relative z-10 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400 dark:hover:bg-emerald-900/60 ${FOCUS_RING}`}
+                        className={`relative z-10 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-primary-border bg-primary-soft px-3 text-xs font-medium text-primary transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-60     ${FOCUS_RING}`}
                     >
                         {starting ? (
                             <span

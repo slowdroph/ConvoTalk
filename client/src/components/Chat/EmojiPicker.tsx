@@ -432,9 +432,9 @@ export default function EmojiPicker({ onSelect, onClose }: EmojiPickerProps) {
     return (
         <div
             ref={pickerRef}
-            className="absolute bottom-full mb-2 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] bg-zinc-800 border border-zinc-600 rounded-xl shadow-2xl"
+            className="absolute bottom-full mb-2 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] bg-surface-container-high border border-outline-variant rounded-xl shadow-2xl"
         >
-            <div className="flex gap-1 px-2 py-2 border-b border-zinc-700 overflow-x-auto">
+            <div className="flex gap-1 px-2 py-2 border-b border-outline-variant overflow-x-auto">
                 {EMOJI_GROUPS.map((group, i) => (
                     <button
                         key={group.labelKey}
@@ -442,8 +442,8 @@ export default function EmojiPicker({ onSelect, onClose }: EmojiPickerProps) {
                         title={t(group.labelKey)}
                         className={`p-1.5 rounded-lg text-base transition-colors ${
                             activeGroup === i
-                                ? "bg-zinc-700 text-white"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-surface-container-high text-on-surface"
+                                : "text-on-surface-variant hover:text-on-surface"
                         }`}
                     >
                         {group.emojis[0]}
@@ -455,7 +455,7 @@ export default function EmojiPicker({ onSelect, onClose }: EmojiPickerProps) {
                     <button
                         key={emoji}
                         onClick={() => onSelect(emoji)}
-                        className="p-1 text-xl hover:bg-zinc-700 rounded-lg transition-colors"
+                        className="p-1 text-xl hover:bg-surface-container-high rounded-lg transition-colors"
                     >
                         {emoji}
                     </button>

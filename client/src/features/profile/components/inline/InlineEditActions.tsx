@@ -24,7 +24,7 @@ export default function InlineEditActions({
             {error && (
                 <p
                     role="alert"
-                    className="mb-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400"
+                    className="mb-2 rounded-lg border border-error-border bg-error-surface px-3 py-2 text-xs text-error "
                 >
                     {error}
                 </p>
@@ -34,7 +34,7 @@ export default function InlineEditActions({
                     type="button"
                     onClick={onCancel}
                     disabled={saving}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-noir-border dark:text-noir-text-muted dark:hover:bg-noir-surface-alt ${focusRingClasses}`}
+                    className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:opacity-50    ${focusRingClasses}`}
                 >
                     {t("inline.cancel")}
                 </button>
@@ -44,7 +44,7 @@ export default function InlineEditActions({
                     className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {saving && (
-                        <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     )}
                     {submitLabel ?? t("inline.save")}
                 </button>

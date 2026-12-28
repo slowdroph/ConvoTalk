@@ -5,6 +5,7 @@ import { useSocket } from "../../hooks/useSocket";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
 import Avatar from "../ui/Avatar";
+import PresenceDot from "../ui/PresenceDot";
 import Modal from "../ui/Modal";
 import { focusRingClasses } from "../ui/buttonStyles";
 import type { Room } from "../../types";
@@ -211,7 +212,7 @@ export default function UserSearchModal({
                 onClick={() => selectTab(id)}
                 className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs transition ${focusRingClasses} ${
                     active
-                        ? "bg-primary/15 text-primary border border-primary/30 font-semibold"
+                        ? "bg-primary-soft text-primary border border-primary-border font-semibold"
                         : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-medium"
                 }`}
             >
@@ -231,8 +232,8 @@ export default function UserSearchModal({
             open={isOpen}
             onClose={handleClose}
             label={t("newConversation.dialogAria")}
-            layerClassName="bg-black/80"
-            panelClassName="w-full max-w-xl overflow-hidden rounded-2xl border border-primary/30 bg-surface-container-lowest text-on-surface shadow-2xl shadow-black/40 max-h-[80vh]"
+            layerClassName="bg-overlay/80"
+            panelClassName="w-full max-w-xl overflow-hidden rounded-2xl border border-primary-border bg-surface-container-lowest text-on-surface shadow-2xl  max-h-[80vh]"
             onKeyDown={handleKeyDown}
         >
             <div className="p-4 pb-3 border-b border-outline-variant flex items-center gap-3 bg-surface-container-low">
@@ -279,7 +280,7 @@ export default function UserSearchModal({
                     <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin shrink-0" />
                 )}
                 <div className="flex items-center gap-2">
-                    <kbd className="text-[10px] bg-surface-container border border-outline-variant px-2 py-0.5 rounded text-on-surface-variant font-mono font-medium shadow-sm">
+                    <kbd className="text-xs bg-surface-container border border-outline-variant px-2 py-0.5 rounded text-on-surface-variant font-mono font-medium shadow-sm">
                         ESC
                     </kbd>
                     <button
@@ -313,8 +314,8 @@ export default function UserSearchModal({
             </div>
 
             {error && (
-                <div className="px-4 py-2 bg-red-500/10 border-b border-red-500/20">
-                    <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>
+                <div className="px-4 py-2 bg-error-surface border-b border-error-border">
+                    <p className="text-error  text-sm">{error}</p>
                 </div>
             )}
 
@@ -325,13 +326,13 @@ export default function UserSearchModal({
                 aria-label={t("newConversation.resultsAria")}
                 className="p-3 overflow-y-auto max-h-[360px] space-y-2 custom-scrollbar"
             >
-                <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant flex items-center justify-between">
+                <div className="px-2 py-1 text-xs font-semibold uppercase tracking-wider text-on-surface-variant flex items-center justify-between">
                     <span>
                         {query.trim()
                             ? t("newConversation.suggested")
                             : t("newConversation.startHint")}
                     </span>
-                    <span className="text-[10px] font-mono text-primary/80 lowercase">
+                    <span className="text-xs font-mono text-primary/80 lowercase">
                         {t("newConversation.resultCount", {
                             count: totalCount,
                         })}
@@ -370,7 +371,7 @@ export default function UserSearchModal({
                                     onMouseEnter={() => setSelectedIndex(index)}
                                     className={`group flex min-h-11 items-center justify-between rounded-xl border p-2.5 cursor-pointer transition ${
                                         selected
-                                            ? "bg-primary/10 border-primary/30 border-l-2 border-l-primary shadow-sm"
+                                            ? "bg-primary-soft border-primary-border border-l-2 border-l-primary shadow-sm"
                                             : "border-transparent hover:bg-surface-container hover:border-outline-variant"
                                     }`}
                                 >
@@ -389,7 +390,7 @@ export default function UserSearchModal({
                                                 >
                                                     {room.name}
                                                 </span>
-                                                <span className="text-[10px] bg-surface-container border border-outline-variant text-on-surface-variant font-mono px-1.5 py-0.2 rounded">
+                                                <span className="text-xs bg-surface-container border border-outline-variant text-on-surface-variant font-mono px-1.5 py-0.2 rounded">
                                                     {t("newConversation.groupBadge")}
                                                 </span>
                                             </div>
@@ -404,7 +405,7 @@ export default function UserSearchModal({
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="text-xs text-on-surface-variant group-hover:text-primary p-1.5 flex-shrink-0 hidden sm:inline text-[11px]">
+                                    <span className="text-xs text-on-surface-variant group-hover:text-primary p-1.5 flex-shrink-0 hidden sm:inline text-xs">
                                         {selected
                                             ? t("newConversation.openSelected")
                                             : t("newConversation.open")}
@@ -429,7 +430,7 @@ export default function UserSearchModal({
                                 onMouseEnter={() => setSelectedIndex(index)}
                                 className={`group flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition ${
                                     selected
-                                        ? "bg-primary/10 border-primary/30 border-l-2 border-l-primary shadow-sm"
+                                        ? "bg-primary-soft border-primary-border border-l-2 border-l-primary shadow-sm"
                                         : "border-transparent hover:bg-surface-container hover:border-outline-variant"
                                 }`}
                             >
@@ -440,12 +441,11 @@ export default function UserSearchModal({
                                             name={user.name}
                                             size="md"
                                         />
-                                        <span
-                                            className={`absolute bottom-0 right-0 w-2.5 h-2.5 border-2 border-surface-container-lowest rounded-full ${
-                                                online
-                                                    ? "bg-primary animate-pulse"
-                                                    : "bg-outline"
-                                            }`}
+                                        <PresenceDot
+                                            online={online}
+                                            size="sm"
+                                            borderClassName="border-surface-container-lowest"
+                                            className={`absolute bottom-0 right-0 ${online ? "animate-pulse" : ""}`}
                                         />
                                     </div>
                                     <div className="min-w-0">
@@ -455,7 +455,7 @@ export default function UserSearchModal({
                                             >
                                                 {user.name}
                                             </span>
-                                            <span className="text-[10px] bg-surface-container border border-outline-variant text-primary font-mono px-1.5 py-0.2 rounded">
+                                            <span className="text-xs bg-surface-container border border-outline-variant text-primary font-mono px-1.5 py-0.2 rounded">
                                                 #{user.publicId}
                                             </span>
                                         </div>
@@ -492,14 +492,14 @@ export default function UserSearchModal({
                                                 strokeWidth={1.8}
                                             />
                                         </svg>
-                                        <span className="hidden sm:inline text-[11px]">
+                                        <span className="hidden sm:inline text-xs">
                                             {t("newConversation.profile")}
                                         </span>
                                     </button>
                                     {busy ? (
                                         <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                                     ) : selected ? (
-                                        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-primary bg-primary/15 border border-primary/40 px-2 py-1 rounded-lg">
+                                        <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-primary bg-primary-soft border border-primary-border px-2 py-1 rounded-lg">
                                             <span className="font-mono text-xs">
                                                 ↵
                                             </span>{" "}
@@ -520,7 +520,7 @@ export default function UserSearchModal({
                                                     strokeWidth={1.8}
                                                 />
                                             </svg>
-                                            <span className="hidden sm:inline text-[11px]">
+                                            <span className="hidden sm:inline text-xs">
                                                 {t("newConversation.startChat")}
                                             </span>
                                         </span>
@@ -532,7 +532,7 @@ export default function UserSearchModal({
                 </div>
 
                 <div className="px-4 py-3 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
-                    <div className="flex items-center gap-3 font-mono text-[11px]">
+                    <div className="flex items-center gap-3 font-mono text-xs">
                         <span className="flex items-center gap-1">
                             <kbd className="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface">
                                 ↑↓

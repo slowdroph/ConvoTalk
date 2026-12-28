@@ -180,13 +180,13 @@ export default function SharedPostDialog({
             onClose={onClose}
             labelledBy={titleId}
             zClassName="z-[60]"
-            overlayClassName="bg-black/80"
+            overlayClassName="bg-overlay/80"
             panelClassName="w-full max-w-xl"
         >
             <div className="mb-2 flex items-center justify-between gap-3 px-1">
                 <h2
                     id={titleId}
-                    className="text-sm font-semibold text-slate-50"
+                    className="text-sm font-semibold text-on-surface"
                 >
                     {t("shared.title")}
                 </h2>
@@ -195,7 +195,7 @@ export default function SharedPostDialog({
                     data-autofocus="true"
                     onClick={onClose}
                     aria-label={t("shared.closeAria")}
-                    className={`rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white ${focusRingClasses}`}
+                    className={`rounded-lg p-1.5 text-on-overlay transition-colors hover:bg-overlay/40 hover:text-on-overlay ${focusRingClasses}`}
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -223,7 +223,7 @@ export default function SharedPostDialog({
 
             {!loading && error && (
                 <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 text-center">
-                    <p className="text-sm text-red-600 dark:text-red-400">
+                    <p className="text-sm text-error ">
                         {error}
                     </p>
                     <button

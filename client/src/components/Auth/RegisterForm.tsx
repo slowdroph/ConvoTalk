@@ -239,7 +239,7 @@ export default function RegisterForm() {
             {info && (
                 <div
                     role="status"
-                    className="rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary"
+                    className="rounded-xl border border-primary-border bg-primary-soft px-4 py-3 text-sm text-primary"
                 >
                     {info}
                 </div>
@@ -435,7 +435,7 @@ export default function RegisterForm() {
                                 </div>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed text-on-surface-variant">
+                            <p className="text-xs leading-relaxed text-on-surface-variant">
                                 {t("register.hints.birthdatePrivacy")}
                             </p>
                         </>
@@ -505,7 +505,7 @@ export default function RegisterForm() {
                                 </div>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed text-on-surface-variant">
+                            <p className="text-xs leading-relaxed text-on-surface-variant">
                                 {t("register.hints.location")}
                             </p>
                         </>
@@ -518,7 +518,7 @@ export default function RegisterForm() {
                                     <span className="text-xs font-semibold text-on-surface">
                                         {t("register.fields.spokenLanguages")}
                                     </span>
-                                    <span className="text-[11px] text-on-surface-variant">
+                                    <span className="text-xs text-on-surface-variant">
                                         {languages.length}/{MAX_LANGUAGES}
                                     </span>
                                 </div>
@@ -534,7 +534,7 @@ export default function RegisterForm() {
                                 <div className="max-h-56 space-y-3 overflow-y-auto pr-1 custom-scrollbar">
                                     {languageGroups.map((group) => (
                                         <div key={group.region}>
-                                            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                                            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                                                 {languageRegionLabel(group.region)}
                                             </p>
                                             <div className="flex flex-wrap gap-1.5">
@@ -555,10 +555,10 @@ export default function RegisterForm() {
                                                             aria-pressed={
                                                                 selected
                                                             }
-                                                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
+                                                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                                                                 selected
-                                                                    ? "border-primary/50 bg-primary/15 text-primary"
-                                                                    : "border-outline bg-surface-container text-on-surface-variant hover:border-primary/40 hover:text-primary"
+                                                                    ? "border-primary-border bg-primary-soft text-primary"
+                                                                    : "border-outline bg-surface-container text-on-surface-variant hover:border-primary-border hover:text-primary"
                                                             }`}
                                                         >
                                                             <LanguageFlag
@@ -575,7 +575,7 @@ export default function RegisterForm() {
                                     ))}
 
                                     {languageGroups.length === 0 && (
-                                        <p className="rounded-lg border border-dashed border-outline p-2.5 text-center text-[11px] text-on-surface-variant">
+                                        <p className="rounded-lg border border-dashed border-outline p-2.5 text-center text-xs text-on-surface-variant">
                                             {t("register.fields.noLanguages", {
                                                 query: languageQuery,
                                             })}
@@ -585,7 +585,7 @@ export default function RegisterForm() {
 
                                 {languages.length > 0 && (
                                     <div className="space-y-1.5 pt-1">
-                                        <span className="text-[11px] text-on-surface-variant">
+                                        <span className="text-xs text-on-surface-variant">
                                             {t("register.fields.levelsTitle")}
                                         </span>
                                         {languages.map((code) => {
@@ -597,7 +597,7 @@ export default function RegisterForm() {
                                                     key={code}
                                                     className="flex items-center justify-between gap-2 rounded-lg border border-outline bg-surface-container px-2.5 py-1.5"
                                                 >
-                                                    <span className="text-[11px] text-on-surface">
+                                                    <span className="text-xs text-on-surface">
                                                         <LanguageFlag
                                                             language={option.id}
                                                             fallbackEmoji={option.emoji}
