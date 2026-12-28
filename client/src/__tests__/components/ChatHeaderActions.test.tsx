@@ -35,13 +35,32 @@ describe("ChatHeaderActions", () => {
         const props = { ...baseProps };
         render(<ChatHeaderActions {...props} />);
 
-        fireEvent.click(screen.getByRole("button", { name: "Chamada de voz" }));
+        const callButton = screen.getByRole("button", { name: "Chamada de voz" });
+        expect(callButton).toHaveClass("hover:bg-primary-soft", "hover:text-primary");
+        fireEvent.click(callButton);
         fireEvent.click(screen.getByRole("button", { name: "Vídeo chamada" }));
         expect(props.onStartCall).toHaveBeenNthCalledWith(1, "audio");
         expect(props.onStartCall).toHaveBeenNthCalledWith(2, "video");
 
         openMenu();
-        expect(screen.getByText("2")).toBeInTheDocument();
+        expect(
+            document.querySelector('button[aria-haspopup="menu"]'),
+        ).toHaveClass(
+            "bg-primary-soft",
+            "text-primary",
+            "ring-primary-border",
+        );
+        expect(screen.getByText("2")).toHaveClass(
+            "bg-primary-soft",
+            "border-primary-border",
+            "text-primary",
+        );
+        expect(
+            screen.getByRole("menuitem", { name: "Buscar mensagens" }),
+        ).toHaveClass("text-on-surface", "hover:bg-primary-soft");
+        expect(
+            screen.getByRole("menuitem", { name: "Limpar conversa" }),
+        ).toHaveClass("text-danger", "hover:bg-danger-soft");
         fireEvent.click(
             screen.getByRole("menuitem", { name: "Buscar mensagens" }),
         );
@@ -93,6 +112,13 @@ describe("ChatHeaderActions", () => {
         expect(
             screen.getAllByText("Indisponível").length,
         ).toBeGreaterThanOrEqual(2);
+        expect(
+            screen.getByRole("menuitem", { name: "Buscar mensagens" }),
+        ).toHaveClass(
+            "bg-primary-soft",
+            "text-primary",
+            "ring-primary-border",
+        );
         fireEvent.click(
             screen.getByRole("menuitem", { name: "Desbloquear usuário" }),
         );

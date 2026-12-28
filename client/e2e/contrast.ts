@@ -213,6 +213,21 @@ export async function textGradientContrast(locator: Locator): Promise<number> {
     );
 }
 
+export async function borderContrast(locator: Locator): Promise<number> {
+    const paint = await paintOf(locator);
+    const border = await locator.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+            color: style.borderTopColor,
+            width: parseFloat(style.borderTopWidth),
+        };
+    });
+    if (!Number.isFinite(border.width) || border.width <= 0) {
+        throw new Error("Expected a visible top border");
+    }
+    return contrast(parseColor(border.color), parseColor(paint.parentBg));
+}
+
 export async function focusOutlineContrast(
     page: Page,
     locator: Locator,

@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { login } from "../helpers";
 import {
     actionContrast,
+    borderContrast,
     focusOutlineContrast,
     placeholderContrast,
     textGradientContrast,
@@ -21,6 +22,51 @@ async function useTheme(page: Page, theme: (typeof themes)[number]) {
     await page.addInitScript((value) => {
         window.localStorage.setItem("convo-talk-theme", value);
     }, theme);
+}
+
+async function usePendingEmailUser(page: Page) {
+    await page.route("**/api/auth/login", async (route) => {
+        const response = await route.fetch();
+        const body = (await response.json()) as {
+            user: Record<string, unknown>;
+        };
+        body.user = {
+            ...body.user,
+            emailPending: true,
+            pendingEmail: "pending@e2e.com",
+        };
+        await route.fulfill({
+            response,
+            body: JSON.stringify(body),
+            contentType: "application/json",
+        });
+    });
+}
+
+async function useSuggestedUserFixture(page: Page) {
+    await page.route("**/api/rooms", async (route) => {
+        await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: "[]",
+        });
+    });
+    await page.route("**/api/users/suggestions**", async (route) => {
+        await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify([
+                {
+                    _id: "suggested-ana",
+                    name: "Ana Suggestion",
+                    publicId: "ana-s",
+                    avatar: "",
+                    status: "",
+                    country: "BR",
+                },
+            ]),
+        });
+    });
 }
 
 for (const theme of themes) {
@@ -208,6 +254,374 @@ for (const theme of themes) {
             expect(
                 await actionContrast(message),
                 `${theme} friends message CTA hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+        });
+
+        test("settings feedback, selection, and destructive actions remain legible", async ({
+            page,
+        }) => {
+            await useTheme(page, theme);
+            await usePendingEmailUser(page);
+            await login(page, "alice@e2e.com", "senha123");
+            await page
+                .getByRole("link", { name: "Settings", exact: true })
+                .first()
+                .click();
+            await expect(page).toHaveURL(/\/settings$/);
+
+            const warning = page.locator(".bg-warning-surface");
+            await expect(warning).toBeVisible();
+            await expect(warning).toContainText("pending@e2e.com");
+            expect(
+                await actionContrast(warning),
+                `${theme} settings warning banner`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const activeTab = page
+                .getByRole("button", { name: "Account", exact: true })
+                .first();
+            await expect(activeTab).toBeVisible();
+            expect(
+                await actionContrast(activeTab),
+                `${theme} active settings tab`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await borderContrast(activeTab),
+                `${theme} active settings tab border`,
+            ).toBeGreaterThanOrEqual(3);
+
+            const focus = await focusOutlineContrast(page, activeTab);
+            expect(focus.focusVisible, `${theme} settings focus-visible`).toBe(true);
+            expect(focus.style, `${theme} settings focus outline style`).not.toBe(
+                "none",
+            );
+            expect(
+                focus.width,
+                `${theme} settings focus outline width`,
+            ).toBeGreaterThanOrEqual(2);
+            expect(
+                focus.ratio,
+                `${theme} settings focus outline contrast`,
+            ).toBeGreaterThanOrEqual(3);
+
+            const breadcrumb = page.locator(
+                'nav[aria-label="Breadcrumb"] .text-primary',
+            );
+            await expect(breadcrumb).toBeVisible();
+            expect(
+                await actionContrast(breadcrumb),
+                `${theme} settings active breadcrumb`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const save = page.getByRole("button", {
+                name: "Save changes",
+                exact: true,
+            });
+            await expect(save).toBeVisible();
+            expect(
+                await actionContrast(save),
+                `${theme} settings save`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await save.hover();
+            expect(
+                await actionContrast(save),
+                `${theme} settings save hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            let saveAttempt = 0;
+            await page.route("**/api/user/profile", async (route) => {
+                if (route.request().method() !== "PUT") {
+                    await route.continue();
+                    return;
+                }
+                saveAttempt += 1;
+                if (saveAttempt === 1) {
+                    const user = await page.evaluate(
+                        () =>
+                            JSON.parse(
+                                window.localStorage.getItem("user") ?? "{}",
+                            ) as Record<string, unknown>,
+                    );
+                    await route.fulfill({
+                        status: 200,
+                        contentType: "application/json",
+                        body: JSON.stringify(user),
+                    });
+                } else {
+                    await route.fulfill({
+                        status: 500,
+                        contentType: "application/json",
+                        body: JSON.stringify({
+                            error: { message: "Profile save failed" },
+                        }),
+                    });
+                }
+            });
+
+            await save.click();
+            const success = page.locator(".bg-success-surface");
+            await expect(success).toBeVisible();
+            await expect(success).toContainText("Account updated successfully!");
+            expect(
+                await actionContrast(success),
+                `${theme} settings success banner`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            await save.click();
+            const error = page.locator(".bg-error-surface");
+            await expect(error).toBeVisible();
+            await expect(error).toContainText("Profile save failed");
+            expect(
+                await actionContrast(error),
+                `${theme} settings error banner`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            await page
+                .getByRole("button", { name: "Security & Access", exact: true })
+                .first()
+                .click();
+            const changePassword = page.getByRole("button", {
+                name: "Change password",
+                exact: true,
+            });
+            await expect(changePassword).toBeVisible();
+            expect(
+                await actionContrast(changePassword),
+                `${theme} password submit`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await changePassword.hover();
+            expect(
+                await actionContrast(changePassword),
+                `${theme} password submit hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            await page
+                .getByRole("button", { name: "Active Sessions", exact: true })
+                .first()
+                .click();
+            const currentBadge = page
+                .locator(".bg-primary-soft.text-primary.border-primary-border")
+                .filter({ hasText: /^Current$/ })
+                .first();
+            await expect(currentBadge).toBeVisible({ timeout: 10_000 });
+            expect(
+                await actionContrast(currentBadge),
+                `${theme} current session badge`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const signOut = page.getByRole("button", {
+                name: "Sign out of this account",
+                exact: true,
+            });
+            await expect(signOut).toBeVisible();
+            expect(
+                await actionContrast(signOut),
+                `${theme} sign out action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await signOut.hover();
+            expect(
+                await actionContrast(signOut),
+                `${theme} sign out action hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const dangerTab = page
+                .getByRole("button", { name: "Danger Zone", exact: true })
+                .first();
+            await dangerTab.click();
+            await expect(dangerTab).toHaveClass(/bg-danger-soft/);
+            expect(
+                await actionContrast(dangerTab),
+                `${theme} danger tab`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await borderContrast(dangerTab),
+                `${theme} danger tab border`,
+            ).toBeGreaterThanOrEqual(3);
+        });
+
+        test("chat header menu states remain legible", async ({ page }) => {
+            await useTheme(page, theme);
+            await login(page, "alice@e2e.com", "senha123");
+
+            const trigger = page.locator('button[aria-haspopup="menu"]').first();
+            await expect(trigger).toBeVisible({ timeout: 10_000 });
+            await trigger.click();
+            await expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+            const search = page.getByRole("menuitem", {
+                name: "Search messages",
+                exact: true,
+            });
+            await expect(search).toBeVisible();
+            expect(
+                await actionContrast(trigger),
+                `${theme} selected menu trigger`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await actionContrast(search),
+                `${theme} menu item`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await search.hover();
+            expect(
+                await actionContrast(search),
+                `${theme} menu item hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const clear = page.getByRole("menuitem", {
+                name: "Clear conversation",
+                exact: true,
+            });
+            expect(
+                await actionContrast(clear),
+                `${theme} destructive menu item`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await clear.hover();
+            expect(
+                await actionContrast(clear),
+                `${theme} destructive menu item hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            await search.click();
+            await expect(trigger).toHaveAttribute("aria-expanded", "false");
+            await trigger.click();
+            const selectedSearch = page.getByRole("menuitem", {
+                name: "Search messages",
+                exact: true,
+            });
+            await expect(selectedSearch).toBeVisible();
+            await expect(selectedSearch).toHaveClass(/bg-primary-soft/);
+            expect(
+                await actionContrast(selectedSearch),
+                `${theme} selected menu item`,
+            ).toBeGreaterThanOrEqual(4.5);
+        });
+
+        test("suggested users controls remain legible and reachable", async ({
+            page,
+        }) => {
+            await useTheme(page, theme);
+            await useSuggestedUserFixture(page);
+
+            await login(page, "alice@e2e.com", "senha123");
+            await expect(page.getByText("Ana Suggestion")).toBeVisible({
+                timeout: 10_000,
+            });
+
+            const chat = page
+                .getByRole("button", { name: "Chat", exact: true })
+                .first();
+            const profile = page.getByRole("button", {
+                name: "View Ana Suggestion's profile",
+                exact: true,
+            });
+            await expect(chat).toBeVisible();
+            await expect(profile).toBeVisible();
+
+            expect(
+                await actionContrast(chat),
+                `${theme} suggested chat action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await chat.hover();
+            expect(
+                await actionContrast(chat),
+                `${theme} suggested chat action hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            expect(
+                await actionContrast(profile),
+                `${theme} suggested profile action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            await profile.hover();
+            expect(
+                await actionContrast(profile),
+                `${theme} suggested profile action hover`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const offline = page.locator("p.text-presence-offline").first();
+            await expect(offline).toBeVisible();
+            expect(
+                await actionContrast(offline),
+                `${theme} suggested offline presence`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            for (const button of [chat, profile]) {
+                const box = await button.boundingBox();
+                expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+                expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+            }
+        });
+
+        test("mobile settings and suggested users remain legible", async ({
+            page,
+        }) => {
+            await page.setViewportSize({ width: 390, height: 844 });
+            await useTheme(page, theme);
+            await usePendingEmailUser(page);
+            await useSuggestedUserFixture(page);
+
+            await login(page, "alice@e2e.com", "senha123");
+            await expect(page.getByText("Ana Suggestion")).toBeVisible({
+                timeout: 10_000,
+            });
+
+            const chat = page
+                .getByRole("button", { name: "Chat", exact: true })
+                .first();
+            const profile = page.getByRole("button", {
+                name: "View Ana Suggestion's profile",
+                exact: true,
+            });
+            await expect(chat).toBeVisible();
+            await expect(profile).toBeVisible();
+            expect(
+                await actionContrast(chat),
+                `${theme} mobile suggested chat action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await actionContrast(profile),
+                `${theme} mobile suggested profile action`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            for (const button of [chat, profile]) {
+                const box = await button.boundingBox();
+                expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+                expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+            }
+
+            await page
+                .getByRole("link", { name: "Settings", exact: true })
+                .last()
+                .click();
+            await expect(page).toHaveURL(/\/settings$/);
+
+            const warning = page.locator(".bg-warning-surface");
+            await expect(warning).toBeVisible();
+            expect(
+                await actionContrast(warning),
+                `${theme} mobile settings warning`,
+            ).toBeGreaterThanOrEqual(4.5);
+
+            const activeTab = page
+                .getByRole("button", { name: "Account", exact: true })
+                .last();
+            await expect(activeTab).toBeVisible();
+            expect(
+                await actionContrast(activeTab),
+                `${theme} mobile active settings tab`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await borderContrast(activeTab),
+                `${theme} mobile active settings tab border`,
+            ).toBeGreaterThanOrEqual(3);
+
+            const save = page.getByRole("button", {
+                name: "Save changes",
+                exact: true,
+            });
+            await expect(save).toBeVisible();
+            expect(
+                await actionContrast(save),
+                `${theme} mobile settings save`,
             ).toBeGreaterThanOrEqual(4.5);
         });
     });

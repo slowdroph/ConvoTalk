@@ -79,7 +79,7 @@ export default function SessionManager() {
                         onClick={handleRemoveAll}
                         disabled={removingAll}
                         aria-label={t("sessions.endAllAria")}
-                        className="inline-flex min-h-11 items-center self-start rounded px-2 text-xs font-medium text-red-400 hover:text-red-300 hover:underline disabled:opacity-50 sm:self-auto cursor-pointer"
+                        className="inline-flex min-h-11 items-center self-start rounded px-2 text-xs font-medium text-danger hover:underline disabled:opacity-50 sm:self-auto cursor-pointer"
                     >
                         {removingAll
                             ? t("sessions.ending")
@@ -89,8 +89,8 @@ export default function SessionManager() {
             </div>
 
             {error && (
-                <div role="alert" className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-                    <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div role="alert" className="bg-error-surface border border-error-border text-error px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                    <svg className="w-4 h-4 shrink-0 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>{error}</span>
@@ -119,7 +119,7 @@ export default function SessionManager() {
                             key={session._id}
                             className={`p-3.5 rounded-xl border transition flex items-center justify-between gap-3 ${
                                 session.current
-                                    ? "border-emerald-500/40 bg-gradient-to-r from-emerald-950/30 to-noir-surface-alt"
+                                    ? "border-primary-border bg-primary-soft"
                                     : "border-noir-border bg-noir-surface-alt/50 hover:border-noir-border-light"
                             }`}
                         >
@@ -127,7 +127,7 @@ export default function SessionManager() {
                                 <div
                                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                                         session.current
-                                            ? "bg-emerald-500/20 border border-emerald-500/30 text-emerald-400"
+                                            ? "bg-primary-soft border border-primary-border text-primary"
                                             : "bg-noir-surface-alt/80 border border-noir-border-light text-noir-text-muted"
                                     }`}
                                 >
@@ -152,7 +152,7 @@ export default function SessionManager() {
                                             {session.deviceLabel || t("sessions.device")}
                                         </span>
                                         {session.current && (
-                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-400 border border-emerald-500/30">
+                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary-soft text-primary border border-primary-border">
                                                 {t("sessions.current")}
                                             </span>
                                         )}
@@ -160,7 +160,7 @@ export default function SessionManager() {
                                     <div className="flex items-center gap-2 text-[11px] text-noir-text-muted font-mono mt-0.5">
                                         <span>{session.ip || t("sessions.unknownIp")}</span>
                                         <span>•</span>
-                                        <span className={session.current ? "text-emerald-400" : "text-noir-text-muted"}>
+                                        <span className={session.current ? "text-primary" : "text-noir-text-muted"}>
                                             {session.current ? t("sessions.now") : formatTimeAgo(session.lastActiveAt)}
                                         </span>
                                     </div>
@@ -180,7 +180,7 @@ export default function SessionManager() {
                                             session.deviceLabel ||
                                             t("sessions.device"),
                                     })}
-                                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-red-400 transition hover:border-red-900/40 hover:bg-red-950/20 hover:text-red-300 disabled:opacity-50"
+                                    className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-danger transition hover:border-danger-border hover:bg-danger-soft disabled:opacity-50"
                                 >
                                     {removingId === session._id
                                         ? t("sessions.ending")
@@ -202,7 +202,7 @@ export default function SessionManager() {
                 <button
                     type="button"
                     onClick={() => void logout()}
-                    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-900/40 bg-red-950/20 px-4 py-2.5 text-xs font-semibold text-red-400 transition-colors hover:bg-red-900/30 hover:text-red-300 sm:w-auto"
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-xs font-semibold text-danger transition-colors hover:bg-danger hover:text-on-danger sm:w-auto"
                 >
                     <svg
                         className="h-4 w-4"

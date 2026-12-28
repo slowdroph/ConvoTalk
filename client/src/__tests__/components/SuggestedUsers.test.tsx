@@ -93,15 +93,37 @@ describe("SuggestedUsers", () => {
             screen.getByText(
                 i18n.t("chat:suggestions.userCount", { count: 2 }),
             ),
-        ).toBeInTheDocument();
-
-        fireEvent.click(
-            screen.getByRole("button", {
-                name: i18n.t("chat:suggestions.viewProfileOf", {
-                    name: "Ana",
-                }),
-            }),
+        ).toHaveClass("text-primary");
+        expect(
+            screen.getByText(i18n.t("chat:suggestions.online")).closest("p"),
+        ).toHaveClass("text-presence-online");
+        expect(screen.getByText("Ana").closest("li")).toHaveClass(
+            "bg-surface-container",
+            "border-outline-variant",
         );
+        for (const chatButton of screen.getAllByRole("button", {
+            name: i18n.t("chat:suggestions.chat"),
+        })) {
+            expect(chatButton).toHaveClass(
+                "bg-primary",
+                "text-on-primary",
+                "min-h-11",
+            );
+        }
+
+        const profileButton = screen.getByRole("button", {
+            name: i18n.t("chat:suggestions.viewProfileOf", {
+                name: "Ana",
+            }),
+        });
+        expect(profileButton).toHaveClass(
+            "min-h-11",
+            "min-w-11",
+            "hover:bg-primary-soft",
+            "hover:text-primary",
+        );
+
+        fireEvent.click(profileButton);
         expect(navigateMock).toHaveBeenCalledWith("/profile/u1");
     });
 
@@ -140,19 +162,19 @@ describe("SuggestedUsers", () => {
             new Error("Falha ao buscar sugestões"),
         );
         render(<SuggestedUsers onConversationCreated={vi.fn()} />);
-        expect(await screen.findByRole("alert")).toHaveTextContent(
-            "Falha ao buscar sugestões",
-        );
+        const errorAlert = await screen.findByRole("alert");
+        expect(errorAlert).toHaveTextContent("Falha ao buscar sugestões");
+        expect(errorAlert).toHaveClass("text-error");
 
         getMock.mockResolvedValueOnce({ data: [baseUsers[0]] } as never);
         createDirectRoomMock.mockRejectedValueOnce(
             new Error("Não foi possível criar"),
         );
-        fireEvent.click(
-            screen.getByRole("button", {
-                name: i18n.t("chat:suggestions.retry"),
-            }),
-        );
+        const retryButton = screen.getByRole("button", {
+            name: i18n.t("chat:suggestions.retry"),
+        });
+        expect(retryButton).toHaveClass("text-primary", "hover:text-primary-hover");
+        fireEvent.click(retryButton);
         expect(await screen.findByText("Ana")).toBeInTheDocument();
 
         fireEvent.click(

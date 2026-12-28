@@ -32,8 +32,14 @@ describe("PasswordForm", () => {
         fireEvent.change(confirm, { target: { value: "outraSenha1" } });
 
         fireEvent.submit(form);
-        expect(await screen.findByRole("alert")).toHaveTextContent(
+        const mismatchAlert = await screen.findByRole("alert");
+        expect(mismatchAlert).toHaveTextContent(
             i18n.t("settings:password.mismatch"),
+        );
+        expect(mismatchAlert).toHaveClass(
+            "bg-error-surface",
+            "border-error-border",
+            "text-error",
         );
         expect(apiPut).not.toHaveBeenCalled();
 
@@ -64,12 +70,24 @@ describe("PasswordForm", () => {
                 newPassword: "novaSenha1",
             }),
         );
-        expect(await screen.findByRole("alert")).toHaveTextContent(
+        const successAlert = await screen.findByRole("alert");
+        expect(successAlert).toHaveTextContent(
             i18n.t("settings:password.success"),
+        );
+        expect(successAlert).toHaveClass(
+            "bg-success-surface",
+            "border-success-border",
+            "text-success",
         );
         expect(current).toHaveValue("");
         expect(next).toHaveValue("");
         expect(confirm).toHaveValue("");
+
+        const submit = screen.getByRole("button", {
+            name: i18n.t("settings:password.submit"),
+        });
+        expect(submit).toHaveClass("bg-primary", "text-on-primary");
+        expect(submit).not.toHaveClass("bg-emerald-500");
     });
 
     it("exibe erro da API e preserva os valores", async () => {
@@ -91,8 +109,12 @@ describe("PasswordForm", () => {
 
         fireEvent.submit(form);
 
-        expect(await screen.findByRole("alert")).toHaveTextContent(
-            i18n.t("errors:VALIDATION_ERROR"),
+        const errorAlert = await screen.findByRole("alert");
+        expect(errorAlert).toHaveTextContent(i18n.t("errors:VALIDATION_ERROR"));
+        expect(errorAlert).toHaveClass(
+            "bg-error-surface",
+            "border-error-border",
+            "text-error",
         );
         expect(current).toHaveValue("atual123");
         expect(next).toHaveValue("novaSenha1");

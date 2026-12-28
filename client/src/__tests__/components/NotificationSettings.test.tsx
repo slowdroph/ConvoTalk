@@ -98,7 +98,7 @@ describe("NotificationSettings", () => {
     it("mantém push desativado quando permissão é negada", async () => {
         notificationPermission = "default";
         requestPermission.mockResolvedValue("denied");
-        render(<NotificationSettings />);
+        const { container } = render(<NotificationSettings />);
         const browserSwitch = screen.getAllByRole("switch")[1];
 
         fireEvent.click(browserSwitch);
@@ -108,6 +108,16 @@ describe("NotificationSettings", () => {
             expect(browserSwitch).toHaveAttribute("aria-checked", "false"),
         );
         await waitFor(() => expect(browserSwitch).toBeDisabled());
+        const warning = container.querySelector(".bg-warning-surface");
+        expect(warning).not.toBeNull();
+        expect(warning).toHaveClass(
+            "bg-warning-surface",
+            "border-warning-border",
+            "text-warning",
+        );
+        expect(warning).toHaveTextContent(
+            i18n.t("settings:notifications.permissionDenied"),
+        );
         expect(subscribeToPush).not.toHaveBeenCalled();
         expect(localStorage.getItem("notifications:browser")).toBe("false");
     });

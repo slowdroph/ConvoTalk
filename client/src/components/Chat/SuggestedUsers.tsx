@@ -9,6 +9,10 @@ import { getErrorMessage } from "../../utils/errors";
 import { countryName } from "../../i18n/catalogs";
 import Avatar from "../ui/Avatar";
 import CountryFlag from "../ui/CountryFlag";
+import {
+    focusRingClasses,
+    primaryActionClasses,
+} from "../ui/buttonStyles";
 import type { PublicUser } from "../../types";
 
 const SUGGESTIONS_LIMIT = 8;
@@ -46,28 +50,30 @@ function SuggestedUserCard({
         user.status || (online ? t("suggestions.online") : t("suggestions.offline"));
 
     return (
-        <li className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-noir-card border border-noir-border hover:border-emerald-500/40 transition">
+        <li className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container border border-outline-variant hover:border-primary-border transition">
             <div className="relative">
                 <Avatar src={user.avatar} name={user.name} size="lg" />
                 <span
                     aria-hidden="true"
-                    className={`absolute bottom-1 right-1 w-3.5 h-3.5 border-2 border-noir-card rounded-full ${
-                        online ? "bg-emerald-500" : "bg-zinc-500"
+                    className={`absolute bottom-1 right-1 w-3.5 h-3.5 border-2 border-surface-container rounded-full ${
+                        online ? "bg-presence-online" : "bg-presence-offline"
                     }`}
                 />
             </div>
             <div className="min-w-0 w-full text-center">
-                <p className="font-medium text-sm text-noir-text-bright truncate">
+                <p className="font-medium text-sm text-on-surface truncate">
                     {user.name}
                 </p>
-                <p className="text-[11px] text-noir-text-muted font-mono truncate mt-0.5">
+                <p className="text-[11px] text-on-surface-variant font-mono truncate mt-0.5">
                     #{user.publicId}
                 </p>
                 <p
                     className={`mt-1 flex items-center justify-center gap-1.5 text-xs min-w-0 ${
-                        !user.status && online
-                            ? "text-emerald-400"
-                            : "text-noir-text-muted"
+                        !user.status
+                            ? online
+                                ? "text-presence-online"
+                                : "text-presence-offline"
+                            : "text-on-surface-variant"
                     }`}
                 >
                     {user.country && (
@@ -86,10 +92,10 @@ function SuggestedUserCard({
                     onClick={onStart}
                     disabled={busy}
                     aria-busy={busy}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-emerald-300 bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
                 >
                     {busy ? (
-                        <span className="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+                        <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                     ) : (
                         <svg
                             className="w-4 h-4"
@@ -114,7 +120,7 @@ function SuggestedUserCard({
                     aria-label={t("suggestions.viewProfileOf", {
                         name: user.name,
                     })}
-                    className="p-2 rounded-xl text-noir-text-muted border border-noir-border hover:text-emerald-400 hover:bg-noir-surface-alt hover:border-emerald-500/40 transition"
+                    className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-outline-variant p-2 text-on-surface-variant transition hover:border-primary-border hover:bg-primary-soft hover:text-primary ${focusRingClasses}`}
                 >
                     <svg
                         className="w-4 h-4"
@@ -205,12 +211,12 @@ export default function SuggestedUsers({
                         <div
                             key={i}
                             aria-hidden="true"
-                            className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-noir-card border border-noir-border animate-pulse"
+                            className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container border border-outline-variant animate-pulse"
                         >
-                            <div className="w-20 h-20 rounded-full bg-noir-border/50" />
-                            <div className="h-3 w-24 rounded bg-noir-border/50" />
-                            <div className="h-2.5 w-16 rounded bg-noir-border/30" />
-                            <div className="h-8 w-full rounded-xl bg-noir-border/40" />
+                            <div className="w-20 h-20 rounded-full bg-outline-variant/50" />
+                            <div className="h-3 w-24 rounded bg-outline-variant/50" />
+                            <div className="h-2.5 w-16 rounded bg-outline-variant/30" />
+                            <div className="h-8 w-full rounded-xl bg-outline-variant/40" />
                         </div>
                     ))}
                 </div>
@@ -221,7 +227,7 @@ export default function SuggestedUsers({
     if (error) {
         return (
             <div className="w-full max-w-5xl mx-auto text-center">
-                <p role="alert" className="text-red-400 text-sm mb-2">
+                <p role="alert" className="text-error text-sm mb-2">
                     {error}
                 </p>
                 <button
@@ -229,7 +235,7 @@ export default function SuggestedUsers({
                         const controller = new AbortController();
                         fetchSuggestions(controller.signal);
                     }}
-                    className="text-emerald-400 hover:text-emerald-300 text-sm font-medium transition"
+                    className="text-primary hover:text-primary-hover text-sm font-medium transition"
                 >
                     {t("suggestions.retry")}
                 </button>
@@ -244,10 +250,10 @@ export default function SuggestedUsers({
     return (
         <div className="w-full max-w-5xl mx-auto">
             <div className="flex items-center justify-between mb-3 px-1">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-noir-text-muted">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                     {t("suggestions.title")}
                 </h4>
-                <span className="text-[10px] font-mono text-emerald-400/80 lowercase">
+                <span className="text-[10px] font-mono text-primary lowercase">
                     {t("suggestions.userCount", { count: users.length })}
                 </span>
             </div>

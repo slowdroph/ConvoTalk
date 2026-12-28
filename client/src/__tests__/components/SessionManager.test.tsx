@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import SessionManager from "../../components/Settings/SessionManager";
+import i18n from "../../i18n";
 import type { Session } from "../../types";
 
 const { logoutMock, showToastMock, useSessionsMock } = vi.hoisted(() => ({
@@ -47,11 +48,26 @@ describe("SessionManager", () => {
     });
 
     it("encerra a sessão atual em um único clique", () => {
-        render(<SessionManager />);
+        const { container } = render(<SessionManager />);
 
-        fireEvent.click(
-            screen.getByRole("button", { name: "Sair desta conta" }),
+        const currentCard = container.querySelector(
+            ".bg-primary-soft.border-primary-border",
         );
+        expect(currentCard).not.toBeNull();
+        expect(currentCard).toHaveClass(
+            "bg-primary-soft",
+            "border-primary-border",
+        );
+
+        const signOut = screen.getByRole("button", {
+            name: i18n.t("settings:sessions.signOut"),
+        });
+        expect(signOut).toHaveClass(
+            "text-danger",
+            "bg-danger-soft",
+            "border-danger-border",
+        );
+        fireEvent.click(signOut);
 
         expect(logoutMock).toHaveBeenCalledTimes(1);
     });
@@ -68,10 +84,41 @@ describe("SessionManager", () => {
         render(<SessionManager />);
 
         expect(
-            screen.getByRole("button", { name: "Encerrar sessão Chrome" }),
-        ).toBeInTheDocument();
+            screen.getByRole("button", {
+                name: i18n.t("settings:sessions.endAria", {
+                    device: "Chrome",
+                }),
+            }),
+        ).toHaveClass("text-danger");
         expect(
-            screen.getByRole("button", { name: "Sair desta conta" }),
-        ).toBeInTheDocument();
+            screen.getByRole("button", {
+                name: i18n.t("settings:sessions.endAllAria"),
+            }),
+        ).toHaveClass("text-danger");
+        expect(
+            screen.getByRole("button", {
+                name: i18n.t("settings:sessions.signOut"),
+            }),
+        ).toHaveClass("text-danger");
+    });
+
+    it("exibe erro de sessões com tokens de erro", () => {
+        useSessionsMock.mockReturnValue({
+            sessions: [],
+            loading: false,
+            error: "Falha ao carregar sessões",
+            removeSession: vi.fn(),
+            removeAllOtherSessions: vi.fn(),
+        });
+
+        render(<SessionManager />);
+
+        const alert = screen.getByRole("alert");
+        expect(alert).toHaveTextContent("Falha ao carregar sessões");
+        expect(alert).toHaveClass(
+            "bg-error-surface",
+            "border-error-border",
+            "text-error",
+        );
     });
 });

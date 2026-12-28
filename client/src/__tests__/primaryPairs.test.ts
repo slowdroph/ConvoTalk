@@ -25,6 +25,18 @@ const retiredPairs: Array<[string, RegExp]> = [
         "primary-container fill with white text",
         /bg-primary-container[^\n]*text-white/,
     ],
+    [
+        "emerald-500 fill with zinc-950 text",
+        /bg-emerald-500[^\n]*\btext-zinc-950\b|\btext-zinc-950\b[^\n]*bg-emerald-500/,
+    ],
+    [
+        "dark-only emerald selected pair",
+        /bg-emerald-600\/15[^\n]*text-emerald-300|text-emerald-300[^\n]*bg-emerald-600\/15/,
+    ],
+    [
+        "dark-only amber warning text",
+        /bg-amber-500\/10[^\n]*(?<!dark:)text-amber-300/,
+    ],
 ];
 
 describe("retired primary color pairs", () => {

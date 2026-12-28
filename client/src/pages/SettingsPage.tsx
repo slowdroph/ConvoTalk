@@ -144,10 +144,10 @@ export default function SettingsPage() {
                 className={`flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition ${
                     isActive
                         ? isDanger
-                            ? "text-red-400 bg-red-950/20 border-red-500/30"
-                            : "text-emerald-400 bg-noir-card border-emerald-500/30"
+                            ? "text-danger bg-danger-soft border-danger-border"
+                            : "text-primary bg-primary-soft border-primary-border"
                         : isDanger
-                          ? "text-red-400/80 hover:text-red-300 hover:bg-red-950/20 border-transparent"
+                          ? "text-danger hover:bg-danger-soft border-transparent"
                           : "text-noir-text-muted hover:text-noir-text-bright hover:bg-noir-surface-alt/60 border-transparent"
                 }`}
             >
@@ -165,7 +165,7 @@ export default function SettingsPage() {
                 {isActive && (
                     <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                            isDanger ? "bg-red-400" : "bg-emerald-400"
+                            isDanger ? "bg-danger" : "bg-primary"
                         }`}
                     />
                 )}
@@ -224,7 +224,7 @@ export default function SettingsPage() {
                             {t("title")}
                         </span>
                         <span>/</span>
-                        <span className="text-emerald-400 font-medium truncate">
+                        <span className="text-primary font-medium truncate">
                             {t(`categories.${currentTab.category}`)}
                         </span>
                     </nav>
@@ -263,8 +263,8 @@ export default function SettingsPage() {
                                     className={`inline-flex min-h-11 items-center rounded-xl border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                                         activeTab === tab.id
                                             ? tab.id === "danger"
-                                                ? "text-red-400 bg-red-950/30 border-red-500/40"
-                                                : "text-emerald-400 bg-noir-card border-emerald-500/30"
+                                                ? "text-danger bg-danger-soft border-danger-border"
+                                                : "text-primary bg-primary-soft border-primary-border"
                                             : "text-noir-text-muted bg-noir-surface/60 border-noir-border hover:text-noir-text-bright"
                                     }`}
                                 >

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
+import { primaryActionClasses } from "../ui/buttonStyles";
 
 export default function PasswordForm() {
     const { t } = useTranslation("settings");
@@ -57,8 +58,8 @@ export default function PasswordForm() {
             </div>
 
             {success && (
-                <div role="alert" className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-                    <svg className="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div role="alert" className="bg-success-surface border border-success-border text-success px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                    <svg className="w-4 h-4 shrink-0 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     <span>{success}</span>
@@ -66,8 +67,8 @@ export default function PasswordForm() {
             )}
 
             {error && (
-                <div role="alert" className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-                    <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div role="alert" className="bg-error-surface border border-error-border text-error px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                    <svg className="w-4 h-4 shrink-0 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>{error}</span>
@@ -201,7 +202,7 @@ export default function PasswordForm() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold tracking-wide text-zinc-950 shadow-md shadow-emerald-500/20 transition hover:scale-[1.01] hover:bg-emerald-400 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                        className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide shadow-md shadow-primary/20 transition hover:scale-[1.01] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${primaryActionClasses}`}
                     >
                         {loading ? t("password.submitting") : t("password.submit")}
                     </button>

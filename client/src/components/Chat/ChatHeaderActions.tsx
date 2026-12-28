@@ -19,11 +19,13 @@ interface ChatHeaderActionsProps {
     pinnedCount?: number;
 }
 
-const callButtonClass = `hidden min-h-11 min-w-11 items-center justify-center p-2 sm:inline-flex sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-emerald-600 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt disabled:opacity-40 disabled:cursor-not-allowed ${focusRingClasses}`;
+const callButtonClass = `hidden min-h-11 min-w-11 items-center justify-center p-2 sm:inline-flex sm:p-2.5 rounded-xl transition-colors text-on-surface-variant hover:text-primary hover:bg-primary-soft disabled:opacity-40 disabled:cursor-not-allowed ${focusRingClasses}`;
 
-const menuItemClass = `flex min-h-11 w-full items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition group ${focusRingClasses}`;
+const menuItemBaseClass = `flex min-h-11 w-full items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition group ${focusRingClasses}`;
+const menuItemClass = `${menuItemBaseClass} text-on-surface hover:bg-primary-soft hover:text-primary`;
+const dangerMenuItemClass = `${menuItemBaseClass} text-danger hover:bg-danger-soft`;
 
-const moreButtonClass = `inline-flex min-h-11 min-w-11 items-center justify-center p-2 sm:p-2.5 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-noir-text-muted dark:hover:text-noir-text-bright dark:hover:bg-noir-surface-alt ${focusRingClasses}`;
+const moreButtonClass = `inline-flex min-h-11 min-w-11 items-center justify-center p-2 sm:p-2.5 rounded-xl transition-colors ${focusRingClasses}`;
 
 export default function ChatHeaderActions({
     roomType,
@@ -105,7 +107,7 @@ export default function ChatHeaderActions({
                         </button>
                     </Tooltip>
                     <div
-                        className="hidden sm:block h-6 w-px bg-noir-border mx-1"
+                        className="hidden sm:block h-6 w-px bg-outline-variant mx-1"
                         aria-hidden="true"
                     />
                 </>
@@ -118,8 +120,8 @@ export default function ChatHeaderActions({
                             {...ariaProps}
                             className={`${moreButtonClass} ${
                                 ariaProps["aria-expanded"]
-                                    ? "text-emerald-400 bg-emerald-600/15 ring-1 ring-inset ring-emerald-600/30"
-                                    : ""
+                                    ? "bg-primary-soft text-primary ring-1 ring-inset ring-primary-border"
+                                    : "text-on-surface-variant hover:bg-primary-soft hover:text-primary"
                             }`}
                         >
                             <svg
@@ -146,12 +148,12 @@ export default function ChatHeaderActions({
                             <button
                                 onClick={() => onStartCall("audio")}
                                 disabled={callDisabled}
-                                className={`${menuItemClass} text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed`}
+                                className={`${menuItemClass} disabled:opacity-40 disabled:cursor-not-allowed`}
                                 role="menuitem"
                             >
                                 <span className="flex items-center gap-2.5">
                                     <svg
-                                        className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                        className="w-4 h-4"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -166,7 +168,7 @@ export default function ChatHeaderActions({
                                     <span>{t("header.voiceCall")}</span>
                                 </span>
                                 {callDisabled && (
-                                    <span className="text-[10px] text-noir-text-muted">
+                                    <span className="text-[10px] text-on-surface-variant">
                                         {t("actions.unavailable")}
                                     </span>
                                 )}
@@ -174,12 +176,12 @@ export default function ChatHeaderActions({
                             <button
                                 onClick={() => onStartCall("video")}
                                 disabled={callDisabled}
-                                className={`${menuItemClass} text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed`}
+                                className={`${menuItemClass} disabled:opacity-40 disabled:cursor-not-allowed`}
                                 role="menuitem"
                             >
                                 <span className="flex items-center gap-2.5">
                                     <svg
-                                        className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                        className="w-4 h-4"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -194,13 +196,13 @@ export default function ChatHeaderActions({
                                     <span>{t("header.videoCall")}</span>
                                 </span>
                                 {callDisabled && (
-                                    <span className="text-[10px] text-noir-text-muted">
+                                    <span className="text-[10px] text-on-surface-variant">
                                         {t("actions.unavailable")}
                                     </span>
                                 )}
                             </button>
                         </div>
-                        <div className="my-1.5 border-t border-noir-border/60 sm:hidden" />
+                        <div className="my-1.5 border-t border-outline-variant sm:hidden" />
                     </>
                 )}
 
@@ -208,16 +210,16 @@ export default function ChatHeaderActions({
                 <div className="space-y-0.5">
                     <button
                         onClick={onToggleSearch}
-                        className={`${menuItemClass} ${
+                        className={`${menuItemBaseClass} ${
                             searchOpen
-                                ? "bg-emerald-600/15 text-emerald-300"
-                                : "text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300"
+                                ? "bg-primary-soft text-primary ring-1 ring-inset ring-primary-border"
+                                : "text-on-surface hover:bg-primary-soft hover:text-primary"
                         }`}
                         role="menuitem"
                     >
                         <span className="flex items-center gap-2.5">
                             <svg
-                                className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                className="w-4 h-4"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -234,12 +236,12 @@ export default function ChatHeaderActions({
                     </button>
                     <button
                         onClick={onOpenPinned}
-                        className={`${menuItemClass} text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300`}
+                        className={menuItemClass}
                         role="menuitem"
                     >
                         <span className="flex items-center gap-2.5">
                             <svg
-                                className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                className="w-4 h-4"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -254,7 +256,7 @@ export default function ChatHeaderActions({
                             <span>{t("actions.pinnedMessages")}</span>
                         </span>
                         {pinnedCount > 0 && (
-                            <span className="px-1.5 py-0.2 rounded-full bg-noir-surface border border-noir-border text-[10px] text-emerald-400 font-mono">
+                            <span className="px-1.5 py-0.2 rounded-full bg-primary-soft border border-primary-border text-[10px] text-primary font-mono">
                                 {pinnedCount}
                             </span>
                         )}
@@ -262,18 +264,18 @@ export default function ChatHeaderActions({
                 </div>
 
                 {/* Divisor */}
-                <div className="my-1.5 border-t border-noir-border/60" />
+                <div className="my-1.5 border-t border-outline-variant" />
 
                 {/* Grupo 2: Ações & Exportação */}
                 <div className="space-y-0.5">
                     <button
                         onClick={onOpenExport}
-                        className={`${menuItemClass} text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300`}
+                        className={menuItemClass}
                         role="menuitem"
                     >
                         <span className="flex items-center gap-2.5">
                             <svg
-                                className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                className="w-4 h-4"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -291,12 +293,12 @@ export default function ChatHeaderActions({
                     {roomType === "group" && canManageGroup && (
                         <button
                             onClick={onOpenGroupSettings}
-                            className={`${menuItemClass} text-noir-text-bright hover:bg-emerald-600/15 hover:text-emerald-300`}
+                            className={menuItemClass}
                             role="menuitem"
                         >
                             <span className="flex items-center gap-2.5">
                                 <svg
-                                    className="w-4 h-4 text-noir-text-muted group-hover:text-emerald-400 transition"
+                                    className="w-4 h-4"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -321,19 +323,19 @@ export default function ChatHeaderActions({
                 </div>
 
                 {/* Divisor */}
-                <div className="my-1.5 border-t border-noir-border/60" />
+                <div className="my-1.5 border-t border-outline-variant" />
 
                 {/* Grupo 3: Zona de Alerta / Risco */}
                 <div className="space-y-0.5">
                     {roomType === "direct" && (
                         <button
                             onClick={onToggleBlock}
-                            className={`${menuItemClass} text-red-400/90 hover:bg-red-950/30 hover:text-red-300`}
+                            className={dangerMenuItemClass}
                             role="menuitem"
                         >
                             <span className="flex items-center gap-2.5">
                                 <svg
-                                    className="w-4 h-4 text-red-400/70 group-hover:text-red-400 transition"
+                                    className="w-4 h-4"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -355,12 +357,12 @@ export default function ChatHeaderActions({
                     )}
                     <button
                         onClick={onClearConversation}
-                        className={`${menuItemClass} text-red-400/90 hover:bg-red-950/30 hover:text-red-300`}
+                        className={dangerMenuItemClass}
                         role="menuitem"
                     >
                         <span className="flex items-center gap-2.5">
                             <svg
-                                className="w-4 h-4 text-red-400/70 group-hover:text-red-400 transition"
+                                className="w-4 h-4"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"

@@ -12,6 +12,8 @@ const { authState } = vi.hoisted(() => ({
             publicId: "ME",
             avatar: "",
             verified: true,
+            emailPending: false,
+            pendingEmail: "",
         },
         updateUser: vi.fn(),
     },
@@ -36,6 +38,8 @@ beforeEach(() => {
         publicId: "ME",
         avatar: "",
         verified: true,
+        emailPending: false,
+        pendingEmail: "",
     };
 });
 
@@ -63,7 +67,17 @@ describe("ProfileForm", () => {
             ...authState.user,
             name: "Novo Nome",
         });
-        expect(await screen.findByRole("alert")).toBeInTheDocument();
+        expect(await screen.findByRole("alert")).toHaveClass(
+            "bg-success-surface",
+            "border-success-border",
+            "text-success",
+        );
+
+        const submit = form.querySelector(
+            'button[type="submit"]',
+        ) as HTMLButtonElement;
+        expect(submit).toHaveClass("bg-primary", "text-on-primary");
+        expect(submit).not.toHaveClass("bg-emerald-500");
     });
 
     it("pede senha ao trocar email e trata alteração pendente", async () => {
@@ -100,7 +114,11 @@ describe("ProfileForm", () => {
         );
         await waitFor(() => expect(emailInput).toHaveValue("me@example.com"));
         expect(container.querySelector("#currentPassword")).toBeNull();
-        expect(await screen.findByRole("alert")).toBeInTheDocument();
+        expect(await screen.findByRole("alert")).toHaveClass(
+            "bg-success-surface",
+            "border-success-border",
+            "text-success",
+        );
     });
 
     it("exibe erro quando a API rejeita e não atualiza o usuário", async () => {
@@ -123,8 +141,30 @@ describe("ProfileForm", () => {
 
         fireEvent.submit(form);
 
-        expect(await screen.findByRole("alert")).toBeInTheDocument();
+        expect(await screen.findByRole("alert")).toHaveClass(
+            "bg-error-surface",
+            "border-error-border",
+            "text-error",
+        );
         expect(authState.updateUser).not.toHaveBeenCalled();
+    });
+
+    it("usa tokens de aviso para email pendente", () => {
+        authState.user = {
+            ...authState.user,
+            emailPending: true,
+            pendingEmail: "pending@example.com",
+        };
+        const { container } = render(<ProfileForm />);
+
+        const warning = container.querySelector(".bg-warning-surface");
+        expect(warning).not.toBeNull();
+        expect(warning).toHaveClass(
+            "bg-warning-surface",
+            "border-warning-border",
+            "text-warning",
+        );
+        expect(warning).toHaveTextContent("pending@example.com");
     });
 
     it("bloqueia edição do nome para usuário não verificado", () => {
