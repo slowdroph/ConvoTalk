@@ -32,8 +32,13 @@ import {
 import { SALT_ROUNDS, PUBLIC_USER_SELECT, PROFILE_USER_SELECT } from "../constants";
 import { logger } from "../config/logger";
 import { getSocketIO } from "../config/io";
-import { emitForceLogout } from "../utils/socket";
+import { emitForceLogout, removeUserFromRoomRealtime } from "../utils/socket";
 import { escapeRegex } from "../utils/regex";
+import {
+    deletePreferencesForRooms,
+    deleteUserPreferences,
+} from "./conversationPreference";
+import { invalidateRoom } from "../socket/roomCache";
 import { quotaSnapshot } from "./messageQuota";
 import {
     deleteFriendshipsForUser,
@@ -446,11 +451,15 @@ export async function deleteAccount(userId: string, password: string) {
     const myId = userId;
 
     const myRooms = await Room.find({ participants: myId })
-        .select("_id type")
+        .select("_id type participants")
         .lean();
     const myRoomIds = myRooms.map((r) => r._id);
+    const groupRoomIds = myRooms
+        .filter((r) => r.type === "group")
+        .map((r) => String(r._id));
 
-    const dmIds = myRooms.filter((r) => r.type === "direct").map((r) => r._id);
+    const dmRooms = myRooms.filter((r) => r.type === "direct");
+    const dmIds = dmRooms.map((r) => r._id);
 
     if (dmIds.length > 0) {
         const dmMessages = await Message.find({ room: { $in: dmIds } })
@@ -467,6 +476,60 @@ export async function deleteAccount(userId: string, password: string) {
         { _id: { $in: myRoomIds }, type: "group" },
         { $pull: { participants: myId, admins: myId } },
     );
+
+    for (const roomId of myRoomIds) {
+        invalidateRoom(String(roomId));
+    }
+
+    const preferenceCleanup = await Promise.allSettled([
+        deletePreferencesForRooms(dmIds.map(String)),
+        deleteUserPreferences(myId),
+    ]);
+    for (const result of preferenceCleanup) {
+        if (result.status === "rejected") {
+            logger.error(
+                { userId: myId, error: result.reason },
+                "failed to delete user conversation preferences",
+            );
+        }
+    }
+
+    const io = getSocketIO();
+    if (io) {
+        const detach = async (
+            targetUserId: string,
+            roomId: string,
+            reason: "deleted" | "removed",
+        ) => {
+            try {
+                await removeUserFromRoomRealtime(
+                    io,
+                    targetUserId,
+                    roomId,
+                    reason,
+                );
+            } catch (error) {
+                logger.error(
+                    { userId: myId, targetUserId, roomId, error },
+                    "failed to remove user from conversation room",
+                );
+            }
+        };
+
+        for (const dmRoom of dmRooms) {
+            const roomId = String(dmRoom._id);
+            const affectedUserIds = new Set(
+                (dmRoom.participants ?? []).map((id) => String(id)),
+            );
+            affectedUserIds.add(myId);
+            for (const affectedUserId of affectedUserIds) {
+                await detach(affectedUserId, roomId, "deleted");
+            }
+        }
+        for (const roomId of groupRoomIds) {
+            await detach(myId, roomId, "removed");
+        }
+    }
 
     const myMessages = await Message.find({ sender: myId })
         .select("attachments")

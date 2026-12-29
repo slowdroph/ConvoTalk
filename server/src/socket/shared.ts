@@ -6,8 +6,11 @@ import { getRoomInfo } from "./roomCache";
 import { getUserSocketIds } from "./onlineUsers";
 import { sendLocalizedPush } from "../services/pushNotification";
 import { parseMentionTokens, getUniqueMentionUserIds } from "../../../shared/mentions";
+import type { ConversationMessageEvent } from "../../../shared/types";
 import { getPushCopy } from "../i18n/push";
 import { logger } from "../config/logger";
+import { getMutedUserIdsForRoom } from "../services/conversationPreference";
+import { emitToUser } from "../utils/socket";
 
 export interface SenderInfo {
     name: string;
@@ -136,6 +139,12 @@ export async function triggerPushForRoom(
 
         if (finalRecipients.length === 0) return;
 
+        const mutedIds = await getMutedUserIdsForRoom(finalRecipients, roomId);
+        const pushRecipients = finalRecipients.filter(
+            (id) => !mutedIds.has(String(id)),
+        );
+        if (pushRecipients.length === 0) return;
+
         const roomTitle =
             room.type === "group" && room.name
                 ? `${senderName} (${room.name})`
@@ -148,7 +157,7 @@ export async function triggerPushForRoom(
                 : content
             : "";
 
-        await sendLocalizedPush(finalRecipients, (language) => ({
+        await sendLocalizedPush(pushRecipients, (language) => ({
             title: roomTitle,
             body: hasContent
                 ? truncatedBody
@@ -247,7 +256,13 @@ export async function triggerMentionNotifications(
             }
         }
 
-        await sendLocalizedPush(recipients, (language) => ({
+        const mutedIds = await getMutedUserIdsForRoom(recipients, roomId);
+        const pushRecipients = recipients.filter(
+            (id) => !mutedIds.has(String(id)),
+        );
+        if (pushRecipients.length === 0) return;
+
+        await sendLocalizedPush(pushRecipients, (language) => ({
             title: getPushCopy(language).mention(senderInfo.name),
             body:
                 message.content.length > 100
@@ -266,5 +281,46 @@ export async function triggerMentionNotifications(
         }));
     } catch (error) {
         logger.error({ error, roomId, senderId }, "failed to dispatch mention notification");
+    }
+}
+
+export async function emitConversationMessageHints(
+    io: SocketIOServer,
+    roomId: string,
+    senderId: string,
+    senderInfo: { name: string; avatar: string },
+    message: {
+        _id: Types.ObjectId;
+        content?: string | null;
+        createdAt: Date;
+        mentions?: Array<Types.ObjectId | string>;
+    },
+): Promise<void> {
+    const room = await getRoomInfo(roomId);
+    if (!room) return;
+
+    const content = message.content ?? "";
+    const preview =
+        content.length > 100 ? `${content.slice(0, 97)}...` : content;
+    const payload: ConversationMessageEvent = {
+        roomId,
+        messageId: String(message._id),
+        sender: {
+            _id: senderId,
+            name: senderInfo.name,
+            avatar: senderInfo.avatar,
+        },
+        preview,
+        createdAt: message.createdAt.toISOString(),
+        mentionedUserIds: (message.mentions ?? []).map((id) => String(id)),
+    };
+
+    for (const participantId of room.participants) {
+        await emitToUser(
+            io,
+            String(participantId),
+            "conversation:message",
+            payload,
+        );
     }
 }

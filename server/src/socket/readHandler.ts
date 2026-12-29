@@ -1,10 +1,10 @@
 import Message from "../models/Message";
-import Room from "../models/Room";
 import ReadLog from "../models/ReadLog";
 import { socketReadManySchema, safeParse } from "../validations/socket";
 import type { ConnectionContext } from "./shared";
 import { isRoomParticipant } from "./shared";
 import { logger } from "../config/logger";
+import { performReadTransition } from "../services/conversationPreference";
 
 export function registerReadHandlers(ctx: ConnectionContext): void {
     const { io, socket, userId } = ctx;
@@ -19,18 +19,28 @@ export function registerReadHandlers(ctx: ConnectionContext): void {
 
                 if (!(await isRoomParticipant(roomId, userId))) return;
 
+                const roomMessages = await Message.find({
+                    _id: { $in: messageIds },
+                    room: roomId,
+                })
+                    .select("_id")
+                    .lean<{ _id: unknown }[]>();
+                if (roomMessages.length === 0) return;
+
+                const validIds = new Set(
+                    roomMessages.map((message) => String(message._id)),
+                );
+                const validMessageIds = messageIds.filter((id) =>
+                    validIds.has(String(id)),
+                );
+
                 await Message.updateMany(
-                    { _id: { $in: messageIds }, room: roomId },
+                    { _id: { $in: validMessageIds }, room: roomId },
                     { $addToSet: { readBy: userId } },
                 );
 
-                await Room.updateOne(
-                    { _id: roomId },
-                    { $set: { [`lastReadAt.${userId}`]: new Date() } },
-                );
-
                 if (socket.sessionId) {
-                    const readLogEntries = messageIds.map((messageId) => ({
+                    const readLogEntries = validMessageIds.map((messageId) => ({
                         userId,
                         sessionId: socket.sessionId,
                         messageId,
@@ -44,8 +54,10 @@ export function registerReadHandlers(ctx: ConnectionContext): void {
                     });
                 }
 
+                await performReadTransition(userId, roomId, io);
+
                 io.to(roomId).emit("messages_read", {
-                    messageIds,
+                    messageIds: validMessageIds,
                     userId,
                 });
             } catch (error) {

@@ -51,6 +51,18 @@ export interface IRoom extends Document {
     createdAt: Date;
 }
 
+export interface IConversationPreference extends Document {
+    userId: IUser["_id"];
+    roomId: IRoom["_id"];
+    pinnedAt: Date | null;
+    mutedAt: Date | null;
+    archivedAt: Date | null;
+    markedUnreadAt: Date | null;
+    revision: number;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
 export interface IPinnedMessage {
     message: IMessage["_id"];
     pinnedBy: IUser["_id"];

@@ -200,6 +200,37 @@ export interface PinnedMessagePayload {
     pinnedAt: string;
 }
 
+export interface ConversationPreferencesPayload {
+    pinned: boolean;
+    muted: boolean;
+    archived: boolean;
+    markedUnread: boolean;
+}
+
+export interface ConversationStatePayload {
+    roomId: string;
+    preferences: ConversationPreferencesPayload;
+    unreadCount: number;
+    mentionUnreadCount: number;
+    revision: number;
+}
+
+export interface ConversationMessageEvent {
+    roomId: string;
+    messageId: string;
+    sender: { _id: string; name: string; avatar: string };
+    preview: string;
+    createdAt: string;
+    mentionedUserIds: string[];
+}
+
+export type ConversationRemovedReason = "left" | "removed" | "deleted";
+
+export interface ConversationRemovedEvent {
+    roomId: string;
+    reason: ConversationRemovedReason;
+}
+
 export interface RoomPayload {
     _id: string;
     name: string;
@@ -212,6 +243,8 @@ export interface RoomPayload {
     avatar?: string;
     unreadCount?: number;
     mentionUnreadCount?: number;
+    preferences?: ConversationPreferencesPayload;
+    revision?: number;
     pinnedMessages?: PinnedMessagePayload[];
     interests?: string[];
     lastMessageAt?: string;

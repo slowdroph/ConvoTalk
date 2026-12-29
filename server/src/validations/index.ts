@@ -254,6 +254,13 @@ export const deleteRoomParams = z.object({
     }),
 });
 
+export const conversationReadSchema = z.object({
+    params: z.object({
+        id: objectId,
+    }),
+    body: z.object({}).strict().optional(),
+});
+
 export const createGroupRoomSchema = z.object({
     body: z.object({
         name: z
@@ -289,6 +296,28 @@ export const patchVisibilitySchema = z.object({
             message: "Invalid visibility.",
         }),
     }),
+});
+
+export const updateConversationPreferencesSchema = z.object({
+    params: z.object({
+        id: objectId,
+    }),
+    body: z
+        .object({
+            pinned: z.boolean({ message: "Invalid pinned value." }).optional(),
+            muted: z.boolean({ message: "Invalid muted value." }).optional(),
+            archived: z
+                .boolean({ message: "Invalid archived value." })
+                .optional(),
+        })
+        .strict()
+        .refine(
+            (data) =>
+                data.pinned !== undefined ||
+                data.muted !== undefined ||
+                data.archived !== undefined,
+            { message: "At least one preference must be provided." },
+        ),
 });
 
 export const publicRoomsQuerySchema = z.object({

@@ -14,6 +14,8 @@ import {
     addAdminSchema,
     removeAdminParams,
     deleteRoomParams,
+    conversationReadSchema,
+    updateConversationPreferencesSchema,
 } from "../validations";
 import {
     listRooms,
@@ -33,6 +35,9 @@ import {
     updateGroupAvatar,
     removeGroupAvatar,
     getPinnedMessages,
+    updateConversationPreferences,
+    markConversationRead,
+    markConversationUnread,
 } from "../controllers/roomController";
 
 const router = Router();
@@ -64,6 +69,24 @@ router.patch(
 );
 router.post("/:id/join", auth, validate(deleteRoomParams), joinPublicRoom);
 router.post("/:id/leave", auth, validate(deleteRoomParams), leaveGroupRoom);
+router.patch(
+    "/:id/preferences",
+    auth,
+    validate(updateConversationPreferencesSchema),
+    updateConversationPreferences,
+);
+router.post(
+    "/:id/read",
+    auth,
+    validate(conversationReadSchema),
+    markConversationRead,
+);
+router.post(
+    "/:id/unread",
+    auth,
+    validate(conversationReadSchema),
+    markConversationUnread,
+);
 router.post("/:id/members", auth, validate(addMemberSchema), addMember);
 router.delete(
     "/:id/members/:userId",

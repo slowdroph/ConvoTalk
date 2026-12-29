@@ -21,6 +21,7 @@ import {
     triggerPushForRoom,
     triggerMentionNotifications,
     extractMentionsFromContent,
+    emitConversationMessageHints,
 } from "./shared";
 import { logger } from "../config/logger";
 import type { MessageAck, MessageQuotaPayload } from "../../../shared/types";
@@ -204,7 +205,10 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
 
                 Room.updateOne(
                     { _id: roomId },
-                    { $set: { [`lastReadAt.${userId}`]: new Date(), lastMessageAt: new Date() } },
+                    {
+                        $max: { [`lastReadAt.${userId}`]: new Date() },
+                        $set: { lastMessageAt: new Date() },
+                    },
                 ).catch((err) => {
                     logger.error({ userId, roomId, error: err }, "failed to update lastReadAt/lastMessageAt");
                 });
@@ -233,6 +237,21 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 };
 
                 io.to(roomId).emit("message", payload);
+                await emitConversationMessageHints(
+                    io,
+                    roomId,
+                    userId,
+                    {
+                        name: info?.name || "User",
+                        avatar: info?.avatar || "",
+                    },
+                    message,
+                ).catch((error) => {
+                    logger.error(
+                        { userId, roomId, error },
+                        "failed to emit conversation message hints",
+                    );
+                });
                 triggerPushForRoom(
                     roomId,
                     userId,
@@ -391,7 +410,10 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
 
                 Room.updateOne(
                     { _id: roomId },
-                    { $set: { [`lastReadAt.${userId}`]: new Date(), lastMessageAt: new Date() } },
+                    {
+                        $max: { [`lastReadAt.${userId}`]: new Date() },
+                        $set: { lastMessageAt: new Date() },
+                    },
                 ).catch((err) => {
                     logger.error({ userId, roomId, error: err }, "failed to update lastReadAt/lastMessageAt");
                 });
@@ -423,6 +445,21 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                 io.to(roomId).emit("thread_reply", {
                     parentId,
                     message: payload,
+                });
+                await emitConversationMessageHints(
+                    io,
+                    roomId,
+                    userId,
+                    {
+                        name: info?.name || "User",
+                        avatar: info?.avatar || "",
+                    },
+                    message,
+                ).catch((error) => {
+                    logger.error(
+                        { userId, roomId, error },
+                        "failed to emit conversation message hints",
+                    );
                 });
                 triggerPushForRoom(
                     roomId,

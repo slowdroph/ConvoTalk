@@ -30,11 +30,43 @@ import { logger } from "../config/logger";
 import { invalidateRoom } from "../socket/roomCache";
 import { PUBLIC_USER_SELECT, SENDER_USER_SELECT } from "../constants";
 import { areUsersBlocked } from "../utils/blocked";
+import {
+    defaultConversationPreferences,
+    deleteRoomPreferences,
+    deleteUserRoomPreference,
+    getPreferencesForRooms,
+} from "./conversationPreference";
+import { removeUserFromRoomRealtime } from "../utils/socket";
+import type { ConversationRemovedReason } from "../../../shared/types";
 
 const GROUP_PHOTO_FOLDER = "chat_app_groupPhoto";
 
 function broadcastRoomUpdated(roomId: string, payload: unknown): void {
     getSocketIO()?.to(roomId).emit("room_updated", payload);
+}
+
+async function cleanupParticipantAccess(
+    roomId: string,
+    userId: string,
+    reason: ConversationRemovedReason,
+): Promise<void> {
+    try {
+        await deleteUserRoomPreference(userId, roomId);
+    } catch (error) {
+        logger.error(
+            { roomId, userId, error },
+            "failed to delete conversation preference",
+        );
+    }
+    await removeUserFromRoomRealtime(getSocketIO(), userId, roomId, reason);
+}
+
+async function cleanupPermanentRoomPreferences(roomId: string): Promise<void> {
+    try {
+        await deleteRoomPreferences(roomId);
+    } catch (error) {
+        logger.error({ roomId, error }, "failed to delete room preferences");
+    }
 }
 
 export async function getRoomsWithMeta(userId: string) {
@@ -61,6 +93,7 @@ export async function getRoomsWithMeta(userId: string) {
     });
 
     const roomIds = visibleRooms.map((r) => r._id);
+    const preferencesByRoom = await getPreferencesForRooms(userId, roomIds);
     let unreadAgg: { _id: mongoose.Types.ObjectId; count: number }[] = [];
     let mentionAgg: { _id: mongoose.Types.ObjectId; count: number }[] = [];
     if (roomIds.length > 0) {
@@ -151,11 +184,17 @@ export async function getRoomsWithMeta(userId: string) {
     }
 
     return visibleRooms.map((r) => {
-        const lastMsg = lastMsgMap.get(r._id.toString());
+        const id = r._id.toString();
+        const lastMsg = lastMsgMap.get(id);
+        const preferenceSnapshot = preferencesByRoom.get(id);
         return {
             ...r,
-            unreadCount: unreadMap.get(r._id.toString()) || 0,
-            mentionUnreadCount: mentionMap.get(r._id.toString()) || 0,
+            unreadCount: unreadMap.get(id) || 0,
+            mentionUnreadCount: mentionMap.get(id) || 0,
+            preferences:
+                preferenceSnapshot?.preferences ??
+                defaultConversationPreferences(),
+            revision: preferenceSnapshot?.revision ?? 0,
             lastMessageAt: r.lastMessageAt || r.createdAt,
             lastMessagePreview: lastMsg?.content ?? null,
         };
@@ -715,6 +754,7 @@ export async function removeMemberFromRoom(roomId: string, myId: string, removeI
         .populate("admins", PUBLIC_USER_SELECT)
         .lean();
     invalidateRoom(roomId);
+    await cleanupParticipantAccess(roomId, removeId, "removed");
 
     const [actor, targetUserDoc] = await Promise.all([
         User.findById(myId).select("name").lean(),
@@ -778,6 +818,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
             .populate("admins", PUBLIC_USER_SELECT)
             .lean();
         invalidateRoom(roomId);
+        await cleanupParticipantAccess(roomId, myId, "left");
 
         const [actor, successorDoc] = await Promise.all([
             User.findById(myId).select("name").lean(),
@@ -806,6 +847,7 @@ export async function leaveGroupRoom(roomId: string, myId: string) {
         .populate("admins", PUBLIC_USER_SELECT)
         .lean();
     invalidateRoom(roomId);
+    await cleanupParticipantAccess(roomId, myId, "left");
 
     const actor = await User.findById(myId).select("name").lean();
     emitSystemMessage(roomId, `${actor?.name || "Someone"} left the group.`);
@@ -831,6 +873,7 @@ export async function deleteRoomService(roomId: string, myId: string) {
     }
 
     const io = getSocketIO();
+    const participantIds = (room.participants ?? []).map((p) => p.toString());
 
     if (room.type === "direct") {
         const updated = await Room.findByIdAndUpdate(
@@ -853,17 +896,27 @@ export async function deleteRoomService(roomId: string, myId: string) {
             );
             await Message.deleteMany({ room: roomId });
             await Room.findByIdAndDelete(roomId);
-        }
+            await cleanupPermanentRoomPreferences(roomId);
 
-        if (io) {
-            if (remainingParticipants.length > 0) {
-                io.to(roomId).emit("room_updated", updated);
-            } else {
+            if (io) {
                 io.to(roomId).emit("room_deleted", roomId);
+                const sockets = await io.in(roomId).fetchSockets();
+                for (const s of sockets) {
+                    await s.leave(roomId);
+                }
+                for (const participantId of participantIds) {
+                    await removeUserFromRoomRealtime(
+                        io,
+                        participantId,
+                        roomId,
+                        "deleted",
+                    );
+                }
             }
-            const sockets = await io.in(roomId).fetchSockets();
-            for (const s of sockets) {
-                s.leave(roomId);
+        } else {
+            await cleanupParticipantAccess(roomId, myId, "deleted");
+            if (io) {
+                io.to(roomId).emit("room_updated", updated);
             }
         }
 
@@ -897,12 +950,21 @@ export async function deleteRoomService(roomId: string, myId: string) {
     await Message.deleteMany({ room: roomId });
     await Room.findByIdAndDelete(roomId);
     invalidateRoom(roomId);
+    await cleanupPermanentRoomPreferences(roomId);
 
     if (io) {
         io.to(roomId).emit("room_deleted", roomId);
         const sockets = await io.in(roomId).fetchSockets();
         for (const s of sockets) {
-            s.leave(roomId);
+            await s.leave(roomId);
+        }
+        for (const participantId of participantIds) {
+            await removeUserFromRoomRealtime(
+                io,
+                participantId,
+                roomId,
+                "deleted",
+            );
         }
     }
 

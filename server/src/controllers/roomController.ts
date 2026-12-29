@@ -1,6 +1,7 @@
 import { Response } from "express";
 import { AuthRequest } from "../middleware/auth";
 import * as roomService from "../services/room";
+import * as conversationPreferenceService from "../services/conversationPreference";
 import { getHttpClientIp } from "../utils/clientIp";
 import { audit } from "../utils/audit";
 import { handleError } from "../utils/errors";
@@ -376,6 +377,57 @@ export async function removeGroupAvatar(
         res.json(updated);
     } catch (error) {
         handleError(error, res, "Failed to remove group avatar.");
+    }
+}
+
+export async function updateConversationPreferences(
+    req: AuthRequest,
+    res: Response,
+): Promise<void> {
+    try {
+        const id = getParamId(req.params.id);
+        const state =
+            await conversationPreferenceService.updateConversationPreferences(
+                req.user!._id,
+                id,
+                req.body,
+            );
+        res.json(state);
+    } catch (error) {
+        handleError(error, res, "Failed to update conversation preferences.");
+    }
+}
+
+export async function markConversationRead(
+    req: AuthRequest,
+    res: Response,
+): Promise<void> {
+    try {
+        const id = getParamId(req.params.id);
+        const state = await conversationPreferenceService.markConversationRead(
+            req.user!._id,
+            id,
+        );
+        res.json(state);
+    } catch (error) {
+        handleError(error, res, "Failed to mark conversation as read.");
+    }
+}
+
+export async function markConversationUnread(
+    req: AuthRequest,
+    res: Response,
+): Promise<void> {
+    try {
+        const id = getParamId(req.params.id);
+        const state =
+            await conversationPreferenceService.markConversationUnread(
+                req.user!._id,
+                id,
+            );
+        res.json(state);
+    } catch (error) {
+        handleError(error, res, "Failed to mark conversation as unread.");
     }
 }
 
