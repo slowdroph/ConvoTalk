@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import ProfileForm from "../../components/Settings/ProfileForm";
 import api from "../../services/api";
 
@@ -29,6 +30,14 @@ vi.mock("../../services/api", () => ({
 
 const apiPut = vi.mocked(api.put);
 
+function renderProfileForm() {
+    return render(
+        <MemoryRouter>
+            <ProfileForm />
+        </MemoryRouter>,
+    );
+}
+
 beforeEach(() => {
     vi.clearAllMocks();
     authState.user = {
@@ -48,7 +57,7 @@ describe("ProfileForm", () => {
         apiPut.mockResolvedValue({
             data: { ...authState.user, name: "Novo Nome" },
         });
-        const { container } = render(<ProfileForm />);
+        const { container } = renderProfileForm();
         const nameInput = container.querySelector("#input-nome") as HTMLInputElement;
         const form = container.querySelector("form") as HTMLFormElement;
         fireEvent.change(nameInput, { target: { value: "Novo Nome" } });
@@ -88,7 +97,7 @@ describe("ProfileForm", () => {
                 emailPending: true,
             },
         });
-        const { container } = render(<ProfileForm />);
+        const { container } = renderProfileForm();
         const emailInput = container.querySelector(
             "#input-email",
         ) as HTMLInputElement;
@@ -132,7 +141,7 @@ describe("ProfileForm", () => {
                 },
             },
         });
-        const { container } = render(<ProfileForm />);
+        const { container } = renderProfileForm();
         const form = container.querySelector("form") as HTMLFormElement;
         fireEvent.change(
             container.querySelector("#input-nome") as HTMLInputElement,
@@ -155,7 +164,7 @@ describe("ProfileForm", () => {
             emailPending: true,
             pendingEmail: "pending@example.com",
         };
-        const { container } = render(<ProfileForm />);
+        const { container } = renderProfileForm();
 
         const warning = container.querySelector(".bg-warning-surface");
         expect(warning).not.toBeNull();
@@ -169,11 +178,21 @@ describe("ProfileForm", () => {
 
     it("bloqueia edição do nome para usuário não verificado", () => {
         authState.user = { ...authState.user, verified: false };
-        const { container } = render(<ProfileForm />);
+        const { container } = renderProfileForm();
 
         expect(container.querySelector("#input-nome")).toBeDisabled();
         expect(
             screen.getByText("Confirme seu email para alterar seu nome."),
         ).toBeInTheDocument();
+    });
+
+    it("tem link para editar o perfil público sem mover campos de identidade", () => {
+        renderProfileForm();
+
+        const link = screen.getByRole("link", {
+            name: "Editar perfil público",
+        });
+        expect(link).toHaveAttribute("href", "/profile/edit");
+        expect(screen.queryByText("Bio")).not.toBeInTheDocument();
     });
 });

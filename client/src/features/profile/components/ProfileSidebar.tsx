@@ -4,6 +4,7 @@ import {
     primaryActionClasses,
 } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import type { FriendshipState, Post, PublicProfile } from "../../../types";
 import Avatar from "../../../components/ui/Avatar";
 import PresenceDot from "../../../components/ui/PresenceDot";
@@ -20,29 +21,26 @@ import { formatMemberSince } from "../../../utils/format";
 import { formatLastSeen } from "../../../utils/formatLastSeen";
 import { shareLink } from "../../../utils/share";
 import { useToast } from "../../../contexts/ToastContext";
-import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
 import ProfileDetailsEditor from "./ProfileDetailsEditor";
 import ProfileLanguagesCard from "./ProfileLanguagesCard";
-import ProfileStatusEditor from "./ProfileStatusEditor";
 
 interface ProfileSidebarProps {
     profile: PublicProfile;
     online: boolean;
     isSelf: boolean;
+    showSettingsLink?: boolean;
+    showEditProfile?: boolean;
+    showStatusShortcut?: boolean;
     friendship: FriendshipState;
     onFriendshipChange: (next: FriendshipState) => void;
     starting: boolean;
     startError: string | null;
     photos: Post[];
     blocking: boolean;
-    photoUploading: boolean;
-    editor: ProfileSectionEditor;
     onStartConversation: () => void;
     onOpenGallery: () => void;
     onBlock: () => void;
     onUnblock: () => void;
-    onPhotoSelected: (file: File) => void;
-    onRemovePhoto: () => void;
 }
 
 const MAX_THUMBNAILS = 4;
@@ -55,31 +53,31 @@ export default function ProfileSidebar({
     profile,
     online,
     isSelf,
+    showSettingsLink = false,
+    showEditProfile = false,
+    showStatusShortcut = false,
     friendship,
     onFriendshipChange,
     starting,
     startError,
     photos,
     blocking,
-    photoUploading,
-    editor,
     onStartConversation,
     onOpenGallery,
     onBlock,
     onUnblock,
-    onPhotoSelected,
-    onRemovePhoto,
 }: ProfileSidebarProps) {
     const { t } = useTranslation("profile");
+    const { t: tCommon } = useTranslation("common");
     const { showToast } = useToast();
     const [copiedId, setCopiedId] = useState(false);
     const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
-    const [removePhotoConfirmOpen, setRemovePhotoConfirmOpen] = useState(false);
 
     const profilePhoto = profile.avatar || null;
     const thumbnails = photos.slice(0, MAX_THUMBNAILS);
     const remaining = Math.max(0, photos.length - MAX_THUMBNAILS);
     const blockedByMe = Boolean(profile.blockedByMe);
+    const status = profile.status?.trim() ?? "";
 
     const profileUrl =
         typeof window !== "undefined"
@@ -196,83 +194,6 @@ export default function ProfileSidebar({
                             />
                         </svg>
                     </ImageLightbox>
-                )}
-
-                {isSelf && editor.canEdit && (
-                    <div className="absolute bottom-2 right-2 flex items-center gap-1.5">
-                        <label
-                            className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-overlay/55 px-2.5 text-xs font-medium text-on-overlay backdrop-blur-sm transition-colors hover:bg-overlay/75 ${
-                                photoUploading
-                                    ? "cursor-wait opacity-70"
-                                    : ""
-                            }`}
-                        >
-                            {photoUploading ? (
-                                <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                            ) : (
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-3.5 w-3.5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.8}
-                                        d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                                    />
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.8}
-                                        d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                                    />
-                                </svg>
-                            )}
-                            {t("sidebar.changePhoto")}
-                            <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                                disabled={photoUploading}
-                                onChange={(event) => {
-                                    const file = event.target.files?.[0];
-                                    event.target.value = "";
-                                    if (file) onPhotoSelected(file);
-                                }}
-                            />
-                        </label>
-
-                        {profile.avatar && (
-                            <button
-                                type="button"
-                                onClick={() => setRemovePhotoConfirmOpen(true)}
-                                disabled={photoUploading}
-                                aria-label={t("sidebar.removePhoto")}
-                                title={t("sidebar.removePhoto")}
-                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-overlay/55 text-on-overlay backdrop-blur-sm transition-colors hover:bg-overlay/75 disabled:opacity-60"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-3.5 w-3.5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.8}
-                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                    />
-                                </svg>
-                            </button>
-                        )}
-                    </div>
                 )}
             </div>
 
@@ -399,17 +320,31 @@ export default function ProfileSidebar({
                 )}
 
                 <div className="mt-1 space-y-1">
-                    <ProfileStatusEditor
-                        status={profile.status}
-                        isSelf={isSelf}
-                        editor={editor}
-                    />
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs text-on-surface-variant ">
+                        {(status || isSelf) && (
+                            <span
+                                className={`min-w-0 break-words ${
+                                    status
+                                        ? ""
+                                        : "italic text-on-surface-variant "
+                                }`}
+                            >
+                                {status || t("status.empty")}
+                            </span>
+                        )}
+                        {showStatusShortcut && (
+                            <Link
+                                to="/profile/edit#status"
+                                className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-primary transition-colors hover:underline ${focusRingClasses}`}
+                            >
+                                {status
+                                    ? t("status.editLabel")
+                                    : t("status.addLabel")}
+                            </Link>
+                        )}
+                    </div>
 
-                    <ProfileDetailsEditor
-                        profile={profile}
-                        isSelf={isSelf}
-                        editor={editor}
-                    />
+                    <ProfileDetailsEditor profile={profile} />
                 </div>
 
                 {blockedByMe && !isSelf && (
@@ -424,12 +359,11 @@ export default function ProfileSidebar({
                     </p>
                 )}
 
-                <div className="mt-3 flex items-center gap-2">
-                    {isSelf && (
-                        <button
-                            type="button"
-                            onClick={() => void handleShareProfile()}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high    "
+                <div className="mt-3 space-y-2">
+                    {showEditProfile && (
+                        <Link
+                            to="/profile/edit"
+                            className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${primaryActionClasses}`}
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -443,144 +377,50 @@ export default function ProfileSidebar({
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                     strokeWidth={1.8}
-                                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6.632l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                                 />
                             </svg>
-                            {t("sidebar.shareProfile")}
-                        </button>
+                            {t("edit.title")}
+                        </Link>
                     )}
 
-                    {!isSelf &&
-                        (blockedByMe ? (
-                        <button
-                            type="button"
-                            onClick={onUnblock}
-                            disabled={blocking}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-on-danger disabled:cursor-not-allowed disabled:opacity-50    "
-                        >
-                            {blocking ? (
-                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-error-border border-t-transparent " />
-                            ) : (
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-4 w-4"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.8}
-                                        d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
-                                    />
-                                </svg>
-                            )}
-                            {t("sidebar.unblock")}
-                        </button>
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={onStartConversation}
-                            disabled={starting}
-                            className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
-                        >
-                            {starting ? (
-                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                            ) : (
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-4 w-4"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.8}
-                                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                                    />
-                                </svg>
-                            )}
-                            {t("sidebar.chat")}
-                        </button>
-                    ))}
-
-                    {!isSelf && !blockedByMe && (
-                        <div className="flex w-full">
-                            <FriendshipAction
-                                state={friendship}
-                                userId={profile._id}
-                                onChange={onFriendshipChange}
-                            />
-                        </div>
-                    )}
-
-                    <DropdownMenu
-                        align="right"
-                        trigger={(props) => (
+                    <div className="flex items-center gap-2">
+                        {isSelf && (
                             <button
-                                {...props}
                                 type="button"
-                                aria-label={t("sidebar.moreActionsAria")}
-                                title={t("sidebar.moreActions")}
-                                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary     ${focusRingClasses}`}
+                                onClick={() => void handleShareProfile()}
+                                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high    "
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-5 w-5"
-                                    fill="currentColor"
+                                    className="h-4 w-4"
+                                    fill="none"
                                     viewBox="0 0 24 24"
+                                    stroke="currentColor"
                                     aria-hidden="true"
                                 >
-                                    <circle cx="5" cy="12" r="1.6" />
-                                    <circle cx="12" cy="12" r="1.6" />
-                                    <circle cx="19" cy="12" r="1.6" />
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={1.8}
+                                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6.632l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"
+                                    />
                                 </svg>
+                                {t("sidebar.shareProfile")}
                             </button>
                         )}
-                    >
-                        <button
-                            type="button"
-                            role="menuitem"
-                            onClick={handleCopyLink}
-                            className={menuItemClass}
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={1.8}
-                                    d="M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5M10.172 13.828a4 4 0 010-5.656l3-3a4 4 0 015.656 5.656l-1.5 1.5"
-                                />
-                            </svg>
-                            {t("sidebar.copyLink")}
-                        </button>
-                        {!isSelf && (
+
+                        {!isSelf &&
+                            (blockedByMe ? (
                             <button
                                 type="button"
-                                role="menuitem"
-                                onClick={() => {
-                                    if (blockedByMe) {
-                                        onUnblock();
-                                    } else {
-                                        setBlockConfirmOpen(true);
-                                    }
-                                }}
+                                onClick={onUnblock}
                                 disabled={blocking}
-                                className={menuDangerClass}
+                                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-on-danger disabled:cursor-not-allowed disabled:opacity-50    "
                             >
-                                {blockedByMe ? (
+                                {blocking ? (
+                                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-error-border border-t-transparent " />
+                                ) : (
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         className="h-4 w-4"
@@ -596,6 +436,18 @@ export default function ProfileSidebar({
                                             d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
                                         />
                                     </svg>
+                                )}
+                                {t("sidebar.unblock")}
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={onStartConversation}
+                                disabled={starting}
+                                className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${primaryActionClasses}`}
+                            >
+                                {starting ? (
+                                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                                 ) : (
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -609,17 +461,150 @@ export default function ProfileSidebar({
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
                                             strokeWidth={1.8}
-                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
                                         />
                                     </svg>
                                 )}
-                                {blockedByMe
-                                    ? t("sidebar.unblock")
-                                    : t("sidebar.block")}
+                                {t("sidebar.chat")}
                             </button>
+                        ))}
+
+                        {!isSelf && !blockedByMe && (
+                            <div className="flex w-full">
+                                <FriendshipAction
+                                    state={friendship}
+                                    userId={profile._id}
+                                    onChange={onFriendshipChange}
+                                />
+                            </div>
                         )}
-                    </DropdownMenu>
+
+                        <DropdownMenu
+                            align="right"
+                            trigger={(props) => (
+                                <button
+                                    {...props}
+                                    type="button"
+                                    aria-label={t("sidebar.moreActionsAria")}
+                                    title={t("sidebar.moreActions")}
+                                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors hover:border-primary-border hover:text-primary     ${focusRingClasses}`}
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        className="h-5 w-5"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="5" cy="12" r="1.6" />
+                                        <circle cx="12" cy="12" r="1.6" />
+                                        <circle cx="19" cy="12" r="1.6" />
+                                    </svg>
+                                </button>
+                            )}
+                        >
+                            <button
+                                type="button"
+                                role="menuitem"
+                                onClick={handleCopyLink}
+                                className={menuItemClass}
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-4 w-4"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={1.8}
+                                        d="M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5M10.172 13.828a4 4 0 010-5.656l3-3a4 4 0 015.656 5.656l-1.5 1.5"
+                                    />
+                                </svg>
+                                {t("sidebar.copyLink")}
+                            </button>
+                            {!isSelf && (
+                                <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                        if (blockedByMe) {
+                                            onUnblock();
+                                        } else {
+                                            setBlockConfirmOpen(true);
+                                        }
+                                    }}
+                                    disabled={blocking}
+                                    className={menuDangerClass}
+                                >
+                                    {blockedByMe ? (
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="h-4 w-4"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={1.8}
+                                                d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
+                                            />
+                                        </svg>
+                                    ) : (
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="h-4 w-4"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={1.8}
+                                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                            />
+                                        </svg>
+                                    )}
+                                    {blockedByMe
+                                        ? t("sidebar.unblock")
+                                        : t("sidebar.block")}
+                                </button>
+                            )}
+                        </DropdownMenu>
+                    </div>
                 </div>
+
+                {showSettingsLink && (
+                    <Link
+                        to="/settings"
+                        className={`mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-high lg:hidden ${focusRingClasses}`}
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.8}
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                        </svg>
+                        {tCommon("nav.settings")}
+                    </Link>
+                )}
             </div>
 
             <div className="border-t border-outline-variant ">
@@ -627,7 +612,6 @@ export default function ProfileSidebar({
                     languages={profile.languages}
                     languageLevels={profile.languageLevels}
                     isSelf={isSelf}
-                    editor={editor}
                 />
             </div>
 
@@ -639,7 +623,7 @@ export default function ProfileSidebar({
                     <dd className="mt-1 text-xs font-semibold text-on-surface ">
                         {profile.createdAt
                             ? formatMemberSince(profile.createdAt)
-                            : "â€”"}
+                            : "—"}
                     </dd>
                 </div>
                 <div className="rounded-xl border border-outline-variant bg-surface-container-low p-2.5 text-center  ">
@@ -653,23 +637,10 @@ export default function ProfileSidebar({
                               ? formatLastSeen(profile.lastSeen, {
                                     short: true,
                                 })
-                              : "â€”"}
+                              : "—"}
                     </dd>
                 </div>
             </dl>
-
-            <ConfirmDialog
-                isOpen={removePhotoConfirmOpen}
-                title={t("sidebar.removePhotoTitle")}
-                message={t("sidebar.removePhotoMessage")}
-                confirmLabel={t("sidebar.remove")}
-                danger
-                onConfirm={() => {
-                    setRemovePhotoConfirmOpen(false);
-                    onRemovePhoto();
-                }}
-                onCancel={() => setRemovePhotoConfirmOpen(false)}
-            />
 
             <ConfirmDialog
                 isOpen={blockConfirmOpen}

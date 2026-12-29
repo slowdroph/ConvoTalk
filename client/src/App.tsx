@@ -25,8 +25,11 @@ import ChatSkeleton from "./components/Skeletons/ChatSkeleton";
 import SettingsSkeleton from "./components/Skeletons/SettingsSkeleton";
 import AppLayout from "./layouts/AppLayout";
 import NotFoundPage from "./pages/NotFoundPage";
+import SettingsOverviewPage from "./features/settings/SettingsOverviewPage";
+import SettingsSectionPage from "./features/settings/SettingsSectionPage";
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
 const VerifyEmailPage = lazy(() => import("./pages/VerifyEmailPage"));
 const ConfirmEmailChangePage = lazy(
     () => import("./pages/ConfirmEmailChangePage"),
@@ -40,6 +43,7 @@ const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
 const DiscoverGroupsPage = lazy(() => import("./pages/DiscoverGroupsPage"));
 const FriendsPage = lazy(() => import("./pages/FriendsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const ProfileEditPage = lazy(() => import("./pages/ProfileEditPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
@@ -73,7 +77,7 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
     return user ? (
         <SocketProvider>{children}</SocketProvider>
     ) : (
-        <Navigate to={localizePath(language, "/login")} />
+        <Navigate to={localizePath(language, "/login")} replace />
     );
 }
 
@@ -82,7 +86,7 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 
     if (loading) return <LoadingScreen />;
 
-    return user ? <Navigate to="/chat" /> : <>{children}</>;
+    return user ? <Navigate to="/chat" replace /> : <>{children}</>;
 }
 
 function DefaultLocaleLayout() {
@@ -119,6 +123,14 @@ export default function App() {
                                 }
                             />
                             <Route
+                                path="/register"
+                                element={
+                                    <PublicRoute>
+                                        {page(<RegisterPage />)}
+                                    </PublicRoute>
+                                }
+                            />
+                            <Route
                                 path="/terms"
                                 element={page(<TermsPage />)}
                             />
@@ -144,47 +156,6 @@ export default function App() {
                             />
                             <Route
                                 path="/forgot-password"
-                                element={page(<ForgotPasswordPage />)}
-                            />
-                        </Route>
-
-                        {/* Public pages, locale-prefixed (/es, /pt-br, /fr). */}
-                        <Route path=":locale" element={<LocaleLayout />}>
-                            <Route index element={page(<HomePage />)} />
-                            <Route
-                                path="login"
-                                element={
-                                    <PublicRoute>
-                                        {page(<LoginPage />)}
-                                    </PublicRoute>
-                                }
-                            />
-                            <Route
-                                path="terms"
-                                element={page(<TermsPage />)}
-                            />
-                            <Route
-                                path="privacy"
-                                element={page(<PrivacyPage />)}
-                            />
-                            <Route
-                                path="features"
-                                element={page(<FeaturesPage />)}
-                            />
-                            <Route
-                                path="how-it-works"
-                                element={page(<HowItWorksPage />)}
-                            />
-                            <Route
-                                path="architecture"
-                                element={page(<ArchitecturePage />)}
-                            />
-                            <Route
-                                path="security"
-                                element={page(<SecurityPage />)}
-                            />
-                            <Route
-                                path="forgot-password"
                                 element={page(<ForgotPasswordPage />)}
                             />
                         </Route>
@@ -237,6 +208,10 @@ export default function App() {
                                 element={page(<ProfilePage />)}
                             />
                             <Route
+                                path="/profile/edit"
+                                element={page(<ProfileEditPage />)}
+                            />
+                            <Route
                                 path="/profile/:userId"
                                 element={page(<ProfilePage />)}
                             />
@@ -247,6 +222,61 @@ export default function App() {
                                         <SettingsPage />
                                     </Suspense>
                                 }
+                            >
+                                <Route index element={<SettingsOverviewPage />} />
+                                <Route
+                                    path=":section"
+                                    element={<SettingsSectionPage />}
+                                />
+                            </Route>
+                        </Route>
+
+                        {/* Public pages, locale-prefixed (/es, /pt-br, /fr). */}
+                        <Route path=":locale" element={<LocaleLayout />}>
+                            <Route index element={page(<HomePage />)} />
+                            <Route
+                                path="login"
+                                element={
+                                    <PublicRoute>
+                                        {page(<LoginPage />)}
+                                    </PublicRoute>
+                                }
+                            />
+                            <Route
+                                path="register"
+                                element={
+                                    <PublicRoute>
+                                        {page(<RegisterPage />)}
+                                    </PublicRoute>
+                                }
+                            />
+                            <Route
+                                path="terms"
+                                element={page(<TermsPage />)}
+                            />
+                            <Route
+                                path="privacy"
+                                element={page(<PrivacyPage />)}
+                            />
+                            <Route
+                                path="features"
+                                element={page(<FeaturesPage />)}
+                            />
+                            <Route
+                                path="how-it-works"
+                                element={page(<HowItWorksPage />)}
+                            />
+                            <Route
+                                path="architecture"
+                                element={page(<ArchitecturePage />)}
+                            />
+                            <Route
+                                path="security"
+                                element={page(<SecurityPage />)}
+                            />
+                            <Route
+                                path="forgot-password"
+                                element={page(<ForgotPasswordPage />)}
                             />
                         </Route>
 

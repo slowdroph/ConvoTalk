@@ -26,7 +26,7 @@ interface FriendshipActionProps {
     userId: string;
     onChange: (next: FriendshipState) => void;
     fullWidth?: boolean;
-    tone?: "soft" | "solid";
+    tone?: "soft" | "solid" | "outline";
 }
 
 export default function FriendshipAction({
@@ -39,7 +39,8 @@ export default function FriendshipAction({
     const { t } = useTranslation("friends");
     const { busyId, run } = useFriendActions();
     const busy = busyId === userId;
-    const primary = tone === "solid" ? SOLID : PRIMARY;
+    const primary =
+        tone === "solid" ? SOLID : tone === "outline" ? SECONDARY : PRIMARY;
     const primaryClass = `${primary}${fullWidth ? " w-full" : ""}`;
     const actionWidth = fullWidth ? " flex-1" : "";
     const wrapperClass = `relative z-10 flex items-center gap-2${

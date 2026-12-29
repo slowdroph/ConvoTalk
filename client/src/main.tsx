@@ -5,6 +5,7 @@ import { AuthProvider } from "./providers/AuthProvider";
 import { ToastProvider } from "./providers/ToastProvider";
 import { ThemeProvider } from "./providers/ThemeProvider";
 import App from "./App";
+import { initializeTheme } from "./lib/theme";
 import "./i18n";
 import "./index.css";
 
@@ -30,6 +31,8 @@ document.head
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
+
+initializeTheme();
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>

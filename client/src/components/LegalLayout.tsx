@@ -90,7 +90,7 @@ export default function LegalLayout({
                             {t("layout.login")}
                         </LocalizedLink>
                         <LocalizedLink
-                            to="/login?mode=register"
+                            to="/register"
                             className={`text-[13px] font-geist leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                         >
                             {t("layout.register")}
@@ -182,7 +182,7 @@ export default function LegalLayout({
                                 {t("layout.login")}
                             </LocalizedLink>
                             <LocalizedLink
-                                to="/login?mode=register"
+                                to="/register"
                                 onClick={() => setMobileMenuOpen(false)}
                                 className={`text-[13px] font-geist leading-4.5 tracking-[0.02em] font-medium rounded px-4 py-2 transition-colors ${primaryActionClasses}`}
                             >

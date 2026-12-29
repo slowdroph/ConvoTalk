@@ -97,7 +97,8 @@
         "save": "Save status",
         "cancel": "Cancel status edit",
         "empty": "No status",
-        "editLabel": "Edit status"
+        "editLabel": "Edit status",
+        "addLabel": "Add a status"
     },
     "tabs": {
         "aria": "Profile sections",
@@ -362,5 +363,25 @@
     "editor": {
         "saved": "Profile updated!",
         "error": "Failed to update the profile."
+    },
+    "edit": {
+        "title": "Edit profile",
+        "description": "Update the public details people see on your profile.",
+        "backToProfile": "Back to profile",
+        "accountTitle": "Name and sign-in email",
+        "accountDescription": "Your name and sign-in email are managed in Settings. Account also handles email confirmation and pending email changes.",
+        "accountLink": "Go to Account settings",
+        "verificationTitle": "Verify your email to edit your profile",
+        "verificationDescription": "Confirm your email address to unlock photo, status and profile editing. Use the verification banner above to resend the confirmation link or check verification.",
+        "photoUploading": "Uploading photo...",
+        "sections": {
+            "photo": "Photo",
+            "photoDescription": "Upload a profile image or remove the current one. Changes apply immediately.",
+            "photoHint": "JPG, PNG or GIF up to 5 MB.",
+            "status": "Status",
+            "statusDescription": "A short note shown on your profile.",
+            "details": "Details",
+            "detailsDescription": "Optional information such as gender, birthdate, country and city."
+        }
     }
 }

@@ -124,7 +124,7 @@ export default function FeaturesPage() {
                     <Reveal delay={300}>
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                             <LocalizedLink
-                                to="/login?mode=register"
+                                to="/register"
                                 className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-7 py-3.5 rounded-lg font-semibold text-sm shadow-glow-primary hover:shadow-glow-primary-hover hover:-translate-y-0.5 transition`}
                             >
                                 <span>{t("cta.start")}</span>
@@ -532,7 +532,7 @@ export default function FeaturesPage() {
                                     {t("cta.subtitle")}
                                 </p>
                                 <LocalizedLink
-                                    to="/login?mode=register"
+                                    to="/register"
                                     className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-4 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:shadow-glow-primary-lg-hover hover:-translate-y-0.5 transition`}
                                 >
                                     <span>{t("cta.start")}</span>

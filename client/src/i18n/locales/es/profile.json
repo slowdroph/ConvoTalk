@@ -97,7 +97,8 @@
         "save": "Guardar estado",
         "cancel": "Cancelar edición del estado",
         "empty": "Sin estado",
-        "editLabel": "Editar estado"
+        "editLabel": "Editar estado",
+        "addLabel": "Añadir un estado"
     },
     "tabs": {
         "aria": "Secciones del perfil",
@@ -362,5 +363,25 @@
     "editor": {
         "saved": "¡Perfil actualizado!",
         "error": "Error al actualizar el perfil."
+    },
+    "edit": {
+        "title": "Editar perfil",
+        "description": "Actualiza los datos públicos que las personas ven en tu perfil.",
+        "backToProfile": "Volver al perfil",
+        "accountTitle": "Nombre y correo de acceso",
+        "accountDescription": "Tu nombre y correo de acceso se gestionan en Configuración. Cuenta también gestiona la confirmación y los cambios pendientes de correo.",
+        "accountLink": "Abrir configuración de la cuenta",
+        "verificationTitle": "Verifica tu correo para editar tu perfil",
+        "verificationDescription": "Confirma tu dirección de correo para desbloquear la edición de foto, estado y perfil. Usa el aviso de verificación de arriba para reenviar el enlace de confirmación o comprobar la verificación.",
+        "photoUploading": "Subiendo foto...",
+        "sections": {
+            "photo": "Foto",
+            "photoDescription": "Sube una imagen de perfil o elimina la actual. Los cambios se aplican de inmediato.",
+            "photoHint": "JPG, PNG o GIF de hasta 5 MB.",
+            "status": "Estado",
+            "statusDescription": "Una nota breve que se muestra en tu perfil.",
+            "details": "Detalles",
+            "detailsDescription": "Información opcional como género, nacimiento, país y ciudad."
+        }
     }
 }

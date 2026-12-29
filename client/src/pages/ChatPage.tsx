@@ -6,6 +6,7 @@ import ChatWindow from "../components/Chat/ChatWindow";
 import ConnectionBanner from "../components/Chat/ConnectionBanner";
 import CallModal from "../components/Chat/CallModal";
 import SuggestedUsers from "../components/Chat/SuggestedUsers";
+import GettingStarted from "../features/onboarding/components/GettingStarted";
 import api from "../services/api";
 import { useSocket } from "../hooks/useSocket";
 import { useAuth } from "../hooks/useAuth";
@@ -357,6 +358,14 @@ function ChatPageInner() {
                                 {t("page.noRoomsDescription")}
                             </p>
                         </div>
+                        <GettingStarted
+                            roomId={roomId}
+                            rooms={rooms}
+                            roomsLoading={roomsLoading}
+                            roomsError={roomsError}
+                            activeRoomData={activeRoomData}
+                            user={user}
+                        />
                         <SuggestedUsers
                             onConversationCreated={handleConversationCreated}
                         />

@@ -97,7 +97,8 @@
         "save": "Enregistrer le statut",
         "cancel": "Annuler la modification du statut",
         "empty": "Aucun statut",
-        "editLabel": "Modifier le statut"
+        "editLabel": "Modifier le statut",
+        "addLabel": "Ajouter un statut"
     },
     "tabs": {
         "aria": "Sections du profil",
@@ -362,5 +363,25 @@
     "editor": {
         "saved": "Profil mis à jour !",
         "error": "Échec de la mise à jour du profil."
+    },
+    "edit": {
+        "title": "Modifier le profil",
+        "description": "Mettez à jour les informations publiques visibles sur votre profil.",
+        "backToProfile": "Retour au profil",
+        "accountTitle": "Nom et e-mail de connexion",
+        "accountDescription": "Votre nom et votre e-mail de connexion sont gérés dans les Paramètres. La section Compte gère aussi la confirmation et les changements d'e-mail en attente.",
+        "accountLink": "Ouvrir les paramètres du compte",
+        "verificationTitle": "Vérifiez votre e-mail pour modifier votre profil",
+        "verificationDescription": "Confirmez votre adresse e-mail pour débloquer la modification de la photo, du statut et du profil. Utilisez la bannière de vérification ci-dessus pour renvoyer le lien de confirmation ou vérifier la validation.",
+        "photoUploading": "Envoi de la photo...",
+        "sections": {
+            "photo": "Photo",
+            "photoDescription": "Téléversez une image de profil ou supprimez l'actuelle. Les modifications s'appliquent immédiatement.",
+            "photoHint": "JPG, PNG ou GIF jusqu'à 5 Mo.",
+            "status": "Statut",
+            "statusDescription": "Une courte note affichée sur votre profil.",
+            "details": "Détails",
+            "detailsDescription": "Informations facultatives comme le genre, la date de naissance, le pays et la ville."
+        }
     }
 }

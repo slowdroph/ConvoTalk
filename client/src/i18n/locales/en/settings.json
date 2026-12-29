@@ -1,8 +1,13 @@
 {
     "title": "Settings",
     "subtitle": "Manage your account, preferences, and security.",
+    "nav": {
+        "overview": "Settings overview",
+        "sections": "Settings sections"
+    },
+    "documentTitle": "{{section}} · {{settings}}",
     "categories": {
-        "account": "Account & Profile",
+        "account": "Account",
         "preferences": "Preferences",
         "advanced": "Advanced"
     },
@@ -27,20 +32,24 @@
         "danger": "Irreversible actions related to closing and deleting your account."
     },
     "theme": {
-        "title": "Appearance",
-        "description": "Adjust the visual theme of your chat interface.",
-        "darkMode": "Dark mode",
+        "legend": "Theme",
+        "system": "System",
+        "systemHint": "Matches your device's appearance setting.",
+        "light": "Light",
+        "lightHint": "Light interface for well-lit environments.",
+        "dark": "Dark",
         "darkHint": "Saves battery and reduces brightness.",
-        "lightHint": "Light interface for well-lit environments."
+        "current": "Currently using {{theme}}.",
+        "currentSystem": "Following your device — currently {{theme}}.",
+        "persistenceWarning": "Your theme was applied for this session, but it could not be saved on this device."
     },
     "language": {
         "title": "Interface language",
         "description": "Choose the language ConvoTalk is displayed in. The change applies immediately."
     },
     "header": {
-        "back": "Back to chat",
-        "backTitle": "Back to the chat area",
-        "breadcrumbAria": "Breadcrumb"
+        "backToSettings": "Back to settings",
+        "backToProfile": "Back to profile"
     },
     "dangerZone": {
         "title": "Danger Zone",
@@ -51,6 +60,9 @@
     "profile": {
         "title": "Account",
         "description": "Manage your name and sign-in email. Your photo, status, and other details are on your profile page.",
+        "editPublicProfileTitle": "Public profile",
+        "editPublicProfileDescription": "Photo, status, bio, interests, details and languages are edited on a dedicated profile page.",
+        "editPublicProfileAction": "Edit public profile",
         "pendingPrefix": "Pending email change: confirm the link sent to",
         "pendingSuffix": ". Your current email stays active until confirmation.",
         "emailChangeSuccess": "Confirm the new email by clicking the link sent to {{email}}. Your current email stays active until confirmation.",

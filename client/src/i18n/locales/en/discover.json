@@ -1,5 +1,7 @@
 {
     "title": "Discover",
+    "peopleTitle": "Discover people",
+    "groupsTitle": "Discover groups",
     "subtitle": "Find people by name or ID. Refine by location, languages and interests.",
     "tabs": {
         "aria": "Discovery sections",
@@ -60,12 +62,12 @@
         "emptySuggestedTitle": "No suggestions yet",
         "emptySuggestedDescription": "We couldn't find people to suggest right now. Check back later to see new people.",
         "clearFilters": "Clear filters",
+        "exploreGroups": "Explore groups",
         "end": "You have reached the end of the list.",
         "loadMore": "Load more"
     },
     "card": {
         "openProfile": "View {{name}}'s profile",
-        "viewProfile": "View profile",
         "chat": "Chat",
         "starting": "Opening chat...",
         "online": "Online",
@@ -99,6 +101,8 @@
             "emptyDescription": "Try adjusting your search or filters.",
             "emptySuggestedTitle": "No public groups yet",
             "emptySuggestedDescription": "Create a public group so others can find it.",
+            "createGroup": "Create group",
+            "discoverPeople": "Discover people",
             "end": "You have reached the end of the list.",
             "loadMore": "Load more"
         },

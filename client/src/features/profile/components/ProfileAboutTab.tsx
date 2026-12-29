@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import type { PublicProfile } from "../../../types";
-import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
 import FeedComposer from "../../feed/components/FeedComposer";
 import FeedList from "../../feed/components/FeedList";
 import { useProfilePosts } from "../hooks/useProfilePosts";
@@ -12,7 +11,6 @@ interface ProfileAboutTabProps {
     profileUserId: string;
     isSelf: boolean;
     currentUserId?: string;
-    editor: ProfileSectionEditor;
     onOpenAuthor: (authorId: string) => void;
     onStatsChanged: () => void;
 }
@@ -22,7 +20,6 @@ export default function ProfileAboutTab({
     profileUserId,
     isSelf,
     currentUserId,
-    editor,
     onOpenAuthor,
     onStatsChanged,
 }: ProfileAboutTabProps) {
@@ -45,16 +42,11 @@ export default function ProfileAboutTab({
 
     return (
         <div className="flex flex-col gap-4">
-            <ProfileAboutCard
-                bio={profile.bio}
-                isSelf={isSelf}
-                editor={editor}
-            />
+            <ProfileAboutCard bio={profile.bio} isSelf={isSelf} />
 
             <ProfileInterestsCard
                 interests={profile.interests}
                 isSelf={isSelf}
-                editor={editor}
             />
 
             <div className="flex items-center gap-2 pt-2">

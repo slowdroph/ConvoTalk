@@ -1,11 +1,13 @@
 import { createContext } from "react";
+import type { Theme, ThemePreference } from "../lib/theme";
 
-export type Theme = "dark" | "light";
+export type { Theme, ThemePreference };
 
 export interface ThemeContextType {
+    preference: ThemePreference;
     theme: Theme;
-    setTheme: (theme: Theme) => void;
-    toggleTheme: () => void;
+    setPreference: (preference: ThemePreference) => void;
+    persistenceError: boolean;
 }
 
 export const ThemeContext = createContext<ThemeContextType | undefined>(

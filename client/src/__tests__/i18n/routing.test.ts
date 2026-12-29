@@ -4,18 +4,24 @@ import {
     languageFromPath,
     isLocalizablePath,
     localizePath,
+    PUBLIC_PATHS,
     stripLocale,
 } from "../../i18n/routing";
 import {
     readPersistedLanguage,
     resolvePrivateLanguage,
     resolvePublicLanguage,
+    resolveRouteLanguage,
 } from "../../i18n/languageResolution";
 
 describe("public route language resolution", () => {
     it.each([
         ["/", "en"],
         ["/login", "en"],
+        ["/register", "en"],
+        ["/es/register", "es"],
+        ["/pt-br/register", "pt-BR"],
+        ["/fr/register", "fr"],
         ["/terms", "en"],
         ["/privacy", "en"],
         ["/features", "en"],
@@ -45,6 +51,27 @@ describe("public route language resolution", () => {
         expect(resolvePublicLanguage("/chat")).toBeNull();
         expect(resolvePublicLanguage("/settings")).toBeNull();
         expect(resolvePublicLanguage("/de")).toBeNull();
+        expect(resolvePublicLanguage("/es/this-does-not-exist")).toBeNull();
+    });
+
+    it.each([
+        ["/es/this-does-not-exist", "es"],
+        ["/pt-br/missing/deeper", "pt-BR"],
+        ["/fr/missing", "fr"],
+        ["/en/missing", "en"],
+        ["/es", "es"],
+    ])(
+        "resolveRouteLanguage keeps the URL locale for %s",
+        (pathname, expected) => {
+            expect(resolveRouteLanguage(pathname)).toBe(expected);
+        },
+    );
+
+    it("does not attach a locale to private or unsupported paths", () => {
+        expect(resolveRouteLanguage("/chat")).toBeNull();
+        expect(resolveRouteLanguage("/friends")).toBeNull();
+        expect(resolveRouteLanguage("/this-does-not-exist")).toBeNull();
+        expect(resolveRouteLanguage("/de/this-does-not-exist")).toBeNull();
     });
 
     it("keeps the existing URL utilities consistent", () => {
@@ -53,6 +80,9 @@ describe("public route language resolution", () => {
         expect(stripLocale("/fr/privacy")).toBe("/privacy");
         expect(localizePath("es", "/terms")).toBe("/es/terms");
         expect(isLocalizablePath("/pt-br")).toBe(true);
+        expect(PUBLIC_PATHS).toContain("/register");
+        expect(isLocalizablePath("/pt-br/register")).toBe(true);
+        expect(localizePath("es", "/register")).toBe("/es/register");
     });
 });
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import type {
     DiscoverMode,
     DiscoverSort,
@@ -198,7 +199,14 @@ export default function DiscoverResults({
                         <Button variant="ghost" size="sm" onClick={onClearFilters}>
                             {t("results.clearFilters")}
                         </Button>
-                    ) : undefined
+                    ) : (
+                        <Link
+                            to="/discover/groups"
+                            className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-high px-3 py-2 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-highest ${FOCUS_RING}`}
+                        >
+                            {t("results.exploreGroups")}
+                        </Link>
+                    )
                 }
             />
         );

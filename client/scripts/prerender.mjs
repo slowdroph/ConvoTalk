@@ -40,6 +40,7 @@ const LOCALES = [
 const PAGES = [
     { path: "/", source: "src/pages/HomePage.tsx" },
     { path: "/login", source: "src/pages/LoginPage.tsx" },
+    { path: "/register", source: "src/pages/RegisterPage.tsx" },
     { path: "/terms", source: "src/pages/TermsPage.tsx" },
     { path: "/privacy", source: "src/pages/PrivacyPage.tsx" },
     { path: "/features", source: "src/pages/FeaturesPage.tsx" },

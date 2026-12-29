@@ -52,12 +52,6 @@
     "actions": {
         "loadMore": "Cargar más"
     },
-    "discover": {
-        "aria": "Amplía tu red",
-        "title": "¿Quieres ampliar tu red?",
-        "description": "Explora personas por intereses, idiomas y ubicación en Descubrir.",
-        "cta": "Explorar Descubrir"
-    },
     "toasts": {
         "requestSent": "Solicitud de amistad enviada.",
         "accepted": "Solicitud de amistad aceptada.",

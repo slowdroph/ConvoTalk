@@ -1,8 +1,13 @@
 {
     "title": "Configuración",
     "subtitle": "Gestiona tu cuenta, preferencias y seguridad.",
+    "nav": {
+        "overview": "Resumen de configuración",
+        "sections": "Secciones de configuración"
+    },
+    "documentTitle": "{{section}} · {{settings}}",
     "categories": {
-        "account": "Cuenta y perfil",
+        "account": "Cuenta",
         "preferences": "Preferencias",
         "advanced": "Avanzado"
     },
@@ -27,20 +32,24 @@
         "danger": "Acciones irreversibles relacionadas con el cierre y la eliminación de tu cuenta."
     },
     "theme": {
-        "title": "Apariencia",
-        "description": "Ajusta el tema visual de tu interfaz de chat.",
-        "darkMode": "Modo oscuro",
+        "legend": "Tema",
+        "system": "Sistema",
+        "systemHint": "Sigue la configuración de apariencia de tu dispositivo.",
+        "light": "Claro",
+        "lightHint": "Interfaz clara para entornos bien iluminados.",
+        "dark": "Oscuro",
         "darkHint": "Ahorra batería y reduce el brillo.",
-        "lightHint": "Interfaz clara para entornos bien iluminados."
+        "current": "Actualmente usas {{theme}}.",
+        "currentSystem": "Siguiendo tu dispositivo: {{theme}}.",
+        "persistenceWarning": "El tema se aplicó durante esta sesión, pero no se pudo guardar en este dispositivo."
     },
     "language": {
         "title": "Idioma de la interfaz",
         "description": "Elige el idioma en el que se muestra ConvoTalk. El cambio se aplica de inmediato."
     },
     "header": {
-        "back": "Volver al chat",
-        "backTitle": "Volver al área de chats",
-        "breadcrumbAria": "Ruta de navegación"
+        "backToSettings": "Volver a configuración",
+        "backToProfile": "Volver al perfil"
     },
     "dangerZone": {
         "title": "Zona de peligro",
@@ -51,6 +60,9 @@
     "profile": {
         "title": "Cuenta",
         "description": "Gestiona tu nombre y correo de acceso. La foto, el estado y demás datos están en tu página de perfil.",
+        "editPublicProfileTitle": "Perfil público",
+        "editPublicProfileDescription": "La foto, el estado, la biografía, los intereses, los detalles y los idiomas se editan en una página dedicada del perfil.",
+        "editPublicProfileAction": "Editar perfil público",
         "pendingPrefix": "Cambio de correo pendiente: confirma el enlace enviado a",
         "pendingSuffix": ". Tu correo actual sigue activo hasta la confirmación.",
         "emailChangeSuccess": "Confirma el nuevo correo haciendo clic en el enlace enviado a {{email}}. Tu correo actual sigue activo hasta la confirmación.",

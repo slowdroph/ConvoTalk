@@ -420,6 +420,14 @@
         "photoUploadError": "Groupe créé, mais la photo n'a pas pu être envoyée.",
         "createError": "Échec de la création du groupe"
     },
+    "gettingStarted": {
+        "title": "Premiers pas",
+        "description": "Commencez avec une personne ou un groupe. Ceci disparaît dès que vous avez une conversation.",
+        "discoverPeople": "Découvrir des personnes",
+        "exploreGroups": "Explorer des groupes",
+        "addStatus": "Ajouter un statut",
+        "optional": "Facultatif"
+    },
     "page": {
         "noRoomsTitle": "Aucune conversation pour l'instant",
         "noRoomsDescription": "Démarrez une nouvelle conversation ci-dessous ou créez un groupe.",

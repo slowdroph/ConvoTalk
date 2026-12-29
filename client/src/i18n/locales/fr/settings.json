@@ -1,8 +1,13 @@
 {
     "title": "Paramètres",
     "subtitle": "Gérez votre compte, vos préférences et votre sécurité.",
+    "nav": {
+        "overview": "Vue d'ensemble des paramètres",
+        "sections": "Sections des paramètres"
+    },
+    "documentTitle": "{{section}} · {{settings}}",
     "categories": {
-        "account": "Compte et profil",
+        "account": "Compte",
         "preferences": "Préférences",
         "advanced": "Avancé"
     },
@@ -27,20 +32,24 @@
         "danger": "Actions irréversibles liées à la fermeture et à la suppression de votre compte."
     },
     "theme": {
-        "title": "Apparence",
-        "description": "Ajustez le thème visuel de votre interface de chat.",
-        "darkMode": "Mode sombre",
+        "legend": "Thème",
+        "system": "Système",
+        "systemHint": "Suit le réglage d'apparence de votre appareil.",
+        "light": "Clair",
+        "lightHint": "Interface claire pour les environnements bien éclairés.",
+        "dark": "Sombre",
         "darkHint": "Économise la batterie et réduit la luminosité.",
-        "lightHint": "Interface claire pour les environnements bien éclairés."
+        "current": "Vous utilisez actuellement le thème {{theme}}.",
+        "currentSystem": "Suit votre appareil — thème {{theme}} actuel.",
+        "persistenceWarning": "Le thème a été appliqué pour cette session, mais n'a pas pu être enregistré sur cet appareil."
     },
     "language": {
         "title": "Langue de l'interface",
         "description": "Choisissez la langue d'affichage de ConvoTalk. Le changement s'applique immédiatement."
     },
     "header": {
-        "back": "Retour au chat",
-        "backTitle": "Retour à la zone de chat",
-        "breadcrumbAria": "Fil d'Ariane"
+        "backToSettings": "Retour aux paramètres",
+        "backToProfile": "Retour au profil"
     },
     "dangerZone": {
         "title": "Zone de danger",
@@ -51,6 +60,9 @@
     "profile": {
         "title": "Compte",
         "description": "Gérez votre nom et votre e-mail de connexion. La photo, le statut et les autres informations se trouvent sur votre page de profil.",
+        "editPublicProfileTitle": "Profil public",
+        "editPublicProfileDescription": "La photo, le statut, la bio, les centres d'intérêt, les détails et les langues se modifient sur une page de profil dédiée.",
+        "editPublicProfileAction": "Modifier le profil public",
         "pendingPrefix": "Changement d'e-mail en attente : confirmez le lien envoyé à",
         "pendingSuffix": ". Votre e-mail actuel reste actif jusqu'à la confirmation.",
         "emailChangeSuccess": "Confirmez le nouvel e-mail en cliquant sur le lien envoyé à {{email}}. Votre e-mail actuel reste actif jusqu'à la confirmation.",

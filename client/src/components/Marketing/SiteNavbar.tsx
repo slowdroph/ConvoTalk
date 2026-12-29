@@ -90,7 +90,7 @@ export default function SiteNavbar() {
                         {t("nav.login")}
                     </LocalizedLink>
                     <LocalizedLink
-                        to="/login?mode=register"
+                        to="/register"
                         className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg transition shadow-glow-primary-sm hover:shadow-glow-primary-sm-hover ${primaryActionClasses}`}
                     >
                         {t("nav.register")}
@@ -161,7 +161,7 @@ export default function SiteNavbar() {
                                 {t("nav.login")}
                             </LocalizedLink>
                             <LocalizedLink
-                                to="/login?mode=register"
+                                to="/register"
                                 onClick={handleNavClick}
                                 className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold ${primaryActionClasses}`}
                             >

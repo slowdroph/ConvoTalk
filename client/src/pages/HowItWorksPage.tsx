@@ -209,7 +209,7 @@ export default function HowItWorksPage() {
                                 </p>
                                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                     <LocalizedLink
-                                        to="/login?mode=register"
+                                        to="/register"
                                         className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${primaryGradientActionClasses} px-8 py-3.5 rounded-xl font-bold text-sm shadow-glow-primary-lg hover:-translate-y-0.5 transition`}
                                     >
                                         <span>{t("cta.start")}</span>

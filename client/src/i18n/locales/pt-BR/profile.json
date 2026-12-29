@@ -97,7 +97,8 @@
         "save": "Salvar status",
         "cancel": "Cancelar edição de status",
         "empty": "Sem status",
-        "editLabel": "Editar status"
+        "editLabel": "Editar status",
+        "addLabel": "Adicionar um status"
     },
     "tabs": {
         "aria": "Seções do perfil",
@@ -362,5 +363,25 @@
     "editor": {
         "saved": "Perfil atualizado!",
         "error": "Erro ao atualizar o perfil."
+    },
+    "edit": {
+        "title": "Editar perfil",
+        "description": "Atualize as informações públicas que as pessoas veem no seu perfil.",
+        "backToProfile": "Voltar ao perfil",
+        "accountTitle": "Nome e email de acesso",
+        "accountDescription": "Seu nome e email de acesso são gerenciados em Configurações. A conta também cuida da confirmação e de alterações pendentes de email.",
+        "accountLink": "Ir para as configurações da conta",
+        "verificationTitle": "Verifique seu email para editar seu perfil",
+        "verificationDescription": "Confirme seu endereço de email para liberar a edição de foto, status e perfil. Use o banner de verificação acima para reenviar o link de confirmação ou verificar o status.",
+        "photoUploading": "Enviando foto...",
+        "sections": {
+            "photo": "Foto",
+            "photoDescription": "Envie uma imagem de perfil ou remova a atual. As alterações são aplicadas imediatamente.",
+            "photoHint": "JPG, PNG ou GIF de até 5 MB.",
+            "status": "Status",
+            "statusDescription": "Uma nota curta exibida no seu perfil.",
+            "details": "Detalhes",
+            "detailsDescription": "Informações opcionais como gênero, nascimento, país e cidade."
+        }
     }
 }

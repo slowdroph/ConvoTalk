@@ -19,7 +19,7 @@ import type { DiscoverUser, FriendshipState } from "../types";
 
 export default function DiscoverPage() {
     const { t } = useTranslation("discover");
-    usePageTitle(t("title"));
+    usePageTitle(t("peopleTitle"));
     const navigate = useNavigate();
     const { onlineUsers } = useSocket();
     const { showToast } = useToast();
@@ -77,7 +77,7 @@ export default function DiscoverPage() {
                 <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-col gap-1">
                         <h1 className="text-2xl font-bold tracking-tight text-on-surface ">
-                            {t("title")}
+                            {t("peopleTitle")}
                         </h1>
                         <p className="mt-0.5 text-sm text-on-surface-variant ">
                             {t("subtitle")}

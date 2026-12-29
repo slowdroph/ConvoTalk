@@ -5,7 +5,7 @@ import {
 } from "../components/ui/buttonStyles";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useSocket } from "../hooks/useSocket";
 import { useFriendsContext } from "../hooks/useFriendsContext";
@@ -27,9 +27,12 @@ import FriendRequestCard from "../features/friends/components/FriendRequestCard"
 import { useFriends } from "../features/friends/hooks/useFriends";
 import { useFriendRequests } from "../features/friends/hooks/useFriendRequests";
 import { useFriendActions } from "../features/friends/hooks/useFriendActions";
+import {
+    friendsTabHref,
+    parseFriendsTab,
+    type FriendsTab,
+} from "../features/friends/friendsTab";
 import type { FriendPayload, FriendRequest } from "../types";
-
-type Tab = "incoming" | "outgoing" | "friends";
 
 const FOCUS_RING = focusRingClasses;
 
@@ -40,11 +43,17 @@ export default function FriendsPage() {
     const { t } = useTranslation("friends");
     usePageTitle(t("title"));
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const { tab, canonicalize } = parseFriendsTab(searchParams.get("tab"));
     const { socket, onlineUsers } = useSocket();
     const { showToast } = useToast();
 
-    const [tab, setTab] = useState<Tab>("friends");
     const [search, setSearch] = useState("");
+
+    useEffect(() => {
+        if (!canonicalize) return;
+        setSearchParams({}, { replace: true });
+    }, [canonicalize, setSearchParams]);
 
     const friendsQuery = useFriends(search);
     const incoming = useFriendRequests("incoming");
@@ -159,7 +168,7 @@ export default function FriendsPage() {
             "toasts.removed",
         );
 
-    const tabs: Array<{ key: Tab; label: string; count: number }> = [
+    const tabs: Array<{ key: FriendsTab; label: string; count: number }> = [
         { key: "friends", label: t("tabs.friends"), count: friendsQuery.friends.length },
         { key: "incoming", label: t("tabs.incoming"), count: incoming.requests.length },
         { key: "outgoing", label: t("tabs.outgoing"), count: outgoing.requests.length },
@@ -241,37 +250,39 @@ export default function FriendsPage() {
                     </header>
 
                     <div className="w-full">
-                        <div
-                            role="tablist"
+                        <nav
                             aria-label={t("tabs.label")}
                             className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-outline-variant bg-surface-container p-1.5  "
                         >
-                            {tabs.map((item) => (
-                                <button
-                                    key={item.key}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={tab === item.key}
-                                    onClick={() => setTab(item.key)}
-                                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
-                                        tab === item.key
-                                            ? primaryActionClasses
-                                            : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface   "
-                                    }`}
-                                >
-                                    {item.label}
-                                    <span
-                                        className={`rounded-full px-1.5 py-0.5 font-geist text-xs tabular-nums ${
-                                            tab === item.key
-                                                ? "bg-on-primary/15 text-on-primary"
-                                                : "bg-surface-container-high text-on-surface-variant  "
+                            {tabs.map((item) => {
+                                const active = tab === item.key;
+                                return (
+                                    <Link
+                                        key={item.key}
+                                        to={friendsTabHref(item.key)}
+                                        aria-current={
+                                            active ? "page" : undefined
+                                        }
+                                        className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors ${FOCUS_RING} ${
+                                            active
+                                                ? primaryActionClasses
+                                                : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface   "
                                         }`}
                                     >
-                                        {item.count}
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
+                                        {item.label}
+                                        <span
+                                            className={`rounded-full px-1.5 py-0.5 font-geist text-xs tabular-nums ${
+                                                active
+                                                    ? "bg-on-primary/15 text-on-primary"
+                                                    : "bg-surface-container-high text-on-surface-variant  "
+                                            }`}
+                                        >
+                                            {item.count}
+                                        </span>
+                                    </Link>
+                                );
+                            })}
+                        </nav>
                     </div>
 
                     {tab === "friends" && (
@@ -398,32 +409,6 @@ export default function FriendsPage() {
                                 ))}
                             </ul>,
                         )}
-
-                    <aside
-                        aria-label={t("discover.aria")}
-                        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-outline-variant bg-surface-container-low p-6  "
-                    >
-                        <div className="flex items-center gap-4">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-container text-primary   ">
-                                <Icon name="groups" className="text-xl" />
-                            </div>
-                            <div className="flex flex-col gap-0.5">
-                                <h2 className="text-base font-semibold text-on-surface ">
-                                    {t("discover.title")}
-                                </h2>
-                                <p className="text-sm text-on-surface-variant ">
-                                    {t("discover.description")}
-                                </p>
-                            </div>
-                        </div>
-                        <Link
-                            to="/discover"
-                            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface-container px-4 text-xs font-medium text-primary transition-colors hover:border-primary-border hover:bg-primary-soft      ${FOCUS_RING}`}
-                        >
-                            {t("discover.cta")}
-                            <Icon name="arrow_forward" className="text-base" />
-                        </Link>
-                    </aside>
                 </div>
             </div>
         </div>

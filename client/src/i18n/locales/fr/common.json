@@ -1,18 +1,35 @@
 {
     "appName": "ConvoTalk",
+    "notFound": {
+        "eyebrow": "404",
+        "title": "Page introuvable",
+        "heading": "Cette page n'existe pas",
+        "description": "Le lien est peut-être cassé ou la page a été déplacée.",
+        "home": "Retour à l'accueil",
+        "signIn": "Se connecter",
+        "chat": "Aller au chat",
+        "discover": "Découvrir des personnes"
+    },
     "nav": {
         "main": "Navigation principale",
         "chat": "Chat",
+        "chatShort": "Chat",
         "feed": "Fil d'actualité",
+        "feedShort": "Fil",
         "discover": "Découvrir",
+        "discoverShort": "Découvrir",
         "friends": "Amis",
+        "friendsShort": "Amis",
         "profile": "Profil",
+        "profileShort": "Profil",
         "settings": "Paramètres",
         "settingsShort": "Réglages",
         "logout": "Se déconnecter",
         "logoutTitle": "Se déconnecter de votre compte",
         "home": "Accueil",
         "goToChat": "ConvoTalk — aller au chat",
+        "unread_one": "{{count}} conversation non lue",
+        "unread_other": "{{count}} conversations non lues",
         "skipToContent": "Aller au contenu"
     },
     "actions": {

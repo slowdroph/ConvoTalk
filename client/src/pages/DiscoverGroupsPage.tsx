@@ -7,6 +7,7 @@ import { useRooms } from "../hooks/useRooms";
 import { getErrorMessage } from "../utils/errors";
 import DiscoverTabs from "../features/discover/components/DiscoverTabs";
 import { FOCUS_RING } from "../features/discover/utils";
+import CreateGroupDialog from "../features/groups/components/CreateGroupDialog";
 import GroupActiveFilters from "../features/groups/components/GroupActiveFilters";
 import GroupFilters from "../features/groups/components/GroupFilters";
 import GroupFiltersSheet from "../features/groups/components/GroupFiltersSheet";
@@ -20,7 +21,7 @@ import { countActiveGroupFilters } from "../features/groups/utils";
 
 export default function DiscoverGroupsPage() {
     const { t } = useTranslation("discover");
-    usePageTitle(t("title"));
+    usePageTitle(t("groupsTitle"));
     const navigate = useNavigate();
     const { showToast } = useToast();
     const { loadRooms } = useRooms();
@@ -41,12 +42,25 @@ export default function DiscoverGroupsPage() {
     const [joiningId, setJoiningId] = useState<string | null>(null);
     const [previewId, setPreviewId] = useState<string | null>(null);
     const [filtersOpen, setFiltersOpen] = useState(false);
+    const [createOpen, setCreateOpen] = useState(false);
     const activeFilterCount = countActiveGroupFilters(filters);
     const filtersButtonRef = useRef<HTMLButtonElement>(null);
     const closeFilters = useCallback(() => {
         setFiltersOpen(false);
         filtersButtonRef.current?.focus();
     }, []);
+
+    const handleGroupCreated = useCallback(
+        async (roomId: string) => {
+            try {
+                await loadRooms();
+            } catch {
+                // Chat's recovery path handles a failed room refresh.
+            }
+            navigate(`/chat/${roomId}`);
+        },
+        [loadRooms, navigate],
+    );
 
     const handleJoin = useCallback(
         async (groupId: string) => {
@@ -75,7 +89,7 @@ export default function DiscoverGroupsPage() {
                 <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-8 sm:px-6 lg:py-8">
                     <header className="flex flex-col gap-1">
                         <h1 className="text-2xl font-bold tracking-tight text-on-surface ">
-                            {t("title")}
+                            {t("groupsTitle")}
                         </h1>
                         <p className="mt-0.5 text-sm text-on-surface-variant ">
                             {t("groups.subtitle")}
@@ -138,6 +152,7 @@ export default function DiscoverGroupsPage() {
                                 onRetry={retry}
                                 onRetryMore={retryLoadMore}
                                 onClearFilters={clearFilters}
+                                onCreateGroup={() => setCreateOpen(true)}
                             />
                         </div>
                     </div>
@@ -158,6 +173,12 @@ export default function DiscoverGroupsPage() {
                 joining={previewId !== null && joiningId === previewId}
                 onClose={() => setPreviewId(null)}
                 onJoin={(groupId) => void handleJoin(groupId)}
+            />
+
+            <CreateGroupDialog
+                isOpen={createOpen}
+                onClose={() => setCreateOpen(false)}
+                onCreated={(roomId) => void handleGroupCreated(roomId)}
             />
         </div>
     );

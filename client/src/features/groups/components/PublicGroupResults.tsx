@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import type { DiscoverMode, GroupSort, PublicGroup } from "../../../types";
 import Button from "../../../components/ui/Button";
 import EmptyState from "../../../components/ui/EmptyState";
@@ -25,6 +26,7 @@ interface PublicGroupResultsProps {
     onRetry: () => void;
     onRetryMore: () => void;
     onClearFilters: () => void;
+    onCreateGroup: () => void;
 }
 
 const SORT_OPTIONS: Array<{ value: GroupSort; labelKey: string }> = [
@@ -70,6 +72,7 @@ export default function PublicGroupResults({
     onRetry,
     onRetryMore,
     onClearFilters,
+    onCreateGroup,
 }: PublicGroupResultsProps) {
     const { t } = useTranslation("discover");
     const sentinelRef = useRef<HTMLDivElement>(null);
@@ -189,7 +192,23 @@ export default function PublicGroupResults({
                         <Button variant="ghost" size="sm" onClick={onClearFilters}>
                             {t("results.clearFilters")}
                         </Button>
-                    ) : undefined
+                    ) : (
+                        <div className="flex flex-wrap items-center justify-center gap-2">
+                            <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={onCreateGroup}
+                            >
+                                {t("groups.results.createGroup")}
+                            </Button>
+                            <Link
+                                to="/discover"
+                                className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-high px-3 py-2 text-xs font-medium text-on-surface transition-colors hover:bg-surface-container-highest ${FOCUS_RING}`}
+                            >
+                                {t("groups.results.discoverPeople")}
+                            </Link>
+                        </div>
+                    )
                 }
             />
         );

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCacheScope } from "../../../hooks/useCacheScope";
 import {
@@ -78,11 +78,13 @@ export function useProfile(userId: string | null) {
             : null;
     });
     const [reloadKey, setReloadKey] = useState(0);
+    const localMutationRef = useRef(0);
 
     useEffect(() => {
         if (!userId) return;
 
         let active = true;
+        const mutationVersion = localMutationRef.current;
         const profileKey = profileCacheKey(userId);
         const statsKey = profileStatsCacheKey(userId);
         const cachedProfile = getCacheEntry<PublicProfile>(scope, profileKey);
@@ -90,7 +92,12 @@ export function useProfile(userId: string | null) {
 
         getPublicProfile(userId)
             .then((data) => {
-                if (!active) return;
+                if (
+                    !active ||
+                    localMutationRef.current !== mutationVersion
+                ) {
+                    return;
+                }
                 setCacheEntry(scope, profileKey, data);
                 setProfileSlice({
                     userId,
@@ -100,7 +107,12 @@ export function useProfile(userId: string | null) {
                 });
             })
             .catch((err: unknown) => {
-                if (!active) return;
+                if (
+                    !active ||
+                    localMutationRef.current !== mutationVersion
+                ) {
+                    return;
+                }
                 if (statusOf(err) === 404) {
                     removeCacheEntry(scope, profileKey);
                     setProfileSlice({
@@ -141,6 +153,35 @@ export function useProfile(userId: string | null) {
     const reload = useCallback(() => {
         setReloadKey((key) => key + 1);
     }, []);
+
+    const applyProfilePatch = useCallback(
+        (patch: Partial<PublicProfile>) => {
+            if (!userId) return;
+            localMutationRef.current += 1;
+            const key = profileCacheKey(userId);
+            setProfileSlice((previous) => {
+                const cached = getCacheEntry<PublicProfile>(scope, key);
+                const base =
+                    (previous &&
+                    previous.userId === userId &&
+                    previous.profile
+                        ? previous.profile
+                        : null) ??
+                    cached?.data ??
+                    null;
+                if (!base) return previous;
+                const next = { ...base, ...patch };
+                setCacheEntry(scope, key, next);
+                return {
+                    userId,
+                    profile: next,
+                    error: null,
+                    notFound: false,
+                };
+            });
+        },
+        [scope, userId],
+    );
 
     const refreshStats = useCallback(async () => {
         if (!userId) return;
@@ -201,6 +242,7 @@ export function useProfile(userId: string | null) {
             Boolean(userId) && (!currentStats || currentStats.loading),
         error: currentProfile?.error ?? null,
         notFound: currentProfile?.notFound ?? false,
+        applyProfilePatch,
         refreshStats,
         reload,
     };

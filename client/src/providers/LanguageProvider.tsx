@@ -17,7 +17,7 @@ import i18n from "../i18n";
 import {
     persistLanguage,
     resolvePrivateLanguage,
-    resolvePublicLanguage,
+    resolveRouteLanguage,
 } from "../i18n/languageResolution";
 import { LanguageContext } from "../contexts/LanguageContext";
 import { useAuth } from "../hooks/useAuth";
@@ -41,7 +41,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const { showToast } = useToast();
     const { pathname } = useLocation();
     const accountLanguage = user?.preferences?.language;
-    const routeLanguage = resolvePublicLanguage(pathname);
+    const routeLanguage = resolveRouteLanguage(pathname);
 
     const language = useSyncExternalStore(
         subscribeToLanguage,
@@ -74,7 +74,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const setLanguage = useCallback(
         async (next: LanguageCode) => {
             // Public routes change language by navigating; the URL owns it.
-            if (resolvePublicLanguage(pathnameRef.current)) return;
+            if (resolveRouteLanguage(pathnameRef.current)) return;
 
             const normalized = normalizeLanguage(next);
             const currentUser = userRef.current;
@@ -123,7 +123,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
                 persistLanguage(previous);
 
                 // A public URL owns the language; only roll back on private routes.
-                if (!resolvePublicLanguage(pathnameRef.current)) {
+                if (!resolveRouteLanguage(pathnameRef.current)) {
                     await i18n.changeLanguage(previous);
                 }
 

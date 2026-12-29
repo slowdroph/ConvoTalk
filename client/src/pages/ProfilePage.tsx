@@ -17,12 +17,9 @@ import ProfileTabs, {
 } from "../features/profile/components/ProfileTabs";
 import { useProfile, useProfileGallery } from "../features/profile/hooks/useProfile";
 import type { FriendshipState } from "../types";
-import { useProfileSectionEditor } from "../features/profile/hooks/useProfileSectionEditor";
 import {
     blockUser as blockUserRequest,
-    removeAvatar as removeAvatarRequest,
     unblockUser as unblockUserRequest,
-    updateAvatar as updateAvatarRequest,
 } from "../features/profile/services/profileApi";
 
 export default function ProfilePage() {
@@ -30,7 +27,7 @@ export default function ProfilePage() {
     const { t: tCommon } = useTranslation("common");
     const { userId } = useParams();
     const navigate = useNavigate();
-    const { user, updateUser } = useAuth();
+    const { user } = useAuth();
     const { onlineUsers } = useSocket();
     const { showToast } = useToast();
 
@@ -38,6 +35,7 @@ export default function ProfilePage() {
     const isSelf = Boolean(
         user && profileUserId && user._id === profileUserId,
     );
+    const isCanonicalSelf = isSelf && !userId;
 
     const {
         profile,
@@ -68,12 +66,9 @@ export default function ProfilePage() {
     const [starting, setStarting] = useState(false);
     const [startError, setStartError] = useState<string | null>(null);
     const [blocking, setBlocking] = useState(false);
-    const [photoUploading, setPhotoUploading] = useState(false);
     const [friendshipOverrides, setFriendshipOverrides] = useState<
         Record<string, FriendshipState>
     >({});
-
-    const editor = useProfileSectionEditor(profile, reload);
 
     const isOnline = Boolean(
         profileUserId &&
@@ -135,56 +130,6 @@ export default function ProfilePage() {
             });
         } finally {
             setBlocking(false);
-        }
-    };
-
-    const handlePhotoSelected = async (file: File) => {
-        if (photoUploading) return;
-        if (!file.type.startsWith("image/")) {
-            showToast({
-                type: "error",
-                message: t("page.imageTypeError"),
-            });
-            return;
-        }
-        if (file.size > 5 * 1024 * 1024) {
-            showToast({
-                type: "error",
-                message: t("page.imageSizeError"),
-            });
-            return;
-        }
-        setPhotoUploading(true);
-        try {
-            const updated = await updateAvatarRequest(file);
-            updateUser(updated);
-            showToast({ type: "success", message: t("page.photoUpdated") });
-            reload();
-        } catch (err) {
-            showToast({
-                type: "error",
-                message: getErrorMessage(err, t("page.photoUpdateError")),
-            });
-        } finally {
-            setPhotoUploading(false);
-        }
-    };
-
-    const handleRemovePhoto = async () => {
-        if (photoUploading) return;
-        setPhotoUploading(true);
-        try {
-            const updated = await removeAvatarRequest();
-            updateUser(updated);
-            showToast({ type: "success", message: t("page.photoRemoved") });
-            reload();
-        } catch (err) {
-            showToast({
-                type: "error",
-                message: getErrorMessage(err, t("page.photoRemoveError")),
-            });
-        } finally {
-            setPhotoUploading(false);
         }
     };
 
@@ -256,6 +201,11 @@ export default function ProfilePage() {
                             profile={profile}
                             online={isOnline}
                             isSelf={isSelf}
+                            showSettingsLink={isCanonicalSelf}
+                            showEditProfile={isCanonicalSelf}
+                            showStatusShortcut={
+                                isCanonicalSelf && Boolean(user?.verified)
+                            }
                             friendship={
                                 (profileUserId &&
                                     friendshipOverrides[profileUserId]) ||
@@ -272,18 +222,12 @@ export default function ProfilePage() {
                             startError={startError}
                             photos={images}
                             blocking={blocking}
-                            photoUploading={photoUploading}
-                            editor={editor}
                             onStartConversation={() =>
                                 void handleStartConversation()
                             }
                             onOpenGallery={() => setTab("gallery")}
                             onBlock={() => void handleBlock()}
                             onUnblock={() => void handleUnblock()}
-                            onPhotoSelected={(file) =>
-                                void handlePhotoSelected(file)
-                            }
-                            onRemovePhoto={() => void handleRemovePhoto()}
                         />
                     </aside>
 
@@ -338,7 +282,6 @@ export default function ProfilePage() {
                                             profileUserId={profileUserId}
                                             isSelf={isSelf}
                                             currentUserId={user?._id}
-                                            editor={editor}
                                             onOpenAuthor={goToProfile}
                                             onStatsChanged={() =>
                                                 void refreshStats()

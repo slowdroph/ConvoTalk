@@ -1,10 +1,19 @@
 import { expect, type Page } from "@playwright/test";
 
+let clientSequence = 0;
+const clientBucket = Math.floor(Math.random() * 200) + 1;
+
+function nextClientIp() {
+    clientSequence += 1;
+    return `10.${clientBucket}.${Math.floor(clientSequence / 250)}.${(clientSequence % 250) + 1}`;
+}
+
 export async function submitLogin(
     page: Page,
     email: string,
     password: string,
 ) {
+    await page.setExtraHTTPHeaders({ "x-forwarded-for": nextClientIp() });
     await page.goto("/login");
     await page.getByLabel("Email", { exact: true }).fill(email);
     await page.getByLabel("Password", { exact: true }).fill(password);

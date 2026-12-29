@@ -38,6 +38,14 @@ export function resolvePublicLanguage(
     return languageFromPath(pathname) ?? DEFAULT_LANGUAGE;
 }
 
+/**
+ * Language owned by any recognized locale prefix, including unknown paths so
+ * localized 404 pages keep the locale carried by the URL.
+ */
+export function resolveRouteLanguage(pathname: string): LanguageCode | null {
+    return resolvePublicLanguage(pathname) ?? languageFromPath(pathname);
+}
+
 export function readPersistedLanguage(): LanguageCode | null {
     if (typeof window === "undefined") return null;
 
@@ -106,7 +114,7 @@ export function resolvePrivateLanguage(
 /** Resolves the language before React renders, matching the URL where it owns it. */
 export function resolveInitialLanguage(pathname: string): LanguageCode {
     return (
-        resolvePublicLanguage(pathname) ??
+        resolveRouteLanguage(pathname) ??
         resolvePrivateLanguage(readCachedAccountLanguage())
     );
 }

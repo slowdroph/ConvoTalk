@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../hooks/useAuth";
 import { useToast } from "../../../contexts/ToastContext";
 import { getErrorMessage } from "../../../utils/errors";
-import type { PublicProfile } from "../../../types";
+import type { PublicProfile, User } from "../../../types";
 import { updateAbout, type AboutInput } from "../services/profileApi";
 
 export type ProfileSection =
@@ -44,9 +44,34 @@ export function toAboutInput(
     };
 }
 
+export function profilePatchFromUser(user: User): Partial<PublicProfile> {
+    const patch: Partial<PublicProfile> = {};
+    if (user.name !== undefined) patch.name = user.name;
+    if (user.avatar !== undefined) patch.avatar = user.avatar;
+    if (user.status !== undefined) patch.status = user.status;
+    if (user.country !== undefined) patch.country = user.country;
+    if (user.city !== undefined) patch.city = user.city;
+    if (user.bio !== undefined) patch.bio = user.bio;
+    if (user.interests !== undefined) patch.interests = user.interests;
+    if (user.gender !== undefined) patch.gender = user.gender;
+    if (user.birthdate !== undefined) patch.birthdate = user.birthdate;
+    if (user.languages !== undefined) patch.languages = user.languages;
+    if (user.languageLevels !== undefined) {
+        patch.languageLevels = user.languageLevels;
+    }
+    return patch;
+}
+
+export function mergeProfileWithUser(
+    profile: PublicProfile,
+    user: User,
+): PublicProfile {
+    return { ...profile, ...profilePatchFromUser(user) };
+}
+
 export function useProfileSectionEditor(
     profile: PublicProfile | null,
-    onSaved?: () => void | Promise<void>,
+    onSaved?: (updated: User) => void | Promise<void>,
 ): ProfileSectionEditor {
     const { t } = useTranslation("profile");
     const { user, updateUser } = useAuth();
@@ -54,31 +79,40 @@ export function useProfileSectionEditor(
     const [active, setActive] = useState<ProfileSection | null>(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const profileRef = useRef<PublicProfile | null>(profile);
+
+    useEffect(() => {
+        profileRef.current = profile;
+    }, [profile]);
 
     const canEdit = Boolean(user?.verified);
 
     const start = (section: ProfileSection) => {
-        if (!canEdit) return;
+        if (!canEdit || saving) return;
+        if (active && active !== section) return;
         setError(null);
         setActive(section);
     };
 
     const cancel = () => {
+        if (saving) return;
         setError(null);
         setActive(null);
     };
 
     const save = async (patch: Partial<AboutInput>) => {
-        if (!profile || saving) return false;
+        const current = profileRef.current;
+        if (!current || saving) return false;
 
         setSaving(true);
         setError(null);
         try {
-            const updated = await updateAbout(toAboutInput(profile, patch));
+            const updated = await updateAbout(toAboutInput(current, patch));
+            profileRef.current = mergeProfileWithUser(current, updated);
             updateUser(updated);
             showToast({ type: "success", message: t("editor.saved") });
             setActive(null);
-            await onSaved?.();
+            await onSaved?.(updated);
             return true;
         } catch (err) {
             const message = getErrorMessage(err, t("editor.error"));

@@ -1,5 +1,7 @@
 {
     "title": "Descubrir",
+    "peopleTitle": "Descubrir personas",
+    "groupsTitle": "Descubrir grupos",
     "subtitle": "Encuentra personas por nombre o ID. Refina por ubicación, idiomas e intereses.",
     "tabs": {
         "aria": "Secciones de descubrimiento",
@@ -60,12 +62,12 @@
         "emptySuggestedTitle": "Aún no hay sugerencias",
         "emptySuggestedDescription": "No encontramos personas para sugerir ahora. Vuelve más tarde para ver nuevas personas.",
         "clearFilters": "Limpiar filtros",
+        "exploreGroups": "Explorar grupos",
         "end": "Llegaste al final de la lista.",
         "loadMore": "Cargar más"
     },
     "card": {
         "openProfile": "Ver el perfil de {{name}}",
-        "viewProfile": "Ver perfil",
         "chat": "Conversar",
         "starting": "Abriendo conversación...",
         "online": "En línea",
@@ -99,6 +101,8 @@
             "emptyDescription": "Intenta ajustar la búsqueda o los filtros.",
             "emptySuggestedTitle": "Aún no hay grupos públicos",
             "emptySuggestedDescription": "Crea un grupo público para que otras personas puedan encontrarlo.",
+            "createGroup": "Crear grupo",
+            "discoverPeople": "Descubrir personas",
             "end": "Llegaste al final de la lista.",
             "loadMore": "Cargar más"
         },

@@ -201,6 +201,20 @@ describe("public route language resolution", () => {
         await waitFor(() => expect(i18n.language).toBe("fr"));
     });
 
+    it("uses the URL locale for unknown localized paths", async () => {
+        renderProvider("/es/this-does-not-exist");
+        await waitFor(() => expect(i18n.language).toBe("es"));
+        expect(screen.getByTestId("language")).toHaveTextContent("es");
+    });
+
+    it("keeps the private language for unsupported locale prefixes", async () => {
+        const restore = mockBrowserLanguage("en-US");
+        renderProvider("/de/this-does-not-exist");
+        await waitFor(() => expect(i18n.language).toBe("en"));
+        expect(screen.getByTestId("language")).toHaveTextContent("en");
+        restore();
+    });
+
     it("changes the active language when navigating from /pt-br to /", async () => {
         renderProvider("/pt-br");
 

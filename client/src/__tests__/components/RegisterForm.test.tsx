@@ -1,5 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+    MemoryRouter,
+    useLocation,
+    useNavigate,
+    useNavigationType,
+} from "react-router-dom";
 import RegisterForm from "../../components/Auth/RegisterForm";
 
 const { registerMock } = vi.hoisted(() => ({
@@ -9,6 +15,41 @@ const { registerMock } = vi.hoisted(() => ({
 vi.mock("../../hooks/useAuth", () => ({
     useAuth: () => ({ register: registerMock }),
 }));
+
+function LocationProbe() {
+    const location = useLocation();
+    const navigationType = useNavigationType();
+    return (
+        <p data-testid="location">
+            {location.pathname}
+            {location.search}
+            {"|"}
+            {navigationType}
+        </p>
+    );
+}
+
+function JumpButton() {
+    const navigate = useNavigate();
+    return (
+        <button
+            type="button"
+            onClick={() => navigate("/register?step=languages")}
+        >
+            ir para idiomas
+        </button>
+    );
+}
+
+function renderForm(initialEntries: string[] = ["/register"]) {
+    return render(
+        <MemoryRouter initialEntries={initialEntries}>
+            <RegisterForm />
+            <JumpButton />
+            <LocationProbe />
+        </MemoryRouter>,
+    );
+}
 
 const continueButton = () => screen.getByRole("button", { name: "Continuar" });
 
@@ -81,7 +122,7 @@ describe("RegisterForm", () => {
     });
 
 it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
-        render(<RegisterForm />);
+        renderForm();
 
         expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
 
@@ -117,7 +158,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     }, 15_000);
 
     it("não avança com email inválido", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         fillAccountStep();
         fireEvent.change(screen.getByLabelText("E-mail"), {
@@ -131,7 +172,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("exige gênero na etapa sobre você", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToPersonalStep();
         fireEvent.click(continueButton());
@@ -143,7 +184,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
 
     it("bloqueia o cadastro de menor de 18 anos", () => {
         const year = new Date().getUTCFullYear() - 10;
-        render(<RegisterForm />);
+        renderForm();
 
         goToPersonalStep();
         selectOption("Gênero", "Mulher");
@@ -158,7 +199,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("exige país e cidade na etapa de localização", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLocationStep();
         fireEvent.click(continueButton());
@@ -173,7 +214,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("exige pelo menos um idioma", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLanguagesStep();
         fireEvent.click(screen.getByRole("checkbox"));
@@ -186,7 +227,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("usa bandeira SVG no seletor de idiomas", async () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLanguagesStep();
         const portuguese = screen.getByRole("button", { name: /Português/ });
@@ -198,7 +239,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("só habilita a criação após aceitar os termos", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLanguagesStep();
         fireEvent.click(screen.getByRole("button", { name: /Português/ }));
@@ -213,7 +254,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("primeiro idioma adicionado usa nível fluente por padrão", async () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLanguagesStep();
         fireEvent.click(screen.getByRole("button", { name: /Português/ }));
@@ -231,7 +272,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("idiomas subsequentes usam nível intermediário por padrão", async () => {
-        render(<RegisterForm />);
+        renderForm();
 
         goToLanguagesStep();
         
@@ -255,7 +296,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     }, 15_000);
 
     it("volta de etapa preservando os dados preenchidos", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         fillAccountStep();
         fireEvent.click(continueButton());
@@ -269,7 +310,7 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
     });
 
     it("expõe o progresso acessível e não oferece voltar na primeira etapa", () => {
-        render(<RegisterForm />);
+        renderForm();
 
         const progress = screen.getByRole("progressbar", {
             name: "Progresso do cadastro",
@@ -291,6 +332,176 @@ it("avança as quatro etapas e envia todos os dados no cadastro", async () => {
         expect(
             screen.getByRole("button", { name: "Voltar" }),
         ).toBeInTheDocument();
+    });
+
+    it("deriva a etapa da URL e avança com push", () => {
+        renderForm();
+        expect(screen.getByTestId("location")).toHaveTextContent(
+            "/register|POP",
+        );
+
+        fillAccountStep();
+        fireEvent.click(continueButton());
+
+        expect(screen.getByTestId("location")).toHaveTextContent(
+            "/register?step=about|PUSH",
+        );
+        expect(screen.getByText("Etapa 2 de 4")).toBeInTheDocument();
+    });
+
+    it("volta pela história para a etapa anterior", () => {
+        renderForm();
+        fillAccountStep();
+        fireEvent.click(continueButton());
+        expect(screen.getByText("Etapa 2 de 4")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+
+        expect(screen.getByTestId("location")).toHaveTextContent("/register|POP");
+        expect(screen.getByLabelText("Nome")).toHaveValue("Ana");
+    });
+
+    it("canonicaliza ?step=account para /register com replace", async () => {
+        renderForm(["/register?step=account"]);
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register|REPLACE",
+            ),
+        );
+        expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
+    });
+
+    it("redireciona etapa direta sem dados para a primeira etapa incompleta", async () => {
+        renderForm(["/register?step=languages"]);
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register|REPLACE",
+            ),
+        );
+        expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
+    });
+
+    it("normaliza etapa desconhecida para a primeira etapa incompleta", async () => {
+        renderForm(["/register?step=unknown"]);
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register|REPLACE",
+            ),
+        );
+        expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
+    });
+
+    it("protege etapas posteriores quando dados anteriores estão incompletos", async () => {
+        renderForm();
+        fillAccountStep();
+        fireEvent.click(continueButton());
+        expect(screen.getByText("Etapa 2 de 4")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: "ir para idiomas" }));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register?step=about|REPLACE",
+            ),
+        );
+        expect(screen.getByText("Etapa 2 de 4")).toBeInTheDocument();
+    });
+
+    it("substitui a etapa quando dados anteriores foram invalidados", async () => {
+        renderForm();
+        fillAccountStep();
+        fireEvent.click(continueButton());
+        expect(screen.getByText("Etapa 2 de 4")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+        expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText("Nome"), {
+            target: { value: "" },
+        });
+
+        fireEvent.click(screen.getByRole("button", { name: "ir para idiomas" }));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register|REPLACE",
+            ),
+        );
+        expect(screen.getByText("Etapa 1 de 4")).toBeInTheDocument();
+    });
+
+    it("foca o título ao mudar de etapa pela URL, mas não no carregamento inicial", () => {
+        renderForm();
+        const initialHeading = screen.getByRole("heading", {
+            name: "Sua conta",
+        });
+        expect(document.activeElement).not.toBe(initialHeading);
+
+        fillAccountStep();
+        fireEvent.click(continueButton());
+
+        expect(
+            screen.getByRole("heading", { name: "Sobre você" }),
+        ).toHaveFocus();
+    });
+
+    it("com token substitui a rota por /chat", async () => {
+        registerMock.mockResolvedValueOnce({ token: "jwt-token" });
+        renderForm();
+        goToLanguagesStep();
+        fireEvent.click(screen.getByRole("button", { name: /Português/ }));
+        fireEvent.click(screen.getByRole("checkbox"));
+        clickCreateAccount();
+
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/chat|REPLACE",
+            ),
+        );
+    });
+
+    it("sem token mostra confirmação terminal com link de login e sem formulário", async () => {
+        const setItem = vi.spyOn(Storage.prototype, "setItem");
+        const sessionSetItem = vi.spyOn(
+            window.sessionStorage,
+            "setItem",
+        );
+        registerMock.mockResolvedValueOnce({
+            message: "Enviamos um link de confirmação.",
+        });
+        renderForm();
+        goToLanguagesStep();
+        fireEvent.click(screen.getByRole("button", { name: /Português/ }));
+        fireEvent.click(screen.getByRole("checkbox"));
+        clickCreateAccount();
+
+        expect(
+            await screen.findByRole("heading", {
+                name: "Verifique seu email",
+            }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText("Enviamos um link de confirmação."),
+        ).toBeInTheDocument();
+        expect(screen.getByText("ana@test.com")).toBeInTheDocument();
+        expect(
+            screen.getByRole("link", { name: "Ir para o login" }),
+        ).toHaveAttribute("href", "/login");
+        expect(
+            screen.queryByRole("button", { name: "Criar conta" }),
+        ).not.toBeInTheDocument();
+        expect(screen.queryByLabelText("Nome")).not.toBeInTheDocument();
+        await waitFor(() =>
+            expect(screen.getByTestId("location")).toHaveTextContent(
+                "/register|REPLACE",
+            ),
+        );
+        expect(setItem).not.toHaveBeenCalled();
+        expect(sessionSetItem).not.toHaveBeenCalled();
+        setItem.mockRestore();
+        sessionSetItem.mockRestore();
     });
 });
 

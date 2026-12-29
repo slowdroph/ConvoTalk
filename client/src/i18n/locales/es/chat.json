@@ -420,6 +420,14 @@
         "photoUploadError": "Grupo creado, pero no se pudo subir la foto.",
         "createError": "Error al crear el grupo"
     },
+    "gettingStarted": {
+        "title": "Primeros pasos",
+        "description": "Empieza con una persona o un grupo. Esto desaparece cuando tengas una conversación.",
+        "discoverPeople": "Descubrir personas",
+        "exploreGroups": "Explorar grupos",
+        "addStatus": "Añadir un estado",
+        "optional": "Opcional"
+    },
     "page": {
         "noRoomsTitle": "Aún no hay conversaciones",
         "noRoomsDescription": "Inicia una nueva conversación con alguien abajo o crea un grupo.",

@@ -52,12 +52,6 @@
     "actions": {
         "loadMore": "Charger plus"
     },
-    "discover": {
-        "aria": "Développez votre réseau",
-        "title": "Envie d'élargir votre réseau ?",
-        "description": "Parcourez des personnes par centres d'intérêt, langues et lieu sur Découvrir.",
-        "cta": "Explorer Découvrir"
-    },
     "toasts": {
         "requestSent": "Demande d'ami envoyée.",
         "accepted": "Demande d'ami acceptée.",

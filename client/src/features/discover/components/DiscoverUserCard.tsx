@@ -12,6 +12,7 @@ import {
     cardPaddingClasses,
     cardSurfaceClasses,
 } from "../../../components/ui/cardStyles";
+import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { FOCUS_RING } from "../utils";
 import type { DiscoverUser, FriendshipState } from "../../../types";
 import FriendshipAction from "../../friends/components/FriendshipAction";
@@ -142,39 +143,31 @@ export default function DiscoverUserCard({
             </div>
 
             <footer className="mt-auto flex flex-col gap-2 border-t border-outline-variant pt-3 ">
+                <button
+                    type="button"
+                    onClick={() => onStartConversation(user)}
+                    disabled={busy}
+                    aria-busy={starting}
+                    className={`relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${primaryActionClasses} ${FOCUS_RING}`}
+                >
+                    {starting ? (
+                        <span
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+                        />
+                    ) : (
+                        <Icon name="message" className="text-sm" />
+                    )}
+                    {starting ? t("card.starting") : t("card.chat")}
+                </button>
+
                 <FriendshipAction
                     state={friendship}
                     userId={user._id}
                     onChange={(next) => onFriendshipChange(user._id, next)}
                     fullWidth
-                    tone="solid"
+                    tone="outline"
                 />
-
-                <div className="grid grid-cols-2 gap-2">
-                    <span
-                        aria-hidden="true"
-                        className="flex min-h-11 items-center justify-center rounded-xl border border-outline-variant px-3 text-xs font-medium text-on-surface transition-colors group-hover:bg-surface-container-low   "
-                    >
-                        {t("card.viewProfile")}
-                    </span>
-                    <button
-                        type="button"
-                        onClick={() => onStartConversation(user)}
-                        disabled={busy}
-                        aria-busy={starting}
-                        className={`relative z-10 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-primary-border bg-primary-soft px-3 text-xs font-medium text-primary transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-60     ${FOCUS_RING}`}
-                    >
-                        {starting ? (
-                            <span
-                                aria-hidden="true"
-                                className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
-                            />
-                        ) : (
-                            <Icon name="message" className="text-sm" />
-                        )}
-                        {starting ? t("card.starting") : t("card.chat")}
-                    </button>
-                </div>
             </footer>
         </article>
     );

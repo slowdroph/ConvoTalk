@@ -1,5 +1,5 @@
 import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
 import InlineEditActions from "./inline/InlineEditActions";
@@ -10,7 +10,7 @@ const MAX_BIO = 1000;
 interface ProfileAboutCardProps {
     bio?: string;
     isSelf: boolean;
-    editor: ProfileSectionEditor;
+    editor?: ProfileSectionEditor;
 }
 
 function BioEditor({
@@ -69,7 +69,22 @@ export default function ProfileAboutCard({
     editor,
 }: ProfileAboutCardProps) {
     const { t } = useTranslation("profile");
-    const editing = editor.isEditing("bio");
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const wasEditing = useRef(false);
+    const editing = Boolean(
+        isSelf && editor?.canEdit && editor.isEditing("bio"),
+    );
+
+    useEffect(() => {
+        if (editing) {
+            wasEditing.current = true;
+            return;
+        }
+        if (wasEditing.current) {
+            wasEditing.current = false;
+            triggerRef.current?.focus();
+        }
+    }, [editing]);
 
     return (
         <section
@@ -83,9 +98,15 @@ export default function ProfileAboutCard({
                         {t("about.badge")}
                     </span>
                 </div>
-                {isSelf && editor.canEdit && !editing ? (
+                {isSelf && editor?.canEdit && !editing ? (
                     <InlineEditButton
+                        ref={triggerRef}
                         label={t("about.editLabel")}
+                        expanded={editing}
+                        disabled={
+                            editor.saving ||
+                            Boolean(editor.active && editor.active !== "bio")
+                        }
                         onClick={() => editor.start("bio")}
                     />
                 ) : null}
@@ -95,7 +116,7 @@ export default function ProfileAboutCard({
                 {t("about.title")}
             </h2>
 
-            {editing ? (
+            {editing && editor ? (
                 <BioEditor bio={bio} editor={editor} />
             ) : (
                 <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-on-surface ">

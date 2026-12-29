@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import { GENDER_OPTIONS, MIN_AGE, MAX_AGE } from "@shared/profile";
@@ -22,8 +22,7 @@ const labelClass =
 
 interface ProfileDetailsEditorProps {
     profile: PublicProfile;
-    isSelf: boolean;
-    editor: ProfileSectionEditor;
+    editor?: ProfileSectionEditor;
 }
 
 function DetailsForm({
@@ -204,22 +203,34 @@ function DetailsForm({
 
 export default function ProfileDetailsEditor({
     profile,
-    isSelf,
     editor,
 }: ProfileDetailsEditorProps) {
     const { t } = useTranslation("profile");
-    const editing = editor.isEditing("details");
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const wasEditing = useRef(false);
+    const editing = Boolean(editor?.canEdit && editor.isEditing("details"));
     const country = profile.country
         ? countryName(profile.country, profile.country)
         : "";
     const location = [profile.city, country].filter(Boolean).join(", ");
     const gender = profile.gender ? genderLabel(profile.gender) : undefined;
 
-    if (editing) {
+    useEffect(() => {
+        if (editing) {
+            wasEditing.current = true;
+            return;
+        }
+        if (wasEditing.current) {
+            wasEditing.current = false;
+            triggerRef.current?.focus();
+        }
+    }, [editing]);
+
+    if (editing && editor) {
         return <DetailsForm profile={profile} editor={editor} />;
     }
 
-    if (!location && !gender && !isSelf) return null;
+    if (!location && !gender && !editor?.canEdit) return null;
 
     return (
         <div className="space-y-1">
@@ -271,9 +282,15 @@ export default function ProfileDetailsEditor({
                 </p>
             )}
 
-            {isSelf && editor.canEdit && (
+            {editor?.canEdit && (
                 <InlineEditButton
+                    ref={triggerRef}
                     label={t("details.editLabel")}
+                    expanded={editing}
+                    disabled={
+                        editor.saving ||
+                        Boolean(editor.active && editor.active !== "details")
+                    }
                     onClick={() => editor.start("details")}
                 />
             )}

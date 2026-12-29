@@ -25,6 +25,7 @@ const SEGMENT_LANGUAGE = new Map<string, LanguageCode>(
 export const PUBLIC_PATHS: readonly string[] = [
     "/",
     "/login",
+    "/register",
     "/terms",
     "/privacy",
     "/forgot-password",

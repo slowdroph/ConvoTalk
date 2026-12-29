@@ -6,6 +6,7 @@ import { focusRingClasses } from "../ui/buttonStyles";
 import {
     NAV_ITEMS,
     SETTINGS_ITEM,
+    formatBadgeCount,
     isNavItemActive,
     type NavItem,
 } from "./navigation";
@@ -14,13 +15,14 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
     const { pathname } = useLocation();
     const { t } = useTranslation("common");
     const active = isNavItemActive(pathname, item.to);
+    const unreadLabel = t("nav.unread", { count: badge });
 
     return (
         <Link
             to={item.to}
             title={t(item.labelKey)}
             aria-current={active ? "page" : undefined}
-            className={`relative flex w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors ${focusRingClasses} ${
+            className={`relative flex min-h-11 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors ${focusRingClasses} ${
                 active
                     ? "bg-primary-soft text-primary  "
                     : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface   "
@@ -32,13 +34,15 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
                     active ? "opacity-100" : "opacity-0"
                 }`}
             />
-            <span className="relative">
+            <span className="relative inline-flex h-5 w-5 items-center justify-center">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-5 w-5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
                 >
                     <path
                         strokeLinecap="round"
@@ -48,14 +52,23 @@ function RailLink({ item, badge }: { item: NavItem; badge?: number }) {
                     />
                 </svg>
                 {badge ? (
-                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-xs font-semibold leading-4 text-on-primary">
-                        {badge > 99 ? "99+" : badge}
+                    <span
+                        aria-hidden="true"
+                        className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-xs font-semibold leading-4 text-on-primary"
+                    >
+                        {formatBadgeCount(badge)}
                     </span>
                 ) : null}
             </span>
-            <span className="text-xs font-medium leading-none">
+            <span className="block whitespace-nowrap text-xs font-medium leading-4">
                 {t(item.shortLabelKey ?? item.labelKey)}
             </span>
+            {badge ? (
+                <>
+                    {" "}
+                    <span className="sr-only">{unreadLabel}</span>
+                </>
+            ) : null}
         </Link>
     );
 }

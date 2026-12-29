@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     DEFAULT_LANGUAGE_LEVEL,
@@ -26,7 +26,7 @@ interface ProfileLanguagesCardProps {
     languages?: string[];
     languageLevels?: Record<string, string>;
     isSelf: boolean;
-    editor: ProfileSectionEditor;
+    editor?: ProfileSectionEditor;
     className?: string;
 }
 
@@ -245,13 +245,43 @@ export default function ProfileLanguagesCard({
     className = "",
 }: ProfileLanguagesCardProps) {
     const { t } = useTranslation("profile");
-    const editing = editor.isEditing("languages");
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const emptyTriggerRef = useRef<HTMLButtonElement>(null);
+    const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+    const wasEditing = useRef(false);
+    const editing = Boolean(
+        isSelf && editor?.canEdit && editor.isEditing("languages"),
+    );
     const levels = normalizeLanguageLevels(languages, languageLevels);
     const options = languages
         .map((id) => getLanguageOption(id))
         .filter((option): option is NonNullable<typeof option> =>
             Boolean(option),
         );
+
+    useEffect(() => {
+        if (editing) {
+            wasEditing.current = true;
+            return;
+        }
+        if (wasEditing.current) {
+            wasEditing.current = false;
+            lastTriggerRef.current?.focus();
+        }
+    }, [editing]);
+
+    const openEditor = (fromEmpty = false) => {
+        lastTriggerRef.current = fromEmpty
+            ? emptyTriggerRef.current
+            : triggerRef.current;
+        editor?.start("languages");
+    };
+
+    const editDisabled = Boolean(
+        editor &&
+            (editor.saving ||
+                (editor.active && editor.active !== "languages")),
+    );
 
     return (
         <section
@@ -285,16 +315,19 @@ export default function ProfileLanguagesCard({
                             {options.length}/{MAX_LANGUAGES}
                         </span>
                     )}
-                    {isSelf && editor.canEdit && !editing && (
+                    {isSelf && editor?.canEdit && !editing && (
                         <InlineEditButton
+                            ref={triggerRef}
                             label={t("languagesCard.editLabel")}
-                            onClick={() => editor.start("languages")}
+                            expanded={editing}
+                            disabled={editDisabled}
+                            onClick={() => openEditor(false)}
                         />
                     )}
                 </div>
             </div>
 
-            {editing ? (
+            {editing && editor ? (
                 <LanguagesEditor
                     languages={languages}
                     languageLevels={languageLevels}
@@ -364,11 +397,13 @@ export default function ProfileLanguagesCard({
                             ? t("languagesCard.emptySelf")
                             : t("languagesCard.emptyOther")}
                     </p>
-                    {isSelf && editor.canEdit && (
+                    {isSelf && editor?.canEdit && (
                         <button
+                            ref={emptyTriggerRef}
                             type="button"
-                            onClick={() => editor.start("languages")}
-                            className="mt-1.5 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline "
+                            onClick={() => openEditor(true)}
+                            disabled={editDisabled}
+                            className="mt-1.5 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50 "
                         >
                             {t("languagesCard.select")}
                         </button>

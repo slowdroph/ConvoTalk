@@ -52,12 +52,6 @@
     "actions": {
         "loadMore": "Load more"
     },
-    "discover": {
-        "aria": "Grow your network",
-        "title": "Looking to grow your network?",
-        "description": "Browse people by shared interests, languages, and location on Discover.",
-        "cta": "Explore Discover"
-    },
     "toasts": {
         "requestSent": "Friend request sent.",
         "accepted": "Friend request accepted.",

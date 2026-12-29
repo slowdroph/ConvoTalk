@@ -1,5 +1,5 @@
 import { cardPaddingClasses, cardSurfaceClasses } from "../../../components/ui/cardStyles";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     getInterestOption,
@@ -17,7 +17,7 @@ import InlineEditButton from "./inline/InlineEditButton";
 interface ProfileInterestsCardProps {
     interests?: string[];
     isSelf: boolean;
-    editor: ProfileSectionEditor;
+    editor?: ProfileSectionEditor;
 }
 
 const chipClass = (selected: boolean) =>
@@ -176,12 +176,42 @@ export default function ProfileInterestsCard({
     editor,
 }: ProfileInterestsCardProps) {
     const { t } = useTranslation("profile");
-    const editing = editor.isEditing("interests");
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const emptyTriggerRef = useRef<HTMLButtonElement>(null);
+    const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+    const wasEditing = useRef(false);
+    const editing = Boolean(
+        isSelf && editor?.canEdit && editor.isEditing("interests"),
+    );
     const options = interests
         .map((id) => getInterestOption(id))
         .filter((option): option is NonNullable<typeof option> =>
             Boolean(option),
         );
+
+    useEffect(() => {
+        if (editing) {
+            wasEditing.current = true;
+            return;
+        }
+        if (wasEditing.current) {
+            wasEditing.current = false;
+            lastTriggerRef.current?.focus();
+        }
+    }, [editing]);
+
+    const openEditor = (fromEmpty = false) => {
+        lastTriggerRef.current = fromEmpty
+            ? emptyTriggerRef.current
+            : triggerRef.current;
+        editor?.start("interests");
+    };
+
+    const editDisabled = Boolean(
+        editor &&
+            (editor.saving ||
+                (editor.active && editor.active !== "interests")),
+    );
 
     return (
         <section
@@ -218,16 +248,19 @@ export default function ProfileInterestsCard({
                             })}
                         </span>
                     )}
-                    {isSelf && editor.canEdit && !editing && (
+                    {isSelf && editor?.canEdit && !editing && (
                         <InlineEditButton
+                            ref={triggerRef}
                             label={t("interestsCard.editLabel")}
-                            onClick={() => editor.start("interests")}
+                            expanded={editing}
+                            disabled={editDisabled}
+                            onClick={() => openEditor(false)}
                         />
                     )}
                 </div>
             </div>
 
-            {editing ? (
+            {editing && editor ? (
                 <InterestsEditor interests={interests} editor={editor} />
             ) : options.length > 0 ? (
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -254,11 +287,13 @@ export default function ProfileInterestsCard({
                               })
                             : t("interestsCard.emptyOther")}
                     </p>
-                    {isSelf && editor.canEdit && (
+                    {isSelf && editor?.canEdit && (
                         <button
+                            ref={emptyTriggerRef}
                             type="button"
-                            onClick={() => editor.start("interests")}
-                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline "
+                            onClick={() => openEditor(true)}
+                            disabled={editDisabled}
+                            className="mt-2 inline-flex min-h-11 items-center rounded px-2 text-xs font-medium text-primary transition-colors hover:underline disabled:cursor-not-allowed disabled:opacity-50 "
                         >
                             {t("interestsCard.select")}
                         </button>

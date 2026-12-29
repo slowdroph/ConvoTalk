@@ -268,6 +268,15 @@ for (const theme of themes) {
                 .first()
                 .click();
             await expect(page).toHaveURL(/\/settings$/);
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Settings" }),
+            ).toBeVisible();
+
+            await page
+                .getByRole("link", { name: "Account", exact: true })
+                .first()
+                .click();
+            await expect(page).toHaveURL(/\/settings\/account$/);
 
             const warning = page.locator(".bg-warning-surface");
             await expect(warning).toBeVisible();
@@ -278,9 +287,10 @@ for (const theme of themes) {
             ).toBeGreaterThanOrEqual(4.5);
 
             const activeTab = page
-                .getByRole("button", { name: "Account", exact: true })
+                .getByRole("link", { name: "Account", exact: true })
                 .first();
             await expect(activeTab).toBeVisible();
+            await expect(activeTab).toHaveAttribute("aria-current", "page");
             expect(
                 await actionContrast(activeTab),
                 `${theme} active settings tab`,
@@ -303,15 +313,6 @@ for (const theme of themes) {
                 focus.ratio,
                 `${theme} settings focus outline contrast`,
             ).toBeGreaterThanOrEqual(3);
-
-            const breadcrumb = page.locator(
-                'nav[aria-label="Breadcrumb"] .text-primary',
-            );
-            await expect(breadcrumb).toBeVisible();
-            expect(
-                await actionContrast(breadcrumb),
-                `${theme} settings active breadcrumb`,
-            ).toBeGreaterThanOrEqual(4.5);
 
             const save = page.getByRole("button", {
                 name: "Save changes",
@@ -377,9 +378,10 @@ for (const theme of themes) {
             ).toBeGreaterThanOrEqual(4.5);
 
             await page
-                .getByRole("button", { name: "Security & Access", exact: true })
+                .getByRole("link", { name: "Security & Access", exact: true })
                 .first()
                 .click();
+            await expect(page).toHaveURL(/\/settings\/security$/);
             const changePassword = page.getByRole("button", {
                 name: "Change password",
                 exact: true,
@@ -396,9 +398,10 @@ for (const theme of themes) {
             ).toBeGreaterThanOrEqual(4.5);
 
             await page
-                .getByRole("button", { name: "Active Sessions", exact: true })
+                .getByRole("link", { name: "Active Sessions", exact: true })
                 .first()
                 .click();
+            await expect(page).toHaveURL(/\/settings\/sessions$/);
             const currentBadge = page
                 .locator(".bg-primary-soft.text-primary.border-primary-border")
                 .filter({ hasText: /^Current$/ })
@@ -425,9 +428,10 @@ for (const theme of themes) {
             ).toBeGreaterThanOrEqual(4.5);
 
             const dangerTab = page
-                .getByRole("button", { name: "Danger Zone", exact: true })
+                .getByRole("link", { name: "Danger Zone", exact: true })
                 .first();
             await dangerTab.click();
+            await expect(page).toHaveURL(/\/settings\/danger$/);
             await expect(dangerTab).toHaveClass(/bg-danger-soft/);
             expect(
                 await actionContrast(dangerTab),
@@ -589,10 +593,19 @@ for (const theme of themes) {
             }
 
             await page
+                .getByRole("link", { name: "Profile", exact: true })
+                .click();
+            await expect(page).toHaveURL(/\/profile$/);
+            await page
                 .getByRole("link", { name: "Settings", exact: true })
-                .last()
                 .click();
             await expect(page).toHaveURL(/\/settings$/);
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Settings" }),
+            ).toBeVisible();
+
+            await page.getByRole("link", { name: /^Account/ }).click();
+            await expect(page).toHaveURL(/\/settings\/account$/);
 
             const warning = page.locator(".bg-warning-surface");
             await expect(warning).toBeVisible();
@@ -601,18 +614,11 @@ for (const theme of themes) {
                 `${theme} mobile settings warning`,
             ).toBeGreaterThanOrEqual(4.5);
 
-            const activeTab = page
-                .getByRole("button", { name: "Account", exact: true })
-                .last();
-            await expect(activeTab).toBeVisible();
-            expect(
-                await actionContrast(activeTab),
-                `${theme} mobile active settings tab`,
-            ).toBeGreaterThanOrEqual(4.5);
-            expect(
-                await borderContrast(activeTab),
-                `${theme} mobile active settings tab border`,
-            ).toBeGreaterThanOrEqual(3);
+            const backToSettings = page.getByRole("link", {
+                name: "Back to settings",
+            });
+            await expect(backToSettings).toBeVisible();
+            await expect(backToSettings).toHaveClass(/min-h-11/);
 
             const save = page.getByRole("button", {
                 name: "Save changes",
@@ -624,5 +630,330 @@ for (const theme of themes) {
                 `${theme} mobile settings save`,
             ).toBeGreaterThanOrEqual(4.5);
         });
+
+        test("top-level and in-shell not-found actions remain legible", async ({
+            page,
+        }) => {
+            await useTheme(page, theme);
+            await page.goto("/this-does-not-exist");
+            await expect(
+                page.getByRole("heading", {
+                    level: 1,
+                    name: "This page doesn't exist",
+                }),
+            ).toBeVisible();
+
+            const home = page.getByRole("link", {
+                name: "Back to home",
+                exact: true,
+            });
+            const signIn = page.getByRole("link", {
+                name: "Sign in",
+                exact: true,
+            });
+            expect(
+                await actionContrast(home),
+                `${theme} top-level 404 primary action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await actionContrast(signIn),
+                `${theme} top-level 404 secondary action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await borderContrast(signIn),
+                `${theme} top-level 404 secondary border`,
+            ).toBeGreaterThanOrEqual(3);
+            const focus = await focusOutlineContrast(page, home);
+            expect(focus.focusVisible, `${theme} 404 focus-visible`).toBe(true);
+            expect(focus.style, `${theme} 404 focus outline style`).not.toBe(
+                "none",
+            );
+            expect(
+                focus.width,
+                `${theme} 404 focus outline width`,
+            ).toBeGreaterThanOrEqual(2);
+            expect(
+                focus.ratio,
+                `${theme} 404 focus outline contrast`,
+            ).toBeGreaterThanOrEqual(3);
+
+            await login(page, "alice@e2e.com", "senha123");
+            await page.goto("/settings/not-a-section");
+            await expect(
+                page.getByRole("heading", {
+                    level: 1,
+                    name: "This page doesn't exist",
+                }),
+            ).toBeVisible();
+            const chat = page.getByRole("link", {
+                name: "Go to chat",
+                exact: true,
+            });
+            const discover = page.getByRole("link", {
+                name: "Discover people",
+                exact: true,
+            });
+            expect(
+                await actionContrast(chat),
+                `${theme} in-shell 404 primary action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await actionContrast(discover),
+                `${theme} in-shell 404 secondary action`,
+            ).toBeGreaterThanOrEqual(4.5);
+            expect(
+                await borderContrast(discover),
+                `${theme} in-shell 404 secondary border`,
+            ).toBeGreaterThanOrEqual(3);
+        });
     });
 }
+
+test.describe("theme preference", () => {
+    test.use({ viewport: { width: 1440, height: 900 } });
+
+    async function rootColorScheme(page: Page) {
+        return page.evaluate(
+            () => document.documentElement.style.colorScheme,
+        );
+    }
+
+    async function storedTheme(page: Page) {
+        return page.evaluate(() =>
+            window.localStorage.getItem("convo-talk-theme"),
+        );
+    }
+
+    test("missing storage boots in System and follows OS changes live without writing", async ({
+        page,
+    }) => {
+        const pageErrors: string[] = [];
+        page.on("pageerror", (error) => pageErrors.push(error.message));
+
+        await page.emulateMedia({ colorScheme: "dark" });
+        await login(page, "alice@e2e.com", "senha123");
+
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+        expect(await rootColorScheme(page)).toBe("dark");
+        expect(await storedTheme(page)).toBeNull();
+
+        await page.goto("/settings/appearance");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+
+        const group = page.getByRole("group", { name: "Theme" });
+        await expect(
+            page.getByRole("radio", { name: "System", exact: true }),
+        ).toBeChecked();
+        await expect(page.getByRole("radio", { name: "Light", exact: true })).not.toBeChecked();
+        await expect(page.getByRole("radio", { name: "Dark", exact: true })).not.toBeChecked();
+        await expect(group).toHaveAccessibleDescription(
+            "Following your device — currently Dark.",
+        );
+
+        await page.emulateMedia({ colorScheme: "light" });
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        await expect.poll(() => rootColorScheme(page)).toBe("light");
+        await expect(group).toHaveAccessibleDescription(
+            "Following your device — currently Light.",
+        );
+        expect(await storedTheme(page)).toBeNull();
+
+        expect(pageErrors).toEqual([]);
+    });
+
+    test("legacy explicit preferences stay explicit and ignore OS changes", async ({
+        page,
+    }) => {
+        await page.addInitScript(() => {
+            window.localStorage.setItem("convo-talk-theme", "light");
+        });
+        await page.emulateMedia({ colorScheme: "dark" });
+        await login(page, "alice@e2e.com", "senha123");
+        await page.goto("/settings/appearance");
+
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        await expect(
+            page.getByRole("radio", { name: "Light", exact: true }),
+        ).toBeChecked();
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        expect(await rootColorScheme(page)).toBe("light");
+    });
+
+    test("explicit selections persist, ignore later OS changes, and survive reload", async ({
+        page,
+    }) => {
+        const pageErrors: string[] = [];
+        page.on("pageerror", (error) => pageErrors.push(error.message));
+
+        await page.emulateMedia({ colorScheme: "dark" });
+        await login(page, "alice@e2e.com", "senha123");
+        await page.goto("/settings/appearance");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+
+        const historyBefore = await page.evaluate(() => window.history.length);
+        const light = page.getByRole("radio", { name: "Light", exact: true });
+        const dark = page.getByRole("radio", { name: "Dark", exact: true });
+        const system = page.getByRole("radio", {
+            name: "System",
+            exact: true,
+        });
+
+        await light.check();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        expect(await rootColorScheme(page)).toBe("light");
+        expect(await storedTheme(page)).toBe("light");
+        expect(await page.evaluate(() => window.history.length)).toBe(
+            historyBefore,
+        );
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        expect(await page.evaluate(() => window.history.length)).toBe(
+            historyBefore,
+        );
+
+        await page.reload();
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        await expect(light).toBeChecked();
+        expect(await storedTheme(page)).toBe("light");
+
+        const historyBeforeDark = await page.evaluate(
+            () => window.history.length,
+        );
+        await dark.check();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+        expect(await rootColorScheme(page)).toBe("dark");
+        expect(await storedTheme(page)).toBe("dark");
+        expect(await page.evaluate(() => window.history.length)).toBe(
+            historyBeforeDark,
+        );
+        await page.emulateMedia({ colorScheme: "dark" });
+        await page.emulateMedia({ colorScheme: "light" });
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+
+        await page.reload();
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+        await expect(dark).toBeChecked();
+
+        const historyBeforeSystem = await page.evaluate(
+            () => window.history.length,
+        );
+        await system.check();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        expect(await storedTheme(page)).toBe("system");
+        expect(await page.evaluate(() => window.history.length)).toBe(
+            historyBeforeSystem,
+        );
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+        expect(await rootColorScheme(page)).toBe("dark");
+        expect(await storedTheme(page)).toBe("system");
+
+        await page.reload();
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "dark",
+        );
+        await expect(system).toBeChecked();
+
+        expect(pageErrors).toEqual([]);
+    });
+
+    test("a failed storage write keeps the session choice and shows a warning", async ({
+        page,
+    }) => {
+        const pageErrors: string[] = [];
+        page.on("pageerror", (error) => pageErrors.push(error.message));
+
+        await page.emulateMedia({ colorScheme: "dark" });
+        await login(page, "alice@e2e.com", "senha123");
+        await page.goto("/settings/appearance");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Appearance" }),
+        ).toBeVisible();
+
+        await page.evaluate(() => {
+            const originalSetItem = Storage.prototype.setItem;
+            Storage.prototype.setItem = function setItem(key, value) {
+                if (key === "convo-talk-theme") {
+                    throw new DOMException(
+                        "Theme storage blocked",
+                        "QuotaExceededError",
+                    );
+                }
+                return originalSetItem.call(this, key, value);
+            };
+        });
+
+        await page.getByRole("radio", { name: "Light", exact: true }).check();
+        await expect(page.locator("html")).toHaveAttribute(
+            "data-theme",
+            "light",
+        );
+        expect(await rootColorScheme(page)).toBe("light");
+        expect(await storedTheme(page)).toBeNull();
+
+        const warning = page.getByRole("alert");
+        await expect(warning).toBeVisible();
+        await expect(warning).toContainText(
+            "could not be saved on this device",
+        );
+        expect(
+            await actionContrast(warning),
+            "theme persistence warning",
+        ).toBeGreaterThanOrEqual(4.5);
+
+        expect(pageErrors).toEqual([]);
+    });
+});

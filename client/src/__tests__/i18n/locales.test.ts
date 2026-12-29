@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { INTEREST_OPTIONS } from "@shared/interests";
-import { NAMESPACES, resources } from "../../i18n";
+import i18n, { NAMESPACES, resources } from "../../i18n";
 
 const LANGUAGES = ["en", "es", "fr"] as const;
 
@@ -60,6 +60,26 @@ describe("catalog coverage", () => {
             ).toEqual(ids);
         }
     });
+});
+
+describe("pluralized keys", () => {
+    it.each(["en", "es", "pt-BR", "fr"] as const)(
+        "resolves singular and plural unread conversation labels in %s",
+        (language) => {
+            const nav = resources[language].common.nav;
+            expect(nav.unread_one).toContain("{{count}}");
+            expect(nav.unread_other).toContain("{{count}}");
+            expect(nav.unread_one).not.toBe(nav.unread_other);
+
+            const t = i18n.getFixedT(language, "common");
+            expect(t("nav.unread", { count: 1 })).toBe(
+                t("nav.unread_one", { count: 1 }),
+            );
+            expect(t("nav.unread", { count: 2 })).toBe(
+                t("nav.unread_other", { count: 2 }),
+            );
+        },
+    );
 });
 
 describe("translation catalogs", () => {

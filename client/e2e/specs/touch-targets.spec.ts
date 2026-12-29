@@ -78,11 +78,13 @@ test.describe("mobile touch targets", () => {
     }) => {
         for (const route of [
             "/login",
-            "/login?mode=register",
+            "/register",
             "/forgot-password",
             "/reset-password",
             "/verify-email",
             "/confirm-email-change",
+            "/this-does-not-exist",
+            "/es/esta-pagina-no-existe",
         ]) {
             await page.goto(route);
             await page.locator("main").first().waitFor({ timeout: 10_000 });
@@ -101,7 +103,15 @@ test.describe("mobile touch targets", () => {
     }) => {
         await login(page, "alice@e2e.com", "senha123");
 
-        for (const route of ["/discover", "/friends", "/profile", "/settings"]) {
+        for (const route of [
+            "/discover",
+            "/discover/groups",
+            "/friends",
+            "/profile",
+            "/profile/edit",
+            "/settings",
+            "/settings/not-a-section",
+        ]) {
             await page.goto(route);
             await page.locator("#main-content").waitFor({ timeout: 10_000 });
             await page.waitForTimeout(800);
@@ -113,22 +123,109 @@ test.describe("mobile touch targets", () => {
             ).toEqual([]);
         }
 
-        for (const tab of [
-            "Appearance",
-            "Language",
-            "Notifications",
-            "Security & Access",
-            "Danger Zone",
+        for (const section of [
+            "account",
+            "security",
+            "sessions",
+            "appearance",
+            "language",
+            "notifications",
+            "blocked",
+            "danger",
         ]) {
-            await page
-                .getByRole("button", { name: tab, exact: true })
-                .click();
+            await page.goto(`/settings/${section}`);
+            await page.locator("#main-content").waitFor({ timeout: 10_000 });
             await page.waitForTimeout(300);
             const offenders = await findSmallTargets(page);
             expect(
                 offenders,
-                `settings tab ${tab} has touch targets below 44px`,
+                `settings section ${section} has touch targets below 44px`,
             ).toEqual([]);
+        }
+    });
+
+    test("tablet core flows keep interactive targets at least 44px", async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 768, height: 1024 });
+        await login(page, "alice@e2e.com", "senha123");
+
+        for (const route of [
+            "/discover",
+            "/discover/groups",
+            "/friends",
+            "/profile",
+            "/profile/edit",
+            "/settings",
+            "/settings/not-a-section",
+        ]) {
+            await page.goto(route);
+            await page.locator("#main-content").waitFor({ timeout: 10_000 });
+            await page.waitForTimeout(300);
+
+            const offenders = await findSmallTargets(page);
+            expect(
+                offenders,
+                `${route} at 768px has touch targets below 44px`,
+            ).toEqual([]);
+        }
+    });
+
+    test("desktop core flows keep interactive targets at least 44px", async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await login(page, "alice@e2e.com", "senha123");
+
+        for (const route of [
+            "/discover",
+            "/discover/groups",
+            "/friends",
+            "/profile",
+            "/profile/edit",
+            "/settings",
+            "/settings/appearance",
+            "/settings/not-a-section",
+        ]) {
+            await page.goto(route);
+            await page.locator("#main-content").waitFor({ timeout: 10_000 });
+            await page.waitForTimeout(300);
+
+            const offenders = await findSmallTargets(page);
+            expect(
+                offenders,
+                `${route} at 1440px has touch targets below 44px`,
+            ).toEqual([]);
+        }
+    });
+
+    test("appearance theme radios expose full-row 44px targets", async ({
+        page,
+    }) => {
+        await login(page, "alice@e2e.com", "senha123");
+        await page.goto("/settings/appearance");
+        await page.locator("#main-content").waitFor({ timeout: 10_000 });
+
+        const radios = page.locator('input[name="theme-preference"]');
+        await expect(radios).toHaveCount(3);
+
+        for (const name of ["System", "Light", "Dark"]) {
+            const radio = page.getByRole("radio", { name, exact: true });
+            await expect(radio).toBeVisible();
+            const box = await radio.evaluate((input) => {
+                const label = input.closest("label");
+                if (!label) return null;
+                const rect = label.getBoundingClientRect();
+                return { width: rect.width, height: rect.height };
+            });
+            expect(box, `${name} radio label box`).not.toBeNull();
+            expect(box?.width ?? 0, `${name} radio width`).toBeGreaterThanOrEqual(
+                44,
+            );
+            expect(
+                box?.height ?? 0,
+                `${name} radio height`,
+            ).toBeGreaterThanOrEqual(44);
         }
     });
 });

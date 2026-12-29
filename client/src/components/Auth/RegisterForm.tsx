@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { getErrorMessage } from "../../utils/errors";
@@ -39,6 +40,7 @@ import {
     authLinkClasses,
 } from "./authStyles";
 import TextField from "../ui/TextField";
+import LocalizedLink from "../ui/LocalizedLink";
 
 const sharedFieldClass = `${authFieldClasses} px-3.5 py-2.5 text-sm`;
 
@@ -63,11 +65,18 @@ const STEPS = [
     },
 ] as const;
 
-export default function RegisterForm() {
+const STEP_PARAMS = [null, "about", "location", "languages"] as const;
+
+interface RegisterFormProps {
+    onTerminalChange?: (terminal: boolean) => void;
+}
+
+export default function RegisterForm({ onTerminalChange }: RegisterFormProps = {}) {
     const { t } = useTranslation("auth");
     const countries = useCountryOptions();
     const { register } = useAuth();
-    const [step, setStep] = useState(0);
+    const navigate = useNavigate();
+    const location = useLocation();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -81,14 +90,16 @@ export default function RegisterForm() {
     >({});
     const [languageQuery, setLanguageQuery] = useState("");
     const [error, setError] = useState("");
-    const [info, setInfo] = useState("");
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const [terminal, setTerminal] = useState<{
+        email: string;
+        message: string;
+    } | null>(null);
 
     const headingRef = useRef<HTMLHeadingElement>(null);
-    const isFirstRender = useRef(true);
-    const isLastStep = step === STEPS.length - 1;
+    const previousStepRef = useRef<number | null>(null);
 
     const availableLanguages = filterOptions(LANGUAGE_OPTIONS, languageQuery);
     const languageGroups = LANGUAGE_REGIONS.map((region) => ({
@@ -98,17 +109,8 @@ export default function RegisterForm() {
         ),
     })).filter((group) => group.options.length > 0);
 
-    useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
-        }
-        headingRef.current?.focus();
-    }, [step]);
-
     const clearError = () => {
         if (error) setError("");
-        if (info) setInfo("");
     };
 
     const toggleLanguage = (id: string) => {
@@ -171,11 +173,67 @@ export default function RegisterForm() {
         }
     };
 
+    const stepHref = (index: number) => {
+        const stepParam = STEP_PARAMS[index];
+        return stepParam ? `${location.pathname}?step=${stepParam}` : location.pathname;
+    };
+
+    const earliestIncompleteStep = (() => {
+        const firstIncomplete = STEPS.findIndex(
+            (_, index) => validateStep(index) !== null,
+        );
+        return firstIncomplete === -1 ? STEPS.length - 1 : firstIncomplete;
+    })();
+
+    const params = new URLSearchParams(location.search);
+    const hasStepParam = params.has("step");
+    const rawStep = params.get("step");
+    let redirectTo: string | null = null;
+    let renderedStep: number | null = 0;
+
+    if (terminal) {
+        if (hasStepParam) {
+            redirectTo = location.pathname;
+            renderedStep = null;
+        }
+    } else if (hasStepParam) {
+        if (rawStep === "account") {
+            redirectTo = location.pathname;
+            renderedStep = null;
+        } else if (rawStep === "about" || rawStep === "location" || rawStep === "languages") {
+            const requestedStep = STEP_PARAMS.indexOf(rawStep);
+            if (requestedStep > earliestIncompleteStep) {
+                redirectTo = stepHref(earliestIncompleteStep);
+                renderedStep = null;
+            } else {
+                renderedStep = requestedStep;
+            }
+        } else {
+            redirectTo = stepHref(earliestIncompleteStep);
+            renderedStep = null;
+        }
+    }
+
+    const step = renderedStep ?? 0;
+    const isLastStep = step === STEPS.length - 1;
+
+    useEffect(() => {
+        if (!redirectTo) return;
+        navigate(redirectTo, { replace: true });
+    }, [navigate, redirectTo]);
+
+    useEffect(() => {
+        if (renderedStep === null) return;
+        const previousStep = previousStepRef.current;
+        previousStepRef.current = renderedStep;
+        if (previousStep === null || previousStep === renderedStep) return;
+        headingRef.current?.focus();
+    }, [renderedStep]);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (loading) return;
+        if (loading || terminal) return;
         setError("");
-        setInfo("");
 
         if (!isLastStep) {
             const stepError = validateStep(step);
@@ -183,15 +241,17 @@ export default function RegisterForm() {
                 setError(stepError);
                 return;
             }
-            setStep((current) => current + 1);
+            navigate(stepHref(step + 1));
             return;
         }
 
         for (let index = 0; index < STEPS.length; index += 1) {
             const stepError = validateStep(index);
             if (stepError) {
-                setStep(index);
                 setError(stepError);
+                if (index !== step) {
+                    navigate(stepHref(index), { replace: true });
+                }
                 return;
             }
         }
@@ -199,9 +259,10 @@ export default function RegisterForm() {
         setLoading(true);
 
         try {
+            const submittedEmail = email.trim();
             const result = await register({
                 name: name.trim(),
-                email: email.trim(),
+                email: submittedEmail,
                 password,
                 gender,
                 birthdate,
@@ -210,9 +271,15 @@ export default function RegisterForm() {
                 languages,
                 languageLevels,
             });
-            if (!result?.token) {
-                setInfo(result?.message || t("register.verifyHint"));
+            if (result?.token) {
+                navigate("/chat", { replace: true });
+                return;
             }
+            setTerminal({
+                email: submittedEmail,
+                message: result?.message || t("register.verifyHint"),
+            });
+            onTerminalChange?.(true);
         } catch (err: unknown) {
             setError(getErrorMessage(err, t("register.error")));
         } finally {
@@ -221,10 +288,41 @@ export default function RegisterForm() {
     };
 
     const handleBack = () => {
-        if (loading) return;
+        if (loading || step === 0) return;
         setError("");
-        setStep((current) => Math.max(0, current - 1));
+        navigate(-1);
     };
+
+    if (renderedStep === null && !terminal) return null;
+
+    if (terminal) {
+        return (
+            <div className="space-y-4">
+                <div
+                    role="status"
+                    className="space-y-3 rounded-xl border border-primary-border bg-primary-soft px-4 py-4 text-sm text-primary"
+                >
+                    <h3 className="text-base font-semibold text-on-surface">
+                        {t("register.verifyTitle")}
+                    </h3>
+                    <p className="text-on-surface-variant">
+                        {t("register.verifyDescription")}{" "}
+                        <span className="font-medium text-on-surface">
+                            {terminal.email}
+                        </span>
+                    </p>
+                    <p>{terminal.message}</p>
+                </div>
+                <LocalizedLink
+                    to="/login"
+                    replace
+                    className={`inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-primary-border bg-primary px-4 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`}
+                >
+                    {t("register.goToLogin")}
+                </LocalizedLink>
+            </div>
+        );
+    }
 
     return (
         <form onSubmit={handleSubmit} className="space-y-4" method="POST" noValidate>
@@ -233,15 +331,6 @@ export default function RegisterForm() {
             {error && (
                 <div role="alert" className={authAlertErrorClasses}>
                     {error}
-                </div>
-            )}
-
-            {info && (
-                <div
-                    role="status"
-                    className="rounded-xl border border-primary-border bg-primary-soft px-4 py-3 text-sm text-primary"
-                >
-                    {info}
                 </div>
             )}
 
@@ -656,23 +745,23 @@ export default function RegisterForm() {
                                 />
                                 <span className="text-xs leading-relaxed text-on-surface-variant">
                                     {t("register.terms.prefix")}{" "}
-                                    <a
-                                        href="/terms"
+                                    <LocalizedLink
+                                        to="/terms"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`${authLinkClasses} underline`}
                                     >
                                         {t("register.terms.termsLink")}
-                                    </a>{" "}
+                                    </LocalizedLink>{" "}
                                     {t("register.terms.and")}{" "}
-                                    <a
-                                        href="/privacy"
+                                    <LocalizedLink
+                                        to="/privacy"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`${authLinkClasses} underline`}
                                     >
                                         {t("register.terms.privacyLink")}
-                                    </a>
+                                    </LocalizedLink>
                                     {t("register.terms.suffix")}
                                 </span>
                             </label>

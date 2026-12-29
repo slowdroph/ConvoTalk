@@ -136,6 +136,16 @@
   status = 200
 
 [[redirects]]
+  from = "/discover/*"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/friends"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
   from = "/profile"
   to = "/app.html"
   status = 200
@@ -147,6 +157,11 @@
 
 [[redirects]]
   from = "/settings"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings/*"
   to = "/app.html"
   status = 200
 
@@ -220,6 +235,16 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
+  for = "/discover/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/friends"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
   for = "/profile"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
@@ -231,6 +256,11 @@
 
 [[headers]]
   for = "/settings"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/settings/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { primaryActionClasses } from "../../../components/ui/buttonStyles";
 import { useTranslation } from "react-i18next";
 import type { ProfileSectionEditor } from "../hooks/useProfileSectionEditor";
@@ -8,16 +9,18 @@ const MAX_STATUS = 100;
 
 interface ProfileStatusEditorProps {
     status?: string;
-    isSelf: boolean;
-    editor: ProfileSectionEditor;
+    editor?: ProfileSectionEditor;
+    inputRef?: RefObject<HTMLInputElement | null>;
 }
 
 function StatusForm({
     status,
     editor,
+    inputRef,
 }: {
     status: string;
     editor: ProfileSectionEditor;
+    inputRef?: RefObject<HTMLInputElement | null>;
 }) {
     const { t } = useTranslation("profile");
     const [draft, setDraft] = useState(status);
@@ -31,6 +34,7 @@ function StatusForm({
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-1">
             <div className="flex items-center gap-1.5">
                 <input
+                    ref={inputRef}
                     type="text"
                     aria-label={t("status.aria")}
                     value={draft}
@@ -40,7 +44,7 @@ function StatusForm({
                     maxLength={MAX_STATUS}
                     disabled={editor.saving}
                     placeholder={t("status.placeholder")}
-                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container-low px-2.5 py-1.5 text-xs text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                    className="min-h-11 min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface-container-low px-2.5 py-1.5 text-sm text-on-surface outline-none transition placeholder:text-on-surface-variant focus:border-primary focus:outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 />
                 <button
                     type="submit"
@@ -106,31 +110,55 @@ function StatusForm({
 
 export default function ProfileStatusEditor({
     status = "",
-    isSelf,
     editor,
+    inputRef,
 }: ProfileStatusEditorProps) {
     const { t } = useTranslation("profile");
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const wasEditing = useRef(false);
+    const editing = Boolean(editor?.canEdit && editor.isEditing("status"));
 
-    if (isSelf && editor.canEdit && editor.isEditing("status")) {
-        return <StatusForm status={status} editor={editor} />;
+    useEffect(() => {
+        if (editing) {
+            wasEditing.current = true;
+            return;
+        }
+        if (wasEditing.current) {
+            wasEditing.current = false;
+            triggerRef.current?.focus();
+        }
+    }, [editing]);
+
+    if (editing && editor) {
+        return (
+            <StatusForm
+                status={status}
+                editor={editor}
+                inputRef={inputRef}
+            />
+        );
     }
 
-    if (!status && !isSelf) return null;
+    if (!status && !editor) return null;
 
     return (
-        <div className="flex items-center justify-between gap-2 text-xs text-on-surface-variant ">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-on-surface-variant ">
             <span
-                className={`min-w-0 truncate ${
-                    status
-                        ? ""
-                        : "italic text-on-surface-variant "
+                className={`min-w-0 break-words ${
+                    status ? "" : "italic text-on-surface-variant "
                 }`}
             >
                 {status || t("status.empty")}
             </span>
-            {isSelf && editor.canEdit && (
+            {editor?.canEdit && (
                 <InlineEditButton
+                    ref={triggerRef}
                     label={t("status.editLabel")}
+                    expanded={editing}
+                    disabled={
+                        editor.saving ||
+                        Boolean(editor.active && editor.active !== "status")
+                    }
                     onClick={() => editor.start("status")}
                 />
             )}

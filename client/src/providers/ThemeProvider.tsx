@@ -5,52 +5,94 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { ThemeContext, type Theme } from "../contexts/ThemeContext";
+import { ThemeContext } from "../contexts/ThemeContext";
+import {
+    applyResolvedTheme,
+    getSystemThemeMediaQuery,
+    readStoredPreference,
+    resolveTheme,
+    writeStoredPreference,
+    type Theme,
+    type ThemePreference,
+} from "../lib/theme";
 
-const THEME_STORAGE_KEY = "convo-talk-theme";
-
-function getInitialTheme(): Theme {
-    if (typeof window !== "undefined") {
-        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-        if (stored === "light" || stored === "dark") return stored;
-    }
-    return "dark";
+interface ThemeState {
+    preference: ThemePreference;
+    theme: Theme;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+    const [state, setState] = useState<ThemeState>(() => {
+        const preference = readStoredPreference();
+        return { preference, theme: resolveTheme(preference) };
+    });
+    const [persistenceError, setPersistenceError] = useState(false);
+    const preferenceRef = useRef(state.preference);
+    const appliedThemeRef = useRef<Theme | null>(null);
 
     useEffect(() => {
-        const root = document.documentElement;
-        root.setAttribute("data-theme", theme);
-        root.style.colorScheme = theme;
-        window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    }, [theme]);
-
-    const firstRunRef = useRef(true);
+        preferenceRef.current = state.preference;
+    }, [state.preference]);
 
     useEffect(() => {
-        if (firstRunRef.current) {
-            firstRunRef.current = false;
-            return;
-        }
+        applyResolvedTheme(state.theme);
+        const previousTheme = appliedThemeRef.current;
+        appliedThemeRef.current = state.theme;
+        if (previousTheme === null || previousTheme === state.theme) return;
+
         const root = document.documentElement;
         root.classList.add("theme-transition");
         const timeout = window.setTimeout(
             () => root.classList.remove("theme-transition"),
             300,
         );
-        return () => window.clearTimeout(timeout);
-    }, [theme]);
+        return () => {
+            window.clearTimeout(timeout);
+            root.classList.remove("theme-transition");
+        };
+    }, [state.theme]);
 
-    const setTheme = useCallback((t: Theme) => setThemeState(t), []);
-    const toggleTheme = useCallback(
-        () => setThemeState((prev) => (prev === "dark" ? "light" : "dark")),
-        [],
-    );
+    useEffect(() => {
+        if (state.preference !== "system") return;
+
+        const media = getSystemThemeMediaQuery();
+        if (!media || typeof media.addEventListener !== "function") return;
+
+        const handleChange = (event: MediaQueryListEvent) => {
+            const nextTheme = resolveTheme("system", event.matches);
+            setState((previous) =>
+                previous.preference === "system" &&
+                previous.theme !== nextTheme
+                    ? { ...previous, theme: nextTheme }
+                    : previous,
+            );
+        };
+
+        media.addEventListener("change", handleChange);
+        return () => media.removeEventListener("change", handleChange);
+    }, [state.preference]);
+
+    const setPreference = useCallback((next: ThemePreference) => {
+        if (preferenceRef.current === next) return;
+        preferenceRef.current = next;
+        setState((previous) =>
+            previous.preference === next
+                ? previous
+                : { preference: next, theme: resolveTheme(next) },
+        );
+        const persisted = writeStoredPreference(next);
+        setPersistenceError(!persisted);
+    }, []);
 
     return (
-        <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+        <ThemeContext.Provider
+            value={{
+                preference: state.preference,
+                theme: state.theme,
+                setPreference,
+                persistenceError,
+            }}
+        >
             {children}
         </ThemeContext.Provider>
     );

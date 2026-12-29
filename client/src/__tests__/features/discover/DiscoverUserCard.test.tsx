@@ -108,6 +108,23 @@ describe("DiscoverUserCard", () => {
 
         expect(screen.getAllByRole("link")).toHaveLength(1);
         expect(screen.getAllByRole("button")).toHaveLength(2);
+        expect(screen.queryByText("Ver perfil")).not.toBeInTheDocument();
+        for (const button of screen.getAllByRole("button")) {
+            expect(button.closest("a")).toBeNull();
+        }
+    });
+
+    it("destaca Conversar como ação primária e mantém amizade secundária", () => {
+        renderCard();
+
+        const message = screen.getByRole("button", { name: "Conversar" });
+        const friendship = screen.getByRole("button", {
+            name: "Adicionar amigo",
+        });
+
+        expect(message).toHaveClass("bg-primary");
+        expect(friendship).not.toHaveClass("bg-primary");
+        expect(friendship).toHaveClass("border-outline-variant");
     });
 
     it("inicia conversa ao clicar no botão", () => {

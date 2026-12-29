@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import api from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
 import Button from "../ui/Button";
+import { focusRingClasses } from "../ui/buttonStyles";
 import { fieldBaseClasses, fieldLabelClasses } from "../ui/fieldStyles";
 
 export default function ProfileForm() {
@@ -97,6 +99,21 @@ export default function ProfileForm() {
                     <span>{error}</span>
                 </div>
             )}
+
+            <section className="max-w-2xl rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3">
+                <h3 className="text-sm font-semibold text-on-surface">
+                    {t("profile.editPublicProfileTitle")}
+                </h3>
+                <p className="mt-1 text-xs text-on-surface-variant">
+                    {t("profile.editPublicProfileDescription")}
+                </p>
+                <Link
+                    to="/profile/edit"
+                    className={`mt-2.5 inline-flex min-h-11 items-center justify-center rounded-lg border border-outline-variant bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-high ${focusRingClasses}`}
+                >
+                    {t("profile.editPublicProfileAction")}
+                </Link>
+            </section>
 
             <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
                 <div>
