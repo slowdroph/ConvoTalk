@@ -48,3 +48,6 @@ docs/*
 !docs/design/
 docs/design/*
 !docs/design/PHASE-2-PLAN.md
+!docs/design/PHASE-3-PLAN.md
+!docs/design/PHASE-4-PLAN.md
+!docs/design/UI-UX-AUDIT.md
