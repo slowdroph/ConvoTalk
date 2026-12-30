@@ -55,6 +55,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     const initialLoadRef = useRef(false);
     const firstConnectRef = useRef(true);
     const loadedRef = useRef(initialCache !== null);
+    const initialCacheMigratedRef = useRef(false);
 
     useEffect(() => {
         recordsRef.current = records;
@@ -65,9 +66,11 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     }, [activeRoom]);
 
     useEffect(() => {
-        if (!loadedRef.current) return;
-        setCacheEntry(scope, ROOMS_CACHE_KEY, serializeRoomsCache(records));
-    }, [records, scope]);
+        if (initialCacheMigratedRef.current) return;
+        initialCacheMigratedRef.current = true;
+        if (initialCache === null) return;
+        setCacheEntry(scope, ROOMS_CACHE_KEY, serializeRoomsCache(initialCache));
+    }, [initialCache, scope]);
 
     const rooms = useMemo(
         () => records.map(projectNormalizedRoom),
@@ -94,11 +97,21 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
         try {
             const { data } = await api.get<unknown>("/rooms");
             const nextRecords = normalizeRoomList(data);
-            if (!nextRecords) throw new Error("Invalid rooms response");
+            if (
+                !nextRecords ||
+                !Array.isArray(data) ||
+                nextRecords.length !== data.length
+            ) {
+                throw new Error("Invalid rooms response");
+            }
             loadedRef.current = true;
             recordsRef.current = nextRecords;
             setRecords(nextRecords);
-            setCacheEntry(scope, ROOMS_CACHE_KEY, serializeRoomsCache(nextRecords));
+            setCacheEntry(
+                scope,
+                ROOMS_CACHE_KEY,
+                serializeRoomsCache(nextRecords),
+            );
             return nextRecords.map(projectNormalizedRoom);
         } catch {
             if (!loadedRef.current) {

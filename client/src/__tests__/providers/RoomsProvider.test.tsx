@@ -4,9 +4,10 @@ import { RoomsProvider } from "../../providers/RoomsProvider";
 import { useRooms } from "../../hooks/useRooms";
 import api from "../../services/api";
 import { getCacheEntry, setCacheEntry } from "../../lib/dataCache";
+import { AuthContext, type AuthContextType } from "../../contexts/AuthContext";
 import { ROOMS_CACHE_VERSION, parseRoomsCache, serializeRoomsCache } from "../../features/chat/conversation/normalize";
 import type { RoomsCachePayload } from "../../features/chat/conversation/types";
-import type { Message, Room } from "../../types";
+import type { MentionNotificationPayload, Message, Room } from "../../types";
 
 const handlers: Record<string, (...args: unknown[]) => void> = {};
 
@@ -41,19 +42,30 @@ const roomA = {
 } as unknown as Room;
 
 function Probe() {
-    const { rooms, totalUnread, activeRoom, setActiveRoom, markRoomRead } =
-        useRooms();
+    const {
+        rooms,
+        roomsLoading,
+        totalUnread,
+        activeRoom,
+        setActiveRoom,
+        markRoomRead,
+        loadRooms,
+    } = useRooms();
 
     return (
         <div>
             <span data-testid="total">{totalUnread}</span>
             <span data-testid="rooms">{rooms.length}</span>
+            <span data-testid="loading">{String(roomsLoading)}</span>
             <span data-testid="active">{activeRoom ?? "none"}</span>
             <button type="button" onClick={() => setActiveRoom("r1")}>
                 open-r1
             </button>
             <button type="button" onClick={() => markRoomRead("r1")}>
                 read-r1
+            </button>
+            <button type="button" onClick={() => void loadRooms()}>
+                reload
             </button>
         </div>
     );
@@ -156,6 +168,20 @@ function renderSelectorProvider() {
         <RoomsProvider>
             <SelectorProbe />
         </RoomsProvider>,
+    );
+}
+
+function ScopeHarness({ scope }: { scope: string }) {
+    const authValue = {
+        user: { _id: scope, name: scope },
+    } as unknown as AuthContextType;
+
+    return (
+        <AuthContext.Provider value={authValue}>
+            <RoomsProvider>
+                <Probe />
+            </RoomsProvider>
+        </AuthContext.Provider>
     );
 }
 
@@ -458,5 +484,228 @@ describe("RoomsProvider", () => {
         );
         expect(screen.getByTestId("rooms")).toHaveTextContent("1");
         expect(apiGetMock).toHaveBeenCalledWith("/rooms");
+    });
+
+    it("persiste o snapshot autoritativo normalizado após GET bem-sucedido", async () => {
+        renderProvider();
+
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+
+        const cache = getCacheEntry<RoomsCachePayload>("anonymous", "rooms");
+        expect(cache?.data).toEqual({
+            version: ROOMS_CACHE_VERSION,
+            records: [
+                {
+                    roomId: "r1",
+                    base: {
+                        _id: "r1",
+                        name: "Ana",
+                        description: "",
+                        type: "direct",
+                        participants: [],
+                    },
+                    confirmed: {
+                        preferences: {
+                            pinned: false,
+                            muted: false,
+                            archived: false,
+                            markedUnread: false,
+                        },
+                        unreadCount: 2,
+                        mentionUnreadCount: 0,
+                        revision: 0,
+                    },
+                    initialized: true,
+                    appliedRevision: 0,
+                },
+            ],
+        });
+    });
+
+    it("não sobrescreve o cache com a mutação local de markRoomRead", async () => {
+        renderProvider();
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+        const cachedBefore = getCacheEntry<RoomsCachePayload>(
+            "anonymous",
+            "rooms",
+        );
+
+        act(() => {
+            screen.getByRole("button", { name: "read-r1" }).click();
+        });
+
+        expect(screen.getByTestId("total")).toHaveTextContent("0");
+        expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
+        expect(cachedBefore?.data.records[0].confirmed.unreadCount).toBe(2);
+    });
+
+    it("não sobrescreve o cache com incremento local de message", async () => {
+        const roomB = {
+            _id: "r2",
+            name: "Beto",
+            description: "",
+            type: "direct",
+            participants: [],
+        };
+        apiGetMock.mockResolvedValue({ data: [roomA, roomB] });
+
+        renderProvider();
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+        const cachedBefore = getCacheEntry<RoomsCachePayload>(
+            "anonymous",
+            "rooms",
+        );
+
+        act(() => {
+            handlers.message({
+                room: "r2",
+                type: "text",
+                sender: { _id: "outro" },
+            } as unknown as Message);
+        });
+
+        expect(screen.getByTestId("total")).toHaveTextContent("3");
+        expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
+        expect(
+            cachedBefore?.data.records.map((record) => [
+                record.roomId,
+                record.confirmed.unreadCount,
+            ]),
+        ).toEqual([
+            ["r1", 2],
+            ["r2", 0],
+        ]);
+    });
+
+    it("não sobrescreve o cache com incremento local de mention:new", async () => {
+        renderSelectorProvider();
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+        const cachedBefore = getCacheEntry<RoomsCachePayload>(
+            "anonymous",
+            "rooms",
+        );
+
+        act(() => {
+            handlers["mention:new"]({
+                messageId: "m1",
+                roomId: "r1",
+                sender: { _id: "outro", name: "Outro" },
+                content: "oi",
+                createdAt: "2026-01-01T00:00:00.000Z",
+            } as unknown as MentionNotificationPayload);
+        });
+
+        expect(screen.getByTestId("mentions")).toHaveTextContent('{"r1":1}');
+        expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
+        expect(cachedBefore?.data.records[0].confirmed.mentionUnreadCount).toBe(
+            0,
+        );
+    });
+
+    it("isola o cache entre escopos de autenticação", async () => {
+        const roomUserA = { ...roomA, _id: "room-a", name: "A" };
+        const roomUserB = {
+            ...roomA,
+            _id: "room-b",
+            name: "B",
+            unreadCount: 3,
+        };
+        apiGetMock.mockResolvedValueOnce({ data: [roomUserA] });
+
+        const { rerender } = render(<ScopeHarness scope="user-a" />);
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+        const cachedUserA = getCacheEntry<RoomsCachePayload>(
+            "user-a",
+            "rooms",
+        );
+        expect(cachedUserA?.data.records[0].roomId).toBe("room-a");
+        expect(getCacheEntry("user-b", "rooms")).toBeUndefined();
+
+        let resolveUserB!: (value: { data: unknown[] }) => void;
+        apiGetMock.mockReturnValueOnce(
+            new Promise<{ data: unknown[] }>((resolve) => {
+                resolveUserB = resolve;
+            }),
+        );
+        rerender(<ScopeHarness scope="user-b" />);
+
+        await waitFor(() => expect(apiGetMock).toHaveBeenCalledTimes(2));
+        expect(getCacheEntry("user-b", "rooms")).toBeUndefined();
+        expect(getCacheEntry("user-a", "rooms")).toBe(cachedUserA);
+
+        await act(async () => {
+            resolveUserB({ data: [roomUserB] });
+        });
+
+        await waitFor(() =>
+            expect(
+                getCacheEntry<RoomsCachePayload>("user-b", "rooms")?.data
+                    .records[0].roomId,
+            ).toBe("room-b"),
+        );
+        expect(getCacheEntry("user-a", "rooms")).toBe(cachedUserA);
+        expect(cachedUserA?.data.records[0].roomId).toBe("room-a");
+    });
+
+    it.each([
+        ["rejeitado", () => Promise.reject(new Error("network"))],
+        [
+            "inválido",
+            () => Promise.resolve({ data: [roomA, { _id: "broken" }] }),
+        ],
+    ])(
+        "não persiste cache quando o GET inicial é %s",
+        async (_label, response) => {
+            apiGetMock.mockImplementationOnce(response);
+
+            renderProvider();
+
+            await waitFor(() =>
+                expect(screen.getByTestId("loading")).toHaveTextContent(
+                    "false",
+                ),
+            );
+            expect(apiGetMock).toHaveBeenCalledWith("/rooms");
+            expect(getCacheEntry("anonymous", "rooms")).toBeUndefined();
+        },
+    );
+
+    it("preserva o cache confirmado quando um GET posterior falha ou retorna inválido", async () => {
+        renderProvider();
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("2"),
+        );
+        const cachedBefore = getCacheEntry<RoomsCachePayload>(
+            "anonymous",
+            "rooms",
+        );
+
+        apiGetMock.mockRejectedValueOnce(new Error("network"));
+        await act(async () => {
+            screen.getByRole("button", { name: "reload" }).click();
+            await Promise.resolve();
+        });
+        expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
+        expect(screen.getByTestId("total")).toHaveTextContent("2");
+
+        apiGetMock.mockResolvedValueOnce({
+            data: [roomA, { _id: "broken" }],
+        });
+        await act(async () => {
+            screen.getByRole("button", { name: "reload" }).click();
+            await Promise.resolve();
+        });
+        expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
+        expect(screen.getByTestId("total")).toHaveTextContent("2");
     });
 });
