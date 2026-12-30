@@ -9,6 +9,8 @@ interface ConfirmDialogProps {
     confirmLabel?: string;
     cancelLabel?: string;
     danger?: boolean;
+    confirmDisabled?: boolean;
+    cancelDisabled?: boolean;
     extraButton?: {
         label: string;
         onExtra: () => void;
@@ -44,6 +46,8 @@ export default function ConfirmDialog({
     confirmLabel,
     cancelLabel,
     danger = false,
+    confirmDisabled = false,
+    cancelDisabled = false,
     extraButton,
     onConfirm,
     onCancel,
@@ -64,6 +68,7 @@ export default function ConfirmDialog({
                         variant="ghost"
                         className="whitespace-nowrap"
                         onClick={onCancel}
+                        disabled={cancelDisabled}
                         data-autofocus="true"
                     >
                         {cancelLabel ?? t("actions.cancel")}
@@ -73,6 +78,7 @@ export default function ConfirmDialog({
                             variant="outline"
                             className="whitespace-nowrap"
                             onClick={extraButton.onExtra}
+                            disabled={cancelDisabled}
                         >
                             {extraButton.label}
                         </Button>
@@ -81,6 +87,7 @@ export default function ConfirmDialog({
                         variant={danger ? "danger" : "primary"}
                         className="whitespace-nowrap"
                         onClick={onConfirm}
+                        disabled={confirmDisabled}
                     >
                         {confirmLabel ?? t("actions.confirm")}
                     </Button>

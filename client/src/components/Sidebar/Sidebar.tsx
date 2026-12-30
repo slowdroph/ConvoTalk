@@ -36,7 +36,6 @@ export default function Sidebar({
     onSelectRoom,
     onConversationCreated,
     onGroupCreated,
-    onDeleteRoom,
     unreadCounts,
     mentionUnreadCounts,
     isOpen,
@@ -291,7 +290,6 @@ export default function Sidebar({
                         rooms={rooms}
                         activeRoom={activeRoom}
                         onSelectRoom={onSelectRoom}
-                        onDeleteRoom={onDeleteRoom}
                         unreadCounts={unreadCounts}
                         mentionUnreadCounts={mentionUnreadCounts}
                     />

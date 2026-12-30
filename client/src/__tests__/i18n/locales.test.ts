@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { INTEREST_OPTIONS } from "@shared/interests";
 import i18n, { NAMESPACES, resources } from "../../i18n";
 
-const LANGUAGES = ["en", "es", "fr"] as const;
+const BASE_LANGUAGE = "en" as const;
+const TARGET_LANGUAGES = ["en", "es", "pt-BR", "fr"] as const;
 
 function flattenKeys(value: unknown, prefix = ""): string[] {
     if (Array.isArray(value)) {
@@ -85,19 +86,21 @@ describe("pluralized keys", () => {
 describe("translation catalogs", () => {
     for (const namespace of NAMESPACES) {
         it(`keeps key parity for namespace "${namespace}"`, () => {
-            const base = flattenKeys(resources["pt-BR"][namespace]).sort();
+            const base = flattenKeys(
+                resources[BASE_LANGUAGE][namespace],
+            ).sort();
             expect(base.length).toBeGreaterThan(0);
 
-            for (const language of LANGUAGES) {
+            for (const language of TARGET_LANGUAGES) {
                 const keys = flattenKeys(resources[language][namespace]).sort();
                 expect(keys, `${language}/${namespace}`).toEqual(base);
             }
         });
 
         it(`keeps interpolation parity for namespace "${namespace}"`, () => {
-            const base = flattenValues(resources["pt-BR"][namespace]);
+            const base = flattenValues(resources[BASE_LANGUAGE][namespace]);
 
-            for (const language of LANGUAGES) {
+            for (const language of TARGET_LANGUAGES) {
                 const values = flattenValues(resources[language][namespace]);
                 for (const [key, value] of Object.entries(base)) {
                     expect(
@@ -109,7 +112,7 @@ describe("translation catalogs", () => {
         });
 
         it(`has no empty values in namespace "${namespace}"`, () => {
-            for (const language of ["pt-BR", ...LANGUAGES] as const) {
+            for (const language of TARGET_LANGUAGES) {
                 const values = flattenValues(resources[language][namespace]);
                 for (const [key, value] of Object.entries(values)) {
                     expect(

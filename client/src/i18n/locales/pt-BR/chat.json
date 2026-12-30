@@ -344,7 +344,7 @@
         "deleteChat": "Excluir conversa",
         "deleteChatWith": "Excluir conversa com {{name}}",
         "deleteChatTitle": "Excluir conversa",
-        "deleteChatMessage": "Tem certeza que deseja excluir a conversa com {{name}}? Todas as mensagens serão removidas.",
+        "deleteChatMessage": "Tem certeza que deseja excluir a conversa com {{name}}? Isso a remove apenas para você; {{name}} mantém a cópia.",
         "deleteChatError": "Não foi possível excluir a conversa. Tente novamente mais tarde.",
         "emailSearchDisabled": "Busque por nome ou #ID. Busca por email foi desativada.",
         "searchUsersError": "Erro ao buscar usuários",
@@ -353,7 +353,57 @@
         "noUsers": "Nenhum usuário encontrado.",
         "searchUser": "Buscar usuário",
         "userSearchPlaceholder": "Nome ou #ID...",
-        "roomsLoadError": "Erro ao carregar salas. Verifique sua conexão."
+        "roomsLoadError": "Erro ao carregar salas. Verifique sua conexão.",
+        "sections": {
+            "pinned": "Fixadas",
+            "recent": "Recentes",
+            "archived": "Arquivadas"
+        },
+        "archived": {
+            "entryAria": "Conversas arquivadas: {{count}}",
+            "entryAriaUnread": "Conversas arquivadas: {{count}}, algumas com mensagens não lidas ou menções",
+            "unreadHint": "Algumas conversas arquivadas têm mensagens não lidas ou menções",
+            "back": "Voltar para conversas",
+            "empty": "Nenhuma conversa arquivada."
+        },
+        "actions": {
+            "menuFor": "Ações da conversa com {{name}}",
+            "pin": "Fixar",
+            "unpin": "Desafixar",
+            "mute": "Silenciar",
+            "unmute": "Reativar",
+            "markUnread": "Marcar como não lida",
+            "archive": "Arquivar",
+            "unarchive": "Desarquivar",
+            "deleteChat": "Excluir conversa"
+        },
+        "cues": {
+            "pinned": "Fixada",
+            "muted": "Silenciada",
+            "manualUnread": "Marcada como não lida"
+        },
+        "badge": {
+            "unread_one": "{{count}} mensagem não lida",
+            "unread_other": "{{count}} mensagens não lidas",
+            "mentions_one": "{{count}} menção",
+            "mentions_other": "{{count}} menções"
+        },
+        "feedback": {
+            "pinSuccess": "Conversa fixada.",
+            "unpinSuccess": "Conversa desafixada.",
+            "muteSuccess": "Conversa silenciada.",
+            "unmuteSuccess": "Conversa reativada.",
+            "markUnreadSuccess": "Marcada como não lida.",
+            "archiveSuccess": "Conversa arquivada.",
+            "unarchiveSuccess": "Conversa desarquivada.",
+            "deleteSuccess": "Conversa excluída.",
+            "leaveSuccess": "Você saiu do grupo.",
+            "preferenceError": "Não foi possível atualizar a conversa. Tente novamente.",
+            "unreadError": "Não foi possível marcar a conversa como não lida. Tente novamente.",
+            "archiveError": "Não foi possível arquivar a conversa. Tente novamente."
+        },
+        "deletingChat": "Excluindo...",
+        "leaveConfirmMessage": "Tem certeza que deseja sair de {{name}}? Você perderá o acesso a este grupo e ao histórico de mensagens."
     },
     "newConversation": {
         "dialogAria": "Nova conversa",

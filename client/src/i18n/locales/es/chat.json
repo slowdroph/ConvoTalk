@@ -344,7 +344,7 @@
         "deleteChat": "Eliminar conversación",
         "deleteChatWith": "Eliminar conversación con {{name}}",
         "deleteChatTitle": "Eliminar conversación",
-        "deleteChatMessage": "¿Seguro que quieres eliminar la conversación con {{name}}? Se eliminarán todos los mensajes.",
+        "deleteChatMessage": "¿Seguro que quieres eliminar la conversación con {{name}}? Solo se eliminará para ti; {{name}} conservará su copia.",
         "deleteChatError": "No se pudo eliminar la conversación. Inténtalo de nuevo más tarde.",
         "emailSearchDisabled": "Busca por nombre o #ID. La búsqueda por email está desactivada.",
         "searchUsersError": "Error al buscar usuarios",
@@ -353,7 +353,57 @@
         "noUsers": "Ningún usuario encontrado.",
         "searchUser": "Buscar usuario",
         "userSearchPlaceholder": "Nombre o #ID...",
-        "roomsLoadError": "Error al cargar las conversaciones. Comprueba tu conexión."
+        "roomsLoadError": "Error al cargar las conversaciones. Comprueba tu conexión.",
+        "sections": {
+            "pinned": "Fijadas",
+            "recent": "Recientes",
+            "archived": "Archivadas"
+        },
+        "archived": {
+            "entryAria": "Conversaciones archivadas: {{count}}",
+            "entryAriaUnread": "Conversaciones archivadas: {{count}}, algunas con mensajes sin leer o menciones",
+            "unreadHint": "Algunas conversaciones archivadas tienen mensajes sin leer o menciones",
+            "back": "Volver a los chats",
+            "empty": "No hay conversaciones archivadas."
+        },
+        "actions": {
+            "menuFor": "Acciones de la conversación con {{name}}",
+            "pin": "Fijar",
+            "unpin": "Desfijar",
+            "mute": "Silenciar",
+            "unmute": "Reactivar",
+            "markUnread": "Marcar como no leída",
+            "archive": "Archivar",
+            "unarchive": "Desarchivar",
+            "deleteChat": "Eliminar chat"
+        },
+        "cues": {
+            "pinned": "Fijada",
+            "muted": "Silenciada",
+            "manualUnread": "Marcada como no leída"
+        },
+        "badge": {
+            "unread_one": "{{count}} mensaje sin leer",
+            "unread_other": "{{count}} mensajes sin leer",
+            "mentions_one": "{{count}} mención",
+            "mentions_other": "{{count}} menciones"
+        },
+        "feedback": {
+            "pinSuccess": "Conversación fijada.",
+            "unpinSuccess": "Conversación desfijada.",
+            "muteSuccess": "Conversación silenciada.",
+            "unmuteSuccess": "Conversación reactivada.",
+            "markUnreadSuccess": "Marcada como no leída.",
+            "archiveSuccess": "Conversación archivada.",
+            "unarchiveSuccess": "Conversación desarchivada.",
+            "deleteSuccess": "Conversación eliminada.",
+            "leaveSuccess": "Has salido del grupo.",
+            "preferenceError": "No se pudo actualizar la conversación. Inténtalo de nuevo.",
+            "unreadError": "No se pudo marcar la conversación como no leída. Inténtalo de nuevo.",
+            "archiveError": "No se pudo archivar la conversación. Inténtalo de nuevo."
+        },
+        "deletingChat": "Eliminando...",
+        "leaveConfirmMessage": "¿Seguro que quieres salir de {{name}}? Perderás el acceso a este grupo y a su historial de mensajes."
     },
     "newConversation": {
         "dialogAria": "Nueva conversación",

@@ -344,7 +344,7 @@
         "deleteChat": "Supprimer la conversation",
         "deleteChatWith": "Supprimer la conversation avec {{name}}",
         "deleteChatTitle": "Supprimer la conversation",
-        "deleteChatMessage": "Voulez-vous vraiment supprimer la conversation avec {{name}} ? Tous les messages seront supprimés.",
+        "deleteChatMessage": "Voulez-vous vraiment supprimer la conversation avec {{name}} ? Elle sera supprimée uniquement pour vous ; {{name}} conserve sa copie.",
         "deleteChatError": "Impossible de supprimer la conversation. Veuillez réessayer plus tard.",
         "emailSearchDisabled": "Recherchez par nom ou #ID. La recherche par email est désactivée.",
         "searchUsersError": "Échec de la recherche d'utilisateurs",
@@ -353,7 +353,57 @@
         "noUsers": "Aucun utilisateur trouvé.",
         "searchUser": "Rechercher un utilisateur",
         "userSearchPlaceholder": "Nom ou #ID...",
-        "roomsLoadError": "Échec du chargement des conversations. Vérifiez votre connexion."
+        "roomsLoadError": "Échec du chargement des conversations. Vérifiez votre connexion.",
+        "sections": {
+            "pinned": "Épinglées",
+            "recent": "Récentes",
+            "archived": "Archivées"
+        },
+        "archived": {
+            "entryAria": "Conversations archivées : {{count}}",
+            "entryAriaUnread": "Conversations archivées : {{count}}, certaines avec des messages non lus ou des mentions",
+            "unreadHint": "Certaines conversations archivées contiennent des messages non lus ou des mentions",
+            "back": "Retour aux discussions",
+            "empty": "Aucune conversation archivée."
+        },
+        "actions": {
+            "menuFor": "Actions de la conversation avec {{name}}",
+            "pin": "Épingler",
+            "unpin": "Désépingler",
+            "mute": "Mettre en sourdine",
+            "unmute": "Réactiver",
+            "markUnread": "Marquer comme non lu",
+            "archive": "Archiver",
+            "unarchive": "Désarchiver",
+            "deleteChat": "Supprimer la discussion"
+        },
+        "cues": {
+            "pinned": "Épinglée",
+            "muted": "En sourdine",
+            "manualUnread": "Marquée comme non lue"
+        },
+        "badge": {
+            "unread_one": "{{count}} message non lu",
+            "unread_other": "{{count}} messages non lus",
+            "mentions_one": "{{count}} mention",
+            "mentions_other": "{{count}} mentions"
+        },
+        "feedback": {
+            "pinSuccess": "Conversation épinglée.",
+            "unpinSuccess": "Conversation désépinglée.",
+            "muteSuccess": "Conversation mise en sourdine.",
+            "unmuteSuccess": "Conversation réactivée.",
+            "markUnreadSuccess": "Marquée comme non lue.",
+            "archiveSuccess": "Conversation archivée.",
+            "unarchiveSuccess": "Conversation désarchivée.",
+            "deleteSuccess": "Conversation supprimée.",
+            "leaveSuccess": "Vous avez quitté le groupe.",
+            "preferenceError": "Impossible de mettre à jour la conversation. Réessayez.",
+            "unreadError": "Impossible de marquer la conversation comme non lue. Réessayez.",
+            "archiveError": "Impossible d'archiver la conversation. Réessayez."
+        },
+        "deletingChat": "Suppression...",
+        "leaveConfirmMessage": "Voulez-vous vraiment quitter {{name}} ? Vous perdrez l'accès à ce groupe et à son historique de messages."
     },
     "newConversation": {
         "dialogAria": "Nouvelle conversation",

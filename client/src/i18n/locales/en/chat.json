@@ -344,7 +344,7 @@
         "deleteChat": "Delete conversation",
         "deleteChatWith": "Delete conversation with {{name}}",
         "deleteChatTitle": "Delete conversation",
-        "deleteChatMessage": "Are you sure you want to delete the conversation with {{name}}? All messages will be removed.",
+        "deleteChatMessage": "Are you sure you want to delete the conversation with {{name}}? This removes it only for you; {{name}} keeps their copy.",
         "deleteChatError": "Could not delete the conversation. Try again later.",
         "emailSearchDisabled": "Search by name or #ID. Email search has been disabled.",
         "searchUsersError": "Failed to search users",
@@ -353,7 +353,57 @@
         "noUsers": "No users found.",
         "searchUser": "Search user",
         "userSearchPlaceholder": "Name or #ID...",
-        "roomsLoadError": "Failed to load conversations. Check your connection."
+        "roomsLoadError": "Failed to load conversations. Check your connection.",
+        "sections": {
+            "pinned": "Pinned",
+            "recent": "Recent",
+            "archived": "Archived"
+        },
+        "archived": {
+            "entryAria": "Archived conversations: {{count}}",
+            "entryAriaUnread": "Archived conversations: {{count}}, some with unread messages or mentions",
+            "unreadHint": "Some archived conversations have unread messages or mentions",
+            "back": "Back to chats",
+            "empty": "No archived conversations."
+        },
+        "actions": {
+            "menuFor": "Conversation actions for {{name}}",
+            "pin": "Pin",
+            "unpin": "Unpin",
+            "mute": "Mute",
+            "unmute": "Unmute",
+            "markUnread": "Mark as unread",
+            "archive": "Archive",
+            "unarchive": "Unarchive",
+            "deleteChat": "Delete chat"
+        },
+        "cues": {
+            "pinned": "Pinned",
+            "muted": "Muted",
+            "manualUnread": "Marked as unread"
+        },
+        "badge": {
+            "unread_one": "{{count}} unread message",
+            "unread_other": "{{count}} unread messages",
+            "mentions_one": "{{count}} mention",
+            "mentions_other": "{{count}} mentions"
+        },
+        "feedback": {
+            "pinSuccess": "Conversation pinned.",
+            "unpinSuccess": "Conversation unpinned.",
+            "muteSuccess": "Conversation muted.",
+            "unmuteSuccess": "Conversation unmuted.",
+            "markUnreadSuccess": "Marked as unread.",
+            "archiveSuccess": "Conversation archived.",
+            "unarchiveSuccess": "Conversation unarchived.",
+            "deleteSuccess": "Conversation deleted.",
+            "leaveSuccess": "You left the group.",
+            "preferenceError": "Could not update the conversation. Try again.",
+            "unreadError": "Could not mark the conversation as unread. Try again.",
+            "archiveError": "Could not archive the conversation. Try again."
+        },
+        "deletingChat": "Deleting...",
+        "leaveConfirmMessage": "Are you sure you want to leave {{name}}? You will lose access to this group and its message history."
     },
     "newConversation": {
         "dialogAria": "New conversation",
