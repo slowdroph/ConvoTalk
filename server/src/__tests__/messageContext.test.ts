@@ -273,7 +273,94 @@ describe("GET /api/messages/:roomId/context", () => {
         expect(body.hasMoreNewer).toBe(false);
     });
 
-    it("excludes deletedFor surrounding messages and deleted/deletedFor/system/foreign targets", async () => {
+    it("applies deleted, system and deletedFor visibility in both context queries before limits", async () => {
+        const alice = await createUser("CtxVisA");
+        const bob = await createUser("CtxVisB");
+        const room = await Room.create({
+            type: "group",
+            name: "CtxVisibility",
+            participants: [alice._id, bob._id],
+        });
+        const docs = await seedMessages(room._id, bob._id, 60);
+        const target = docs[30];
+
+        await Message.collection.updateOne(
+            { _id: docs[10]._id },
+            { $set: { deleted: true } },
+        );
+        await Message.collection.updateOne(
+            { _id: docs[11]._id },
+            { $set: { type: "system" } },
+        );
+        await Message.collection.updateOne(
+            { _id: docs[12]._id },
+            { $set: { deletedFor: [alice._id] } },
+        );
+        await Message.collection.updateOne(
+            { _id: docs[40]._id },
+            { $set: { deleted: true } },
+        );
+        await Message.collection.updateOne(
+            { _id: docs[41]._id },
+            { $set: { type: "system" } },
+        );
+        await Message.collection.updateOne(
+            { _id: docs[42]._id },
+            { $set: { deletedFor: [alice._id] } },
+        );
+
+        const findSpy = vi.spyOn(Message, "find");
+        const capturedFilters: unknown[] = [];
+        let response: Awaited<ReturnType<typeof auth>>;
+        try {
+            response = await auth(
+                request(app).get(
+                    `/api/messages/${room._id}/context?messageId=${target._id}`,
+                ),
+                alice,
+            );
+            for (const [filter] of findSpy.mock.calls) {
+                capturedFilters.push(filter);
+            }
+        } finally {
+            findSpy.mockRestore();
+        }
+
+        expect(response.status).toBe(200);
+        const body = response.body as MessageContextPayload;
+        const expectedOlder = [2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
+        const expectedNewer = [31, 32, 33, 34, 35, 36, 37, 38, 39, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58];
+        expect(body.messages.map((m) => m.content)).toEqual(
+            [...expectedOlder, 30, ...expectedNewer].map((index) => `msg-${index}`),
+        );
+        expect(body.messages[25]._id).toBe(String(target._id));
+        expect(body.hasMoreOlder).toBe(true);
+        expect(body.hasMoreNewer).toBe(true);
+
+        const hiddenContents = [
+            "msg-10",
+            "msg-11",
+            "msg-12",
+            "msg-40",
+            "msg-41",
+            "msg-42",
+        ];
+        for (const hidden of hiddenContents) {
+            expect(body.messages.map((m) => m.content)).not.toContain(hidden);
+        }
+
+        expect(capturedFilters).toHaveLength(2);
+        for (const filter of capturedFilters) {
+            expect(filter).toMatchObject({
+                room: String(room._id),
+                deletedFor: { $ne: String(alice._id) },
+                deleted: { $ne: true },
+                type: { $ne: "system" },
+            });
+        }
+    });
+
+    it("excludes deleted, system and deletedFor surrounding messages and rejects invisible targets", async () => {
         const alice = await createUser("VisA");
         const bob = await createUser("VisB");
         const carol = await createUser("VisC");
@@ -316,20 +403,11 @@ describe("GET /api/messages/:roomId/context", () => {
             alice,
         );
         expect(aliceContext.status).toBe(200);
-        const aliceContents = (
-            aliceContext.body as MessageContextPayload
-        ).messages.map((m) => m.content);
-        expect(aliceContents).toEqual(
-            expect.arrayContaining([
-                "msg-0",
-                "msg-1",
-                "msg-2",
-                "msg-3",
-                "deleted",
-                "system message",
-            ]),
-        );
-        expect(aliceContents).not.toContain("hidden for alice");
+        expect(
+            (aliceContext.body as MessageContextPayload).messages.map(
+                (m) => m.content,
+            ),
+        ).toEqual(["msg-0", "msg-1", "msg-2", "msg-3"]);
 
         const bobContext = await auth(
             request(app).get(
@@ -342,7 +420,7 @@ describe("GET /api/messages/:roomId/context", () => {
             (bobContext.body as MessageContextPayload).messages.map(
                 (m) => m.content,
             ),
-        ).toContain("hidden for alice");
+        ).toEqual(["msg-0", "msg-1", "msg-2", "msg-3", "hidden for alice"]);
 
         const notFoundTargets = [
             { roomId: String(room._id), messageId: String(foreignMessage._id) },

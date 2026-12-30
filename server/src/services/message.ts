@@ -501,6 +501,8 @@ export async function getMessageContext(
     const visibility = {
         room: parsedRoomId.data,
         deletedFor: { $ne: userId },
+        deleted: { $ne: true },
+        type: { $ne: "system" as const },
     };
 
     const [olderFetched, newerFetched] = await Promise.all([
