@@ -1,12 +1,12 @@
 # Phase 4 WS3 - Conversation Management UX, Global Notification Bridge and Reconciliation Plan
 
-**Status:** Planning deliverable only; **not approved for implementation until D6 is confirmed by the owner**  
+**Status:** Planning deliverable approved; D6 approved by the product owner (2026-12-30); WS3 implementation not started<br>
 **Date:** 2026-12-30  
-**Parent specification:** [`docs/design/PHASE-4-PLAN.md`](./PHASE-4-PLAN.md) (Revision 3, canonical; do not modify from WS3)  
+**Parent specification:** [`docs/design/PHASE-4-PLAN.md`](./PHASE-4-PLAN.md) (Revision 3, canonical; consumed by WS3 implementation without modification)<br>
 **Prior workstream:** WS1 at `09b6657`, WS2 at `a357c69`; focused WS2 message-context correction at `0cea5aa`  
-**Verified repository baseline:** clean working tree at `0cea5aa`  
+**Verified implementation baseline:** `0cea5aa2f5e6a9e69364139545961ae990b6a412` (WS1/WS2 committed; later documentation-only commits do not change application behavior)<br>
 **Scope:** WS3 client only - server-backed conversation controls, conversation state/reconciliation, read-on-open integration, row actions/sections/archive view, leave/delete navigation and the single global notification bridge  
-**Blocking decision:** D6 requires explicit owner confirmation before Stage 1 implementation code begins. The defaults restated in this plan are recommendations, not an approval or a new decision.
+**Decision status:** D6 is approved/resolved by the product owner (2026-12-30); no blocking owner decision remains for WS3.
 
 ---
 
@@ -48,24 +48,26 @@ The implementation will:
 - No redesign/refactor of unrelated feed/social/profile/settings/chat-timeline components, primitives, tokens or dependencies.
 - No commit, push, deployment or hosting change as part of planning. No secrets or manual test credentials in the repo, plan, logs or final report.
 
-### 1.4 Working decisions and D6 notice
+### 1.4 Approved owner decisions (D6 resolved)
 
-The owner has not confirmed D6. This plan is written against the recommended defaults below so work can start immediately if and only if the owner confirms them:
+The product owner explicitly approved all recommended D6 decisions on 2026-12-30. These decisions are approved and binding for WS3 implementation:
 
-- Archive hides a conversation from Pinned/Recent until explicit Unarchive; new messages never auto-unarchive.
-- Archive and mute never mark a conversation read; manual unread preserves `lastReadAt` and actual counts.
-- Mark as unread is unavailable on the active room in the current tab.
-- Concurrent cross-tab read/unread follows server preference-document commit order/revision; read wins only when its preference phase commits last.
-- Partial two-document read failure remains truthful, emits no success event and is repaired only by an idempotent read retry/receipt, never by a GET refetch; there is no automatic stale retry.
-- Archiving preserves pinned state, and unarchiving restores the prior pinned state. Archived rows are ungrouped in the Archived view and archived rows do not offer Pin/Unpin.
+- **Archive does not mark read:** Archiving must not trigger the read-on-open flow. Existing read state and unread counts remain unchanged. Archive hides a conversation from Pinned/Recent until explicit Unarchive; new messages never auto-unarchive.
+- **Mute and archive do not affect unread counts:** Both are presentation/notification preferences. Neither modifies `lastReadAt` or unread accounting; manual unread preserves `lastReadAt` and actual counts.
+- **Mark unread visibility:** Mark as unread is hidden when the conversation is active in the current tab and remains available for eligible inactive conversations, including archived conversations where applicable.
+- **Archive preserves pinned state:** Archiving a pinned conversation does not remove its pinned preference; unarchiving restores the conversation to the appropriate section while preserving its pinned status. Archived rows are ungrouped in the Archived view and archived rows do not offer Pin/Unpin.
+- **No automatic unarchive:** New messages never automatically remove a conversation from Archived.
+- **Cross-tab read/unread ordering:** The last successfully committed `ConversationPreference` write on the server determines the effective `markedUnreadAt` state and revision. There is no separate client-side precedence rule based on which tab initiated the action; a read clears the marker only when its preference phase commits after an unread.
+- **Partial read failure remains truthful:** If the standalone two-phase read operation partially fails, do not fabricate a successful read state, do not repair it through an automatic refetch, and do not introduce automatic background retries. A subsequent legitimate activation, receipt flow, or explicit user retry may attempt the operation again per the existing canonical contract.
+- **Archived presentation and consistency boundary:** Archived uses the local in-sidebar/drawer view with an unread hint and no new route; the standalone non-atomic protocol is accepted with documented retry/recovery boundaries.
 
-Changing any of these defaults is a contract/UI/test change and must be decided before code (see Section 18). D1-D5 and D7-D9 are not reopened by this plan.
+Any future change to these approved decisions requires recorded contract/UI/test impact before code (see Section 18). D1-D5 and D7-D9 are not reopened by this plan.
 
 ---
 
 ## 2. Verified Repository State
 
-Repository inspection was performed at clean HEAD `0cea5aa`. The following findings are actual current code, not assumptions from the parent plan.
+Repository inspection was performed at implementation baseline `0cea5aa2f5e6a9e69364139545961ae990b6a412` (WS1/WS2 committed); later documentation-only commits do not change application source. The following findings are actual current code, not assumptions from the parent plan.
 
 | Area | Verified current state | WS3 implication |
 |---|---|---|
@@ -136,7 +138,7 @@ WS2 Activity payloads and `MessageContextPayload` exist for WS4 and are not cons
 | `GET /api/rooms` | Initial load, reconnect/online/focus/visibility refresh, manual/sequence refetch, stale-state repair. | Authoritative membership snapshot including archived rooms and own preferences/counts/revision. Reconcile using Section 6; do not overwrite newer revision with a lower snapshot. |
 | `PATCH /api/rooms/:id/preferences` with strict booleans among `pinned`, `muted`, `archived` | Pin/Unpin, Mute/Unmute, Archive/Unarchive. | Send exact values, not toggles. Serialize per room; optimistic preference projection; response/event is authoritative. |
 | `POST /api/rooms/:id/read` | Once per Chat room activation, deduped for that activation. | Shared server helper advances Room cursor then clears manual marker/increments revision. Do not fake clear; only success response/event clears. |
-| `POST /api/rooms/:id/unread` | Row menu Mark as unread on non-active rooms. | Server sets marker if absent, preserves lastReadAt/counts, increments revision. UI hides action on active room; server remains authoritative. |
+| `POST /api/rooms/:id/unread` | Row menu Mark as unread on conversations not active in the current tab, including archived conversations where eligible. | Server sets marker if absent, preserves lastReadAt/counts, increments revision. UI hides action when the conversation is active in the current tab; server remains authoritative. |
 | `POST /api/rooms/:id/leave` | Group Leave action and existing GroupInfo leave. | Existing server creator/successor/sole-member rules remain authoritative. On success remove room/preferences locally, stop socket room events server-side and emit `conversation:removed`. |
 | `DELETE /api/rooms/:id` | Direct Delete chat and existing group settings delete. | Caller-only DM removal; room permanent delete removes all preferences; server emits `conversation:removed`/legacy events as already implemented. |
 
@@ -396,9 +398,9 @@ A snapshot is a complete membership set for the authenticated user at fetch time
 | Operation | Optimistic projection | Confirmation | Failure behavior |
 |---|---|---|---|
 | Pin/Unpin | Apply exact `pinned` value in preference projection; row moves section immediately. | Newer authoritative state confirms; equal/older state ignored. | Failed op removed; row returns to confirmed section; error toast; no auto retry. |
-| Mute/Unmute | Apply exact `muted` value; mute cue updates immediately; no unread/Activity effect. | Same as above. | Roll back failed op to confirmed mute state; error toast. |
-| Archive/Unarchive | Apply exact `archived`; move to/from Archived; preserve `pinned`; no auto-unarchive; active route can remain open. | Same as above; unarchive restores prior pinned grouping. | Roll back failed op; row returns to confirmed section; error toast. |
-| Mark as unread | Set projected `markedUnread=true`; keep numeric counts and cursor unchanged. UI offers only on non-active rooms. | Authoritative state confirms marker/revision. | Roll back projected marker; error toast. |
+| Mute/Unmute | Apply exact `muted` value; mute cue updates immediately; no unread count, `lastReadAt`, or Activity effect. | Same as above. | Roll back failed op to confirmed mute state; error toast. |
+| Archive/Unarchive | Apply exact `archived`; move to/from Archived; preserve `pinned`; do not mark read, trigger read-on-open, or change unread counts/`lastReadAt`; no auto-unarchive; active route can remain open. | Same as above; unarchive restores prior pinned grouping. | Roll back failed op; row returns to confirmed section; error toast. |
+| Mark as unread | Set projected `markedUnread=true`; keep numeric counts and cursor unchanged. UI offers only on conversations not active in the current tab, including archived rooms where eligible. | Authoritative state confirms marker/revision. | Roll back projected marker; error toast. |
 | Read-on-open / read retry | **No optimistic clearing** of marker or counts; may track pending/attempt status only. Active room hides Mark unread. | Only successful response/`conversation:updated` clears marker/counts. | Keep confirmed/projected counts/marker truthful; one localized failure notice for that activation; no automatic retry; next activation/receipt/user action retries. |
 | Leave group / Delete chat | No optimistic row removal; confirmation/dialog shows busy state while API runs. | On success remove room locally (idempotent with socket event) and navigate if active. | Keep row room unchanged; show localized error; dialog/menu focus returns appropriately; no removal. |
 
@@ -428,7 +430,7 @@ Use a per-activation guard/ref keyed by the resolved room/activation lifecycle a
 - Keep `ChatWindow`'s existing debounced `socket.emit("read_messages", { roomId, messageIds })` for loaded visible unread messages and per-message `readBy`/`ReadLog`.
 - `POST /rooms/:id/read` is the additional one-per-activation call that clears manual unread/counts through the shared server helper, including when there are no newly loaded unread messages.
 - Both may call the server helper concurrently/idempotently; cursor is monotonic, preference revision increments per successful preference phase, and client applies only newer revisions.
-- `ChatWindow` continues to use its current receipt flow; WS3 does not rewrite timeline pagination/readBy logic. Tests verify both paths still operate and do not cause repeated POSTs on rerenders.
+Existing debounced `read_messages` receipt ownership remains in `ChatWindow`; WS3 preserves that flow without duplicating or relocating it and does not rewrite timeline pagination/readBy logic. Tests verify both paths still operate and do not cause repeated POSTs on rerenders.
 
 ### 8.3 Truthful failure and partial-state behavior
 
@@ -436,13 +438,13 @@ Use a per-activation guard/ref keyed by the resolved room/activation lifecycle a
 2. **Cursor advances, preference phase fails:** server emits no success event. GET refetch truthfully shows reduced/zero counts under equal revision (applied per Section 6) while `markedUnread` remains true and revision unchanged. UI must not fake a marker clear; active room still hides Mark unread, and the next activation/receipt/retry completes the idempotent read. Refetch never writes/clears.
 3. **Both phases succeed but response/event is lost:** GET refetch observes committed state; retry is idempotent. UI never rolls back to pre-read state from a stale response.
 4. **Handled read response returns but a newer socket event already applied a different higher revision** (for example cross-tab unread after read): older response ignored; UI follows higher revision/server truth.
-5. **Read failure with manual unread marker from another tab:** whichever preference write commits last owns marker/revision. UI reconciles via `conversation:updated`/refetch; no local client clock ordering is used.
+5. **Read failure with manual unread marker from another tab:** the last successfully committed `ConversationPreference` write determines the effective `markedUnreadAt` and revision; no initiating-tab precedence or local client clock ordering is used. UI reconciles via `conversation:updated`/refetch.
 
 ### 8.4 Active-room and archived rules
 
 - Mark as unread is hidden whenever `activeRoom === room._id` in the current tab, including an archived room currently open. Server still enforces its own rules independently.
 - Opening/reading an archived room clears unread through the same server helper but does not change `archived`; it stays archived until explicit Unarchive.
-- If a room is archived while open, it remains the active/route room and readable; it disappears from active sections and appears in Archived. `/chat` default selection never auto-opens an archived room.
+- Archiving does not trigger read-on-open and does not modify `lastReadAt`, `markedUnread`, or unread/mention counts. If a room is archived while open, it remains the active/route room and readable; it disappears from active sections and appears in Archived. `/chat` default selection never auto-opens an archived room.
 - No automatic read retry is added to visibility/focus/reconnect refetch, `ChatWindow` timers or provider queues.
 
 ---
@@ -522,9 +524,9 @@ For `mention:new`:
 | Menu item | Applies to | Action/state | Confirmation |
 |---|---|---|---|
 | Pin / Unpin | Non-archived rooms (Pinned or Recent), including active room. | `PATCH preferences { pinned: !current }`; optimistic section move; toast. | None. |
-| Mute / Unmute | All member rooms in active/archived views. | `PATCH preferences { muted: !current }`; cue update; server push already filtered; no unread/Activity change; toast. | None. |
-| Mark as unread | Non-active rooms with `!markedUnread`, in active or archived views. Hidden when active room in this tab or already marked. | `POST unread`; optimistic marker/dot; does not alter counts/lastReadAt; toast. | None. |
-| Archive / Unarchive | Direct and group rooms in active/archived views. | `PATCH preferences { archived: !current }`; archive preserves pinned; no auto-unarchive; unarchive restores previous pinned grouping; toast. | None. |
+| Mute / Unmute | All member rooms in active/archived views. | `PATCH preferences { muted: !current }`; cue update; server push already filtered; does not affect unread counts, `lastReadAt`, or Activity; toast. | None. |
+| Mark as unread | Non-active conversations in the current tab with `!markedUnread`, in active-list or archived views where the contract permits. Hidden when active in this tab or already marked. | `POST unread`; optimistic marker/dot; does not alter counts/lastReadAt; toast. | None. |
+| Archive / Unarchive | Direct and group rooms in active/archived views. | `PATCH preferences { archived: !current }`; archive preserves pinned, does not mark read or trigger read-on-open, and leaves read state/unread counts unchanged; no auto-unarchive; unarchive restores previous pinned grouping; toast. | None. |
 | Leave group | Group rooms including archived. | `POST leave`; server creator/successor/sole-member rules authoritative. | Managed confirm explaining access/history loss. Disabled with localized inline reason when mirroring known blocking rules; server error mapped if rule changes/races. |
 | Delete chat | Direct rooms. | `DELETE`; removes caller's copy only; other participant remains. | Managed `ConfirmDialog` naming the other user. |
 
@@ -578,12 +580,12 @@ Mirror the existing server/GroupInfo rules without replacing server authority:
 
 ### 13.1 Localization contract
 
-All new visible/accessible text is authored in `en`, `es`, `pt-BR`, `fr` in the same change:
+All new visible/accessible text is authored in all four supported locales (`en`, `es`, `pt-BR`, `fr`) in the same change. Locale parity is required across all four, treating `pt-BR` as an explicit parity target rather than merely the base/reference locale:
 
 - `chat.json`: conversation sections/archive view, row action menu labels and accessible names, pin/mute/unread/archive/leave/delete labels, disabled/blocking reasons, confirmations, success/error toasts, read-sync error, cue aria labels, badge/unread/mention labels, archived entry hint, empty archived state; preserve existing `notifications.mentionTitle` and add any generic fallback keys needed.
 - `common.json`: shared action/status/error strings only if not already present (e.g., cancel/back/retry/busy/network errors); do not duplicate existing common actions.
 - No English placeholder copy, raw server messages as user-facing primary errors, or untranslated aria labels. Use i18next interpolation/plurals for names/counts where needed.
-- Strengthen locale parity tests for updated/new keys: key sets, placeholder parity and non-empty values for all four locales, with explicit four-locale iteration including `pt-BR` target coverage. Existing test uses `pt-BR` as base and iterates `en`/`es`/`fr` targets; this is noted as a clarification in Section 18 without editing the canonical plan.
+- Strengthen locale parity tests for updated/new keys: key sets, placeholder parity and non-empty values for all four locales using explicit four-locale iteration/targets (`en`, `es`, `pt-BR`, `fr`), including `pt-BR` target coverage. Existing test uses `pt-BR` as base and iterates `en`/`es`/`fr` targets; WS3 must close that target gap for new/changed namespaces.
 - Long French/Spanish labels must wrap/truncate accessibly without covering the action button or breaking 390 layout; menu item labels remain readable, and test selectors use roles/names rather than layout-fragile text.
 
 ### 13.2 Accessibility acceptance
@@ -634,14 +636,14 @@ New WS3 files are additive under the feature folders described in Section 4.5. E
 
 ## 15. Staged Implementation and Dependencies
 
-Each stage is reviewable and ends with type/lint/affected tests. Do not start dependent stages until the preceding acceptance criteria are green. D6 confirmation is a hard prerequisite for Stage 1.
+Each stage is reviewable and ends with type/lint/affected tests. Do not start dependent stages until the preceding acceptance criteria are green. D6 is approved by the product owner (2026-12-30); Stage 0 records the approval and baseline preflight before Stage 1.
 
-### Stage 0 - Owner gate, baseline and preflight
+### Stage 0 - Approved decision record, baseline and preflight
 
-**Goal:** Confirm D6 and record a clean, reproducible baseline before code.  
+**Goal:** Record the approved D6 decisions and a clean, reproducible baseline before code.<br>
 **Likely files:** None.  
-**Dependencies:** Owner response to D6; clean repo at current HEAD.  
-**Details:** Record owner confirmation of D6 defaults or the changed decision/impact; confirm WS1/WS2 contracts and baseline commit; confirm no pending unrelated work in target files; confirm manual credentials are not stored.  
+**Dependencies:** D6 owner approval already recorded (2026-12-30); clean repo at current baseline.<br>
+**Details:** Confirm the D6 approval record and approved semantics; confirm WS1/WS2 contracts and baseline commit; confirm no pending unrelated work in target files; confirm manual credentials are not stored.<br>
 **Tests to add/update:** None. Optionally run baseline targeted suites to record starting state, but do not claim WS3 results.  
 **Validation commands (baseline/preflight):**
 
@@ -651,14 +653,14 @@ npm --prefix client exec -- tsc -b --pretty false
 npm --prefix client test -- src/__tests__/providers/RoomsProvider.test.tsx src/__tests__/hooks/useNotifications.test.tsx src/__tests__/pages/ChatPage.test.tsx src/__tests__/components/Sidebar.test.tsx
 ```
 
-**Acceptance criteria:** D6 explicitly confirmed/recorded; baseline understood; no application files modified by planning.  
+**Acceptance criteria:** D6 approval recorded and baseline understood; no application files modified by planning.<br>
 **Explicit out of scope:** Any feature code; changing canonical plan; installing dependencies; committing/pushing.
 
 ### Stage 1 - Client contracts/services, normalization, pure selectors and provider foundation
 
 **Goal:** Establish one normalized conversation-state shape, service methods, comparator/selectors and derived context fields without yet adding all reconciliation/UI behavior.  
 **Likely files:** `client/src/services/rooms.ts`; `client/src/types/index.ts`; `client/src/features/chat/conversation/{types.ts,normalize.ts,selectors.ts}`; `client/src/providers/RoomsProvider.tsx`; `client/src/contexts/RoomsContext.ts`; new/updated unit tests.  
-**Dependencies:** Stage 0 (D6 confirmed).  
+**Dependencies:** Stage 0 (D6 approval recorded and baseline preflight complete).<br>
 **Details:** Add shared-type re-exports and typed REST methods; default missing preferences/revision/counts; model confirmed/projection structure and cache normalization/versioning; implement comparator, Pinned/Recent/Archived selectors, effective unread, archived hint, status/cue helpers; derive count maps/totalUnread and expose selector data while retaining compatible fields; ensure `Room` objects never mutate in place.  
 **Tests to add/update:** Normalization defaults/unknown fields; service method paths/bodies/error shape; comparator tie/order/missing time; section membership/no duplicates/archived hint/pinned restores/ungrouped archived; provider backward-compatible exposed fields/totalUnread; cache confirmed-only behavior; existing tests updated for normalized data.  
 **Validation commands:**
@@ -783,12 +785,12 @@ All tests are expected to use existing Vitest/RTL/mocked socket/REST and Playwri
 | Provider load/reconciliation | Initial GET normalize/membership; request sequence discards stale concurrent responses; equal-revision snapshot updates derived counts after cursor-only partial read; equal-revision does not fake marker clear/preferences; lower snapshot ignored and schedules refetch; newer snapshot applies; in-flight older GET cannot overwrite a newer `conversation:message` preview/count and schedules refetch; gap event/refetch; removal epoch discards in-flight GET and prevents resurrection; absent snapshot rooms removed; unknown conversation event room triggers refetch; cache stores confirmed not optimistic; background failure preserves state vs initial error. |
 | Revision ordering | Older response/event ignored; equal duplicate ignored; newer applies full state; gap refetch; REST/socket races; pending projection preserved across confirmed updates; stale mutation response does not roll back newer state. |
 | Mutation queue | Same-room requests strictly sequential; different rooms parallel; rapid Pin/Mute/Archive projection; failure removes failed op only and rolls back to current confirmed + later queued, not click snapshot; later ops still process; no automatic retry; error toast/focus; queue cancellation/ignored late results on removal; auth switch resets queue/generation. |
-| Read/unread truth | `requestRoomRead` not optimistic clear; success response or `conversation:updated` clears; failure at either phase keeps truthful state/no fake marker clear; equal-rev refetch reflects counts while marker remains; no auto retry; next activation/receipt retry; mark unread optimistic rollback/preserves counts; cross-tab higher revision wins; active room hides action. |
+| Read/unread truth | `requestRoomRead` not optimistic clear; success response or `conversation:updated` clears; failure at either phase keeps truthful state/no fake marker clear; equal-rev refetch reflects counts while marker remains; no auto retry; next activation/receipt retry; mark unread optimistic rollback/preserves counts; cross-tab last successfully committed `ConversationPreference` write determines effective `markedUnreadAt`/revision (no initiating-tab precedence); active room hides action; archive does not trigger read-on-open or alter read counts/state; mute/archive preserve unread counts/`lastReadAt`. |
 | Message/event deltas | `conversation:message` preview/time/unread/mention/self/active/archived/muted/unknown; duplicate `messageId` no double count; `mention:new`/legacy `message` do not double count; `room_updated` base merge preserves conversation state; `room_deleted`/`conversation:removed` idempotent; removed room socket event cleanup. |
 | Refetch/auth lifecycle | Coalesced reconnect/online/focus/visibility refresh; no refetch on active-room render churn; scope/user change discards delayed GET/mutation and clears active canonical state; cache/user isolation; first-connect behavior preserved. |
 | Read activation/ChatPage | One POST per room activation, not on rerender/refetch/focus; new activation retries; failed read no retry same activation; existing debounced `read_messages` still fires for loaded unread; partial read truth; removal fallback chooses Pinned/Recent non-archived else `/chat`; `/chat` skips archived; stale URL recovery preserved; active archived room read does not unarchive; archived last removal returns active view. |
 | Global NotificationBridge | Mounted once in shell; ChatPage has no mount; non-Chat route gets generic toast/sound/browser; self skip; active-visible skip; active-hidden behavior; muted generic and mention skip transient while list/unread updates; mentioned generic skip + mention:new once; duplicate messageId dedupe; Chat<->Friends navigation no duplicate listeners; browser fallback requires permission + no push subscription; sound/title/browser prefs gate; title behavior/cleanup; auth switch/logout async guard; legacy events don't notify. |
-| RoomList/menu/archive | Sections/archived entry/back/empty; action button 44 px/accessibility name/hover-independent; menu matrix by DM/group/archived/active/markedUnread; Pin hidden archived; Mark unread hidden active; disabled Leave reasons; Leave/Delete confirmation names/busy/error keeps room/success removes/navigates; focus return; toasts localized; no nested interactive/row-open conflict. |
+| RoomList/menu/archive | Sections/archived entry/back/empty; action button 44 px/accessibility name/hover-independent; menu matrix by DM/group/archived/active/markedUnread; Pin hidden archived; Mark unread hidden active but available for eligible inactive/archived rows; Archive preserves pin and does not mark read/trigger read-on-open/change unread counts; Mute preserves unread/`lastReadAt`/Activity; disabled Leave reasons; Leave/Delete confirmation names/busy/error keeps room/success removes/navigates; focus return; toasts localized; no nested interactive/row-open conflict. |
 | Shared regression/guards | Existing Sidebar/ChatPage/DropdownMenu/ConfirmDialog/design-system/touch/theme tests pass after intentional selector updates; no new tokens/literals; locale parity keys/placeholders/non-empty all four; no new route/nav/bottom-nav item. |
 
 ### 16.2 Playwright E2E matrix (two accounts/tabs/viewports)
@@ -849,23 +851,23 @@ Additional root aliases that exist today: `npm run test:client`, `npm run test:s
 
 ---
 
-## 18. Risks, Unresolved Items and Blocking Decisions
+## 18. Risks, Approved Decisions and Documentation Reconciliation
 
-### 18.1 Blocking owner decision D6
+### 18.1 Approved owner decision D6 (resolved)
 
-**D6 is not approved.** WS3 implementation cannot start until the owner explicitly confirms or changes the following recommended semantics. This plan uses them only as working defaults; it does not treat them as approved and does not reopen unrelated approved decisions D1-D5/D7-D9.
+**D6 is approved/resolved.** The product owner explicitly approved all recommended D6 decisions on 2026-12-30. These are binding decisions for WS3 implementation, not working defaults, and D1-D5/D7-D9 are not reopened.
 
-| D6 component | Recommended default (requires owner confirmation) | Why blocking / impact if changed |
+| D6 component | Approved decision | Impact if changed later |
 |---|---|---|
-| Archive visibility | Archive hides from Pinned/Recent active list until explicit Unarchive; no auto-unarchive on new messages. | Auto-unarchive changes comparator/order, notification expectations and tests; requires explicit product rule. |
-| Archive/mute read semantics | Archive and mute do not mark read; manual unread preserves `lastReadAt`/counts. | Archive=read would conflict with server cursor/count contract and optimistic/read tests; mute=read would conflate preference and cursor. |
-| Active room Mark unread | Mark unread hidden on the active room in the current tab; server still allows command for concurrency. | Server-side active-room presence would add cross-tab/device state, new API/contracts and conflict UX. |
-| Cross-tab read/unread | Follow Section 5.2.1 preference commit order/revision; read wins only if its preference phase commits last. | Rewriting as read-always-wins or unread-always-wins needs new conflict/locking/expectedRevision semantics and UI conflict handling. |
-| Partial read failure | No event, truthful GET state; only idempotent read retry/receipt repairs, never refetch; no automatic stale retry. | Requiring automatic repair/atomicity requires new server transaction/outbox/retry infrastructure or changes to frozen WS1 protocol. |
-| Archived pinned behavior | Archive preserves pinned; archived list ungrouped; unarchive restores pinned grouping. | Clearing pin on archive changes preference schema semantics/tests and user expectations. |
-| Archived presentation | In-sidebar/drawer local Archived view with unread hint; no new route. | Adding a route needs WS4/hosting/IA work and violates current WS3 exclusion unless explicitly approved as scope change. |
+| Archive visibility and read state | Archive hides from Pinned/Recent active list until explicit Unarchive; new messages never auto-unarchive. Archiving does not mark the conversation read, must not trigger read-on-open, and leaves existing read state and unread counts unchanged. | Auto-unarchive changes comparator/order, notification expectations and tests; archive=read conflicts with cursor/count contracts. |
+| Mute/archive unread semantics | Mute and archive are presentation/notification preferences. Neither affects unread counts or modifies `lastReadAt` or unread accounting; manual unread preserves `lastReadAt` and actual counts. | Mute=read or archive=read conflates preference and cursor state and breaks unread reconciliation/tests. |
+| Mark Unread visibility | Hidden when the conversation is active in the current tab. Available for eligible inactive conversations, including archived conversations where applicable; server remains authoritative for concurrency. | Server-side active-room presence would add cross-tab/device state, new API/contracts and conflict UX. |
+| Cross-tab read/unread | The last successfully committed `ConversationPreference` write on the server determines effective `markedUnreadAt` and revision; no client-side precedence based on the initiating tab. A read clears the marker only when its preference phase commits after an unread. | Read-always-wins or unread-always-wins requires new conflict/locking/expectedRevision semantics and UI conflict handling. |
+| Partial read failure | Remain truthful with no fabricated success and no success event. Refetch never repairs the write and no automatic background retries are introduced; a subsequent legitimate activation, receipt flow, or explicit user retry may retry per the canonical contract. | Automatic repair/atomicity requires new server transaction/outbox/retry infrastructure or changes to the frozen WS1 protocol. |
+| Archived pinned behavior | Archive preserves pinned state; unarchive restores the appropriate section preserving pinned grouping. Archived rows are ungrouped in the Archived view and do not offer Pin/Unpin. | Clearing pin on archive changes preference schema semantics/tests and user expectations. |
+| Archived presentation | In-sidebar/drawer local Archived view with unread hint; no new route. | Adding a route needs WS4/hosting/IA work and would expand WS3 scope. |
 
-If the owner changes D6, revise the contract impact, state model/queue tests, UI copy and E2E expectations before coding; do not silently adapt during implementation.
+Any future change to these approved semantics requires a recorded contract/UI/test impact decision before coding; do not silently adapt during implementation.
 
 ### 18.2 Risks and mitigations
 
@@ -885,35 +887,36 @@ If the owner changes D6, revise the contract impact, state model/queue tests, UI
 | Leave/delete rules drift from server/GroupInfo. | Mirror known creator/sole-admin block reasons with inline localized reason but keep server authority; shared service/error mapping; failure race tests; group delete stays settings. |
 | Request/listeners performance degrade due re-renders or unbounded dedupe. | Refs for event listeners, bounded per-room dedupe, coalesced refetches, memoized selectors/projection; tests no repeated POST/refetch on rerender; no unbounded map growth. |
 
-### 18.3 Unresolved items and proposed canonical-plan/current-state notes
+### 18.3 Documentation reconciliation and current-state notes
 
-These are reported for owner/canonical-plan correction separately; `docs/design/PHASE-4-PLAN.md` is not modified by WS3 planning.
+The documentation inconsistencies identified during the WS3 plan audit have been reconciled; no unresolved documentation inconsistency remains for WS3 implementation:
 
-1. **D6 owner confirmation** remains blocking as above.
-2. **Locale parity clarity:** current `client/src/__tests__/i18n/locales.test.ts` uses `pt-BR` as the base and iterates `en`, `es`, `fr` as comparison targets (all four checked for non-empty values). The WS3 plan will make parity coverage explicit across all four locales for updated/new keys, including `pt-BR`; record this as a canonical/test clarification rather than changing the canonical plan now.
-3. **Stale baseline metadata in canonical G0:** canonical references HEAD `35df349`/behavior `fba7b60`; actual verified baseline for this plan is `0cea5aa` (WS1+WS2 committed). This is documentation drift, not a code conflict.
-4. **`createFriendRequest` naming:** canonical Section 14/other text references `createFriendRequest`; actual server function is `sendFriendRequest`. WS2 already documented this; no WS3 impact.
-5. **Canonical wording "Inactive rooms (active/archived)" for Mark unread:** interpreted as non-active rooms in active and archived views; Mark unread is hidden only for the active room in the current tab (per the same canonical table's explicit "Hidden on active room"). Confirm if a narrower rule was intended.
-6. **Read receipt component wording:** canonical lists a "Chat read-receipt hook/component" as a possible WS3 file; current `ChatWindow` already contains the debounced `read_messages` flow. WS3 preserves it and adds only activation read integration, avoiding unnecessary extraction/rewrite unless tests show a clean minimal hook is preferable.
+1. **D6 approved:** recorded as approved/resolved by explicit product-owner approval on 2026-12-30 in Sections 1.4/18.1 and in canonical Section 14; it is no longer pending or blocking.
+2. **Canonical read/unread summary:** canonical R2 now matches authoritative Section 5.2.1: the last successfully committed `ConversationPreference` write determines effective `markedUnreadAt` and revision, with no read-always-wins client rule. The Section 5.2.1 protocol itself is unchanged.
+3. **Baseline metadata:** current implementation baseline is `0cea5aa2f5e6a9e69364139545961ae990b6a412` (WS1/WS2 committed). Historical G0/R15 references to earlier milestones (`35df349`/`fba7b60`) are intentionally preserved as history; later documentation-only commits do not change application behavior.
+4. **Friend request naming:** canonical documentation now references the actual server function `sendFriendRequest`.
+5. **Mark unread eligibility:** canonical and WS3 wording now explicitly requires that the conversation not be active in the current tab while keeping archived conversations eligible where the existing contract permits.
+6. **Locale coverage:** canonical and WS3 now explicitly require parity across all four supported locales (`en`, `es`, `pt-BR`, `fr`) as targets, including `pt-BR`, rather than treating `pt-BR` only as the base locale. The existing test gap remains an implementation task for WS3.
+7. **Read receipt ownership:** the existing debounced `read_messages` flow remains owned by `ChatWindow`. WS3 preserves it and adds the separate read-on-open `POST /rooms/:id/read`; canonical no longer suggests a duplicate receipt hook/component or unnecessary relocation.
 
 ---
 
 ## 19. G3-Aligned Exit Criteria
 
-WS3 is complete for G3 only when all of the following are true and evidenced; none are claimed as passed during planning.
+WS3 is complete for G3 only when all of the following are true and evidenced; implementation checks are not claimed as passed during planning. The D6 approval prerequisite is already satisfied and recorded.
 
-- [ ] **D6 recorded:** explicit owner confirmation/changed decision documented before implementation; no unresolved blocking semantic assumption.
+- [x] **D6 approved (2026-12-30):** the product owner explicitly approved all recommended D6 decisions; approval recorded in Sections 1.4 and 18.1; no unresolved blocking semantic assumption.
 - [ ] **Contracts:** WS3 consumes frozen WS1/WS2 contracts; no server/shared type edits; client payload normalization/defaults tested.
-- [ ] **Controls:** pin/mute/archive/unarchive/mark unread persist server-side, isolate users/tabs, serialize per room, optimistically project and roll back truthfully to current confirmed state; failure toast/focus verified; no auto retry.
+- [ ] **Controls:** pin/mute/archive/unarchive/mark unread persist server-side, isolate users/tabs, serialize per room, optimistically project and roll back truthfully to current confirmed state; failure toast/focus verified; no auto retry; archive does not mark read, trigger read-on-open, or change unread counts/`lastReadAt`; mute does not change unread counts/`lastReadAt`/Activity.
 - [ ] **Revision/snapshot:** newer REST/socket states win; stale/older ignored; revision gaps/lower snapshots trigger coalesced refetch; equal-revision GET updates derived counts without faking marker/preference changes; stale GET/auth/removal races guarded; reconnect/online/focus/visibility refetch; auth user change resets state/cache/in-flight work.
-- [ ] **Read truth:** active room calls `POST /read` once per activation and keeps debounced `read_messages`; marker/counts clear only after successful response/event; partial/failed read remains truthful, refetch never repairs, no auto retry, next activation/receipt/user action repairs; active room hides Mark unread; cross-tab order follows revision/server commit order.
+- [ ] **Read truth:** active room calls `POST /read` once per activation and keeps existing debounced `read_messages` flow owned by `ChatWindow`; marker/counts clear only after successful response/event; partial/failed read remains truthful, refetch never repairs, no auto retry, next activation/receipt/user action repairs; active room hides Mark unread while eligible inactive/archived conversations retain it; cross-tab effective `markedUnreadAt`/revision follows the last successfully committed server `ConversationPreference` write with no initiating-tab precedence.
 - [ ] **Sections/archive:** Pinned/Recent/Archived comparator/cues/archived unread hint verified; archived view local/no route; archive does not auto-unarchive; archive preserves pin and unarchive restores; archived-only `/chat` does not auto-open archived.
 - [ ] **Row menu/leave/delete:** accessible 44 px action button/menu and status cues; DM/group/creator rules, disabled leave reasons, managed leave/delete confirmations, focus return, failure rollback/keep room, success removal/navigation, active replacement fallback, idempotent remote/legacy removal and cancelled queues verified.
 - [ ] **NotificationBridge:** mounted once in authenticated shell, removed from ChatPage; works on non-Chat routes; `conversation:message` generic + `mention:new` mention; skips self/muted/mentioned generic/active-visible; muted suppresses toast/sound/browser while list/unread remain; no duplicate listeners/toasts/counts across navigation/events; browser fallback respects permission/no-push/title/device prefs; cleanup on auth change.
-- [ ] **Localization:** all new visible/accessible strings in `en`, `es`, `pt-BR`, `fr`; plural/interpolation/parity/non-empty checks pass; long labels fit; no raw internals/English placeholders.
+- [ ] **Localization:** all new visible/accessible strings in all four supported locales (`en`, `es`, `pt-BR`, `fr`); plural/interpolation/parity/non-empty checks iterate all four as explicit targets including `pt-BR`; long labels fit; no raw internals/English placeholders.
 - [ ] **Accessibility/responsive:** 1440/768/390 light/dark checked with existing tokens/primitives; 44 px targets; keyboard/focus/trap/return/no hover-only; labels/roles/unread-mute-pin cues; polite live errors/toasts; reduced motion; no new route/nav/sixth bottom-nav cell.
 - [ ] **Tests/E2E:** WS3 unit/integration matrix and `E2E-CONV-1..6` (plus WS3-specific E2E coverage) executed/passing; existing chat/read receipt/regressions green; no new skips/flaky retry masking.
 - [ ] **Repository checks:** executed commands recorded honestly from Section 17; server regression, client type/lint/test/build and applicable `verify:seo`/Playwright status reported; hosted limitations stated if applicable.
-- [ ] **Final diff:** focused on WS3; shared-file ownership/merge order respected; no new dependencies/tokens/global preferences/routes/secrets/credentials; `docs/design/PHASE-4-PLAN.md` untouched; no commit/push unless requested.
+- [ ] **Final diff:** focused on WS3; shared-file ownership/merge order respected; no new dependencies/tokens/global preferences/routes/secrets/credentials; no further canonical plan changes during WS3 implementation unless an approved documentation correction is explicitly recorded; no commit/push unless requested.
 
 **Gate consequence:** If any item is red, WS4 must not start; fix WS3 or record an explicit owner-approved scope/decision change before proceeding.
