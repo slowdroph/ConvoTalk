@@ -120,6 +120,24 @@ function setServiceWorker(value: unknown) {
     });
 }
 
+function createDeferredServiceWorker() {
+    let resolveReady!: (value: {
+        pushManager: { getSubscription: () => Promise<null> };
+    }) => void;
+    const ready = new Promise<{
+        pushManager: { getSubscription: () => Promise<null> };
+    }>((resolve) => {
+        resolveReady = resolve;
+    });
+    const getSubscription = vi.fn(async () => null);
+    return {
+        ready,
+        getSubscription,
+        resolve: () =>
+            resolveReady({ pushManager: { getSubscription } }),
+    };
+}
+
 function emit(socket: ReturnType<typeof createFakeSocket>, event: string, payload: unknown) {
     const handlers = [...(socket.handlers[event] ?? [])];
     return Promise.all(handlers.map((handler) => handler(payload)));
@@ -343,6 +361,357 @@ describe("useNotifications", () => {
         expect(document.title).toBe("ConvoTalk");
         expect(socket.handlers["conversation:message"]).toHaveLength(0);
         expect(socket.handlers["mention:new"]).toHaveLength(0);
+    });
+
+    it("nao exibe fallback nativo generico se a aba ficar visivel antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-visible",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        setHidden(false);
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo generico se a sala ficar ativa antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        const { rerender } = renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-active",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        rerender({
+            active: "room-1",
+            currentUser: { _id: "me", name: "Eu" },
+            muted: false,
+        });
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo generico se a sala for silenciada antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        const { rerender } = renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-muted",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        rerender({
+            active: "room-other",
+            currentUser: { _id: "me", name: "Eu" },
+            muted: true,
+        });
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo generico se preferencia ou permissao mudarem antes do service worker resolver", async () => {
+        setHidden(true);
+        setBrowserNotificationsEnabled(true);
+        const socket = createFakeSocket();
+        renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        const prefServiceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: prefServiceWorker.ready });
+        let prefPending!: Promise<unknown>;
+        await act(async () => {
+            prefPending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-pref",
+                }),
+            );
+            await Promise.resolve();
+        });
+        setBrowserNotificationsEnabled(false);
+        await act(async () => {
+            prefServiceWorker.resolve();
+            await prefPending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+
+        setBrowserNotificationsEnabled(true);
+        const permissionServiceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: permissionServiceWorker.ready });
+        let permissionPending!: Promise<unknown>;
+        await act(async () => {
+            permissionPending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-permission",
+                }),
+            );
+            await Promise.resolve();
+        });
+        notificationMock.permission = "denied";
+        await act(async () => {
+            permissionServiceWorker.resolve();
+            await permissionPending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("exibe fallback nativo com service worker resolvido quando as condicoes continuam validas", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "conversation:message",
+                conversationMessage({
+                    roomId: "room-1",
+                    messageId: "generic-valid",
+                }),
+            );
+            await Promise.resolve();
+        });
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(serviceWorker.getSubscription).toHaveBeenCalledTimes(1);
+        expect(notificationMock).toHaveBeenCalledWith("Outro", {
+            body: "Olá",
+            icon: "/favicon.svg",
+            tag: "room-1",
+        });
+    });
+
+    it("nao exibe fallback nativo de mencao se a aba ficar visivel antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "mention:new",
+                mention({
+                    roomId: "room-1",
+                    messageId: "mention-visible",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        setHidden(false);
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo de mencao se a sala ficar ativa antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        const { rerender } = renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "mention:new",
+                mention({
+                    roomId: "room-1",
+                    messageId: "mention-active",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        rerender({
+            active: "room-1",
+            currentUser: { _id: "me", name: "Eu" },
+            muted: false,
+        });
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo de mencao se a sala for silenciada antes do service worker resolver", async () => {
+        setHidden(true);
+        const serviceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: serviceWorker.ready });
+        const socket = createFakeSocket();
+        const { rerender } = renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        let pending!: Promise<unknown>;
+        await act(async () => {
+            pending = emit(
+                socket,
+                "mention:new",
+                mention({
+                    roomId: "room-1",
+                    messageId: "mention-muted",
+                }),
+            );
+            await Promise.resolve();
+        });
+
+        rerender({
+            active: "room-other",
+            currentUser: { _id: "me", name: "Eu" },
+            muted: true,
+        });
+        await act(async () => {
+            serviceWorker.resolve();
+            await pending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+    });
+
+    it("nao exibe fallback nativo de mencao se preferencia ou permissao mudarem antes do service worker resolver", async () => {
+        setHidden(true);
+        setBrowserNotificationsEnabled(true);
+        const socket = createFakeSocket();
+        renderNotifications(
+            socket,
+            { _id: "me", name: "Eu" },
+            "room-other",
+        );
+
+        const prefServiceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: prefServiceWorker.ready });
+        let prefPending!: Promise<unknown>;
+        await act(async () => {
+            prefPending = emit(
+                socket,
+                "mention:new",
+                mention({
+                    roomId: "room-1",
+                    messageId: "mention-pref",
+                }),
+            );
+            await Promise.resolve();
+        });
+        setBrowserNotificationsEnabled(false);
+        await act(async () => {
+            prefServiceWorker.resolve();
+            await prefPending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
+
+        setBrowserNotificationsEnabled(true);
+        const permissionServiceWorker = createDeferredServiceWorker();
+        setServiceWorker({ ready: permissionServiceWorker.ready });
+        let permissionPending!: Promise<unknown>;
+        await act(async () => {
+            permissionPending = emit(
+                socket,
+                "mention:new",
+                mention({
+                    roomId: "room-1",
+                    messageId: "mention-permission",
+                }),
+            );
+            await Promise.resolve();
+        });
+        notificationMock.permission = "denied";
+        await act(async () => {
+            permissionServiceWorker.resolve();
+            await permissionPending;
+        });
+        expect(notificationMock).not.toHaveBeenCalled();
     });
 
     it("usa notificação nativa quando a aba está oculta e não há push ativa", async () => {

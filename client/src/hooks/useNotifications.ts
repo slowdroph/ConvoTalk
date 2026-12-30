@@ -110,16 +110,19 @@ export function useNotifications(
         const showBrowserFallback = async (
             title: string,
             body: string,
+            roomId: string,
             tag: string,
         ) => {
             if (
                 !document.hidden ||
                 !getBrowserNotificationsEnabled() ||
                 !("Notification" in window) ||
-                Notification.permission !== "granted"
+                Notification.permission !== "granted" ||
+                isMuted(roomId)
             ) {
                 return;
             }
+            const wasActiveAtStart = roomId === activeRoomIdRef.current;
             let hasPushSubscription = false;
             if ("serviceWorker" in navigator) {
                 try {
@@ -132,7 +135,17 @@ export function useNotifications(
                     hasPushSubscription = false;
                 }
             }
-            if (!active) return;
+            if (
+                !active ||
+                !document.hidden ||
+                !getBrowserNotificationsEnabled() ||
+                !("Notification" in window) ||
+                Notification.permission !== "granted" ||
+                isMuted(roomId) ||
+                (roomId === activeRoomIdRef.current && !wasActiveAtStart)
+            ) {
+                return;
+            }
             if (!hasPushSubscription) {
                 new Notification(title, {
                     body,
@@ -195,6 +208,7 @@ export function useNotifications(
             await showBrowserFallback(
                 event.sender.name,
                 body,
+                event.roomId,
                 event.roomId,
             );
             if (!active) return;
@@ -262,6 +276,7 @@ export function useNotifications(
             await showBrowserFallback(
                 mentionTitle,
                 body,
+                payload.roomId,
                 `mention-${payload.roomId}`,
             );
         };
