@@ -24,11 +24,26 @@ function MenuItem({
         <button
             type="button"
             role="menuitem"
-            disabled={disabled}
             aria-disabled={disabled ? "true" : undefined}
             aria-describedby={describedBy}
             title={title}
-            onClick={onClick}
+            onClick={(event) => {
+                if (disabled) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
+                onClick();
+            }}
+            onKeyDown={(event) => {
+                if (
+                    disabled &&
+                    (event.key === "Enter" || event.key === " ")
+                ) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }}
             className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2 text-left text-sm transition-colors ${focusRingClasses} ${
                 disabled
                     ? "cursor-not-allowed text-on-surface-variant opacity-60"

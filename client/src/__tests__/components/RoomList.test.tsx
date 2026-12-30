@@ -8,6 +8,7 @@ import {
     waitFor,
     within,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import RoomList from "../../components/Sidebar/RoomList";
 import ArchivedConversations from "../../features/chat/conversation/components/ArchivedConversations";
@@ -599,12 +600,13 @@ describe("RoomList row menu and actions", () => {
         const leave = within(menu).getByRole("menuitem", {
             name: i18n.t("chat:group.leaveGroup"),
         });
-        expect(leave).toBeDisabled();
+        expect(leave).not.toHaveAttribute("disabled");
         expect(leave).toHaveAttribute("aria-disabled", "true");
         expect(leave).toHaveAccessibleDescription(
             i18n.t("chat:group.soleMemberHint"),
         );
         fireEvent.click(leave);
+        expect(leaveConversationMock).not.toHaveBeenCalled();
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
         fireEvent.keyDown(menu, { key: "Escape" });
 
@@ -639,15 +641,59 @@ describe("RoomList row menu and actions", () => {
         const leave = within(menu).getByRole("menuitem", {
             name: i18n.t("chat:group.leaveGroup"),
         });
-        expect(leave).toBeDisabled();
+        expect(leave).not.toHaveAttribute("disabled");
+        expect(leave).toHaveAttribute("aria-disabled", "true");
         expect(leave).toHaveAccessibleDescription(
             i18n.t("chat:group.creatorPromoteHint"),
         );
+        fireEvent.click(leave);
+        expect(leaveConversationMock).not.toHaveBeenCalled();
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
         expect(
             within(menu).queryByRole("menuitem", {
                 name: i18n.t("chat:sidebar.actions.deleteChat"),
             }),
         ).not.toBeInTheDocument();
+    });
+
+    it("opens group leave confirmation through keyboard navigation for enabled Leave", async () => {
+        const user = userEvent.setup();
+        renderRoomList({
+            rooms: [
+                makeRoom({
+                    _id: "group",
+                    name: "Study Group",
+                    type: "group",
+                    createdBy: "other",
+                    participants: [
+                        publicUser("me", "Me"),
+                        publicUser("other", "Other"),
+                    ],
+                }),
+            ],
+        });
+
+        const trigger = screen.getByRole("button", {
+            name: i18n.t("chat:sidebar.actions.menuFor", {
+                name: "Study Group",
+            }),
+        });
+        trigger.focus();
+        fireEvent.keyDown(trigger, { key: "ArrowUp" });
+
+        const leave = screen.getByRole("menuitem", {
+            name: i18n.t("chat:group.leaveGroup"),
+        });
+        expect(leave).toHaveFocus();
+        expect(leave).not.toHaveAttribute("aria-disabled");
+
+        await user.keyboard("{Enter}");
+        expect(
+            screen.getByRole("dialog", {
+                name: i18n.t("chat:group.leaveConfirmTitle"),
+            }),
+        ).toBeInTheDocument();
+        expect(leaveConversationMock).not.toHaveBeenCalled();
     });
 
     it("pins, mutes and marks unread through provider actions with localized feedback", async () => {
