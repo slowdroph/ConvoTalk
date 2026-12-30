@@ -6,6 +6,11 @@ import type {
     AttachmentPayload,
     RoomPayload,
     MessagePayload,
+    ConversationPreferencesPayload as ConversationPreferencesPayloadShared,
+    ConversationStatePayload as ConversationStatePayloadShared,
+    ConversationMessageEvent as ConversationMessageEventShared,
+    ConversationRemovedReason as ConversationRemovedReasonShared,
+    ConversationRemovedEvent as ConversationRemovedEventShared,
     OnlineUserPayload,
     ParentMessagePayload,
     PinnedMessagePayload,
@@ -61,6 +66,12 @@ export type Sender = SenderPayload;
 export type Attachment = AttachmentPayload;
 export type Room = RoomPayload;
 export type Message = MessagePayload;
+export type ConversationPreferencesPayload =
+    ConversationPreferencesPayloadShared;
+export type ConversationStatePayload = ConversationStatePayloadShared;
+export type ConversationMessageEvent = ConversationMessageEventShared;
+export type ConversationRemovedReason = ConversationRemovedReasonShared;
+export type ConversationRemovedEvent = ConversationRemovedEventShared;
 export type OnlineUser = OnlineUserPayload;
 export type ParentMessage = ParentMessagePayload;
 export type PinnedMessage = PinnedMessagePayload;

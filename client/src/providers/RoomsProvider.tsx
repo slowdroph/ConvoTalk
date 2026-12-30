@@ -14,66 +14,51 @@ import { useCacheScope } from "../hooks/useCacheScope";
 import { getCacheEntry, setCacheEntry } from "../lib/dataCache";
 import { RoomsContext } from "../contexts/RoomsContext";
 import type { MentionNotificationPayload, Message, Room } from "../types";
-
-interface CachedRooms {
-    rooms: Room[];
-    unreadCounts: Record<string, number>;
-    mentionUnreadCounts: Record<string, number>;
-}
+import type { NormalizedConversationRecord } from "../features/chat/conversation/types";
+import {
+    extractRoomBaseFields,
+    normalizeRoomList,
+    parseRoomsCache,
+    projectNormalizedRoom,
+    serializeRoomsCache,
+} from "../features/chat/conversation/normalize";
+import {
+    selectArchivedUnreadHint,
+    selectConversationSections,
+    selectMentionUnreadCountMap,
+    selectTotalUnread,
+    selectUnreadCountMap,
+} from "../features/chat/conversation/selectors";
 
 const ROOMS_CACHE_KEY = "rooms";
-
-function unreadFromRooms(
-    rooms: Room[],
-    key: "unreadCount" | "mentionUnreadCount",
-): Record<string, number> {
-    return rooms.reduce<Record<string, number>>((acc, room) => {
-        const value = room[key];
-        if (value) acc[room._id] = value;
-        return acc;
-    }, {});
-}
-
-function withoutKey(
-    counts: Record<string, number>,
-    roomId: string,
-): Record<string, number> {
-    if (!counts[roomId]) return counts;
-    const next = { ...counts };
-    delete next[roomId];
-    return next;
-}
 
 export function RoomsProvider({ children }: { children: ReactNode }) {
     const { t } = useTranslation("chat");
     const { user } = useAuth();
     const { socket, connected } = useSocket();
     const scope = useCacheScope();
-    const [initialCache] = useState<
-        ReturnType<typeof getCacheEntry<CachedRooms>>
-    >(() => getCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY));
-    const [rooms, setRooms] = useState<Room[]>(
-        () => initialCache?.data.rooms ?? [],
+    const [initialCache] = useState<NormalizedConversationRecord[] | null>(
+        () =>
+            parseRoomsCache(
+                getCacheEntry<unknown>(scope, ROOMS_CACHE_KEY)?.data,
+            ),
+    );
+    const [records, setRecords] = useState<NormalizedConversationRecord[]>(
+        () => initialCache ?? [],
     );
     const [activeRoom, setActiveRoomState] = useState<string | null>(null);
-    const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>(
-        () => initialCache?.data.unreadCounts ?? {},
-    );
-    const [mentionUnreadCounts, setMentionUnreadCounts] = useState<
-        Record<string, number>
-    >(() => initialCache?.data.mentionUnreadCounts ?? {});
-    const [roomsLoading, setRoomsLoading] = useState(!initialCache);
+    const [roomsLoading, setRoomsLoading] = useState(initialCache === null);
     const [roomsError, setRoomsError] = useState<string | null>(null);
 
-    const roomsRef = useRef<Room[]>(rooms);
+    const recordsRef = useRef<NormalizedConversationRecord[]>(records);
     const activeRoomRef = useRef<string | null>(null);
     const initialLoadRef = useRef(false);
     const firstConnectRef = useRef(true);
-    const loadedRef = useRef(Boolean(initialCache));
+    const loadedRef = useRef(initialCache !== null);
 
     useEffect(() => {
-        roomsRef.current = rooms;
-    }, [rooms]);
+        recordsRef.current = records;
+    }, [records]);
 
     useEffect(() => {
         activeRoomRef.current = activeRoom;
@@ -81,31 +66,40 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         if (!loadedRef.current) return;
-        setCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY, {
-            rooms,
-            unreadCounts,
-            mentionUnreadCounts,
-        });
-    }, [rooms, unreadCounts, mentionUnreadCounts, scope]);
+        setCacheEntry(scope, ROOMS_CACHE_KEY, serializeRoomsCache(records));
+    }, [records, scope]);
+
+    const rooms = useMemo(
+        () => records.map(projectNormalizedRoom),
+        [records],
+    );
+    const unreadCounts = useMemo(() => selectUnreadCountMap(rooms), [rooms]);
+    const mentionUnreadCounts = useMemo(
+        () => selectMentionUnreadCountMap(rooms),
+        [rooms],
+    );
+    const totalUnread = useMemo(() => selectTotalUnread(rooms), [rooms]);
+    const sections = useMemo(
+        () => selectConversationSections(rooms),
+        [rooms],
+    );
+    const archivedUnreadHint = useMemo(
+        () => selectArchivedUnreadHint(rooms),
+        [rooms],
+    );
 
     const loadRooms = useCallback(async (): Promise<Room[] | null> => {
         setRoomsError(null);
         if (!loadedRef.current) setRoomsLoading(true);
         try {
-            const { data } = await api.get<Room[]>("/rooms");
-            const unread = unreadFromRooms(data, "unreadCount");
-            const mentions = unreadFromRooms(data, "mentionUnreadCount");
+            const { data } = await api.get<unknown>("/rooms");
+            const nextRecords = normalizeRoomList(data);
+            if (!nextRecords) throw new Error("Invalid rooms response");
             loadedRef.current = true;
-            roomsRef.current = data;
-            setRooms(data);
-            setUnreadCounts(unread);
-            setMentionUnreadCounts(mentions);
-            setCacheEntry<CachedRooms>(scope, ROOMS_CACHE_KEY, {
-                rooms: data,
-                unreadCounts: unread,
-                mentionUnreadCounts: mentions,
-            });
-            return data;
+            recordsRef.current = nextRecords;
+            setRecords(nextRecords);
+            setCacheEntry(scope, ROOMS_CACHE_KEY, serializeRoomsCache(nextRecords));
+            return nextRecords.map(projectNormalizedRoom);
         } catch {
             if (!loadedRef.current) {
                 setRoomsError(t("sidebar.roomsLoadError"));
@@ -121,27 +115,53 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const markRoomRead = useCallback((roomId: string) => {
-        setUnreadCounts((prev) => withoutKey(prev, roomId));
-        setMentionUnreadCounts((prev) => withoutKey(prev, roomId));
+        setRecords((prev) =>
+            prev.map((record) =>
+                record.roomId === roomId
+                    ? {
+                          ...record,
+                          confirmed: {
+                              ...record.confirmed,
+                              unreadCount: 0,
+                              mentionUnreadCount: 0,
+                          },
+                      }
+                    : record,
+            ),
+        );
     }, []);
 
     const removeRoom = useCallback((roomId: string) => {
-        const remaining = roomsRef.current.filter((room) => room._id !== roomId);
-        roomsRef.current = remaining;
-        setRooms(remaining);
-        setActiveRoomState((current) =>
-            current === roomId ? (remaining[0]?._id ?? null) : current,
+        const remaining = recordsRef.current.filter(
+            (record) => record.roomId !== roomId,
         );
-        setUnreadCounts((prev) => withoutKey(prev, roomId));
-        setMentionUnreadCounts((prev) => withoutKey(prev, roomId));
+        recordsRef.current = remaining;
+        setRecords(remaining);
+        setActiveRoomState((current) =>
+            current === roomId ? (remaining[0]?.roomId ?? null) : current,
+        );
     }, []);
 
     const updateRoom = useCallback((room: Room) => {
-        setRooms((prev) =>
-            prev.map((item) =>
-                item._id === room._id ? { ...item, ...room } : item,
+        const incomingBase = extractRoomBaseFields(room);
+        if (!incomingBase) return;
+        setRecords((prev) =>
+            prev.map((record) =>
+                record.roomId === incomingBase._id
+                    ? {
+                          ...record,
+                          base: { ...record.base, ...incomingBase },
+                      }
+                    : record,
             ),
         );
+    }, []);
+
+    const isRoomMuted = useCallback((roomId: string) => {
+        const record = recordsRef.current.find(
+            (item) => item.roomId === roomId,
+        );
+        return record?.confirmed.preferences.muted ?? false;
     }, []);
 
     useEffect(() => {
@@ -186,18 +206,38 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
             if (message.type === "system") return;
             if (message.sender && message.sender._id === user._id) return;
             if (message.room === activeRoomRef.current) return;
-            setUnreadCounts((prev) => ({
-                ...prev,
-                [message.room]: (prev[message.room] ?? 0) + 1,
-            }));
+            setRecords((prev) =>
+                prev.map((record) =>
+                    record.roomId === message.room
+                        ? {
+                              ...record,
+                              confirmed: {
+                                  ...record.confirmed,
+                                  unreadCount:
+                                      record.confirmed.unreadCount + 1,
+                              },
+                          }
+                        : record,
+                ),
+            );
         };
 
         const handleMention = (payload: MentionNotificationPayload) => {
             if (payload.roomId === activeRoomRef.current) return;
-            setMentionUnreadCounts((prev) => ({
-                ...prev,
-                [payload.roomId]: (prev[payload.roomId] ?? 0) + 1,
-            }));
+            setRecords((prev) =>
+                prev.map((record) =>
+                    record.roomId === payload.roomId
+                        ? {
+                              ...record,
+                              confirmed: {
+                                  ...record.confirmed,
+                                  mentionUnreadCount:
+                                      record.confirmed.mentionUnreadCount + 1,
+                              },
+                          }
+                        : record,
+                ),
+            );
         };
 
         socket.on("message", handleMessage);
@@ -209,11 +249,6 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
         };
     }, [socket, user]);
 
-    const totalUnread = useMemo(
-        () => Object.values(unreadCounts).reduce((total, count) => total + count, 0),
-        [unreadCounts],
-    );
-
     const value = useMemo(
         () => ({
             rooms,
@@ -223,11 +258,14 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
             unreadCounts,
             mentionUnreadCounts,
             totalUnread,
+            sections,
+            archivedUnreadHint,
             loadRooms,
             setActiveRoom,
             markRoomRead,
             removeRoom,
             updateRoom,
+            isRoomMuted,
         }),
         [
             rooms,
@@ -237,11 +275,14 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
             unreadCounts,
             mentionUnreadCounts,
             totalUnread,
+            sections,
+            archivedUnreadHint,
             loadRooms,
             setActiveRoom,
             markRoomRead,
             removeRoom,
             updateRoom,
+            isRoomMuted,
         ],
     );
 
