@@ -7,7 +7,7 @@ import { getCacheEntry, setCacheEntry } from "../../lib/dataCache";
 import { AuthContext, type AuthContextType } from "../../contexts/AuthContext";
 import { ROOMS_CACHE_VERSION, parseRoomsCache, serializeRoomsCache } from "../../features/chat/conversation/normalize";
 import type { RoomsCachePayload } from "../../features/chat/conversation/types";
-import type { MentionNotificationPayload, Message, Room } from "../../types";
+import type { ConversationStatePayload, Room } from "../../types";
 
 const handlers: Record<string, (...args: unknown[]) => void> = {};
 
@@ -19,7 +19,12 @@ const socket = {
 };
 
 vi.mock("../../services/api", () => ({
-    default: { get: vi.fn() },
+    default: {
+        get: vi.fn(),
+        post: vi.fn(),
+        patch: vi.fn(),
+        delete: vi.fn(),
+    },
 }));
 
 vi.mock("../../hooks/useAuth", () => ({
@@ -31,6 +36,9 @@ vi.mock("../../hooks/useSocket", () => ({
 }));
 
 const apiGetMock = api.get as unknown as ReturnType<typeof vi.fn>;
+const apiPostMock = api.post as unknown as ReturnType<typeof vi.fn>;
+const apiPatchMock = api.patch as unknown as ReturnType<typeof vi.fn>;
+const apiDeleteMock = api.delete as unknown as ReturnType<typeof vi.fn>;
 
 const roomA = {
     _id: "r1",
@@ -48,7 +56,7 @@ function Probe() {
         totalUnread,
         activeRoom,
         setActiveRoom,
-        markRoomRead,
+        requestRoomRead,
         loadRooms,
     } = useRooms();
 
@@ -61,7 +69,7 @@ function Probe() {
             <button type="button" onClick={() => setActiveRoom("r1")}>
                 open-r1
             </button>
-            <button type="button" onClick={() => markRoomRead("r1")}>
+            <button type="button" onClick={() => void requestRoomRead("r1")}>
                 read-r1
             </button>
             <button type="button" onClick={() => void loadRooms()}>
@@ -191,6 +199,9 @@ describe("RoomsProvider", () => {
         socket.on.mockClear();
         socket.off.mockClear();
         apiGetMock.mockReset();
+        apiPostMock.mockReset();
+        apiPatchMock.mockReset();
+        apiDeleteMock.mockReset();
         apiGetMock.mockResolvedValue({ data: [roomA] });
     });
 
@@ -203,7 +214,7 @@ describe("RoomsProvider", () => {
         expect(screen.getByTestId("rooms")).toHaveTextContent("1");
     });
 
-    it("incrementa a contagem ao receber mensagem de outra sala", async () => {
+    it("incrementa a contagem ao receber conversation:message de outra sala", async () => {
         const roomB = {
             _id: "r2",
             name: "Beto",
@@ -219,11 +230,14 @@ describe("RoomsProvider", () => {
         );
 
         act(() => {
-            handlers.message({
-                room: "r2",
-                type: "text",
-                sender: { _id: "outro" },
-            } as unknown as Message);
+            handlers["conversation:message"]({
+                roomId: "r2",
+                messageId: "m1",
+                sender: { _id: "outro", name: "Outro", avatar: "" },
+                preview: "oi",
+                createdAt: "2026-01-02T00:00:00.000Z",
+                mentionedUserIds: [],
+            });
         });
 
         expect(screen.getByTestId("total")).toHaveTextContent("3");
@@ -240,17 +254,27 @@ describe("RoomsProvider", () => {
         });
 
         act(() => {
-            handlers.message({
-                room: "r1",
-                type: "text",
-                sender: { _id: "outro" },
-            } as unknown as Message);
+            handlers["conversation:message"]({
+                roomId: "r1",
+                messageId: "m1",
+                sender: { _id: "outro", name: "Outro", avatar: "" },
+                preview: "oi",
+                createdAt: "2026-01-02T00:00:00.000Z",
+                mentionedUserIds: [],
+            });
         });
 
         expect(screen.getByTestId("total")).toHaveTextContent("2");
     });
 
-    it("zera a contagem ao marcar a sala como lida", async () => {
+    it("solicita leitura ao servidor sem limpar contagens otimisticamente", async () => {
+        let resolveRead!: (value: { data: ConversationStatePayload }) => void;
+        apiPostMock.mockReturnValueOnce(
+            new Promise<{ data: ConversationStatePayload }>((resolve) => {
+                resolveRead = resolve;
+            }),
+        );
+
         renderProvider();
         await waitFor(() =>
             expect(screen.getByTestId("total")).toHaveTextContent("2"),
@@ -260,7 +284,29 @@ describe("RoomsProvider", () => {
             screen.getByRole("button", { name: "read-r1" }).click();
         });
 
-        expect(screen.getByTestId("total")).toHaveTextContent("0");
+        expect(apiPostMock).toHaveBeenCalledWith("/rooms/r1/read");
+        expect(screen.getByTestId("total")).toHaveTextContent("2");
+
+        await act(async () => {
+            resolveRead({
+                data: {
+                    roomId: "r1",
+                    preferences: {
+                        pinned: false,
+                        muted: false,
+                        archived: false,
+                        markedUnread: false,
+                    },
+                    unreadCount: 0,
+                    mentionUnreadCount: 0,
+                    revision: 1,
+                },
+            });
+        });
+
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("0"),
+        );
     });
 
     it("remove a sala ao receber room_deleted", async () => {
@@ -524,7 +570,14 @@ describe("RoomsProvider", () => {
         });
     });
 
-    it("não sobrescreve o cache com a mutação local de markRoomRead", async () => {
+    it("não sobrescreve o cache enquanto o read está pendente", async () => {
+        let resolveRead!: (value: { data: ConversationStatePayload }) => void;
+        apiPostMock.mockReturnValueOnce(
+            new Promise<{ data: ConversationStatePayload }>((resolve) => {
+                resolveRead = resolve;
+            }),
+        );
+
         renderProvider();
         await waitFor(() =>
             expect(screen.getByTestId("total")).toHaveTextContent("2"),
@@ -538,12 +591,32 @@ describe("RoomsProvider", () => {
             screen.getByRole("button", { name: "read-r1" }).click();
         });
 
-        expect(screen.getByTestId("total")).toHaveTextContent("0");
+        expect(screen.getByTestId("total")).toHaveTextContent("2");
         expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
         expect(cachedBefore?.data.records[0].confirmed.unreadCount).toBe(2);
+
+        await act(async () => {
+            resolveRead({
+                data: {
+                    roomId: "r1",
+                    preferences: {
+                        pinned: false,
+                        muted: false,
+                        archived: false,
+                        markedUnread: false,
+                    },
+                    unreadCount: 0,
+                    mentionUnreadCount: 0,
+                    revision: 1,
+                },
+            });
+        });
+        await waitFor(() =>
+            expect(screen.getByTestId("total")).toHaveTextContent("0"),
+        );
     });
 
-    it("não sobrescreve o cache com incremento local de message", async () => {
+    it("não sobrescreve o cache com incremento local de conversation:message", async () => {
         const roomB = {
             _id: "r2",
             name: "Beto",
@@ -563,14 +636,18 @@ describe("RoomsProvider", () => {
         );
 
         act(() => {
-            handlers.message({
-                room: "r2",
-                type: "text",
-                sender: { _id: "outro" },
-            } as unknown as Message);
+            handlers["conversation:message"]({
+                roomId: "r2",
+                messageId: "m1",
+                sender: { _id: "outro", name: "Outro", avatar: "" },
+                preview: "oi",
+                createdAt: "2026-01-02T00:00:00.000Z",
+                mentionedUserIds: [],
+            });
         });
 
         expect(screen.getByTestId("total")).toHaveTextContent("3");
+        expect(apiGetMock).toHaveBeenCalledTimes(1);
         expect(getCacheEntry("anonymous", "rooms")).toBe(cachedBefore);
         expect(
             cachedBefore?.data.records.map((record) => [
@@ -583,7 +660,7 @@ describe("RoomsProvider", () => {
         ]);
     });
 
-    it("não sobrescreve o cache com incremento local de mention:new", async () => {
+    it("não sobrescreve o cache com incremento local de menção em conversation:message", async () => {
         renderSelectorProvider();
         await waitFor(() =>
             expect(screen.getByTestId("total")).toHaveTextContent("2"),
@@ -594,13 +671,14 @@ describe("RoomsProvider", () => {
         );
 
         act(() => {
-            handlers["mention:new"]({
-                messageId: "m1",
+            handlers["conversation:message"]({
                 roomId: "r1",
-                sender: { _id: "outro", name: "Outro" },
-                content: "oi",
-                createdAt: "2026-01-01T00:00:00.000Z",
-            } as unknown as MentionNotificationPayload);
+                messageId: "m1",
+                sender: { _id: "outro", name: "Outro", avatar: "" },
+                preview: "oi",
+                createdAt: "2026-01-02T00:00:00.000Z",
+                mentionedUserIds: ["me"],
+            });
         });
 
         expect(screen.getByTestId("mentions")).toHaveTextContent('{"r1":1}');

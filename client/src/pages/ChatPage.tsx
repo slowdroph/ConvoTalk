@@ -52,7 +52,6 @@ function ChatPageInner() {
         unreadCounts,
         mentionUnreadCounts,
         loadRooms,
-        markRoomRead,
         removeRoom,
         updateRoom,
     } = useRooms();
@@ -127,7 +126,6 @@ function ChatPageInner() {
             if (match) {
                 recoveredRoomRef.current = null;
                 setActiveRoom(match._id);
-                markRoomRead(match._id);
                 return;
             }
             if (roomsError) return;
@@ -155,7 +153,6 @@ function ChatPageInner() {
         roomsError,
         activeRoom,
         setActiveRoom,
-        markRoomRead,
         loadRooms,
         navigate,
     ]);
@@ -173,7 +170,6 @@ function ChatPageInner() {
 
     const handleSelectRoom = (roomId: string, messageId?: string) => {
         setActiveRoom(roomId);
-        markRoomRead(roomId);
         navigate(`/chat/${roomId}`, { replace: true });
         setHighlightMessageId(messageId ?? null);
         setSidebarOpen(false);

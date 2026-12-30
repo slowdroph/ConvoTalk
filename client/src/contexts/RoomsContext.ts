@@ -1,6 +1,10 @@
 import { createContext } from "react";
 import type { Room } from "../types";
-import type { ConversationSections } from "../features/chat/conversation/types";
+import type {
+    ConversationMutationResult,
+    ConversationPreferencesPatch,
+    ConversationSections,
+} from "../features/chat/conversation/types";
 
 export interface RoomsContextType {
     rooms: Room[];
@@ -14,7 +18,12 @@ export interface RoomsContextType {
     archivedUnreadHint: boolean;
     loadRooms: () => Promise<Room[] | null>;
     setActiveRoom: (roomId: string | null) => void;
-    markRoomRead: (roomId: string) => void;
+    requestRoomRead: (roomId: string) => Promise<ConversationMutationResult>;
+    setRoomPreferences: (
+        roomId: string,
+        patch: ConversationPreferencesPatch,
+    ) => Promise<ConversationMutationResult>;
+    markRoomUnread: (roomId: string) => Promise<ConversationMutationResult>;
     removeRoom: (roomId: string) => void;
     updateRoom: (room: Room) => void;
     isRoomMuted: (roomId: string) => boolean;

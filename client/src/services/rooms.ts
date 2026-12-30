@@ -1,13 +1,11 @@
 import api from "./api";
 import type {
-    ConversationPreferencesPayload,
     ConversationStatePayload,
     Room,
 } from "../types";
+import type { ConversationPreferencesPatch } from "../features/chat/conversation/types";
 
-export type ConversationPreferencesPatch = Partial<
-    Pick<ConversationPreferencesPayload, "pinned" | "muted" | "archived">
->;
+export type { ConversationPreferencesPatch };
 
 export interface DeleteConversationResponse {
     message: string;

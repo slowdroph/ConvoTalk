@@ -1,7 +1,30 @@
 import type {
     ConversationPreferencesPayload,
+    ConversationStatePayload,
     Room,
 } from "../../../types";
+
+export type ConversationPreferencesPatch = Partial<
+    Pick<ConversationPreferencesPayload, "pinned" | "muted" | "archived">
+>;
+
+export interface ConversationMutationResult {
+    ok: boolean;
+    cancelled?: boolean;
+    state?: ConversationStatePayload;
+    error?: unknown;
+}
+
+export type ConversationOperationIntent =
+    | { kind: "preferences"; patch: ConversationPreferencesPatch }
+    | { kind: "unread" }
+    | { kind: "read" };
+
+export interface PendingConversationOperation {
+    id: number;
+    roomId: string;
+    intent: ConversationOperationIntent;
+}
 
 export type RoomBaseFields = Omit<
     Room,

@@ -1,4 +1,7 @@
-import type { ConversationPreferencesPayload } from "../../../types";
+import type {
+    ConversationMessageEvent,
+    ConversationPreferencesPayload,
+} from "../../../types";
 import type {
     ConversationState,
     NormalizedConversationRecord,
@@ -104,6 +107,67 @@ export function normalizeConversationState(
         return null;
     }
     return normalizeStateFields(input);
+}
+
+export function parseConversationStatePayload(
+    input: unknown,
+): { roomId: string; state: ConversationState } | null {
+    if (!isPlainRecord(input)) return null;
+    if (typeof input.roomId !== "string" || input.roomId.trim() === "") {
+        return null;
+    }
+    if (
+        !("preferences" in input) ||
+        !("revision" in input) ||
+        !("unreadCount" in input) ||
+        !("mentionUnreadCount" in input)
+    ) {
+        return null;
+    }
+    const state = normalizeStateFields(input);
+    if (!state) return null;
+    return { roomId: input.roomId, state };
+}
+
+export function parseConversationMessageEvent(
+    input: unknown,
+): ConversationMessageEvent | null {
+    if (!isPlainRecord(input)) return null;
+    if (
+        typeof input.roomId !== "string" ||
+        input.roomId.trim() === "" ||
+        typeof input.messageId !== "string" ||
+        input.messageId.trim() === "" ||
+        typeof input.preview !== "string" ||
+        typeof input.createdAt !== "string" ||
+        !Number.isFinite(Date.parse(input.createdAt)) ||
+        !Array.isArray(input.mentionedUserIds) ||
+        !input.mentionedUserIds.every((id) => typeof id === "string")
+    ) {
+        return null;
+    }
+    if (!isPlainRecord(input.sender)) return null;
+    const sender = input.sender;
+    if (
+        typeof sender._id !== "string" ||
+        sender._id.trim() === "" ||
+        typeof sender.name !== "string" ||
+        typeof sender.avatar !== "string"
+    ) {
+        return null;
+    }
+    return {
+        roomId: input.roomId,
+        messageId: input.messageId,
+        sender: {
+            _id: sender._id,
+            name: sender.name,
+            avatar: sender.avatar,
+        },
+        preview: input.preview,
+        createdAt: input.createdAt,
+        mentionedUserIds: [...input.mentionedUserIds],
+    };
 }
 
 function isRoomBaseCandidate(input: Record<string, unknown>): boolean {
