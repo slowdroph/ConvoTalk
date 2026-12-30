@@ -87,6 +87,20 @@ export interface IMessage extends Document {
     updatedAt: Date;
 }
 
+export interface IActivity extends Document {
+    recipient: IUser["_id"];
+    actor: IUser["_id"];
+    type: "mention" | "reply" | "friend_request" | "group_added" | "missed_call";
+    room: IRoom["_id"] | null;
+    message: IMessage["_id"] | null;
+    friendship: IFriendship["_id"] | null;
+    callType: "audio" | "video" | null;
+    dedupeKey: string;
+    readAt: Date | null;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
 export interface IPost extends Document {
     author: IUser["_id"];
     profile: IUser["_id"] | null;

@@ -45,6 +45,7 @@ import {
     getFriendshipState,
     removeFriendshipForBlock,
 } from "./friendship";
+import { cleanupActivityForUser } from "./activity";
 
 const SENSITIVE_SELECT =
     "-password -verificationToken -verificationTokenExpiry -resetToken -resetTokenExpiry -pendingEmailToken -pendingEmailTokenExpiry";
@@ -567,6 +568,7 @@ export async function deleteAccount(userId: string, password: string) {
     );
 
     await deleteFriendshipsForUser(myId);
+    await cleanupActivityForUser(myId);
 
     if (user.avatar) {
         const publicId = cloudinaryPublicIdFromUrl(

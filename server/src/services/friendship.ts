@@ -27,6 +27,11 @@ import { escapeRegex } from "../utils/regex";
 import { logger } from "../config/logger";
 import { sendLocalizedPush } from "./pushNotification";
 import { getPushCopy } from "../i18n/push";
+import {
+    cleanupActivitiesForFriendships,
+    cleanupActivityForFriendship,
+    recordAndEmitActivity,
+} from "./activity";
 
 type FriendshipDoc = Pick<
     IFriendship,
@@ -195,6 +200,19 @@ export async function sendFriendRequest(
                 "failed to send friend request push",
             );
         }
+        try {
+            await recordAndEmitActivity(getSocketIO(), {
+                recipient: targetId,
+                actor: myId,
+                type: "friend_request",
+                friendship: created._id.toString(),
+                dedupeKey: `friend_request:${created._id.toString()}`,
+                source: "friend_request",
+                sourceId: created._id.toString(),
+            });
+        } catch {
+            // Activity failures must not block friend requests.
+        }
         return { friendship: stateFor(created, myId), created: true };
     }
 
@@ -290,6 +308,7 @@ export async function rejectFriendRequest(
         }
         throw new ConflictError("The friend request is no longer pending.");
     }
+    await cleanupActivityForFriendship(removed._id.toString());
     emitFriendRemoved(
         removed.requester.toString(),
         removed._id.toString(),
@@ -315,6 +334,7 @@ export async function cancelFriendRequest(
         }
         throw new ConflictError("The friend request is no longer pending.");
     }
+    await cleanupActivityForFriendship(removed._id.toString());
     emitFriendRemoved(
         removed.recipient.toString(),
         removed._id.toString(),
@@ -344,6 +364,7 @@ export async function removeFriend(
         }
         throw new ConflictError("You are not friends yet.");
     }
+    await cleanupActivityForFriendship(removed._id.toString());
     emitFriendRemoved(
         targetId,
         removed._id.toString(),
@@ -363,6 +384,7 @@ export async function removeFriendshipForBlock(
         userHigh: pair.userHigh,
     });
     if (removed) {
+        await cleanupActivityForFriendship(removed._id.toString());
         emitFriendRemoved(
             targetId,
             removed._id.toString(),
@@ -373,9 +395,14 @@ export async function removeFriendshipForBlock(
 }
 
 export async function deleteFriendshipsForUser(userId: string): Promise<void> {
-    await Friendship.deleteMany({
-        $or: [{ userLow: userId }, { userHigh: userId }],
-    });
+    const filter = { $or: [{ userLow: userId }, { userHigh: userId }] };
+    const friendships = await Friendship.find(filter)
+        .select("_id")
+        .lean<{ _id: unknown }[]>();
+    await Friendship.deleteMany(filter);
+    await cleanupActivitiesForFriendships(
+        friendships.map((friendship) => String(friendship._id)),
+    );
 }
 
 export interface FriendListQuery {

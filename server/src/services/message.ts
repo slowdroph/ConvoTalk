@@ -17,6 +17,9 @@ import {
     createConversationPdfWriter,
 } from "./export";
 import { SENDER_USER_SELECT } from "../constants";
+import { objectId } from "../validations";
+import { areUsersBlocked } from "../utils/blocked";
+import type { MessagePayload } from "../../../shared/types";
 
 export const POPULATE_SENDER = `sender ${SENDER_USER_SELECT}`;
 
@@ -445,4 +448,102 @@ export async function exportRoomToPdf(
         )._id.toString();
     }
     end();
+}
+
+export async function getMessageContext(
+    roomId: string,
+    messageId: string,
+    userId: string,
+) {
+    const parsedRoomId = objectId.safeParse(roomId);
+    const parsedMessageId = objectId.safeParse(messageId);
+    if (!parsedRoomId.success || !parsedMessageId.success) {
+        throw new ValidationError("Invalid parameters.");
+    }
+
+    const room = await Room.findById(parsedRoomId.data)
+        .select("type participants name avatar")
+        .lean();
+    if (!room) {
+        throw new NotFoundError("Room not found.");
+    }
+
+    const isParticipant = room.participants.some(
+        (p) => p.toString() === userId.toString(),
+    );
+    if (!isParticipant) {
+        throw new ForbiddenError("Acesso negado.");
+    }
+
+    if (room.type === "direct") {
+        const otherId = room.participants
+            .map((p) => p.toString())
+            .find((id) => id !== userId.toString());
+        if (otherId && (await areUsersBlocked(userId.toString(), otherId))) {
+            throw new NotFoundError("Room not found.");
+        }
+    }
+
+    const target = await Message.findOne({
+        _id: parsedMessageId.data,
+        room: parsedRoomId.data,
+        deleted: { $ne: true },
+        deletedFor: { $ne: userId },
+        type: { $ne: "system" },
+    })
+        .populate("sender", SENDER_USER_SELECT)
+        .populate(POPULATE_PARENT)
+        .lean();
+    if (!target) {
+        throw new NotFoundError("Message not found.");
+    }
+
+    const visibility = {
+        room: parsedRoomId.data,
+        deletedFor: { $ne: userId },
+    };
+
+    const [olderFetched, newerFetched] = await Promise.all([
+        Message.find({
+            ...visibility,
+            $or: [
+                { createdAt: { $lt: target.createdAt } },
+                {
+                    createdAt: target.createdAt,
+                    _id: { $lt: target._id },
+                },
+            ],
+        })
+            .sort({ createdAt: -1, _id: -1 })
+            .limit(26)
+            .populate("sender", SENDER_USER_SELECT)
+            .populate(POPULATE_PARENT)
+            .lean(),
+        Message.find({
+            ...visibility,
+            $or: [
+                { createdAt: { $gt: target.createdAt } },
+                {
+                    createdAt: target.createdAt,
+                    _id: { $gt: target._id },
+                },
+            ],
+        })
+            .sort({ createdAt: 1, _id: 1 })
+            .limit(26)
+            .populate("sender", SENDER_USER_SELECT)
+            .populate(POPULATE_PARENT)
+            .lean(),
+    ]);
+
+    const hasMoreOlder = olderFetched.length > 25;
+    const hasMoreNewer = newerFetched.length > 25;
+    const older = olderFetched.slice(0, 25).reverse();
+    const newer = newerFetched.slice(0, 25);
+
+    return {
+        messages: [...older, target, ...newer] as unknown as MessagePayload[],
+        hasMoreOlder,
+        hasMoreNewer,
+    };
 }

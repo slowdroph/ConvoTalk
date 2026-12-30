@@ -5,6 +5,7 @@ import {
     messagesQuerySchema,
     messageSearchQuerySchema,
     messageSearchAllQuerySchema,
+    messageContextSchema,
 } from "../validations";
 import {
     messageUpload,
@@ -15,6 +16,7 @@ import {
     getRoomMessages,
     getThreadMessages,
     getMessageReadDetails,
+    getMessageContext,
 } from "../controllers/messageController";
 
 const router = Router();
@@ -27,6 +29,12 @@ router.get(
     searchRoomMessages,
 );
 router.get("/:roomId/export", auth, exportRoom);
+router.get(
+    "/:roomId/context",
+    auth,
+    validate(messageContextSchema),
+    getMessageContext,
+);
 router.get("/:roomId/thread/:messageId", auth, getThreadMessages);
 router.get("/:messageId/read-details", auth, getMessageReadDetails);
 router.post(

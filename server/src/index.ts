@@ -22,6 +22,7 @@ import pushRoutes from "./routes/push";
 import sessionRoutes from "./routes/sessions";
 import webrtcRoutes from "./routes/webrtc";
 import aiRoutes from "./routes/ai";
+import activityRoutes from "./routes/activity";
 
 import socketHandler from "./socket/socketHandler";
 import previewHandler from "./socket/previewHandler";
@@ -155,6 +156,7 @@ app.use("/api/push", pushLimiter, pushRoutes);
 app.use("/api/sessions", sessionRoutes);
 app.use("/api/webrtc", webrtcRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/activity", activityRoutes);
 
 
 app.get("/api/health/live", (_req, res) => {

@@ -223,3 +223,22 @@ export async function getMessageReadDetails(
         handleError(error, res, "Failed to fetch read details.");
     }
 }
+
+export async function getMessageContext(
+    req: AuthRequest,
+    res: Response,
+): Promise<void> {
+    try {
+        const roomId = req.params.roomId as string;
+        const messageId = (req.query as unknown as { messageId: string })
+            .messageId;
+        const result = await messageService.getMessageContext(
+            roomId,
+            messageId,
+            req.user!._id,
+        );
+        res.json(result);
+    } catch (error) {
+        handleError(error, res, "Failed to fetch message context.");
+    }
+}

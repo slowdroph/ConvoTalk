@@ -38,6 +38,12 @@ import {
 } from "./conversationPreference";
 import { removeUserFromRoomRealtime } from "../utils/socket";
 import type { ConversationRemovedReason } from "../../../shared/types";
+import {
+    cleanupActivityForRoom,
+    cleanupActivityForRoomMember,
+    cleanupActivityForRoomRecipient,
+    recordAndEmitActivity,
+} from "./activity";
 
 const GROUP_PHOTO_FOLDER = "chat_app_groupPhoto";
 
@@ -59,6 +65,11 @@ async function cleanupParticipantAccess(
         );
     }
     await removeUserFromRoomRealtime(getSocketIO(), userId, roomId, reason);
+    if (reason === "left" || reason === "removed") {
+        await cleanupActivityForRoomMember(roomId, userId);
+    } else if (reason === "deleted") {
+        await cleanupActivityForRoomRecipient(roomId, userId);
+    }
 }
 
 async function cleanupPermanentRoomPreferences(roomId: string): Promise<void> {
@@ -714,6 +725,19 @@ export async function addMemberToRoom(roomId: string, myId: string, newMemberId:
     );
 
     broadcastRoomUpdated(roomId, updated);
+    try {
+        await recordAndEmitActivity(getSocketIO(), {
+            recipient: newMemberId,
+            actor: myId,
+            type: "group_added",
+            room: roomId,
+            dedupeKey: `group_added:${roomId}:${newMemberId}`,
+            source: "group_added",
+            sourceId: roomId,
+        });
+    } catch {
+        // Activity failures must not block member addition.
+    }
     return updated;
 }
 
@@ -897,6 +921,7 @@ export async function deleteRoomService(roomId: string, myId: string) {
             await Message.deleteMany({ room: roomId });
             await Room.findByIdAndDelete(roomId);
             await cleanupPermanentRoomPreferences(roomId);
+            await cleanupActivityForRoom(roomId);
 
             if (io) {
                 io.to(roomId).emit("room_deleted", roomId);
@@ -951,6 +976,7 @@ export async function deleteRoomService(roomId: string, myId: string) {
     await Room.findByIdAndDelete(roomId);
     invalidateRoom(roomId);
     await cleanupPermanentRoomPreferences(roomId);
+    await cleanupActivityForRoom(roomId);
 
     if (io) {
         io.to(roomId).emit("room_deleted", roomId);

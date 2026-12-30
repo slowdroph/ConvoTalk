@@ -30,6 +30,17 @@ import {
     refundMessageQuota,
 } from "../services/messageQuota";
 import { emitToUser } from "../utils/socket";
+import { recordMessageActivities } from "../services/activity";
+
+function parentAuthorIdFrom(parent: ParentMessageLean): string | null {
+    const sender = parent.sender;
+    if (!sender) return null;
+    if (typeof sender === "string") return sender;
+    if (typeof (sender as { _id?: unknown })._id !== "undefined") {
+        return String((sender as { _id: unknown })._id);
+    }
+    return String(sender);
+}
 
 async function reserveMessageQuota(
     ctx: ConnectionContext,
@@ -267,6 +278,17 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     content: message.content,
                     createdAt: message.createdAt,
                 }).catch(() => {});
+                try {
+                    await recordMessageActivities({
+                        io,
+                        actorId: userId,
+                        roomId,
+                        messageId: String(message._id),
+                        mentions: (message.mentions ?? []).map(String),
+                    });
+                } catch {
+                    // Activity failures must not affect message delivery.
+                }
                 if (typeof ack === "function") {
                     ack({});
                 }
@@ -476,6 +498,18 @@ export function registerMessageHandlers(ctx: ConnectionContext): void {
                     content: message.content,
                     createdAt: message.createdAt,
                 }).catch(() => {});
+                try {
+                    await recordMessageActivities({
+                        io,
+                        actorId: userId,
+                        roomId,
+                        messageId: String(message._id),
+                        mentions: (message.mentions ?? []).map(String),
+                        parentAuthorId: parentAuthorIdFrom(parent),
+                    });
+                } catch {
+                    // Activity failures must not affect reply delivery.
+                }
                 if (typeof ack === "function") {
                     ack({});
                 }

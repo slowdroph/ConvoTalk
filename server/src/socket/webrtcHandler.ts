@@ -9,6 +9,7 @@ import {
     safeParse,
 } from "../validations/socket";
 import { getUserSocketIds } from "./onlineUsers";
+import { recordAndEmitActivity } from "../services/activity";
 
 interface ActiveCall {
     callId: string;
@@ -16,6 +17,8 @@ interface ActiveCall {
     calleeId: string;
     roomId: string;
     callType: "audio" | "video";
+    acceptedAt: Date | null;
+    incomingOffered: boolean;
 }
 
 const calls = new Map<string, ActiveCall>();
@@ -126,18 +129,22 @@ const webrtcHandler = (io: SocketIOServer): void => {
                         calleeId,
                         roomId,
                         callType,
+                        acceptedAt: null,
+                        incomingOffered: false,
                     };
                     calls.set(call.callId, call);
 
                     const calleeSocketIds = getUserSocketIds(calleeId);
                     if (calleeSocketIds) {
                         for (const socketId of calleeSocketIds) {
+                            if (!io.sockets.sockets.has(socketId)) continue;
                             io.to(socketId).emit("call:incoming", {
                                 callId: call.callId,
                                 roomId,
                                 callerId: userId,
                                 callType,
                             });
+                            call.incomingOffered = true;
                         }
                     }
 
@@ -173,6 +180,7 @@ const webrtcHandler = (io: SocketIOServer): void => {
                             ack({ error: "Call not found." });
                         return;
                     }
+                    call.acceptedAt = new Date();
                     emitToUser(io, call.callerId, "call:accepted", {
                         callId,
                         calleeId,
@@ -232,6 +240,10 @@ const webrtcHandler = (io: SocketIOServer): void => {
                     if (!call) return;
                     if (call.callerId !== userId && call.calleeId !== userId)
                         return;
+                    const shouldRecordMissedCall =
+                        call.callerId === userId &&
+                        call.acceptedAt === null &&
+                        call.incomingOffered === true;
                     removeCall(callId);
                     const endTimer = disconnectTimers.get(callId);
                     if (endTimer) {
@@ -241,6 +253,22 @@ const webrtcHandler = (io: SocketIOServer): void => {
                     const endedData = { callId, roomId: call.roomId };
                     emitToUser(io, call.callerId, "call:ended", endedData);
                     emitToUser(io, call.calleeId, "call:ended", endedData);
+                    if (shouldRecordMissedCall) {
+                        try {
+                            await recordAndEmitActivity(io, {
+                                recipient: call.calleeId,
+                                actor: call.callerId,
+                                type: "missed_call",
+                                room: call.roomId,
+                                callType: call.callType,
+                                dedupeKey: `missed_call:${callId}`,
+                                source: "missed_call",
+                                sourceId: callId,
+                            });
+                        } catch {
+                            // Activity failures must not affect call ending.
+                        }
+                    }
                     if (typeof ack === "function") ack({});
                 } catch {
                     // silencioso

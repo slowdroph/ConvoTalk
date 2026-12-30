@@ -1133,3 +1133,64 @@ export const friendStatesQuerySchema = z.object({
     }),
 });
 
+
+const activityReadIdsBodySchema = z
+    .object({
+        ids: z
+            .array(objectId)
+            .min(1, "Select at least one activity item.")
+            .max(50, "Select at most 50 activity items.")
+            .refine(
+                (ids) =>
+                    new Set(ids.map((id) => id.toLowerCase())).size ===
+                    ids.length,
+                "Activity IDs cannot be repeated.",
+            ),
+    })
+    .strict();
+
+const activityReadAllBodySchema = z
+    .object({
+        all: z.literal(true),
+    })
+    .strict();
+
+export const activityListQuerySchema = z.object({
+    query: z
+        .object({
+            limit: z.coerce
+                .number()
+                .int()
+                .min(1, "Limit must be at least 1.")
+                .max(30, "Limit must be at most 30.")
+                .default(20),
+            filter: z
+                .enum(["all", "unread"], { message: "Invalid filter." })
+                .default("all"),
+            cursor: z
+                .string()
+                .min(1, "Invalid cursor.")
+                .max(200, "Invalid cursor.")
+                .optional(),
+        })
+        .strict(),
+});
+
+export const activityUnreadQuerySchema = z.object({
+    query: z.object({}).strict(),
+});
+
+export const activityReadBodySchema = z.object({
+    body: z.union([activityReadIdsBodySchema, activityReadAllBodySchema]),
+});
+
+export const messageContextSchema = z.object({
+    params: z.object({
+        roomId: objectId,
+    }),
+    query: z
+        .object({
+            messageId: objectId,
+        })
+        .strict(),
+});

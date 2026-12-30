@@ -585,3 +585,54 @@ export interface AiSuggestRepliesPayload {
     generatedAt: string;
 }
 
+
+export type ActivityType =
+    | "mention"
+    | "reply"
+    | "friend_request"
+    | "group_added"
+    | "missed_call";
+
+export type ActivityTargetPayload =
+    | { kind: "message"; roomId: string; messageId: string }
+    | { kind: "room"; roomId: string }
+    | { kind: "friends"; tab: "incoming" | null };
+
+export interface ActivityItemPayload {
+    id: string;
+    type: ActivityType;
+    createdAt: string;
+    readAt: string | null;
+    actor: PublicUserPayload | null;
+    room: {
+        id: string;
+        type: "group" | "direct";
+        name: string;
+        avatar: string;
+        otherUser?: PublicUserPayload | null;
+    } | null;
+    preview?: string;
+    callType?: "audio" | "video";
+    target: ActivityTargetPayload;
+}
+
+export interface ActivityUnreadCountPayload {
+    unreadCount: number;
+    unreadCountComplete: boolean;
+}
+
+export interface ActivityPagePayload extends ActivityUnreadCountPayload {
+    items: ActivityItemPayload[];
+    nextCursor: string | null;
+}
+
+export interface ActivityReadPayload extends ActivityUnreadCountPayload {
+    ids?: string[];
+    through?: string;
+}
+
+export interface MessageContextPayload {
+    messages: MessagePayload[];
+    hasMoreOlder: boolean;
+    hasMoreNewer: boolean;
+}
