@@ -336,7 +336,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
             listEpochRef.current += 1;
             removeRoomFromCache(roomId);
             if (activeRoomRef.current === roomId) {
-                commitActiveRoom(remaining[0]?.roomId ?? null);
+                commitActiveRoom(null);
             }
             return exists;
         },
@@ -412,9 +412,7 @@ export function RoomsProvider({ children }: { children: ReactNode }) {
                             activeRoomRef.current,
                         )
                     ) {
-                        commitActiveRoom(
-                            result.records[0]?.roomId ?? null,
-                        );
+                        commitActiveRoom(null);
                     }
                 }
 

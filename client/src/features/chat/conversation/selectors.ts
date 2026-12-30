@@ -58,6 +58,13 @@ export function selectConversationSections<
     return { pinned, recent, archived };
 }
 
+export function selectFirstActiveRoom<
+    T extends ConversationSelectorRoom,
+>(rooms: readonly T[]): T | null {
+    const { pinned, recent } = selectConversationSections(rooms);
+    return pinned[0] ?? recent[0] ?? null;
+}
+
 export function selectArchivedUnreadHint(
     rooms: readonly ConversationSelectorRoom[],
 ): boolean {

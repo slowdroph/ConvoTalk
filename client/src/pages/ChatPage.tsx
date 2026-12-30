@@ -7,7 +7,10 @@ import ConnectionBanner from "../components/Chat/ConnectionBanner";
 import CallModal from "../components/Chat/CallModal";
 import SuggestedUsers from "../components/Chat/SuggestedUsers";
 import GettingStarted from "../features/onboarding/components/GettingStarted";
-import api from "../services/api";
+import { deleteConversation } from "../services/rooms";
+import { getErrorMessage } from "../utils/errors";
+import { useConversationReadOnOpen } from "../features/chat/conversation/useConversationReadOnOpen";
+import { selectFirstActiveRoom } from "../features/chat/conversation/selectors";
 import { useSocket } from "../hooks/useSocket";
 import { useAuth } from "../hooks/useAuth";
 import { useToast } from "../contexts/ToastContext";
@@ -54,6 +57,8 @@ function ChatPageInner() {
         loadRooms,
         removeRoom,
         updateRoom,
+        requestRoomRead,
+        sections,
     } = useRooms();
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -111,6 +116,10 @@ function ChatPageInner() {
 
     const recoveredRoomRef = useRef<string | null>(null);
     const mountedRef = useRef(true);
+    const previousRoomIdsRef = useRef<Set<string>>(new Set());
+    const previousActiveRoomRef = useRef<string | null>(null);
+    const suppressedRouteRoomRef = useRef<string | null>(null);
+    const deletingRoomIdsRef = useRef<Set<string>>(new Set());
 
     useEffect(() => {
         mountedRef.current = true;
@@ -120,14 +129,54 @@ function ChatPageInner() {
     }, []);
 
     useEffect(() => {
-        if (roomsLoading) return;
+        if (roomsLoading) {
+            previousRoomIdsRef.current = new Set(
+                rooms.map((room) => room._id),
+            );
+            previousActiveRoomRef.current = activeRoom;
+            suppressedRouteRoomRef.current = null;
+            return;
+        }
+
+        if (suppressedRouteRoomRef.current !== roomId) {
+            suppressedRouteRoomRef.current = null;
+        }
+
+        const currentIds = new Set(rooms.map((room) => room._id));
+        const previousIds = previousRoomIdsRef.current;
+        const previousActive = previousActiveRoomRef.current;
+        previousRoomIdsRef.current = currentIds;
+        previousActiveRoomRef.current = activeRoom;
+
+        const removedIds = new Set<string>();
+        for (const id of previousIds) {
+            if (!currentIds.has(id)) removedIds.add(id);
+        }
+        const routeRemoved = roomId ? removedIds.has(roomId) : false;
+        const activeRemoved = previousActive
+            ? removedIds.has(previousActive)
+            : false;
+
+        if (routeRemoved || activeRemoved) {
+            suppressedRouteRoomRef.current = routeRemoved ? roomId ?? null : null;
+            recoveredRoomRef.current = null;
+            const fallback = selectFirstActiveRoom(rooms);
+            setActiveRoom(fallback?._id ?? null);
+            navigate(fallback ? `/chat/${fallback._id}` : "/chat", {
+                replace: true,
+            });
+            return;
+        }
+
         if (roomId) {
             const match = rooms.find((room) => room._id === roomId);
             if (match) {
                 recoveredRoomRef.current = null;
-                setActiveRoom(match._id);
+                if (activeRoom !== match._id) setActiveRoom(match._id);
                 return;
             }
+            if (activeRoom !== null) setActiveRoom(null);
+            if (suppressedRouteRoomRef.current === roomId) return;
             if (roomsError) return;
             if (recoveredRoomRef.current === roomId) return;
             recoveredRoomRef.current = roomId;
@@ -135,17 +184,18 @@ function ChatPageInner() {
                 if (!mountedRef.current || !data) return;
                 if (recoveredRoomRef.current !== roomId) return;
                 if (data.some((room) => room._id === roomId)) return;
-                const fallbackId = data[0]?._id ?? null;
-                setActiveRoom(fallbackId);
-                navigate(fallbackId ? `/chat/${fallbackId}` : "/chat", {
+                const fallback = selectFirstActiveRoom(data);
+                setActiveRoom(fallback?._id ?? null);
+                navigate(fallback ? `/chat/${fallback._id}` : "/chat", {
                     replace: true,
                 });
             });
             return;
         }
-        if (!activeRoom && rooms.length > 0) {
-            setActiveRoom(rooms[0]._id);
-        }
+
+        const fallback = selectFirstActiveRoom(rooms);
+        const fallbackId = fallback?._id ?? null;
+        if (activeRoom !== fallbackId) setActiveRoom(fallbackId);
     }, [
         roomId,
         rooms,
@@ -194,29 +244,25 @@ function ChatPageInner() {
     };
 
     const handleDeleteRoom = async (deletedId: string) => {
+        if (deletingRoomIdsRef.current.has(deletedId)) return;
+        deletingRoomIdsRef.current.add(deletedId);
         try {
-            await api.delete(`/rooms/${deletedId}`);
+            await deleteConversation(deletedId);
         } catch (error) {
             console.error("Failed to delete conversation:", error);
+            showToast({
+                type: "error",
+                message: getErrorMessage(error, t("sidebar.deleteChatError")),
+            });
             return;
+        } finally {
+            deletingRoomIdsRef.current.delete(deletedId);
         }
-        const wasActive = activeRoom === deletedId || roomId === deletedId;
-        if (wasActive) recoveredRoomRef.current = deletedId;
-        const nextId = rooms.find((room) => room._id !== deletedId)?._id ?? null;
         removeRoom(deletedId);
-        if (wasActive) {
-            navigate(nextId ? `/chat/${nextId}` : "/chat", { replace: true });
-        }
     };
 
-    const handleLeaveRoom = (roomId: string) => {
-        const remaining = rooms.filter((room) => room._id !== roomId);
-        removeRoom(roomId);
-        if (activeRoom === roomId) {
-            const next = remaining.length > 0 ? remaining[0]._id : null;
-            setActiveRoom(next);
-            navigate(next ? `/chat/${next}` : "/chat", { replace: true });
-        }
+    const handleLeaveRoom = (leftRoomId: string) => {
+        removeRoom(leftRoomId);
     };
 
     useKeyboardShortcuts(
@@ -270,6 +316,24 @@ function ChatPageInner() {
     }, [webrtcState, setIncomingCall]);
 
     const activeRoomData = rooms.find((r) => r._id === activeRoom);
+    const routeRoom = roomId
+        ? rooms.find((room) => room._id === roomId)
+        : undefined;
+    const activationRoomId = roomId
+        ? (routeRoom?._id ?? null)
+        : (activeRoomData?._id ?? null);
+    const handleReadError = useCallback(() => {
+        showToast({
+            type: "error",
+            message: t("readSync.error"),
+        });
+    }, [showToast, t]);
+
+    useConversationReadOnOpen({
+        roomId: activationRoomId,
+        requestRoomRead,
+        onError: handleReadError,
+    });
 
     usePageTitle(activeRoomData?.name ?? tCommon("nav.chat"));
 
@@ -344,7 +408,8 @@ function ChatPageInner() {
                             onWebRTCState={setWebrtcState}
                         />
                     </WebRTCStateContext.Provider>
-                ) : rooms.length === 0 ? (
+                ) : sections.pinned.length === 0 &&
+                  sections.recent.length === 0 ? (
                     <div className="flex-1 flex flex-col gap-5 p-6 pt-8 overflow-y-auto min-h-0">
                         <div className="text-center">
                             <h3 className="text-on-surface font-semibold ">

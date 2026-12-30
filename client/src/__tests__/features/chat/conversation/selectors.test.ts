@@ -8,6 +8,7 @@ import {
     selectConversationBadge,
     selectConversationCues,
     selectConversationSections,
+    selectFirstActiveRoom,
     selectMentionUnreadCountMap,
     selectTotalUnread,
     selectUnreadCountMap,
@@ -148,6 +149,65 @@ describe("selectConversationSections", () => {
 
         expect(sections.pinned.map((room) => room._id)).toEqual(["a1"]);
         expect(sections.archived).toEqual([]);
+    });
+});
+
+describe("selectFirstActiveRoom", () => {
+    it("prioriza Pinned e usa ordem canônica ignorando Archived", () => {
+        const rooms = [
+            makeRoom({
+                _id: "recent-new",
+                lastMessageAt: "2026-01-05T00:00:00.000Z",
+            }),
+            makeRoom({
+                _id: "pinned-old",
+                lastMessageAt: "2026-01-01T00:00:00.000Z",
+                preferences: { pinned: true },
+            }),
+            makeRoom({
+                _id: "archived-new",
+                lastMessageAt: "2026-01-06T00:00:00.000Z",
+                preferences: { archived: true, pinned: true },
+            }),
+            makeRoom({
+                _id: "pinned-new",
+                lastMessageAt: "2026-01-03T00:00:00.000Z",
+                preferences: { pinned: true },
+            }),
+        ];
+
+        expect(selectFirstActiveRoom(rooms)?._id).toBe("pinned-new");
+    });
+
+    it("escolhe o Recent mais recente quando não há Pinned", () => {
+        const rooms = [
+            makeRoom({
+                _id: "recent-old",
+                lastMessageAt: "2026-01-01T00:00:00.000Z",
+            }),
+            makeRoom({
+                _id: "recent-new",
+                lastMessageAt: "2026-01-04T00:00:00.000Z",
+            }),
+            makeRoom({
+                _id: "archived-newest",
+                lastMessageAt: "2026-01-08T00:00:00.000Z",
+                preferences: { archived: true },
+            }),
+        ];
+
+        expect(selectFirstActiveRoom(rooms)?._id).toBe("recent-new");
+    });
+
+    it("retorna null quando só existem salas arquivadas", () => {
+        expect(
+            selectFirstActiveRoom([
+                makeRoom({
+                    _id: "archived",
+                    preferences: { archived: true },
+                }),
+            ]),
+        ).toBeNull();
     });
 });
 

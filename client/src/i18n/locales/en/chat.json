@@ -287,6 +287,9 @@
     "notifications": {
         "mentionTitle": "@{{name}} mentioned you"
     },
+    "readSync": {
+        "error": "Could not mark this conversation as read. Try again later."
+    },
     "ai": {
         "menuLabel": "AI Assistant",
         "menuTitle": "AI Assistant",
@@ -342,6 +345,7 @@
         "deleteChatWith": "Delete conversation with {{name}}",
         "deleteChatTitle": "Delete conversation",
         "deleteChatMessage": "Are you sure you want to delete the conversation with {{name}}? All messages will be removed.",
+        "deleteChatError": "Could not delete the conversation. Try again later.",
         "emailSearchDisabled": "Search by name or #ID. Email search has been disabled.",
         "searchUsersError": "Failed to search users",
         "createConversationError": "Failed to create the conversation",

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import api from "../../services/api";
+import { leaveConversation } from "../../services/rooms";
 import { getErrorMessage } from "../../utils/errors";
 import Avatar from "../ui/Avatar";
 import ConfirmDialog from "../ui/ConfirmDialog";
@@ -50,7 +50,7 @@ export default function GroupInfoModal({
         setLeaving(true);
         setError("");
         try {
-            await api.post(`/rooms/${room._id}/leave`);
+            await leaveConversation(room._id);
             setConfirmLeave(false);
             setLeaving(false);
             onLeft(room._id);

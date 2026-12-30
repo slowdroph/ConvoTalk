@@ -287,6 +287,9 @@
     "notifications": {
         "mentionTitle": "@{{name}} vous a mentionné"
     },
+    "readSync": {
+        "error": "Impossible de marquer cette conversation comme lue. Veuillez réessayer plus tard."
+    },
     "ai": {
         "menuLabel": "Assistant IA",
         "menuTitle": "Assistant IA",
@@ -342,6 +345,7 @@
         "deleteChatWith": "Supprimer la conversation avec {{name}}",
         "deleteChatTitle": "Supprimer la conversation",
         "deleteChatMessage": "Voulez-vous vraiment supprimer la conversation avec {{name}} ? Tous les messages seront supprimés.",
+        "deleteChatError": "Impossible de supprimer la conversation. Veuillez réessayer plus tard.",
         "emailSearchDisabled": "Recherchez par nom ou #ID. La recherche par email est désactivée.",
         "searchUsersError": "Échec de la recherche d'utilisateurs",
         "createConversationError": "Échec de la création de la conversation",

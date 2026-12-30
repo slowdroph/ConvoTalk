@@ -287,6 +287,9 @@
     "notifications": {
         "mentionTitle": "@{{name}} te mencionó"
     },
+    "readSync": {
+        "error": "No se pudo marcar esta conversación como leída. Inténtalo de nuevo más tarde."
+    },
     "ai": {
         "menuLabel": "Asistente de IA",
         "menuTitle": "Asistente de IA",
@@ -342,6 +345,7 @@
         "deleteChatWith": "Eliminar conversación con {{name}}",
         "deleteChatTitle": "Eliminar conversación",
         "deleteChatMessage": "¿Seguro que quieres eliminar la conversación con {{name}}? Se eliminarán todos los mensajes.",
+        "deleteChatError": "No se pudo eliminar la conversación. Inténtalo de nuevo más tarde.",
         "emailSearchDisabled": "Busca por nombre o #ID. La búsqueda por email está desactivada.",
         "searchUsersError": "Error al buscar usuarios",
         "createConversationError": "Error al crear la conversación",
