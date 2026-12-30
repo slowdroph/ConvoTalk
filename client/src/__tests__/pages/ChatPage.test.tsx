@@ -894,9 +894,151 @@ describe("ChatPage", () => {
             ),
         );
         await waitFor(() => expect(readCalls("room-pinned")).toHaveLength(1));
-        expect(roomsContext.activeRoom).toBe("room-pinned");
+        await waitFor(() =>
+            expect(roomsContext.activeRoom).toBe("room-pinned"),
+        );
         expect(readCalls("room-recent")).toHaveLength(0);
         expect(readCalls("room-archived")).toHaveLength(0);
+        expect(screen.getByTestId("location")).toHaveTextContent("/chat");
+    });
+
+    it("/chat ignora activeRoom obsoleto e resolve a sala canônica antes da leitura", async () => {
+        apiGetMock.mockResolvedValue({
+            data: [
+                makeRoom({
+                    _id: "room-b",
+                    name: "Sala B",
+                    lastMessageAt: "2026-01-05T00:00:00.000Z",
+                }),
+                makeRoom({
+                    _id: "room-a",
+                    name: "Sala A",
+                    lastMessageAt: "2026-01-10T00:00:00.000Z",
+                }),
+            ],
+        });
+
+        renderChat("/chat/room-b");
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Sala B",
+            ),
+        );
+        await waitFor(() => expect(roomsContext.activeRoom).toBe("room-b"));
+        await waitFor(() => expect(readCalls("room-b")).toHaveLength(1));
+        const roomBReadsBeforeNavigation = readCalls("room-b").length;
+
+        fireEvent.click(screen.getByTestId("go-chat"));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Sala A",
+            ),
+        );
+        await waitFor(() => expect(roomsContext.activeRoom).toBe("room-a"));
+        await waitFor(() => expect(readCalls("room-a")).toHaveLength(1));
+        await settle();
+
+        expect(readCalls("room-b")).toHaveLength(
+            roomBReadsBeforeNavigation,
+        );
+        expect(screen.getByTestId("location")).toHaveTextContent("/chat");
+    });
+
+    it("/chat ignora activeRoom obsoleto arquivado e lê apenas a sala canônica ativa", async () => {
+        apiGetMock.mockResolvedValue({
+            data: [
+                makeRoom({
+                    _id: "room-b",
+                    name: "Sala B",
+                    revision: 1,
+                    lastMessageAt: "2026-01-10T00:00:00.000Z",
+                }),
+                makeRoom({
+                    _id: "room-a",
+                    name: "Sala A",
+                    revision: 1,
+                    lastMessageAt: "2026-01-05T00:00:00.000Z",
+                }),
+            ],
+        });
+
+        renderChat("/chat/room-b");
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Sala B",
+            ),
+        );
+        await waitFor(() => expect(roomsContext.activeRoom).toBe("room-b"));
+        await waitFor(() => expect(readCalls("room-b")).toHaveLength(1));
+        const roomBReadsBeforeNavigation = readCalls("room-b").length;
+
+        emitSocket(
+            "conversation:updated",
+            makeState("room-b", {
+                revision: 2,
+                preferences: { archived: true },
+            }),
+        );
+        await waitFor(() =>
+            expect(
+                roomsContext.rooms.find((room) => room._id === "room-b")
+                    ?.preferences?.archived,
+            ).toBe(true),
+        );
+        expect(screen.getByTestId("chat-window")).toHaveTextContent("Sala B");
+
+        fireEvent.click(screen.getByTestId("go-chat"));
+
+        await waitFor(() =>
+            expect(screen.getByTestId("chat-window")).toHaveTextContent(
+                "Sala A",
+            ),
+        );
+        await waitFor(() => expect(roomsContext.activeRoom).toBe("room-a"));
+        await waitFor(() => expect(readCalls("room-a")).toHaveLength(1));
+        await settle();
+
+        expect(readCalls("room-b")).toHaveLength(
+            roomBReadsBeforeNavigation,
+        );
+        expect(readCalls("room-a")).toHaveLength(1);
+        expect(screen.getByTestId("location")).toHaveTextContent("/chat");
+    });
+
+    it("/chat com apenas salas arquivadas mostra estado vazio sem ativar ou ler", async () => {
+        apiGetMock.mockResolvedValue({
+            data: [
+                makeRoom({
+                    _id: "room-archived-a",
+                    name: "Arquivada A",
+                    lastMessageAt: "2026-01-10T00:00:00.000Z",
+                    preferences: { archived: true, pinned: true },
+                }),
+                makeRoom({
+                    _id: "room-archived-b",
+                    name: "Arquivada B",
+                    lastMessageAt: "2026-01-08T00:00:00.000Z",
+                    preferences: { archived: true },
+                }),
+            ],
+        });
+
+        renderChat("/chat");
+
+        await waitFor(() =>
+            expect(
+                screen.getByText(i18n.t("chat:page.noRoomsTitle")),
+            ).toBeInTheDocument(),
+        );
+        await waitFor(() => expect(roomsContext.activeRoom).toBeNull());
+        await settle();
+
+        expect(screen.queryByTestId("chat-window")).not.toBeInTheDocument();
+        expect(screen.getByTestId("active-sidebar-room")).toHaveTextContent(
+            "none",
+        );
+        expect(readCalls()).toHaveLength(0);
         expect(screen.getByTestId("location")).toHaveTextContent("/chat");
     });
 

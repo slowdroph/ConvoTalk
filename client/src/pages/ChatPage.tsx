@@ -60,6 +60,13 @@ function ChatPageInner() {
         requestRoomRead,
         sections,
     } = useRooms();
+    const routeRoom = roomId
+        ? rooms.find((room) => room._id === roomId)
+        : undefined;
+    const resolvedRoom = roomId
+        ? routeRoom
+        : (selectFirstActiveRoom(rooms) ?? undefined);
+    const resolvedRoomId = resolvedRoom?._id ?? null;
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const isDesktop = useMediaQuery("(min-width: 1024px)");
     const [highlightMessageId, setHighlightMessageId] = useState<string | null>(
@@ -72,7 +79,7 @@ function ChatPageInner() {
     const { incomingCall, setIncomingCall, setPendingAcceptedCall } =
         useIncomingCall();
 
-    useNotifications(socket, user, activeRoom);
+    useNotifications(socket, user, resolvedRoomId);
 
     useEffect(() => {
         if (!connected || !navigator.onLine || !socket) return;
@@ -315,13 +322,7 @@ function ChatPageInner() {
         setIncomingCall(null);
     }, [webrtcState, setIncomingCall]);
 
-    const activeRoomData = rooms.find((r) => r._id === activeRoom);
-    const routeRoom = roomId
-        ? rooms.find((room) => room._id === roomId)
-        : undefined;
-    const activationRoomId = roomId
-        ? (routeRoom?._id ?? null)
-        : (activeRoomData?._id ?? null);
+    const activationRoomId = resolvedRoomId;
     const handleReadError = useCallback(() => {
         showToast({
             type: "error",
@@ -335,10 +336,10 @@ function ChatPageInner() {
         onError: handleReadError,
     });
 
-    usePageTitle(activeRoomData?.name ?? tCommon("nav.chat"));
+    usePageTitle(resolvedRoom?.name ?? tCommon("nav.chat"));
 
     const callerParticipant =
-        incomingCall && activeRoomData
+        incomingCall && resolvedRoom
             ? rooms
                   .find((r) => r._id === incomingCall.roomId)
                   ?.participants.find((p) => p._id === incomingCall.callerId)
@@ -348,8 +349,8 @@ function ChatPageInner() {
     const callerAvatar = callerParticipant?.avatar;
 
     const otherUser =
-        activeRoomData?.type === "direct"
-            ? activeRoomData.participants.find((p) => p._id !== user?._id)
+        resolvedRoom?.type === "direct"
+            ? resolvedRoom.participants.find((p) => p._id !== user?._id)
             : null;
 
     return (
@@ -358,7 +359,7 @@ function ChatPageInner() {
             <div className="flex flex-1 min-h-0 min-w-0">
                 <Sidebar
                     rooms={rooms}
-                    activeRoom={activeRoom}
+                    activeRoom={resolvedRoomId}
                     onSelectRoom={handleSelectRoom}
                     onConversationCreated={handleConversationCreated}
                     onGroupCreated={handleGroupCreated}
@@ -384,26 +385,26 @@ function ChatPageInner() {
                             {t("common:actions.retry")}
                         </button>
                     </div>
-                ) : activeRoomData ? (
+                ) : resolvedRoom ? (
                     <WebRTCStateContext.Provider value={webrtcState}>
                         <ChatWindow
-                            key={activeRoom}
-                            roomId={activeRoomData._id}
-                            roomName={activeRoomData.name}
-                            roomDescription={activeRoomData.description}
-                            roomType={activeRoomData.type}
-                            participants={activeRoomData.participants}
-                            admins={activeRoomData.admins ?? []}
-                            avatar={activeRoomData.avatar ?? ""}
-                            createdBy={activeRoomData.createdBy ?? null}
-                            visibility={activeRoomData.visibility}
+                            key={resolvedRoomId}
+                            roomId={resolvedRoom._id}
+                            roomName={resolvedRoom.name}
+                            roomDescription={resolvedRoom.description}
+                            roomType={resolvedRoom.type}
+                            participants={resolvedRoom.participants}
+                            admins={resolvedRoom.admins ?? []}
+                            avatar={resolvedRoom.avatar ?? ""}
+                            createdBy={resolvedRoom.createdBy ?? null}
+                            visibility={resolvedRoom.visibility}
                             onRoomUpdated={handleGroupUpdated}
                             onRoomDeleted={handleDeleteRoom}
                             onRoomLeft={handleLeaveRoom}
                             onOpenSidebar={() => setSidebarOpen(true)}
                             highlightMessageId={highlightMessageId}
                             initialPinnedMessageIds={(
-                                activeRoomData.pinnedMessages ?? []
+                                resolvedRoom.pinnedMessages ?? []
                             ).map((p) => String(p.message))}
                             onWebRTCState={setWebrtcState}
                         />
@@ -424,7 +425,7 @@ function ChatPageInner() {
                             rooms={rooms}
                             roomsLoading={roomsLoading}
                             roomsError={roomsError}
-                            activeRoomData={activeRoomData}
+                            activeRoomData={resolvedRoom}
                             user={user}
                         />
                         <SuggestedUsers
