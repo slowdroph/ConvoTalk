@@ -16,7 +16,10 @@ import i18n from "../../i18n";
 import type { RoomsContextType } from "../../contexts/RoomsContext";
 import type { Room, ConversationPreferencesPayload } from "../../types";
 
-const { toastMock } = vi.hoisted(() => ({ toastMock: vi.fn() }));
+const { toastMock, useNotificationsMock } = vi.hoisted(() => ({
+    toastMock: vi.fn(),
+    useNotificationsMock: vi.fn(),
+}));
 
 const socketHandlers = new Map<
     string,
@@ -57,7 +60,7 @@ vi.mock("../../hooks/useSocket", () => ({
 }));
 
 vi.mock("../../hooks/useNotifications", () => ({
-    useNotifications: () => {},
+    useNotifications: useNotificationsMock,
 }));
 
 vi.mock("../../contexts/ToastContext", () => ({
@@ -364,6 +367,7 @@ describe("ChatPage", () => {
     beforeEach(() => {
         socketHandlers.clear();
         toastMock.mockReset();
+        useNotificationsMock.mockReset();
         locationHistory = [];
         apiGetMock.mockReset();
         apiPostMock.mockReset();
@@ -407,6 +411,7 @@ describe("ChatPage", () => {
             "caique|Nadson Oliveira",
         );
         expect(apiGetMock).toHaveBeenCalledTimes(2);
+        expect(useNotificationsMock).not.toHaveBeenCalled();
     });
 
     it("abre a conversa criada fora do cache mesmo com efeitos duplicados", async () => {

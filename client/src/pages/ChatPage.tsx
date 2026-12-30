@@ -15,7 +15,6 @@ import { useSocket } from "../hooks/useSocket";
 import { useAuth } from "../hooks/useAuth";
 import { useToast } from "../contexts/ToastContext";
 import { useRooms } from "../hooks/useRooms";
-import { useNotifications } from "../hooks/useNotifications";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
 import { useMediaQuery } from "../hooks/useMediaQuery";
@@ -78,8 +77,6 @@ function ChatPageInner() {
     const { showToast } = useToast();
     const { incomingCall, setIncomingCall, setPendingAcceptedCall } =
         useIncomingCall();
-
-    useNotifications(socket, user, resolvedRoomId);
 
     useEffect(() => {
         if (!connected || !navigator.onLine || !socket) return;

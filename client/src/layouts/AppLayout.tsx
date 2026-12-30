@@ -7,6 +7,7 @@ import VerificationBanner from "../components/Auth/VerificationBanner";
 import { RoomsProvider } from "../providers/RoomsProvider";
 import { FriendsProvider } from "../providers/FriendsProvider";
 import { BottomNavProvider } from "../providers/BottomNavProvider";
+import NotificationBridge from "../features/notifications/NotificationBridge";
 import { useBottomNav } from "../hooks/useBottomNav";
 
 const NAV_HEIGHT = "calc(4rem + env(safe-area-inset-bottom))";
@@ -49,6 +50,7 @@ function AppShell() {
 export default function AppLayout() {
     return (
         <RoomsProvider>
+            <NotificationBridge />
             <FriendsProvider>
                 <BottomNavProvider>
                     <AppShell />
