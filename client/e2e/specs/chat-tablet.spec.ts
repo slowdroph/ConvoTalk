@@ -37,7 +37,8 @@ test.describe("tablet chat layout", () => {
         await expect(
             drawer
                 .getByRole("listitem")
-                .getByRole("button", { name: /Sala E2E/i }),
+                .locator('button:not([aria-haspopup="menu"])')
+                .filter({ hasText: /Sala E2E/i }),
         ).toBeVisible();
 
         await page.keyboard.press("Escape");

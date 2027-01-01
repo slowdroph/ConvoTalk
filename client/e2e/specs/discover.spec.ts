@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { login } from "../helpers";
+import { apiDeleteRoom, apiLogin, login } from "../helpers";
 
 function statusWithText(page: Page, text: string) {
     return page.locator('[role="status"]').filter({ hasText: text });
@@ -11,48 +11,68 @@ test.describe("ConvoTalk E2E — discover and groups", () => {
     }) => {
         await login(page, "alice@e2e.com", "senha123");
 
-        await page.goto("/discover?q=Bob");
-        await expect(
-            page.getByRole("heading", { level: 1, name: "Discover people" }),
-        ).toBeVisible({ timeout: 10_000 });
-        await expect(page).toHaveTitle("Discover people | ConvoTalk");
+        let createdDirectRoomId: string | null = null;
+        try {
+            await page.goto("/discover?q=Bob");
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Discover people" }),
+            ).toBeVisible({ timeout: 10_000 });
+            await expect(page).toHaveTitle("Discover people | ConvoTalk");
 
-        const bob = page
-            .locator("article")
-            .filter({ hasText: "Bob E2E" })
-            .first();
-        await expect(bob).toBeVisible({ timeout: 10_000 });
+            const bob = page
+                .locator("article")
+                .filter({ hasText: "Bob E2E" })
+                .first();
+            await expect(bob).toBeVisible({ timeout: 10_000 });
 
-        const profileLink = bob.getByRole("link", {
-            name: "View Bob E2E's profile",
-        });
-        const chat = bob.getByRole("button", { name: "Chat", exact: true });
-        const friendship = bob.getByRole("button", {
-            name: "Remove friend",
-            exact: true,
-        });
+            const profileLink = bob.getByRole("link", {
+                name: "View Bob E2E's profile",
+            });
+            const chat = bob.getByRole("button", {
+                name: "Chat",
+                exact: true,
+            });
+            const friendship = bob.getByRole("button", {
+                name: "Remove friend",
+                exact: true,
+            });
 
-        await expect(profileLink).toBeVisible();
-        await expect(chat).toBeVisible();
-        await expect(friendship).toBeVisible();
-        await expect(bob.getByText("View profile", { exact: true })).toHaveCount(
-            0,
-        );
-        await expect(bob.locator("a button, button a")).toHaveCount(0);
+            await expect(profileLink).toBeVisible();
+            await expect(chat).toBeVisible();
+            await expect(friendship).toBeVisible();
+            await expect(
+                bob.getByText("View profile", { exact: true }),
+            ).toHaveCount(0);
+            await expect(bob.locator("a button, button a")).toHaveCount(0);
 
-        await chat.click();
-        await expect(page).toHaveURL(/\/chat\//, { timeout: 10_000 });
+            await chat.click();
+            await expect(page).toHaveURL(/\/chat\/[^/]+$/, {
+                timeout: 10_000,
+            });
+            createdDirectRoomId = page.url().split("/").pop() ?? null;
 
-        await page.goBack();
-        await expect(page).toHaveURL(/\/discover\?q=Bob$/);
-        await expect(page.getByLabel("Search people")).toHaveValue("Bob");
-        await expect(bob).toBeVisible({ timeout: 10_000 });
+            await page.goBack();
+            await expect(page).toHaveURL(/\/discover\?q=Bob$/);
+            await expect(page.getByLabel("Search people")).toHaveValue("Bob");
+            await expect(bob).toBeVisible({ timeout: 10_000 });
 
-        await page.goto("/discover/groups");
-        await expect(
-            page.getByRole("heading", { level: 1, name: "Discover groups" }),
-        ).toBeVisible({ timeout: 10_000 });
-        await expect(page).toHaveTitle("Discover groups | ConvoTalk");
+            await page.goto("/discover/groups");
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Discover groups" }),
+            ).toBeVisible({ timeout: 10_000 });
+            await expect(page).toHaveTitle("Discover groups | ConvoTalk");
+        } finally {
+            if (createdDirectRoomId) {
+                for (const email of ["alice@e2e.com", "bob@e2e.com"]) {
+                    try {
+                        const session = await apiLogin(email, "senha123");
+                        await apiDeleteRoom(session.token, createdDirectRoomId);
+                    } catch {
+                        // Best-effort cleanup keeps later specs isolated.
+                    }
+                }
+            }
+        }
     });
 
     test("shows filtered and unfiltered People empty states with the allowed action", async ({
@@ -116,45 +136,61 @@ test.describe("ConvoTalk E2E — discover and groups", () => {
         page,
     }) => {
         await login(page, "alice@e2e.com", "senha123");
-        await page.goto("/discover/groups");
-        await expect(
-            page.getByRole("heading", { level: 1, name: "Discover groups" }),
-        ).toBeVisible({ timeout: 10_000 });
 
-        const empty = statusWithText(page, "No public groups yet");
-        await expect(empty).toBeVisible({ timeout: 10_000 });
-        await expect(empty.getByRole("button")).toHaveCount(1);
-        await expect(
-            empty.getByRole("link", { name: "Discover people" }),
-        ).toHaveAttribute("href", "/discover");
-        await expect(
-            empty.getByRole("button", { name: "Clear filters" }),
-        ).toHaveCount(0);
+        let createdGroupId: string | null = null;
+        try {
+            await page.goto("/discover/groups");
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Discover groups" }),
+            ).toBeVisible({ timeout: 10_000 });
 
-        const createTrigger = empty.getByRole("button", {
-            name: "Create group",
-        });
-        await createTrigger.click();
+            const empty = statusWithText(page, "No public groups yet");
+            await expect(empty).toBeVisible({ timeout: 10_000 });
+            await expect(empty.getByRole("button")).toHaveCount(1);
+            await expect(
+                empty.getByRole("link", { name: "Discover people" }),
+            ).toHaveAttribute("href", "/discover");
+            await expect(
+                empty.getByRole("button", { name: "Clear filters" }),
+            ).toHaveCount(0);
 
-        const dialog = page.getByRole("dialog", { name: "Create group" });
-        await expect(dialog).toBeVisible();
-        await dialog.getByRole("button", { name: "Cancel" }).click();
-        await expect(dialog).toBeHidden();
-        await expect(createTrigger).toBeFocused();
+            const createTrigger = empty.getByRole("button", {
+                name: "Create group",
+            });
+            await createTrigger.click();
 
-        await createTrigger.click();
-        await expect(dialog).toBeVisible();
-        const groupName = `Equipe E2E ${Date.now()}`;
-        await dialog.getByLabel("Group name").fill(groupName);
-        await dialog.getByRole("button", { name: "Create group" }).click();
+            const dialog = page.getByRole("dialog", { name: "Create group" });
+            await expect(dialog).toBeVisible();
+            await dialog.getByRole("button", { name: "Cancel" }).click();
+            await expect(dialog).toBeHidden();
+            await expect(createTrigger).toBeFocused();
 
-        await expect(page).toHaveURL(/\/chat\//, { timeout: 10_000 });
-        await expect(
-            page.getByRole("listitem").filter({ hasText: groupName }).first(),
-        ).toBeVisible({ timeout: 10_000 });
+            await createTrigger.click();
+            await expect(dialog).toBeVisible();
+            const groupName = `Equipe E2E ${Date.now()}`;
+            await dialog.getByLabel("Group name").fill(groupName);
+            await dialog.getByRole("button", { name: "Create group" }).click();
 
-        await page.goBack();
-        await expect(page).toHaveURL(/\/discover\/groups$/);
+            await expect(page).toHaveURL(/\/chat\/[^/]+$/, {
+                timeout: 10_000,
+            });
+            createdGroupId = page.url().split("/").pop() ?? null;
+            await expect(
+                page.getByRole("listitem").filter({ hasText: groupName }).first(),
+            ).toBeVisible({ timeout: 10_000 });
+
+            await page.goBack();
+            await expect(page).toHaveURL(/\/discover\/groups$/);
+        } finally {
+            if (createdGroupId) {
+                try {
+                    const session = await apiLogin("alice@e2e.com", "senha123");
+                    await apiDeleteRoom(session.token, createdGroupId);
+                } catch {
+                    // Best-effort cleanup keeps later specs isolated.
+                }
+            }
+        }
     });
 
     test("shows only Clear filters for a filtered Groups empty state", async ({

@@ -48,6 +48,23 @@ async function seed(): Promise<void> {
         }),
     ]);
 
+    await Promise.all(
+        [
+            ["Wren E2E", "wren@e2e.com"],
+            ["Xena E2E", "xena@e2e.com"],
+            ["Yuri E2E", "yuri@e2e.com"],
+            ["Zara E2E", "zara@e2e.com"],
+        ].map(([name, email]) =>
+            User.create({
+                name,
+                email,
+                publicId: generatePublicId(),
+                password: hashedPassword,
+                verified: true,
+            }),
+        ),
+    );
+
     const [userLow, userHigh] = [alice._id.toString(), bob._id.toString()].sort();
     await Friendship.create({
         userLow,

@@ -19,6 +19,7 @@ const marketingRoutes = [
 ];
 
 async function useTheme(page: Page, theme: (typeof themes)[number]) {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript((value) => {
         window.localStorage.setItem("convo-talk-theme", value);
     }, theme);
@@ -447,7 +448,11 @@ for (const theme of themes) {
             await useTheme(page, theme);
             await login(page, "alice@e2e.com", "senha123");
 
-            const trigger = page.locator('button[aria-haspopup="menu"]').first();
+            const trigger = page
+                .locator(
+                    'button[aria-haspopup="menu"]:not([aria-label^="Conversation actions"])',
+                )
+                .first();
             await expect(trigger).toBeVisible({ timeout: 10_000 });
             await trigger.click();
             await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -636,6 +641,10 @@ for (const theme of themes) {
         }) => {
             await useTheme(page, theme);
             await page.goto("/this-does-not-exist");
+            await expect(page.locator("html")).toHaveAttribute(
+                "data-theme",
+                theme,
+            );
             await expect(
                 page.getByRole("heading", {
                     level: 1,

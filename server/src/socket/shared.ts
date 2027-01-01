@@ -248,7 +248,11 @@ export async function triggerMentionNotifications(
                     io.to(socketId).emit("mention:new", {
                         messageId: String(message._id),
                         roomId,
-                        sender: senderInfo,
+                        sender: {
+                            _id: senderId,
+                            name: senderInfo.name,
+                            avatar: senderInfo.avatar,
+                        },
                         content: message.content,
                         createdAt: message.createdAt.toISOString(),
                     });

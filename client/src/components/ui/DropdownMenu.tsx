@@ -74,6 +74,9 @@ export default function DropdownMenu({
 }: DropdownMenuProps) {
     const [open, setOpen] = useState(false);
     const [position, setPosition] = useState<MenuPosition | null>(null);
+    const [modalContainer, setModalContainer] = useState<HTMLElement | null>(
+        null,
+    );
     const anchorRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
@@ -112,6 +115,23 @@ export default function DropdownMenu({
                     : Math.min(Math.max(VIEWPORT_MARGIN, top), maxTop);
         }
         top = Math.min(Math.max(VIEWPORT_MARGIN, top), maxTop);
+
+        if (
+            panel.parentElement &&
+            panel.parentElement !== document.body &&
+            panel.offsetParent instanceof HTMLElement
+        ) {
+            const offsetParent = panel.offsetParent;
+            const parentRect = offsetParent.getBoundingClientRect();
+            left -=
+                parentRect.left +
+                offsetParent.clientLeft -
+                offsetParent.scrollLeft;
+            top -=
+                parentRect.top +
+                offsetParent.clientTop -
+                offsetParent.scrollTop;
+        }
 
         setPosition((current) =>
             current && current.top === top && current.left === left
@@ -216,6 +236,11 @@ export default function DropdownMenu({
 
     const openMenu = (focus: "first" | "last") => {
         focusOnOpenRef.current = focus;
+        setModalContainer(
+            triggerRef.current?.closest<HTMLElement>(
+                '[role="dialog"][aria-modal="true"]',
+            ) ?? null,
+        );
         setPosition(null);
         setOpen(true);
     };
@@ -272,6 +297,11 @@ export default function DropdownMenu({
         }
     };
 
+    const portalTarget =
+        typeof document !== "undefined"
+            ? modalContainer ?? document.body
+            : null;
+
     return (
         <div ref={anchorRef} className="relative flex items-center">
             {trigger({
@@ -284,6 +314,7 @@ export default function DropdownMenu({
             })}
             {open &&
                 typeof document !== "undefined" &&
+                portalTarget &&
                 createPortal(
                     <div
                         ref={panelRef}
@@ -298,11 +329,13 @@ export default function DropdownMenu({
                             left: position?.left ?? 0,
                             visibility: position ? "visible" : "hidden",
                         }}
-                        className={`fixed z-[100] w-64 max-w-[calc(100vw-1.5rem)] max-h-[70vh] overflow-y-auto custom-scrollbar rounded-2xl border border-outline-variant bg-surface-container-high/95 shadow-2xl backdrop-blur-md p-1.5 animate-popIn outline-none ${className}`}
+                        className={`${
+                            modalContainer ? "absolute" : "fixed"
+                        } z-[100] w-64 max-w-[calc(100vw-1.5rem)] max-h-[70vh] overflow-y-auto custom-scrollbar rounded-2xl border border-outline-variant bg-surface-container-high/95 shadow-2xl backdrop-blur-md p-1.5 animate-popIn outline-none transition-none ${className}`}
                     >
                         {children}
                     </div>,
-                    document.body,
+                    portalTarget,
                 )}
         </div>
     );

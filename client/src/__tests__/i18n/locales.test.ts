@@ -5,6 +5,71 @@ import i18n, { NAMESPACES, resources } from "../../i18n";
 const BASE_LANGUAGE = "en" as const;
 const TARGET_LANGUAGES = ["en", "es", "pt-BR", "fr"] as const;
 
+const WS3_CHAT_KEYS = [
+    "sidebar.sections.archived",
+    "sidebar.archived.entryAria",
+    "sidebar.archived.entryAriaUnread",
+    "sidebar.archived.unreadHint",
+    "sidebar.archived.back",
+    "sidebar.archived.empty",
+    "sidebar.actions.menuFor",
+    "sidebar.actions.pin",
+    "sidebar.actions.unpin",
+    "sidebar.actions.mute",
+    "sidebar.actions.unmute",
+    "sidebar.actions.markUnread",
+    "sidebar.actions.archive",
+    "sidebar.actions.unarchive",
+    "sidebar.cues.pinned",
+    "sidebar.cues.muted",
+    "sidebar.cues.manualUnread",
+    "sidebar.feedback.pinSuccess",
+    "sidebar.feedback.unpinSuccess",
+    "sidebar.feedback.muteSuccess",
+    "sidebar.feedback.unmuteSuccess",
+    "sidebar.feedback.markUnreadSuccess",
+    "sidebar.feedback.archiveSuccess",
+    "sidebar.feedback.unarchiveSuccess",
+    "sidebar.feedback.deleteSuccess",
+    "sidebar.feedback.leaveSuccess",
+    "sidebar.feedback.preferenceError",
+    "sidebar.feedback.unreadError",
+    "sidebar.feedback.archiveError",
+    "notifications.mentionTitle",
+    "readSync.error",
+] as const;
+
+const WS3_LONG_COPY_KEYS = [
+    "sidebar.archived.entryAriaUnread",
+    "sidebar.archived.unreadHint",
+    "sidebar.feedback.preferenceError",
+    "sidebar.feedback.unreadError",
+    "sidebar.feedback.archiveError",
+    "readSync.error",
+] as const;
+
+const PLURAL_STEMS = [
+    "nav.unread",
+    "sidebar.badge.unread",
+    "sidebar.badge.mentions",
+    "group.memberCount",
+    "suggestions.userCount",
+    "newConversation.resultCount",
+    "newConversation.participantCount",
+    "sidebar.active",
+    "createGroup.selected",
+] as const;
+
+const DISTINCT_PLURAL_STEMS = [
+    "nav.unread",
+    "sidebar.badge.unread",
+    "sidebar.badge.mentions",
+    "group.memberCount",
+    "suggestions.userCount",
+    "newConversation.resultCount",
+    "newConversation.participantCount",
+] as const;
+
 function flattenKeys(value: unknown, prefix = ""): string[] {
     if (Array.isArray(value)) {
         return value.flatMap((item, index) =>
@@ -50,11 +115,15 @@ function placeholders(value: string): string[] {
         .sort();
 }
 
+function flattenObject(value: unknown, prefix = ""): Record<string, string> {
+    return flattenValues(value, prefix);
+}
+
 describe("catalog coverage", () => {
     it("translates every profile interest in all languages", () => {
         const ids = INTEREST_OPTIONS.map((option) => option.id).sort();
 
-        for (const language of ["pt-BR", "en", "es", "fr"] as const) {
+        for (const language of TARGET_LANGUAGES) {
             expect(
                 Object.keys(resources[language].profile.interests).sort(),
                 language,
@@ -64,28 +133,59 @@ describe("catalog coverage", () => {
 });
 
 describe("pluralized keys", () => {
-    it.each(["en", "es", "pt-BR", "fr"] as const)(
-        "resolves singular and plural unread conversation labels in %s",
+    it.each(TARGET_LANGUAGES)(
+        "provides both English plural forms and resolves them in %s",
         (language) => {
-            const nav = resources[language].common.nav;
-            expect(nav.unread_one).toContain("{{count}}");
-            expect(nav.unread_other).toContain("{{count}}");
-            expect(nav.unread_one).not.toBe(nav.unread_other);
+            const common = resources[language].common;
+            expect(common.nav.unread_one).toContain("{{count}}");
+            expect(common.nav.unread_other).toContain("{{count}}");
+            expect(common.nav.unread_one).not.toBe(
+                common.nav.unread_other,
+            );
 
-            const t = i18n.getFixedT(language, "common");
-            expect(t("nav.unread", { count: 1 })).toBe(
-                t("nav.unread_one", { count: 1 }),
+            const chat = flattenObject(resources[language].chat);
+            const commonFlat = flattenObject(resources[language].common);
+            const all = { ...chat, ...commonFlat };
+            for (const stem of PLURAL_STEMS) {
+                expect(all[`${stem}_one`], `${language}:${stem}_one`).toContain(
+                    "{{count}}",
+                );
+                expect(
+                    all[`${stem}_other`],
+                    `${language}:${stem}_other`,
+                ).toContain("{{count}}");
+            }
+
+            const tCommon = i18n.getFixedT(language, "common");
+            expect(tCommon("nav.unread", { count: 1 })).toBe(
+                tCommon("nav.unread_one", { count: 1 }),
             );
-            expect(t("nav.unread", { count: 2 })).toBe(
-                t("nav.unread_other", { count: 2 }),
+            expect(tCommon("nav.unread", { count: 2 })).toBe(
+                tCommon("nav.unread_other", { count: 2 }),
             );
+        },
+    );
+
+    it.each(TARGET_LANGUAGES)(
+        "uses distinct singular and plural copy for countable labels in %s",
+        (language) => {
+            const all = {
+                ...flattenObject(resources[language].chat),
+                ...flattenObject(resources[language].common),
+            };
+            for (const stem of DISTINCT_PLURAL_STEMS) {
+                expect(
+                    all[`${stem}_one`],
+                    `${language}:${stem}_one`,
+                ).not.toBe(all[`${stem}_other`]);
+            }
         },
     );
 });
 
 describe("translation catalogs", () => {
     for (const namespace of NAMESPACES) {
-        it(`keeps key parity for namespace "${namespace}"`, () => {
+        it(`keeps key parity for namespace "${namespace}" across all four locales`, () => {
             const base = flattenKeys(
                 resources[BASE_LANGUAGE][namespace],
             ).sort();
@@ -95,9 +195,10 @@ describe("translation catalogs", () => {
                 const keys = flattenKeys(resources[language][namespace]).sort();
                 expect(keys, `${language}/${namespace}`).toEqual(base);
             }
+            expect(TARGET_LANGUAGES).toContain("pt-BR");
         });
 
-        it(`keeps interpolation parity for namespace "${namespace}"`, () => {
+        it(`keeps interpolation parity for namespace "${namespace}" across all four locales`, () => {
             const base = flattenValues(resources[BASE_LANGUAGE][namespace]);
 
             for (const language of TARGET_LANGUAGES) {
@@ -111,7 +212,7 @@ describe("translation catalogs", () => {
             }
         });
 
-        it(`has no empty values in namespace "${namespace}"`, () => {
+        it(`has no empty values in namespace "${namespace}" across all four locales`, () => {
             for (const language of TARGET_LANGUAGES) {
                 const values = flattenValues(resources[language][namespace]);
                 for (const [key, value] of Object.entries(values)) {
@@ -123,4 +224,36 @@ describe("translation catalogs", () => {
             }
         });
     }
+});
+
+describe("WS3 conversation copy", () => {
+    it.each(TARGET_LANGUAGES)(
+        "contains every WS3 conversation key in %s",
+        (language) => {
+            const chat = flattenObject(resources[language].chat);
+            for (const key of WS3_CHAT_KEYS) {
+                expect(chat[key], `${language}/chat:${key}`).toBeTruthy();
+            }
+        },
+    );
+
+    it.each(TARGET_LANGUAGES)(
+        "keeps long WS3 conversation copy within the layout guard in %s",
+        (language) => {
+            const chat = flattenObject(resources[language].chat);
+            for (const key of WS3_LONG_COPY_KEYS) {
+                expect(
+                    chat[key].length,
+                    `${language}/chat:${key} length`,
+                ).toBeLessThanOrEqual(160);
+            }
+
+            const tChat = i18n.getFixedT(language, "chat");
+            const entry = tChat("sidebar.archived.entryAriaUnread", {
+                count: 12,
+            });
+            expect(entry).toContain("12");
+            expect(entry.length).toBeLessThanOrEqual(170);
+        },
+    );
 });

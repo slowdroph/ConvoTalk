@@ -174,6 +174,12 @@ function handleDocumentKeyDown(event: KeyboardEvent) {
 
     if (event.key === "Escape") {
         if (event.defaultPrevented) return;
+        if (
+            event.target instanceof Element &&
+            event.target.closest('[role="menu"]')
+        ) {
+            return;
+        }
         event.preventDefault();
         event.stopPropagation();
         top.onEscape();

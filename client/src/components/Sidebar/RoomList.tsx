@@ -116,24 +116,66 @@ export default function RoomList({
     }, [showArchived, archived.length]);
 
     useEffect(() => {
-        const intent = focusIntentRef.current;
-        if (!intent) return;
-        focusIntentRef.current = null;
-        let target: HTMLElement | null = null;
-        if (intent.kind === "row") {
-            target = rowButtonsRef.current.get(intent.roomId) ?? null;
-        } else if (intent.kind === "trigger") {
-            target =
-                triggerButtonsRef.current.get(intent.roomId) ??
-                rowButtonsRef.current.get(intent.roomId) ??
-                null;
-        } else if (intent.kind === "back") {
-            target = backButtonRef.current;
-        } else if (intent.kind === "archivedEntry") {
-            target = archivedEntryRef.current;
+        let cancelled = false;
+        let frame: number | null = null;
+        let timer: ReturnType<typeof setTimeout> | null = null;
+
+        function scheduleRetry() {
+            if (cancelled) return;
+            if (typeof requestAnimationFrame === "function") {
+                frame = requestAnimationFrame(attemptFocus);
+            } else {
+                timer = setTimeout(attemptFocus, 0);
+            }
         }
-        if (!target) target = listHeadingRef.current;
-        target?.focus({ preventScroll: true });
+
+        const resolveTarget = (intent: FocusIntent): HTMLElement | null => {
+            if (intent.kind === "row") {
+                return rowButtonsRef.current.get(intent.roomId) ?? null;
+            }
+            if (intent.kind === "trigger") {
+                return (
+                    triggerButtonsRef.current.get(intent.roomId) ??
+                    rowButtonsRef.current.get(intent.roomId) ??
+                    null
+                );
+            }
+            if (intent.kind === "back") return backButtonRef.current;
+            if (intent.kind === "archivedEntry") {
+                return archivedEntryRef.current;
+            }
+            return listHeadingRef.current;
+        };
+
+        function attemptFocus() {
+            if (cancelled) return;
+            const intent = focusIntentRef.current;
+            if (!intent) return;
+            const target = resolveTarget(intent) ?? listHeadingRef.current;
+            if (!target || target.closest("[inert]")) {
+                scheduleRetry();
+                return;
+            }
+            target.focus({ preventScroll: true });
+            if (document.activeElement === target) {
+                focusIntentRef.current = null;
+            } else {
+                scheduleRetry();
+            }
+        }
+
+        attemptFocus();
+
+        return () => {
+            cancelled = true;
+            if (
+                frame !== null &&
+                typeof cancelAnimationFrame === "function"
+            ) {
+                cancelAnimationFrame(frame);
+            }
+            if (timer !== null) clearTimeout(timer);
+        };
     }, [focusRequest, rooms, showArchived]);
 
     useEffect(() => {
