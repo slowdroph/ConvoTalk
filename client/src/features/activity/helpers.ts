@@ -24,7 +24,8 @@ function itemNoun(count: number): string {
 }
 
 export function getActivityBadge(state: ActivityBadgeState): ActivityBadgeModel {
-    const stale = state.countStatus === "stale";
+    const stale =
+        state.countStatus === "stale" || state.countStatus === "reconciling";
     const count = state.unreadCount;
 
     if (count === null || !Number.isFinite(count) || count <= 0) {

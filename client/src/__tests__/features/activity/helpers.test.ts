@@ -96,6 +96,61 @@ describe("activity badge helper", () => {
         expect(badge.stale).toBe(true);
     });
 
+    it("mantém a contagem exata preservada como stale durante reconciliação", () => {
+        const badge = getActivityBadge({
+            unreadCount: 3,
+            unreadCountComplete: true,
+            countStatus: "reconciling",
+        });
+
+        expect(badge.kind).toBe("exact");
+        expect(badge.showNumber).toBe(true);
+        expect(badge.displayText).toBe("3");
+        expect(badge.complete).toBe(true);
+        expect(badge.stale).toBe(true);
+    });
+
+    it("mantém o limite inferior preservado como stale durante reconciliação", () => {
+        const badge = getActivityBadge({
+            unreadCount: 500,
+            unreadCountComplete: false,
+            countStatus: "reconciling",
+        });
+
+        expect(badge.kind).toBe("lower-bound");
+        expect(badge.showNumber).toBe(true);
+        expect(badge.displayText).toBe("500+");
+        expect(badge.complete).toBe(false);
+        expect(badge.stale).toBe(true);
+    });
+
+    it("não fabrica contagem nem dot para count null durante reconciliação", () => {
+        const badge = getActivityBadge({
+            unreadCount: null,
+            unreadCountComplete: false,
+            countStatus: "reconciling",
+        });
+
+        expect(badge.kind).toBe("none");
+        expect(badge.showNumber).toBe(false);
+        expect(badge.showDot).toBe(false);
+        expect(badge.displayText).toBeNull();
+        expect(badge.accessibleLabel).toBeNull();
+        expect(badge.stale).toBe(true);
+    });
+
+    it("restaura a apresentação normal quando a contagem é confirmada", () => {
+        const badge = getActivityBadge({
+            unreadCount: 3,
+            unreadCountComplete: true,
+            countStatus: "confirmed",
+        });
+
+        expect(badge.kind).toBe("exact");
+        expect(badge.displayText).toBe("3");
+        expect(badge.stale).toBe(false);
+    });
+
     it("usa singular para uma atividade", () => {
         const exact = getActivityBadge({
             unreadCount: 1,
