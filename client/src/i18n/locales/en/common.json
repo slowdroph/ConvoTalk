@@ -22,6 +22,8 @@
         "friendsShort": "Friends",
         "profile": "Profile",
         "profileShort": "Profile",
+        "activity": "Activity",
+        "activityShort": "Activity",
         "settings": "Settings",
         "settingsShort": "Settings",
         "logout": "Log out",

@@ -42,6 +42,7 @@ const FeedPage = lazy(() => import("./pages/FeedPage"));
 const DiscoverPage = lazy(() => import("./pages/DiscoverPage"));
 const DiscoverGroupsPage = lazy(() => import("./pages/DiscoverGroupsPage"));
 const FriendsPage = lazy(() => import("./pages/FriendsPage"));
+const ActivityPage = lazy(() => import("./pages/ActivityPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const ProfileEditPage = lazy(() => import("./pages/ProfileEditPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
@@ -189,6 +190,10 @@ export default function App() {
                                         <ChatPage />
                                     </Suspense>
                                 }
+                            />
+                            <Route
+                                path="/activity"
+                                element={page(<ActivityPage />)}
                             />
                             <Route path="/feed" element={page(<FeedPage />)} />
                             <Route

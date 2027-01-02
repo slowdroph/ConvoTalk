@@ -7,6 +7,7 @@ import api from "../../services/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useModalDialog } from "../../hooks/useModalDialog";
+import ActivityUtilityLink from "../../features/activity/components/ActivityUtilityLink";
 import type { Room } from "../../types";
 
 interface SearchResult {
@@ -139,27 +140,32 @@ export default function Sidebar({
                         <span className="text-sm font-semibold text-on-surface ">
                             {t("sidebar.title")}
                         </span>
-                        <button
-                            type="button"
-                            onClick={handleClose}
-                            aria-label={t("sidebar.closeAria")}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface   "
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-5 w-5"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
+                        <div className="flex flex-row-reverse items-center gap-1">
+                            <button
+                                type="button"
+                                onClick={handleClose}
+                                aria-label={t("sidebar.closeAria")}
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface   "
                             >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M6 18L18 6M6 6l12 12"
-                                />
-                            </svg>
-                        </button>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-5 w-5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                            </button>
+                            {drawerOpen && (
+                                <ActivityUtilityLink variant="icon" />
+                            )}
+                        </div>
                     </div>
                 )}
                 <div className="p-3.5 space-y-3 border-b border-outline-variant">

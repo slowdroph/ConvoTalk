@@ -1,0 +1,77 @@
+{
+    "title": "Activité",
+    "subtitle": "Mentions, réponses, demandes d'ami, ajouts à un groupe et appels manqués au même endroit.",
+    "list": {
+        "aria": "Liste d'activité"
+    },
+    "filters": {
+        "aria": "Filtres d'activité",
+        "all": "Tout",
+        "unread": "Non lues"
+    },
+    "actions": {
+        "markAllRead": "Tout marquer comme lu",
+        "markingAllRead": "Marquage de tout comme lu...",
+        "loadMore": "Charger plus",
+        "loadingMore": "Chargement...",
+        "newActivity": "Nouvelle activité",
+        "retry": "Réessayer",
+        "viewChats": "Aller aux discussions",
+        "viewAll": "Voir toute l'activité"
+    },
+    "states": {
+        "loading": "Chargement de l'activité...",
+        "emptyAllTitle": "Aucune activité pour le moment",
+        "emptyAllDescription": "Les mentions, réponses, demandes d'ami et autres activités apparaîtront ici.",
+        "emptyUnreadTitle": "Vous êtes à jour",
+        "emptyUnreadDescription": "Aucune activité non lue pour le moment.",
+        "endOfList": "Vous avez atteint la fin de votre activité.",
+        "staleTitle": "Le décompte d'activité peut être obsolète",
+        "staleDescription": "Impossible d'actualiser votre décompte d'activité non lue. Réessayez.",
+        "staleRetry": "Actualiser"
+    },
+    "errors": {
+        "load": "Impossible de charger l'activité.",
+        "loadMore": "Impossible de charger plus d'activité.",
+        "markRead": "Impossible de marquer cette activité comme lue.",
+        "markAllRead": "Impossible de marquer toute l'activité comme lue."
+    },
+    "announce": {
+        "newItem": "{{actor}} a ajouté une nouvelle activité",
+        "newActivity": "Une nouvelle activité est disponible.",
+        "newActivityShown": "La nouvelle activité a été affichée en haut.",
+        "allRead": "Toute l'activité a été marquée comme lue."
+    },
+    "badge": {
+        "linkAria": "Activité",
+        "linkWithBadge": "Activité, {{badge}}",
+        "unread_one": "{{count}} élément d'activité non lu",
+        "unread_other": "{{count}} éléments d'activité non lus",
+        "lowerBound_one": "Au moins {{count}} élément d'activité non lu",
+        "lowerBound_other": "Au moins {{count}} éléments d'activité non lus",
+        "staleSuffix": " (décompte obsolète)"
+    },
+    "row": {
+        "someone": "Quelqu'un",
+        "unread": "Non lue",
+        "read": "Lue",
+        "context": {
+            "friends": "Demandes d'ami",
+            "videoCall": "Appel vidéo",
+            "audioCall": "Appel audio",
+            "call": "Appel",
+            "group": "Groupe",
+            "direct": "Message direct",
+            "conversation": "Discussion"
+        },
+        "sentences": {
+            "mention": "{{actor}} vous a mentionné dans {{room}}",
+            "reply": "{{actor}} a répondu à votre message dans {{room}}",
+            "friendRequest": "{{actor}} vous a envoyé une demande d'ami",
+            "groupAdded": "{{actor}} vous a ajouté à {{room}}",
+            "missedCallAudio": "{{actor}} a manqué un appel audio",
+            "missedCallVideo": "{{actor}} a manqué un appel vidéo",
+            "missedCall": "{{actor}} a manqué un appel"
+        }
+    }
+}

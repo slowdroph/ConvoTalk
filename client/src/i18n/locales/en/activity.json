@@ -1,0 +1,77 @@
+{
+    "title": "Activity",
+    "subtitle": "Mentions, replies, friend requests, group additions and missed calls in one place.",
+    "list": {
+        "aria": "Activity list"
+    },
+    "filters": {
+        "aria": "Activity filters",
+        "all": "All",
+        "unread": "Unread"
+    },
+    "actions": {
+        "markAllRead": "Mark all as read",
+        "markingAllRead": "Marking all as read...",
+        "loadMore": "Load more",
+        "loadingMore": "Loading...",
+        "newActivity": "New activity",
+        "retry": "Try again",
+        "viewChats": "Go to Chats",
+        "viewAll": "View all activity"
+    },
+    "states": {
+        "loading": "Loading activity...",
+        "emptyAllTitle": "No activity yet",
+        "emptyAllDescription": "Mentions, replies, friend requests and other activity will appear here.",
+        "emptyUnreadTitle": "You're all caught up",
+        "emptyUnreadDescription": "You have no unread activity right now.",
+        "endOfList": "You've reached the end of your activity.",
+        "staleTitle": "Activity count may be out of date",
+        "staleDescription": "We couldn't refresh your unread activity count. Try again.",
+        "staleRetry": "Refresh"
+    },
+    "errors": {
+        "load": "Could not load activity.",
+        "loadMore": "Could not load more activity.",
+        "markRead": "Could not mark this activity as read.",
+        "markAllRead": "Could not mark all activity as read."
+    },
+    "announce": {
+        "newItem": "{{actor}} added new activity",
+        "newActivity": "New activity available.",
+        "newActivityShown": "New activity shown at the top.",
+        "allRead": "All activity marked as read."
+    },
+    "badge": {
+        "linkAria": "Activity",
+        "linkWithBadge": "Activity, {{badge}}",
+        "unread_one": "{{count}} unread activity item",
+        "unread_other": "{{count}} unread activity items",
+        "lowerBound_one": "At least {{count}} unread activity item",
+        "lowerBound_other": "At least {{count}} unread activity items",
+        "staleSuffix": " (stale count)"
+    },
+    "row": {
+        "someone": "Someone",
+        "unread": "Unread",
+        "read": "Read",
+        "context": {
+            "friends": "Friend requests",
+            "videoCall": "Video call",
+            "audioCall": "Audio call",
+            "call": "Call",
+            "group": "Group",
+            "direct": "Direct message",
+            "conversation": "Conversation"
+        },
+        "sentences": {
+            "mention": "{{actor}} mentioned you in {{room}}",
+            "reply": "{{actor}} replied to your message in {{room}}",
+            "friendRequest": "{{actor}} sent you a friend request",
+            "groupAdded": "{{actor}} added you to {{room}}",
+            "missedCallAudio": "{{actor}} missed an audio call",
+            "missedCallVideo": "{{actor}} missed a video call",
+            "missedCall": "{{actor}} missed a call"
+        }
+    }
+}

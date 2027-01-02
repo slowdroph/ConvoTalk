@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { useRooms } from "../../hooks/useRooms";
 import { focusRingClasses } from "../ui/buttonStyles";
+import ActivityUtilityLink from "../../features/activity/components/ActivityUtilityLink";
 import {
     NAV_ITEMS,
     SETTINGS_ITEM,
@@ -107,6 +108,7 @@ export default function AppRail() {
             </div>
 
             <div className="flex w-full flex-col items-center gap-1 px-2">
+                <ActivityUtilityLink variant="rail" />
                 <RailLink item={SETTINGS_ITEM} />
                 <button
                     type="button"

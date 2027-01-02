@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "../../i18n";
 import ProfilePage from "../../pages/ProfilePage";
 import type { PublicProfile } from "../../types";
@@ -122,6 +122,36 @@ function renderProfile(path: string) {
     );
 }
 
+const originalMatchMedia = Object.getOwnPropertyDescriptor(
+    window,
+    "matchMedia",
+);
+
+function installMatchMedia(isDesktop: boolean) {
+    Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        writable: true,
+        value: vi.fn(() => ({
+            matches: isDesktop,
+            media: "(min-width: 1024px)",
+            onchange: null,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            dispatchEvent: vi.fn(),
+        })),
+    });
+}
+
+afterEach(() => {
+    if (originalMatchMedia) {
+        Object.defineProperty(window, "matchMedia", originalMatchMedia);
+    } else {
+        Reflect.deleteProperty(window, "matchMedia");
+    }
+});
+
 beforeEach(async () => {
     await act(async () => {
         await i18n.changeLanguage("en");
@@ -143,7 +173,7 @@ beforeEach(async () => {
 });
 
 describe("ProfilePage read-only view", () => {
-    it("shows canonical self as read-only with one Edit profile link, status shortcut, and single Settings row", () => {
+    it("shows canonical self as read-only with Edit profile, status shortcut, and separate Settings and Activity rows", () => {
         profileState.profile = makeProfile({ status: "Disponível" });
         const { container } = renderProfile("/profile");
 
@@ -169,6 +199,13 @@ describe("ProfilePage read-only view", () => {
         expect(screen.getByRole("link", { name: "Settings" })).toHaveAttribute(
             "href",
             "/settings",
+        );
+        expect(
+            screen.getAllByRole("link", { name: "Activity" }),
+        ).toHaveLength(1);
+        expect(screen.getByRole("link", { name: "Activity" })).toHaveAttribute(
+            "href",
+            "/activity",
         );
 
         expect(container.querySelector('input[type="file"]')).toBeNull();
@@ -216,7 +253,19 @@ describe("ProfilePage read-only view", () => {
         ).not.toBeInTheDocument();
     });
 
-    it("keeps own-ID /profile/:userId read-only without edit, status, or settings shortcuts", () => {
+    it("hides the below-lg Settings and Activity rows on desktop for canonical self", () => {
+        installMatchMedia(true);
+        renderProfile("/profile");
+
+        expect(
+            screen.queryByRole("link", { name: "Settings" }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("link", { name: "Activity" }),
+        ).not.toBeInTheDocument();
+    });
+
+    it("keeps own-ID /profile/:userId read-only without edit, status, settings, or activity shortcuts", () => {
         profileState.profile = makeProfile({ status: "Disponível" });
         const { container } = renderProfile("/profile/me");
 
@@ -231,6 +280,9 @@ describe("ProfilePage read-only view", () => {
         ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("link", { name: "Settings" }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("link", { name: "Activity" }),
         ).not.toBeInTheDocument();
         expect(
             screen.getByRole("button", { name: "Share profile" }),
@@ -257,6 +309,9 @@ describe("ProfilePage read-only view", () => {
         ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("link", { name: "Settings" }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("link", { name: "Activity" }),
         ).not.toBeInTheDocument();
         expect(
             screen.getByRole("button", { name: "Chat" }),

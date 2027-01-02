@@ -1,0 +1,77 @@
+{
+    "title": "Atividade",
+    "subtitle": "Menções, respostas, pedidos de amizade, adições a grupos e chamadas perdidas em um só lugar.",
+    "list": {
+        "aria": "Lista de atividades"
+    },
+    "filters": {
+        "aria": "Filtros de atividade",
+        "all": "Todas",
+        "unread": "Não lidas"
+    },
+    "actions": {
+        "markAllRead": "Marcar tudo como lido",
+        "markingAllRead": "Marcando tudo como lido...",
+        "loadMore": "Carregar mais",
+        "loadingMore": "Carregando...",
+        "newActivity": "Nova atividade",
+        "retry": "Tentar novamente",
+        "viewChats": "Ir para Chats",
+        "viewAll": "Ver toda a atividade"
+    },
+    "states": {
+        "loading": "Carregando atividades...",
+        "emptyAllTitle": "Nenhuma atividade ainda",
+        "emptyAllDescription": "Menções, respostas, pedidos de amizade e outras atividades aparecerão aqui.",
+        "emptyUnreadTitle": "Você está em dia",
+        "emptyUnreadDescription": "Você não tem atividades não lidas no momento.",
+        "endOfList": "Você chegou ao fim da sua atividade.",
+        "staleTitle": "A contagem de atividade pode estar desatualizada",
+        "staleDescription": "Não foi possível atualizar sua contagem de atividades não lidas. Tente novamente.",
+        "staleRetry": "Atualizar"
+    },
+    "errors": {
+        "load": "Não foi possível carregar as atividades.",
+        "loadMore": "Não foi possível carregar mais atividades.",
+        "markRead": "Não foi possível marcar esta atividade como lida.",
+        "markAllRead": "Não foi possível marcar todas as atividades como lidas."
+    },
+    "announce": {
+        "newItem": "{{actor}} adicionou uma nova atividade",
+        "newActivity": "Há nova atividade disponível.",
+        "newActivityShown": "A nova atividade foi exibida no topo.",
+        "allRead": "Toda a atividade foi marcada como lida."
+    },
+    "badge": {
+        "linkAria": "Atividade",
+        "linkWithBadge": "Atividade, {{badge}}",
+        "unread_one": "{{count}} item de atividade não lido",
+        "unread_other": "{{count}} itens de atividade não lidos",
+        "lowerBound_one": "Pelo menos {{count}} item de atividade não lido",
+        "lowerBound_other": "Pelo menos {{count}} itens de atividade não lidos",
+        "staleSuffix": " (contagem desatualizada)"
+    },
+    "row": {
+        "someone": "Alguém",
+        "unread": "Não lida",
+        "read": "Lida",
+        "context": {
+            "friends": "Pedidos de amizade",
+            "videoCall": "Chamada de vídeo",
+            "audioCall": "Chamada de voz",
+            "call": "Chamada",
+            "group": "Grupo",
+            "direct": "Mensagem direta",
+            "conversation": "Conversa"
+        },
+        "sentences": {
+            "mention": "{{actor}} mencionou você em {{room}}",
+            "reply": "{{actor}} respondeu à sua mensagem em {{room}}",
+            "friendRequest": "{{actor}} enviou um pedido de amizade para você",
+            "groupAdded": "{{actor}} adicionou você em {{room}}",
+            "missedCallAudio": "{{actor}} perdeu uma chamada de voz",
+            "missedCallVideo": "{{actor}} perdeu uma chamada de vídeo",
+            "missedCall": "{{actor}} perdeu uma chamada"
+        }
+    }
+}

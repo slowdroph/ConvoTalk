@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import DropdownMenu from "../ui/DropdownMenu";
 import Tooltip from "../ui/Tooltip";
 import { focusRingClasses } from "../ui/buttonStyles";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import ActivityUtilityLink from "../../features/activity/components/ActivityUtilityLink";
 
 interface ChatHeaderActionsProps {
     roomType: "group" | "direct";
@@ -43,9 +45,16 @@ export default function ChatHeaderActions({
     pinnedCount = 0,
 }: ChatHeaderActionsProps) {
     const { t } = useTranslation("chat");
+    const isDesktop = useMediaQuery("(min-width: 1024px)");
 
     return (
         <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            {!isDesktop && (
+                <ActivityUtilityLink
+                    variant="icon"
+                    className="lg:hidden"
+                />
+            )}
             {roomType === "direct" && (
                 <>
                     <Tooltip

@@ -58,6 +58,8 @@ const PLURAL_STEMS = [
     "newConversation.participantCount",
     "sidebar.active",
     "createGroup.selected",
+    "badge.unread",
+    "badge.lowerBound",
 ] as const;
 
 const DISTINCT_PLURAL_STEMS = [
@@ -68,6 +70,8 @@ const DISTINCT_PLURAL_STEMS = [
     "suggestions.userCount",
     "newConversation.resultCount",
     "newConversation.participantCount",
+    "badge.unread",
+    "badge.lowerBound",
 ] as const;
 
 function flattenKeys(value: unknown, prefix = ""): string[] {
@@ -145,7 +149,8 @@ describe("pluralized keys", () => {
 
             const chat = flattenObject(resources[language].chat);
             const commonFlat = flattenObject(resources[language].common);
-            const all = { ...chat, ...commonFlat };
+            const activityFlat = flattenObject(resources[language].activity);
+            const all = { ...chat, ...commonFlat, ...activityFlat };
             for (const stem of PLURAL_STEMS) {
                 expect(all[`${stem}_one`], `${language}:${stem}_one`).toContain(
                     "{{count}}",
@@ -163,6 +168,17 @@ describe("pluralized keys", () => {
             expect(tCommon("nav.unread", { count: 2 })).toBe(
                 tCommon("nav.unread_other", { count: 2 }),
             );
+
+            const tActivity = i18n.getFixedT(language, "activity");
+            expect(tActivity("badge.unread", { count: 1 })).toBe(
+                tActivity("badge.unread_one", { count: 1 }),
+            );
+            expect(tActivity("badge.unread", { count: 2 })).toBe(
+                tActivity("badge.unread_other", { count: 2 }),
+            );
+            expect(tActivity("badge.lowerBound", { count: 5 })).toBe(
+                tActivity("badge.lowerBound_other", { count: 5 }),
+            );
         },
     );
 
@@ -172,6 +188,7 @@ describe("pluralized keys", () => {
             const all = {
                 ...flattenObject(resources[language].chat),
                 ...flattenObject(resources[language].common),
+                ...flattenObject(resources[language].activity),
             };
             for (const stem of DISTINCT_PLURAL_STEMS) {
                 expect(
