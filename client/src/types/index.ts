@@ -57,6 +57,13 @@ import type {
     FriendRequestEvent as FriendRequestEventShared,
     FriendAcceptedEvent as FriendAcceptedEventShared,
     FriendRemovedEvent as FriendRemovedEventShared,
+    ActivityType as ActivityTypeShared,
+    ActivityTargetPayload as ActivityTargetPayloadShared,
+    ActivityItemPayload as ActivityItemPayloadShared,
+    ActivityUnreadCountPayload as ActivityUnreadCountPayloadShared,
+    ActivityPagePayload as ActivityPagePayloadShared,
+    ActivityReadPayload as ActivityReadPayloadShared,
+    MessageContextPayload as MessageContextPayloadShared,
 } from "@shared/types";
 
 export type User = UserPayload;
@@ -119,6 +126,14 @@ export type FriendshipStateMap = FriendshipStateMapShared;
 export type FriendRequestEvent = FriendRequestEventShared;
 export type FriendAcceptedEvent = FriendAcceptedEventShared;
 export type FriendRemovedEvent = FriendRemovedEventShared;
+
+export type ActivityType = ActivityTypeShared;
+export type ActivityTargetPayload = ActivityTargetPayloadShared;
+export type ActivityItemPayload = ActivityItemPayloadShared;
+export type ActivityUnreadCountPayload = ActivityUnreadCountPayloadShared;
+export type ActivityPagePayload = ActivityPagePayloadShared;
+export type ActivityReadPayload = ActivityReadPayloadShared;
+export type MessageContextPayload = MessageContextPayloadShared;
 
 export interface PreviewMessage {
     id: string;

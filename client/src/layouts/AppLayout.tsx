@@ -6,6 +6,7 @@ import AppRail from "../components/Navigation/AppRail";
 import VerificationBanner from "../components/Auth/VerificationBanner";
 import { RoomsProvider } from "../providers/RoomsProvider";
 import { FriendsProvider } from "../providers/FriendsProvider";
+import { ActivityProvider } from "../providers/ActivityProvider";
 import { BottomNavProvider } from "../providers/BottomNavProvider";
 import NotificationBridge from "../features/notifications/NotificationBridge";
 import { useBottomNav } from "../hooks/useBottomNav";
@@ -52,9 +53,11 @@ export default function AppLayout() {
         <RoomsProvider>
             <NotificationBridge />
             <FriendsProvider>
-                <BottomNavProvider>
-                    <AppShell />
-                </BottomNavProvider>
+                <ActivityProvider>
+                    <BottomNavProvider>
+                        <AppShell />
+                    </BottomNavProvider>
+                </ActivityProvider>
             </FriendsProvider>
         </RoomsProvider>
     );
