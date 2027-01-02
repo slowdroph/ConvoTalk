@@ -497,7 +497,7 @@ describe("ActivityProvider count consistency", () => {
         expect(service.getActivityUnreadCount).toHaveBeenCalledTimes(2);
     });
 
-    it("activity:read encaminha read state monotônico e nunca aplica a contagem do payload", async () => {
+    it("activity:read encaminha o payload aos subscribers e nunca aplica a contagem do payload", async () => {
         const reconcile = deferred<ActivityUnreadCountPayload>();
         service.getActivityUnreadCount
             .mockResolvedValueOnce({
@@ -554,6 +554,46 @@ describe("ActivityProvider count consistency", () => {
             unreadCountComplete: true,
         });
         await waitForConfirmed(3);
+    });
+
+    it("activity:read repetidos continuam sendo encaminhados e geram no máximo um follow-up", async () => {
+        const reconcile = deferred<ActivityUnreadCountPayload>();
+        service.getActivityUnreadCount
+            .mockResolvedValueOnce({
+                unreadCount: 3,
+                unreadCountComplete: true,
+            })
+            .mockImplementationOnce(() => reconcile.promise)
+            .mockResolvedValueOnce({
+                unreadCount: 2,
+                unreadCountComplete: true,
+            });
+        const socket = createFakeSocket();
+        renderProvider({ socket, connected: true });
+        await waitForConfirmed(3);
+
+        const readPayload = makeRead({
+            ids: ["item-a"],
+            through: "2026-01-02T00:00:00.000Z",
+        });
+        await emit(socket, "activity:read", readPayload);
+        await emit(socket, "activity:read", readPayload);
+        expect(events).toEqual([
+            { kind: "read", payload: readPayload },
+            { kind: "read", payload: readPayload },
+        ]);
+        expect(latest.unreadCount).toBe(3);
+        expect(latest.countStatus).toBe("reconciling");
+        expect(service.getActivityUnreadCount).toHaveBeenCalledTimes(2);
+
+        await resolveDeferred(reconcile, {
+            unreadCount: 2,
+            unreadCountComplete: true,
+        });
+        await waitForConfirmed(2);
+        expect(service.getActivityUnreadCount).toHaveBeenCalledTimes(3);
+        await flush();
+        expect(service.getActivityUnreadCount).toHaveBeenCalledTimes(3);
     });
 
     it("POST read não confirma contagem diretamente e reconcilia por GET", async () => {

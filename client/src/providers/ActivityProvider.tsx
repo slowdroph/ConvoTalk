@@ -100,8 +100,6 @@ class ActivityCountEngine {
     private inFlight: CountRequest | null = null;
     private pendingFollowUp = false;
     private seenIds = new Set<string>();
-    private readIds = new Set<string>();
-    private readThroughMs: number | null = null;
     private listeners = new Set<ActivityProviderListener>();
 
     constructor(onState: (state: ActivityCountState) => void) {
@@ -123,8 +121,6 @@ class ActivityCountEngine {
         this.inFlight = null;
         this.pendingFollowUp = false;
         this.seenIds.clear();
-        this.readIds.clear();
-        this.readThroughMs = null;
         if (hadSession && previousUserId !== userId) {
             this.listeners.clear();
         }
@@ -301,27 +297,8 @@ class ActivityCountEngine {
         if (!this.isActiveSession() || !isActivityReadPayload(payload)) {
             return;
         }
-        this.applyReadMarkers(payload);
         this.emit({ kind: "read", payload });
         this.invalidateCount();
-    }
-
-    private applyReadMarkers(payload: ActivityReadPayload): void {
-        if (Array.isArray(payload.ids)) {
-            for (const id of payload.ids) {
-                this.readIds.add(id);
-            }
-        }
-        if (typeof payload.through === "string") {
-            const throughMs = Date.parse(payload.through);
-            if (
-                !Number.isNaN(throughMs) &&
-                (this.readThroughMs === null ||
-                    throughMs > this.readThroughMs)
-            ) {
-                this.readThroughMs = throughMs;
-            }
-        }
     }
 
     async markActivityRead(
@@ -349,7 +326,6 @@ class ActivityCountEngine {
                 return payload;
             }
             if (isActivityReadPayload(payload)) {
-                this.applyReadMarkers(payload);
                 this.emit({ kind: "read", payload });
             }
             this.invalidateCount();
