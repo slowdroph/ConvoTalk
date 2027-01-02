@@ -24,7 +24,10 @@ import {
     login,
     menuTrigger,
     openRowMenu,
+    readNotificationControl,
     readSpies,
+    resolveDeferredServiceWorkerReady,
+    restoreNotificationSpies,
     rowFor,
     sendMessageViaApi,
     setDocumentHidden,
@@ -122,6 +125,47 @@ function deferred() {
         resolve = done;
     });
     return { promise, resolve };
+}
+
+async function flushPageTasks(page: Page) {
+    await page.evaluate(
+        () =>
+            new Promise<void>((resolve) => {
+                const channel = new MessageChannel();
+                channel.port1.onmessage = () => {
+                    channel.port1.close();
+                    resolve();
+                };
+                channel.port2.postMessage(null);
+            }),
+    );
+}
+
+async function expectDeferredNotificationPending(page: Page) {
+    expect(await readNotificationControl(page)).toEqual({
+        readyRequests: 1,
+        readyPending: true,
+        readyResolved: false,
+        getSubscriptionCalls: 0,
+    });
+    expect((await readSpies(page)).notifications).toHaveLength(0);
+}
+
+async function resolveDeferredReadyAndExpectSuppressed(page: Page) {
+    await resolveDeferredServiceWorkerReady(page);
+    await expect
+        .poll(async () => (await readNotificationControl(page)).getSubscriptionCalls, {
+            timeout: 10_000,
+        })
+        .toBe(1);
+    await flushPageTasks(page);
+    expect(await readNotificationControl(page)).toEqual({
+        readyRequests: 1,
+        readyPending: false,
+        readyResolved: true,
+        getSubscriptionCalls: 1,
+    });
+    expect((await readSpies(page)).notifications).toHaveLength(0);
 }
 
 function captureSocketFrames(
@@ -1155,14 +1199,15 @@ test.describe("Phase 4 WS3 conversation", () => {
         const other = await apiCreateGroupRoom(wren.token, otherName, [
             xena.user._id,
         ]);
+        const liveMessage = `conv3-live-${stamp}`;
 
         const wrenBrowser = await openNewContextPage(browser);
         const page1 = wrenBrowser.page;
         const page2 = await wrenBrowser.context.newPage();
-        const page1Frames: string[] = [];
+        const page1Frames = { client: [] as string[], server: [] as string[] };
 
         try {
-            await captureServerFrames(page1, page1Frames);
+            await captureSocketFrames(page1, page1Frames);
             await login(page1, wren.user.email, E2E_PASSWORD);
             await page1.goto(`/chat/${other._id}`);
             await expect(page1.getByLabel("Write a message")).toBeVisible({
@@ -1207,12 +1252,27 @@ test.describe("Phase 4 WS3 conversation", () => {
                 }),
             ).toBeVisible();
 
-            let readCalls = 0;
+            const readPostRequests: Array<{
+                method: string;
+                path: string;
+            }> = [];
             const readRoute = `**/api/rooms/${room._id}/read`;
+            const readPath = `/api/rooms/${room._id}/read`;
             await page1.route(readRoute, async (route) => {
-                readCalls += 1;
+                const request = route.request();
+                if (request.method() === "POST") {
+                    readPostRequests.push({
+                        method: request.method(),
+                        path: new URL(request.url()).pathname,
+                    });
+                }
                 await route.continue();
             });
+            const firstReadResponsePromise = page1.waitForResponse(
+                (response) =>
+                    response.request().method() === "POST" &&
+                    new URL(response.url()).pathname === readPath,
+            );
 
             const reloadedRow = rowFor(page1, yuri.user.name);
             await reloadedRow
@@ -1222,7 +1282,19 @@ test.describe("Phase 4 WS3 conversation", () => {
             await expect(page1.getByLabel("Write a message")).toBeVisible({
                 timeout: 10_000,
             });
-            await expect.poll(() => readCalls).toBeGreaterThanOrEqual(1);
+            const firstReadResponse = await firstReadResponsePromise;
+            expect(firstReadResponse.ok()).toBe(true);
+            expect(await firstReadResponse.finished()).toBeNull();
+            const firstReadState = (await firstReadResponse.json()) as {
+                roomId: string;
+                preferences: { markedUnread: boolean };
+            };
+            expect(firstReadState.roomId).toBe(room._id);
+            expect(firstReadState.preferences.markedUnread).toBe(false);
+            await expect.poll(() => readPostRequests.length).toBe(1);
+            expect(readPostRequests).toEqual([
+                { method: "POST", path: readPath },
+            ]);
             await expect(
                 rowFor(page1, yuri.user.name).getByRole("img", {
                     name: "Marked as unread",
@@ -1234,6 +1306,33 @@ test.describe("Phase 4 WS3 conversation", () => {
                 menu.getByRole("menuitem", { name: "Mark as unread" }),
             ).toHaveCount(0);
             await page1.keyboard.press("Escape");
+            await expect.poll(() => readPostRequests.length).toBe(1);
+
+            const readReceiptFrames = () =>
+                page1Frames.client.filter(
+                    (frame) =>
+                        frame.includes('"read_messages"') &&
+                        frame.includes(room._id),
+                );
+            const readReceiptFramesBefore = readReceiptFrames().length;
+            await sendMessageViaApi(yuri.token, {
+                roomId: room._id,
+                content: liveMessage,
+            });
+            await expect(
+                page1
+                    .getByLabel("Conversation messages")
+                    .getByText(liveMessage, { exact: true }),
+            ).toBeVisible({ timeout: 10_000 });
+            await expect
+                .poll(() => readReceiptFrames().length, { timeout: 10_000 })
+                .toBeGreaterThan(readReceiptFramesBefore);
+            await flushPageTasks(page1);
+            await expect.poll(() => readPostRequests.length).toBe(1);
+            expect(readPostRequests).toEqual([
+                { method: "POST", path: readPath },
+            ]);
+            await page1.unroute(readRoute);
 
             const readRooms = await apiRooms(wren.token);
             const readRoom = readRooms.find((item) => item._id === room._id);
@@ -1253,7 +1352,6 @@ test.describe("Phase 4 WS3 conversation", () => {
                 menu.getByRole("menuitem", { name: "Mark as unread" }),
             ).toHaveCount(0);
             await page1.keyboard.press("Escape");
-            await page1.unroute(readRoute);
 
             await page1.goto(`/chat/${other._id}`);
             await expect(page1.getByLabel("Write a message")).toBeVisible({
@@ -1322,7 +1420,7 @@ test.describe("Phase 4 WS3 conversation", () => {
 
             await expect
                 .poll(() =>
-                    page1Frames.some(
+                    page1Frames.server.some(
                         (frame) =>
                             frame.includes('"conversation:updated"') &&
                             frame.includes(`"roomId":"${room._id}"`) &&
@@ -2987,6 +3085,199 @@ test.describe("Phase 4 WS3 conversation", () => {
         } finally {
             await setDocumentHidden(bPage, false).catch(() => {});
             await b.context.close();
+            await deleteRoomBestEffort(wren.token, group._id);
+            await deleteDirectRoomForBoth(anchor._id, [xena, yuri]);
+        }
+    });
+
+    test("E2E-CONV-9 deferred service worker suppresses generic notification after visibility change", async ({
+        browser,
+    }) => {
+        test.setTimeout(120_000);
+        const stamp = Date.now();
+        const content = `conv9-deferred-visibility-${stamp}`;
+        const sessions = await createAccountSessions(["wren", "xena"]);
+        const wren = sessions.wren;
+        const xena = sessions.xena;
+        const room = await apiCreateDirectRoom(wren.token, xena.user._id);
+        const deferredBrowser = await openNewContextPage(browser);
+        const page = deferredBrowser.page;
+
+        try {
+            await installNotificationSpies(page, {
+                deferServiceWorkerReady: true,
+            });
+            await login(page, xena.user.email, E2E_PASSWORD);
+            await page.goto("/friends");
+            await expect(
+                page.getByRole("heading", { level: 1, name: "Friends" }),
+            ).toBeVisible({ timeout: 10_000 });
+
+            await setDocumentHidden(page, true);
+            await sendMessageViaApi(wren.token, {
+                roomId: room._id,
+                content,
+            });
+            await expect
+                .poll(
+                    async () =>
+                        (await readNotificationControl(page)).readyRequests,
+                    { timeout: 10_000 },
+                )
+                .toBe(1);
+            await expectDeferredNotificationPending(page);
+
+            await setDocumentHidden(page, false);
+            await flushPageTasks(page);
+            await expectDeferredNotificationPending(page);
+
+            await resolveDeferredReadyAndExpectSuppressed(page);
+        } finally {
+            await restoreNotificationSpies(page).catch(() => {});
+            await deferredBrowser.context.close();
+            await deleteDirectRoomForBoth(room._id, [wren, xena]);
+        }
+    });
+
+    test("E2E-CONV-9 deferred service worker suppresses mention notification after room becomes active", async ({
+        browser,
+    }) => {
+        test.setTimeout(120_000);
+        const stamp = Date.now();
+        const groupName = `Conv9 Deferred Active ${stamp}`;
+        const mention = `conv9-deferred-active-mention-${stamp}`;
+        const mentionContent = `@Xena E2E ${mention}`;
+        const sessions = await createAccountSessions(["wren", "xena", "yuri"]);
+        const wren = sessions.wren;
+        const xena = sessions.xena;
+        const yuri = sessions.yuri;
+        const group = await apiCreateGroupRoom(wren.token, groupName, [
+            xena.user._id,
+        ]);
+        const anchor = await apiCreateDirectRoom(xena.token, yuri.user._id);
+        const deferredBrowser = await openNewContextPage(browser);
+        const page = deferredBrowser.page;
+
+        try {
+            await installNotificationSpies(page, {
+                deferServiceWorkerReady: true,
+            });
+            await login(page, xena.user.email, E2E_PASSWORD);
+            await page.goto(`/chat/${anchor._id}`);
+            await expect(page.getByLabel("Write a message")).toBeVisible({
+                timeout: 10_000,
+            });
+            await expect(rowFor(page, groupName)).toBeVisible({
+                timeout: 10_000,
+            });
+
+            await setDocumentHidden(page, true);
+            await sendMessageViaApi(wren.token, {
+                roomId: group._id,
+                content: mentionContent,
+            });
+            await expect
+                .poll(
+                    async () =>
+                        (await readNotificationControl(page)).readyRequests,
+                    { timeout: 10_000 },
+                )
+                .toBe(1);
+            await expectDeferredNotificationPending(page);
+
+            await rowFor(page, groupName)
+                .getByRole("heading", { name: groupName })
+                .click();
+            await expect(page).toHaveURL(new RegExp(`/chat/${group._id}$`));
+            await expect(page.getByLabel("Write a message")).toBeVisible({
+                timeout: 10_000,
+            });
+            await expect(
+                page
+                    .getByLabel("Conversation messages")
+                    .getByText(mentionContent, { exact: true }),
+            ).toBeVisible({ timeout: 10_000 });
+            await flushPageTasks(page);
+            await expectDeferredNotificationPending(page);
+
+            await resolveDeferredReadyAndExpectSuppressed(page);
+        } finally {
+            await restoreNotificationSpies(page).catch(() => {});
+            await deferredBrowser.context.close();
+            await deleteRoomBestEffort(wren.token, group._id);
+            await deleteDirectRoomForBoth(anchor._id, [xena, yuri]);
+        }
+    });
+
+    test("E2E-CONV-9 deferred service worker suppresses notification after conversation muted", async ({
+        browser,
+    }) => {
+        test.setTimeout(120_000);
+        const stamp = Date.now();
+        const groupName = `Conv9 Deferred Mute ${stamp}`;
+        const content = `conv9-deferred-mute-${stamp}`;
+        const sessions = await createAccountSessions(["wren", "xena", "yuri"]);
+        const wren = sessions.wren;
+        const xena = sessions.xena;
+        const yuri = sessions.yuri;
+        const group = await apiCreateGroupRoom(wren.token, groupName, [
+            xena.user._id,
+        ]);
+        const anchor = await apiCreateDirectRoom(xena.token, yuri.user._id);
+        const deferredBrowser = await openNewContextPage(browser);
+        const page = deferredBrowser.page;
+
+        try {
+            await installNotificationSpies(page, {
+                deferServiceWorkerReady: true,
+            });
+            await login(page, xena.user.email, E2E_PASSWORD);
+            await page.goto(`/chat/${anchor._id}`);
+            await expect(page.getByLabel("Write a message")).toBeVisible({
+                timeout: 10_000,
+            });
+            await expect(rowFor(page, groupName)).toBeVisible({
+                timeout: 10_000,
+            });
+
+            await setDocumentHidden(page, true);
+            await sendMessageViaApi(wren.token, {
+                roomId: group._id,
+                content,
+            });
+            await expect
+                .poll(
+                    async () =>
+                        (await readNotificationControl(page)).readyRequests,
+                    { timeout: 10_000 },
+                )
+                .toBe(1);
+            await expectDeferredNotificationPending(page);
+
+            const menu = await openRowMenu(page, groupName);
+            await menu
+                .getByRole("menuitem", { name: "Mute", exact: true })
+                .click();
+            await expect(
+                rowFor(page, groupName).getByRole("img", { name: "Muted" }),
+            ).toBeVisible({ timeout: 10_000 });
+            await expect
+                .poll(
+                    async () => {
+                        const rooms = await apiRooms(xena.token);
+                        return rooms.find((item) => item._id === group._id)
+                            ?.preferences?.muted;
+                    },
+                    { timeout: 10_000 },
+                )
+                .toBe(true);
+            await flushPageTasks(page);
+            await expectDeferredNotificationPending(page);
+
+            await resolveDeferredReadyAndExpectSuppressed(page);
+        } finally {
+            await restoreNotificationSpies(page).catch(() => {});
+            await deferredBrowser.context.close();
             await deleteRoomBestEffort(wren.token, group._id);
             await deleteDirectRoomForBoth(anchor._id, [xena, yuri]);
         }

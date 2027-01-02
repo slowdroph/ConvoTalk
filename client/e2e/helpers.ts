@@ -281,8 +281,19 @@ export async function openRowMenu(page: Page, name: string) {
     return page.getByRole("menu");
 }
 
-export async function installNotificationSpies(page: Page) {
-    await page.addInitScript(() => {
+export interface NotificationControlSnapshot {
+    readyRequests: number;
+    readyPending: boolean;
+    readyResolved: boolean;
+    getSubscriptionCalls: number;
+}
+
+export async function installNotificationSpies(
+    page: Page,
+    options: { deferServiceWorkerReady?: boolean } = {},
+) {
+    const deferReady = options.deferServiceWorkerReady === true;
+    await page.addInitScript((deferServiceWorkerReady: boolean) => {
         const state = {
             sounds: 0,
             notifications: [] as Array<{
@@ -291,6 +302,34 @@ export async function installNotificationSpies(page: Page) {
             }>,
         };
         (window as unknown as { __e2eSpies: typeof state }).__e2eSpies = state;
+
+        const originalServiceWorker = Object.getOwnPropertyDescriptor(
+            navigator,
+            "serviceWorker",
+        );
+        const originalNotification = Object.getOwnPropertyDescriptor(
+            window,
+            "Notification",
+        );
+        const originalAudioContext = Object.getOwnPropertyDescriptor(
+            window,
+            "AudioContext",
+        );
+        const originalWebkitAudioContext = Object.getOwnPropertyDescriptor(
+            window,
+            "webkitAudioContext",
+        );
+        const restoreDescriptor = (
+            target: object,
+            key: string,
+            descriptor: PropertyDescriptor | undefined,
+        ) => {
+            if (descriptor) {
+                Object.defineProperty(target, key, descriptor);
+            } else {
+                Reflect.deleteProperty(target, key);
+            }
+        };
 
         class FakeAudioContext {
             state = "running";
@@ -343,17 +382,127 @@ export async function installNotificationSpies(page: Page) {
         (window as unknown as { Notification: unknown }).Notification =
             FakeNotification;
 
+        type Registration = {
+            pushManager: {
+                getSubscription: () => Promise<null>;
+            };
+        };
+        let settleReady: (value: Registration) => void = () => {};
+        const deferredReady = new Promise<Registration>((resolve) => {
+            settleReady = resolve;
+        });
+        const control = {
+            readyRequests: 0,
+            readyPending: false,
+            readyResolved: false,
+            getSubscriptionCalls: 0,
+            resolveReady: () => {},
+            restore: () => {},
+        };
+        const registration: Registration = {
+            pushManager: {
+                getSubscription: () => {
+                    control.getSubscriptionCalls += 1;
+                    return Promise.resolve(null);
+                },
+            },
+        };
+        control.resolveReady = () => {
+            if (control.readyResolved) return;
+            control.readyResolved = true;
+            control.readyPending = false;
+            settleReady(registration);
+        };
+        control.restore = () => {
+            restoreDescriptor(
+                navigator,
+                "serviceWorker",
+                originalServiceWorker,
+            );
+            restoreDescriptor(window, "Notification", originalNotification);
+            restoreDescriptor(window, "AudioContext", originalAudioContext);
+            restoreDescriptor(
+                window,
+                "webkitAudioContext",
+                originalWebkitAudioContext,
+            );
+        };
+        (
+            window as unknown as { __e2eNotificationControl: typeof control }
+        ).__e2eNotificationControl = control;
+
         Object.defineProperty(navigator, "serviceWorker", {
             configurable: true,
             value: {
                 register: () => Promise.resolve({}),
-                ready: Promise.resolve({
-                    pushManager: {
-                        getSubscription: () => Promise.resolve(null),
-                    },
-                }),
+                get ready() {
+                    if (!deferServiceWorkerReady) {
+                        return Promise.resolve(registration);
+                    }
+                    control.readyRequests += 1;
+                    if (!control.readyResolved) {
+                        control.readyPending = true;
+                    }
+                    return deferredReady;
+                },
             },
         });
+    }, deferReady);
+}
+
+export async function readNotificationControl(
+    page: Page,
+): Promise<NotificationControlSnapshot> {
+    return page.evaluate(() => {
+        const control = (
+            window as unknown as {
+                __e2eNotificationControl?: NotificationControlSnapshot;
+            }
+        ).__e2eNotificationControl;
+        if (!control) {
+            throw new Error("Notification control not installed");
+        }
+        return {
+            readyRequests: control.readyRequests,
+            readyPending: control.readyPending,
+            readyResolved: control.readyResolved,
+            getSubscriptionCalls: control.getSubscriptionCalls,
+        };
+    });
+}
+
+export async function resolveDeferredServiceWorkerReady(page: Page) {
+    await page.evaluate(() => {
+        const control = (
+            window as unknown as {
+                __e2eNotificationControl?: {
+                    resolveReady: () => void;
+                };
+            }
+        ).__e2eNotificationControl;
+        if (!control) {
+            throw new Error("Notification control not installed");
+        }
+        control.resolveReady();
+    });
+}
+
+export async function restoreNotificationSpies(page: Page) {
+    await page.evaluate(() => {
+        const control = (
+            window as unknown as {
+                __e2eNotificationControl?: {
+                    restore: () => void;
+                };
+            }
+        ).__e2eNotificationControl;
+        control?.restore();
+        const documentRecord = document as unknown as Record<string, unknown>;
+        delete documentRecord.hidden;
+        delete documentRecord.visibilityState;
+        document.dispatchEvent(new Event("visibilitychange"));
+        Reflect.deleteProperty(window, "__e2eNotificationControl");
+        Reflect.deleteProperty(window, "__e2eSpies");
     });
 }
 
