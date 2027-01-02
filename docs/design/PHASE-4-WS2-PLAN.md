@@ -1,9 +1,10 @@
 # Phase 4 WS2 - Activity System Backend Implementation Plan
 
-**Status:** Approved for implementation - `group_added` Option A approved by owner
+**Status:** Implemented and reconciled (2027-01-01) - WS2 committed at `a357c69` with hidden-message context correction at `0cea5aa`; planning approvals retained below as historical record
 **Date:** 2026-12-29
 **Parent specification:** `docs/design/PHASE-4-PLAN.md` (Revision 3, canonical)
 **Baseline:** committed WS1 at `09b665774e9eb322fc2f215110d584c8b5e22d19`; WS1 contracts are frozen and must not be redesigned
+**Implementation reconciliation:** See Section K for verified integration status, executed tests and preserved limitations.
 **Scope:** WS2 backend only - Activity persistence, hooks, HTTP API, realtime events, cleanup, observability, and `GET /api/messages/:roomId/context`
 **Owner decision:** `group_added` **Option A approved** - preserve the original Activity record across leave/removal as the dedupe record, exclude `group_added` from leave/removal cleanup, and rely on read-time authorization to hide it while membership is absent (Section D.9.1).
 
@@ -672,3 +673,43 @@ Baseline requirement for every stage: WS1 committed at `09b6657` (or descendant 
 ---
 
 **Readiness verdict:** `WS2 PLAN COMPLETE — OPTION A APPROVED; READY FOR IMPLEMENTATION`
+
+---
+
+## K. Implementation Reconciliation (2027-01-01)
+
+This section records what is actually integrated in the repository after WS1/WS2/WS3 commits. Sections A-J remain the authoritative design/contract record; the status line above and the evidence below supersede the planning-only "ready for implementation" state. No application source was changed by this reconciliation.
+
+### K.1 Committed state and integration evidence
+
+- **WS2 implementation commits:** `a357c69570a606acfba3191ae07437672893211` (Activity system + message context API) and `0cea5aa2f5e6a9e69364139545961ae990b6a412` (hidden-message filter fix in context queries). Later commits are WS3 client work and documentation; they do not alter WS2 contracts.
+- **Verified repository state:** branch `master`; baseline HEAD `2907bce34733ed754a6e7c1395f2cfa5fb06f8ca`; working tree clean before documentation reconciliation.
+- **Shared contracts present:** `shared/types.ts` contains `ActivityType`, `ActivityTargetPayload`, `ActivityItemPayload`, `ActivityUnreadCountPayload`, `ActivityPagePayload`, `ActivityReadPayload`, `MessageContextPayload`; WS1 payloads remain unchanged.
+- **Activity backend present:** `server/src/models/Activity.ts`, `server/src/services/activity.ts`, `server/src/controllers/activityController.ts`, `server/src/routes/activity.ts` mounted at `/api/activity` in `server/src/index.ts`; routes `GET /unread-count`, `GET /`, `POST /read` all use `auth` + strict validation; read endpoint calls the service and emits `activity:read` to the recipient's sockets only.
+- **Source hooks and cleanup present:** mention/reply hooks in `server/src/socket/messageHandler.ts`; friend request hook and cleanup in `server/src/services/friendship.ts`; `group_added` hook and cleanup in `server/src/services/room.ts`; account cleanup in `server/src/services/user.ts`; narrow missed-call classification (`acceptedAt`/`incomingOffered`) in `server/src/socket/webrtcHandler.ts`.
+- **Message context present:** `GET /:roomId/context` declared before `/:roomId` in `server/src/routes/messages.ts`; `messageContextSchema` in `server/src/validations/index.ts`; `getMessageContext` in `server/src/services/message.ts` and controller in `server/src/controllers/messageController.ts`; hidden-message visibility correction landed in `0cea5aa`.
+- **WS2 test suites present:** `activityApi`, `activityHooksCleanup`, `activityLogging`, `activityMessageHooks`, `activityMissedCall`, `activityModel`, `activityService`, `messageContext` under `server/src/__tests__/`.
+
+### K.2 Executed verification evidence
+
+| Check | Executed result | Notes |
+|---|---|---|
+| WS2 server suites (`npm test -- src/__tests__/activityModel.test.ts src/__tests__/activityService.test.ts src/__tests__/activityApi.test.ts src/__tests__/activityHooksCleanup.test.ts src/__tests__/activityLogging.test.ts src/__tests__/activityMessageHooks.test.ts src/__tests__/activityMissedCall.test.ts src/__tests__/messageContext.test.ts`, run from `server/`) | **8 test files passed, 55 tests passed** (2027-01-01) | Earlier invocation from repo root using `npm --prefix server exec -- vitest` did not load `server/vitest.config.mts`/setup and is not valid evidence; the isolated rerun of `activityMessageHooks` (6/6) and the full eight-suite run above both passed from `server/`. |
+| Server build/typecheck (`npm run build` from `server/`) | **Passed (exit 0)** (2027-01-01) | Build is a regression check only; WS2 introduced no new dependency. |
+| Client/WS3 validation | Recorded in `PHASE-4-WS3-PLAN.md` and `PHASE-4-PLAN.md` | WS2's `messageContext`/Activity contracts are consumed by WS3 and WS4 without edits. |
+
+No production deploy, hosted MongoDB index verification, or real push/OS notification test is claimed here. Index/TTL assertions are covered by the server test suites against the test MongoDB setup.
+
+### K.3 WS2 checklist reconciliation
+
+- [x] **A. Scope/contracts:** Activity persistence, service, HTTP API, realtime events, cleanup, observability, narrow missed call and context endpoint implemented within WS2 exclusions; no WS3/WS4/WS5 UI scope added to WS2 commits.
+- [x] **C. Model/indexes/retention:** `Activity` model, unique dedupe boundary, list/unread indexes, 90-day logical cutoff and TTL physical backstop covered by `activityModel`/`activityService` suites.
+- [x] **D. Write pipeline/reliability:** awaited best-effort idempotent writes, duplicate-key dedupe, bounded retry, allowlisted Pino logging, failure isolation, shared authorization/hydration and bounded unread count with `unreadCountComplete` covered by `activityService`/`activityLogging`/`activityApi` suites.
+- [x] **D.8/D.9 hooks and cleanup:** mention, reply, friend request (`created` only), direct group add, and narrow observable-offer missed call implemented; Option A `group_added` preservation/reuse lifecycle and cleanup covered by `activityHooksCleanup`/`activityMissedCall`/`activityMessageHooks` suites.
+- [x] **E/F. REST + realtime:** `/api/activity` list/unread-count/read routes and recipient-only listener/payload tests covered by `activityApi`; shared response contracts match `shared/types.ts`.
+- [x] **E.3/G. Context endpoint:** participant/blocked/deleted/deletedFor/system/foreign target behavior, bounds/order/flags, route ordering and hidden-message correction covered by `messageContext`.
+- [x] **H. Automated verification:** all eight WS2 suites pass; server build executed as regression check.
+- [x] **Limitations preserved:** Activity is best-effort derived data with no transactions/outbox/workers; reconnect/refetch recovers missed socket events only, never failed writes; `missed_call` requires an observable server-side offer to at least one connected callee socket (not proof of browser receipt); `unreadCountComplete: false` is a lower bound; TTL is a physical backstop behind the 90-day logical cutoff; no content/name snapshots and no export/archive; `group_added` Option A retains the dedupe row across leave/removal and hides it via read-time authorization.
+- [x] **No owner decisions reopened:** D2/D4/D5/D9 working defaults and D.9.1 Option A remain as recorded; D5 production-deploy privacy confirmation remains a deploy-time owner item, not an implementation blocker.
+
+**Reconciliation verdict:** `WS2 IMPLEMENTED — G2 EVIDENCE GREEN FOR TARGETED WS2 SUITES; PRESERVED LIMITATIONS RECORDED; WS4 PLANNED NEXT`

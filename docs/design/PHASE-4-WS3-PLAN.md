@@ -1,10 +1,10 @@
 # Phase 4 WS3 - Conversation Management UX, Global Notification Bridge and Reconciliation Plan
 
-**Status:** Planning deliverable approved; D6 approved by the product owner (2026-12-30); WS3 implementation not started<br>
+**Status:** Implemented and reconciled (2027-01-01) - WS3 committed through `2907bce`; planning approvals and original design preserved below; G3 evidence and deviations recorded in Section 20<br>
 **Date:** 2026-12-30  
 **Parent specification:** [`docs/design/PHASE-4-PLAN.md`](./PHASE-4-PLAN.md) (Revision 3, canonical; consumed by WS3 implementation without modification)<br>
 **Prior workstream:** WS1 at `09b6657`, WS2 at `a357c69`; focused WS2 message-context correction at `0cea5aa`  
-**Verified implementation baseline:** `0cea5aa2f5e6a9e69364139545961ae990b6a412` (WS1/WS2 committed; later documentation-only commits do not change application behavior)<br>
+**Verified implementation baseline:** `0cea5aa2f5e6a9e69364139545961ae990b6a412` (planning baseline; WS1/WS2 committed). Final WS3 implementation HEAD: `2907bce34733ed754a6e7c1395f2cfa5fb06f8ca` (WS3 commits `2ada6f7`, `bcff32c`, `d81bc01`, `315e90e`, `fb37b17`, `692b689`, `c4f16c4`, `a9131e1`, `2ffe8cb`, `c787496`, `2907bce`)<br>
 **Scope:** WS3 client only - server-backed conversation controls, conversation state/reconciliation, read-on-open integration, row actions/sections/archive view, leave/delete navigation and the single global notification bridge  
 **Decision status:** D6 is approved/resolved by the product owner (2026-12-30); no blocking owner decision remains for WS3.
 
@@ -640,6 +640,8 @@ Each stage is reviewable and ends with type/lint/affected tests. Do not start de
 
 ### Stage 0 - Approved decision record, baseline and preflight
 
+**Implementation status (2027-01-01):** Completed - D6 approval recorded; baseline `0cea5aa` and contracts inspected before implementation.
+
 **Goal:** Record the approved D6 decisions and a clean, reproducible baseline before code.<br>
 **Likely files:** None.  
 **Dependencies:** D6 owner approval already recorded (2026-12-30); clean repo at current baseline.<br>
@@ -657,6 +659,8 @@ npm --prefix client test -- src/__tests__/providers/RoomsProvider.test.tsx src/_
 **Explicit out of scope:** Any feature code; changing canonical plan; installing dependencies; committing/pushing.
 
 ### Stage 1 - Client contracts/services, normalization, pure selectors and provider foundation
+
+**Implementation status (2027-01-01):** Completed - commits `2ada6f7`, `bcff32c`; conversation types/normalize/selectors/service, provider foundation and confirmed cache preservation integrated.
 
 **Goal:** Establish one normalized conversation-state shape, service methods, comparator/selectors and derived context fields without yet adding all reconciliation/UI behavior.  
 **Likely files:** `client/src/services/rooms.ts`; `client/src/types/index.ts`; `client/src/features/chat/conversation/{types.ts,normalize.ts,selectors.ts}`; `client/src/providers/RoomsProvider.tsx`; `client/src/contexts/RoomsContext.ts`; new/updated unit tests.  
@@ -676,6 +680,8 @@ npm --prefix client run lint
 
 ### Stage 2 - Provider reconciliation, mutation queue, socket events, refetch and auth reset
 
+**Implementation status (2027-01-01):** Completed - commit `d81bc01`; reconciler/queue/refs, revision/snapshot guards, socket event handling, refetch triggers and auth reset integrated with stage-2 provider tests.
+
 **Goal:** Make conversation state revision-safe and server-authoritative under races, failures, events, snapshots and auth changes.  
 **Likely files:** `client/src/providers/RoomsProvider.tsx`; `client/src/features/chat/conversation/{reconciler.ts,queue.ts,snapshot.ts,refs.ts}` (names as needed); provider/queue/reconciler tests.  
 **Dependencies:** Stage 1.  
@@ -693,6 +699,8 @@ npm --prefix client run lint
 **Explicit out of scope:** RoomList UI/menu/archive view, Chat read-on-open route integration, notification bridge move, E2E specs, server changes.
 
 ### Stage 3 - Read-on-open, removal/navigation integration and ChatPage/ChatWindow adjustments
+
+**Implementation status (2027-01-01):** Completed - commits `315e90e`, `fb37b17`; `useConversationReadOnOpen`, removal/navigation fallback, canonical active-room resolution and ChatWindow/ChatPage integration implemented; WS3/read-receipt regressions covered by `ChatPage`/`ChatWindow` tests and `E2E-CONV-6`.
 
 **Goal:** Connect activation reads and server-confirmed leave/delete/removal flows to navigation while preserving existing read receipts.  
 **Likely files:** `client/src/features/chat/conversation/useConversationReadOnOpen.ts`; `client/src/pages/ChatPage.tsx`; `client/src/components/Chat/ChatWindow.tsx` (only if a minimal integration change is needed); shared conversation action helper if added; relevant tests.  
@@ -712,6 +720,8 @@ npm --prefix client run lint
 
 ### Stage 4 - Conversation list sections, archived view, row menu, cues and confirmations
 
+**Implementation status (2027-01-01):** Completed - commits `692b689`, `c4f16c4`; `ConversationRow`, `ConversationActionsMenu`, `ArchivedConversations`, `RoomList`/`Sidebar` integration, confirmations/cues and disabled-item focusability implemented with four-locale strings and component tests.
+
 **Goal:** Deliver the user-facing conversation management UX with localization, accessibility and responsive behavior.  
 **Likely files:** `client/src/components/Sidebar/RoomList.tsx`; `client/src/components/Sidebar/Sidebar.tsx`; `client/src/features/chat/conversation/components/{ConversationRow.tsx,ConversationActionsMenu.tsx,ArchivedConversations.tsx}`; `client/src/i18n/locales/{en,es,pt-BR,fr}/chat.json` (+ `common.json` if needed); RTL/component tests.  
 **Dependencies:** Stage 2 (state/actions) and Stage 3 (removal/navigation integration) for end-to-end actions.  
@@ -730,6 +740,8 @@ npm --prefix client run lint
 
 ### Stage 5 - Global NotificationBridge migration, mute and dedupe
 
+**Implementation status (2027-01-01):** Completed - commits `a9131e1`, `2ffe8cb`, `2907bce`; `NotificationBridge` mounted once in `AppLayout`, `ChatPage` mount removed, `useNotifications` updated, mute/mention/dedupe and deferred notification suppression covered by unit tests and E2E-CONV-1/CONV-9.
+
 **Goal:** Move transient notifications to one authenticated shell bridge with correct event ownership, mute and duplicate suppression.  
 **Likely files:** `client/src/hooks/useNotifications.ts`; new `client/src/features/notifications/NotificationBridge.tsx`; `client/src/layouts/AppLayout.tsx`; `client/src/pages/ChatPage.tsx` (remove mount/import); `chat.json` locales if notification copy keys needed; `useNotifications`/AppLayout/provider tests.  
 **Dependencies:** Stage 2 (provider mute/list event ownership) and Stage 3 (ChatPage integration); can start after Stage 2/3 without waiting for Stage 4 UI, but final integration tests include list.  
@@ -747,6 +759,8 @@ npm --prefix client run lint
 **Explicit out of scope:** Push server changes, new preferences, Activity UI, Quick Switcher, E2E full suite.
 
 ### Stage 6 - E2E, locale/a11y/responsive hardening and G3 verification
+
+**Implementation status (2027-01-01):** Completed - commit `c787496`, `2907bce`; `client/e2e/specs/phase4-conversation.spec.ts` (13 tests) and WS3 unit/locale/a11y/responsive coverage executed. See Section 20 for executed evidence and the transient E2E-CONV-6 note.
 
 **Goal:** Prove the WS3 behavior end-to-end across real sessions/viewports and complete G3 evidence.  
 **Likely files:** `client/e2e/helpers.ts` (additive WS3 helpers), new `client/e2e/specs/phase4-conversation.spec.ts` (and any focused existing spec updates); `client/src/__tests__/i18n/locales.test.ts` parity strengthening; targeted a11y/touch/theme tests if new selectors require; no production redesign.  
@@ -906,17 +920,59 @@ The documentation inconsistencies identified during the WS3 plan audit have been
 WS3 is complete for G3 only when all of the following are true and evidenced; implementation checks are not claimed as passed during planning. The D6 approval prerequisite is already satisfied and recorded.
 
 - [x] **D6 approved (2026-12-30):** the product owner explicitly approved all recommended D6 decisions; approval recorded in Sections 1.4 and 18.1; no unresolved blocking semantic assumption.
-- [ ] **Contracts:** WS3 consumes frozen WS1/WS2 contracts; no server/shared type edits; client payload normalization/defaults tested.
-- [ ] **Controls:** pin/mute/archive/unarchive/mark unread persist server-side, isolate users/tabs, serialize per room, optimistically project and roll back truthfully to current confirmed state; failure toast/focus verified; no auto retry; archive does not mark read, trigger read-on-open, or change unread counts/`lastReadAt`; mute does not change unread counts/`lastReadAt`/Activity.
-- [ ] **Revision/snapshot:** newer REST/socket states win; stale/older ignored; revision gaps/lower snapshots trigger coalesced refetch; equal-revision GET updates derived counts without faking marker/preference changes; stale GET/auth/removal races guarded; reconnect/online/focus/visibility refetch; auth user change resets state/cache/in-flight work.
-- [ ] **Read truth:** active room calls `POST /read` once per activation and keeps existing debounced `read_messages` flow owned by `ChatWindow`; marker/counts clear only after successful response/event; partial/failed read remains truthful, refetch never repairs, no auto retry, next activation/receipt/user action repairs; active room hides Mark unread while eligible inactive/archived conversations retain it; cross-tab effective `markedUnreadAt`/revision follows the last successfully committed server `ConversationPreference` write with no initiating-tab precedence.
-- [ ] **Sections/archive:** Pinned/Recent/Archived comparator/cues/archived unread hint verified; archived view local/no route; archive does not auto-unarchive; archive preserves pin and unarchive restores; archived-only `/chat` does not auto-open archived.
-- [ ] **Row menu/leave/delete:** accessible 44 px action button/menu and status cues; DM/group/creator rules, disabled leave reasons, managed leave/delete confirmations, focus return, failure rollback/keep room, success removal/navigation, active replacement fallback, idempotent remote/legacy removal and cancelled queues verified.
-- [ ] **NotificationBridge:** mounted once in authenticated shell, removed from ChatPage; works on non-Chat routes; `conversation:message` generic + `mention:new` mention; skips self/muted/mentioned generic/active-visible; muted suppresses toast/sound/browser while list/unread remain; no duplicate listeners/toasts/counts across navigation/events; browser fallback respects permission/no-push/title/device prefs; cleanup on auth change.
-- [ ] **Localization:** all new visible/accessible strings in all four supported locales (`en`, `es`, `pt-BR`, `fr`); plural/interpolation/parity/non-empty checks iterate all four as explicit targets including `pt-BR`; long labels fit; no raw internals/English placeholders.
-- [ ] **Accessibility/responsive:** 1440/768/390 light/dark checked with existing tokens/primitives; 44 px targets; keyboard/focus/trap/return/no hover-only; labels/roles/unread-mute-pin cues; polite live errors/toasts; reduced motion; no new route/nav/sixth bottom-nav cell.
-- [ ] **Tests/E2E:** WS3 unit/integration matrix and `E2E-CONV-1..6` (plus WS3-specific E2E coverage) executed/passing; existing chat/read receipt/regressions green; no new skips/flaky retry masking.
-- [ ] **Repository checks:** executed commands recorded honestly from Section 17; server regression, client type/lint/test/build and applicable `verify:seo`/Playwright status reported; hosted limitations stated if applicable.
-- [ ] **Final diff:** focused on WS3; shared-file ownership/merge order respected; no new dependencies/tokens/global preferences/routes/secrets/credentials; no further canonical plan changes during WS3 implementation unless an approved documentation correction is explicitly recorded; no commit/push unless requested.
+- [x] **Contracts:** WS3 consumes frozen WS1/WS2 contracts; `shared/types.ts` was not modified by WS3; client payload normalization/defaults tested (`normalize.test.ts`, provider tests). **Recorded deviation:** one narrow server-side bug fix in `server/src/socket/shared.ts` adds the missing `sender._id` to `mention:new` so the emitted payload matches the already-declared shared type/client guard; plus E2E seed users in `server/src/e2e/e2eServer.ts`. No contract redesign or breaking payload change.
+- [x] **Controls:** pin/mute/archive/unarchive/mark unread persisted server-side and serialized/optimistic with truthful rollback (`queue`/`reconciler`/`RoomsProvider` tests, `E2E-CONV-2`, `E2E-CONV-5`); archive does not mark read/trigger read-on-open or alter unread/`lastReadAt`; mute does not alter unread/`lastReadAt`/Activity (`E2E-CONV-2`, `E2E-CONV-9`).
+- [x] **Revision/snapshot:** newer REST/socket states win, stale/equal/lower snapshots and gaps guarded, equal-revision GET reconciles derived counts without faking marker/prefs, stale/auth/removal races guarded, reconnect/online/focus/visibility refetch and auth reset covered by `reconciler`/`queue`/`refs`/`RoomsProvider.stage2` tests and `E2E-CONV-3/5/8/10`.
+- [x] **Read truth:** `useConversationReadOnOpen` + `ChatPage` tests verify one `POST /read` per activation, no render/refetch retry, truthful failure/partial state and preserved debounced `read_messages`; active room hides Mark unread while eligible inactive/archived rows keep it; cross-tab commit-order behavior covered by unit/E2E (`E2E-CONV-3/6`).
+- [x] **Sections/archive:** `selectors`/`RoomList` tests and `E2E-CONV-2/7/10` cover Pinned/Recent/Archived comparator, cues, archived unread hint, local no-route archived view, no auto-unarchive, pin preservation on archive/unarchive and archived-only `/chat` fallback.
+- [x] **Row menu/leave/delete:** `ConversationActionsMenu`/`RoomList` tests and `E2E-CONV-4/5/7/10` cover accessible 44 px trigger/menu, DM/group/creator rules, disabled reasons, confirmations, focus return, rollback/keep, removal/navigation fallback, idempotent removal and cancelled queues.
+- [x] **NotificationBridge:** mounted once in `AppLayout`, removed from `ChatPage`; `NotificationBridge.test.tsx`/`useNotifications.test.tsx`/`E2E-CONV-1/9` cover non-Chat routes, generic/mention ownership, self/active-visible/muted/mentioned skip rules, suppressed transient channels while list/unread remain, no duplicate listeners/toasts/counts, browser fallback gating and auth cleanup.
+- [x] **Localization:** new WS3 visible/accessible keys added to `chat.json` in `en`, `es`, `pt-BR`, `fr`; `locales.test.ts` checks parity/non-empty/interpolation across all four; `E2E-CONV-7` exercises French long labels.
+- [x] **Accessibility/responsive:** `E2E-CONV-7` plus updated theme/touch/chat-tablet specs verify 1440/768/390, light/dark tokens, 44 px targets, keyboard/focus/no hover-only, labels/cues, live errors/toasts and reduced motion; no new route/nav/sixth bottom-nav cell.
+- [x] **Tests/E2E:** WS3 unit/integration suites executed (19 targeted files / 300 tests passed) and full client suite passed (138 files / 1092 tests); `E2E-CONV-1..10` and deferred-suppression extras executed in `phase4-conversation.spec.ts` (13 tests): rerun **13/13 passed** (4.7m) and no new skips/flaky retries configured. **Recorded caveat:** one earlier full run failed `E2E-CONV-6` waiting for the "Read" receipt (bubble showed "Sending"); isolated `-g E2E-CONV-6` passed and the subsequent full rerun passed 13/13 with no source change - timing-sensitive test flake recorded honestly.
+- [x] **Repository checks:** executed commands and outcomes recorded in Section 20: server build passed; WS1 server regression suites 4 files / 21 tests passed; WS2 server suites 8 files / 55 tests passed; client typecheck and lint passed; full client test suite passed (138 files / 1092 tests); WS3 E2E 13/13 on rerun. Client production build/`verify:seo` and hosted Netlify/nginx direct-load verification were not re-executed in this reconciliation (WS3 does not change hosting config; `verify:seo` defaults to the hosted target) and are reported as not executed/limitation rather than passed.
+- [x] **Final diff:** focused on WS3 client/owned shared files plus narrow recorded server mention-payload fix, E2E seed, modal-manager Escape guard for menus, and `.gitignore` exception for this plan; no new dependencies/tokens/global preferences/routes/secrets/credentials; no further canonical contract changes during WS3 implementation; no commit/push performed by this reconciliation.
 
-**Gate consequence:** If any item is red, WS4 must not start; fix WS3 or record an explicit owner-approved scope/decision change before proceeding.
+**Gate consequence:** If any item is red, WS4 must not start; fix WS3 or record an explicit owner-approved scope/decision change before proceeding. All G3 items above are green based on recorded evidence, with the E2E-CONV-6 transient flake and unexecuted hosted/build-seo items explicitly noted rather than hidden.
+
+---
+
+## 20. Implementation Reconciliation and Evidence (2027-01-01)
+
+This section records actual integrated state after WS3. Sections 1-19 remain the approved WS3 design; the status header and this section supersede "implementation not started" phrasing. No application source was changed by this reconciliation.
+
+### 20.1 Commits and integrated modules
+
+- **WS3 implementation commits:** `2ada6f7`, `bcff32c`, `d81bc01`, `315e90e`, `fb37b17`, `692b689`, `c4f16c4`, `a9131e1`, `2ffe8cb`, `c787496`, `2907bce` (HEAD `2907bce34733ed754a6e7c1395f2cfa5fb06f8ca`, branch `master`, clean tree before reconciliation).
+- **Conversation state:** `client/src/features/chat/conversation/{types,normalize,selectors,reconciler,queue,refs,useConversationReadOnOpen}.ts`, `client/src/providers/RoomsProvider.tsx`, `client/src/contexts/RoomsContext.ts`, `client/src/services/rooms.ts`, shared type re-exports in `client/src/types/index.ts`.
+- **Sections/archive/menu:** `client/src/features/chat/conversation/components/{ConversationRow,ConversationActionsMenu,ArchivedConversations}.tsx`, `client/src/components/Sidebar/{RoomList,Sidebar}.tsx`, four-locale `chat.json` additions.
+- **Read/navigation integration:** `client/src/pages/ChatPage.tsx`, `client/src/components/Chat/ChatWindow.tsx` adjustments preserving debounced `read_messages`.
+- **Notification bridge:** `client/src/features/notifications/NotificationBridge.tsx` mounted in `client/src/layouts/AppLayout.tsx`; `client/src/hooks/useNotifications.ts`; `ChatPage` mount removed.
+- **Integration support changes (recorded deviations):** `server/src/socket/shared.ts` adds `sender._id` to `mention:new` (matches declared shared `MentionNewPayload`/client guard; not a contract change); `server/src/e2e/e2eServer.ts` seeds extra E2E users; `client/src/lib/modalManager.ts` ignores Escape when the event target is inside `[role="menu"]` so dropdown Escape does not close an underlying modal; `client/src/components/ui/{ConfirmDialog,DropdownMenu}.tsx` and `client/src/utils/errors.ts` robustness updates; `.gitignore` exception for this plan; updated existing E2E specs (`chat-tablet`, `discover`, `theme-contrast`).
+- **Tests added/updated:** conversation modules (`normalize`, `selectors`, `reconciler`, `queue`, `refs`, `ConversationActionsMenu`, `useConversationReadOnOpen`, `RoomsProvider.stage2`, `RoomsProvider`, `rooms` service), `NotificationBridge`, `useNotifications`, `ChatWindow`, `RoomList`, `ChatPage`, `locales`, `client/e2e/helpers.ts`, `client/e2e/specs/phase4-conversation.spec.ts` (13 tests covering `E2E-CONV-1..10` plus deferred service-worker suppression extras).
+
+### 20.2 Executed verification evidence
+
+| Check | Executed result (2027-01-01 unless noted) | Notes |
+|---|---|---|
+| Client typecheck (`npx tsc -b --pretty false` from `client/`) | Passed (exit 0) | No type errors. |
+| Client lint (`npm run lint` from `client/`) | Passed (exit 0) | ESLint clean. |
+| Targeted client suites (`vitest run` over conversation/notifications/providers/useNotifications/ChatPage/Sidebar/locales/hostingConfig) | **19 files / 300 tests passed** | Covers WS3 unit/integration matrix slices listed above. |
+| Full client test suite (`npm test` from `client/`) | **138 files / 1092 tests passed** (306.9s) | Executed during reconciliation (2027-01-01). |
+| Server build (`npm run build` from `server/`) | Passed (tsc, exit 0) | Regression check; no WS3 server feature change. |
+| WS1 server suites (`conversationPreferences`, `conversationRealtime`, `conversationMembership`, `conversationSmoke`) | **4 files / 21 tests passed** | Regression evidence for frozen WS1 contracts consumed by WS3. |
+| WS2 server suites (8 activity/message-context suites) | **8 files / 55 tests passed** | Regression evidence for frozen WS2 contracts. See `PHASE-4-WS2-PLAN.md` Section K. |
+| WS3 Playwright spec (`npx playwright test e2e/specs/phase4-conversation.spec.ts --reporter=line`) | First full run **12/13 passed** (`E2E-CONV-6` failed: sender bubble showed "Sending" instead of "Read" within 10s); isolated `-g E2E-CONV-6` **1/1 passed**; subsequent full rerun **13/13 passed (4.7m)** | No code change between runs; recorded as timing-sensitive flake in `E2E-CONV-6`, not hidden and no retry config added. |
+| Client production build / `verify:seo` / hosted Netlify+nginx direct-load | Not executed in this reconciliation | WS3 does not change hosting config; `verify:seo` targets a deployed origin by default and defaults are not pass claims. |
+| Full server test suite | Not executed as a whole in this reconciliation | Only targeted regression suites + build were executed and reported above. |
+
+### 20.3 Preserved limitations and G3 verdict
+
+- **No real push/OS notification delivery automated:** browser Notification/sound are stubbed/spied in E2E; real VAPID/push/OS behavior remains manual/deploy verification. Real cross-device/network switching and hosted deployment direct loads remain manual/hosted checks.
+- **Manual visual review not claimed:** automated token/contrast/touch/responsive checks passed, but full manual visual review of light/dark at 1440/768/390 is not claimed as executed.
+- **No Activity UI in WS3:** mute preserves list/unread and never suppresses server Activity; Activity UI/deep links/hosting remain WS4 (`PHASE-4-WS4-PLAN.md`).
+- **Standalone consistency limits preserved:** partial read failures remain truthful and are repaired only by explicit retry/receipt/next activation; refetch does not repair failed writes/read markers; no automatic stale retry.
+- **Archive/read semantics preserved as D6 approved:** no auto-unarchive, no archive=read, pin preserved on archive, archived view local without route.
+- **G3 verdict:** G3 exit criteria satisfied based on executed evidence above, with the transient `E2E-CONV-6` flake and unexecuted hosted/build-seo checks explicitly recorded. Next workstream is WS4 (G4); WS5 remains gated.
+
+**Reconciliation verdict:** `WS3 IMPLEMENTED — G3 GREEN WITH RECORDED E2E FLAKE NOTE; WS4 NEXT; WS5 GATED`
